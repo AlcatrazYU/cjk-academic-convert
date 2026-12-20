@@ -42,9 +42,14 @@ export function applyCorrections(rows: readonly Correction[], phrases: Map<strin
 	for (const r of rows) {
 		if (r.action === 'keep' || r.action === 'fold') continue;
 		if (r.layer === 'word') {
-			if (r.action !== 'map') throw new Error(`word correction ${r.scheme} ${r.source}: only map is allowed`);
+			if (r.action !== 'map' && r.action !== 'remove') throw new Error(`word correction ${r.scheme} ${r.source}: only map and remove are allowed`);
 			if (!phrases) throw new Error(`word correction ${r.scheme} ${r.source}: the stage has no phrase dictionary`);
-			phrases.set(r.source, r.result);
+			// A removed word is converted character by character; its result column records the
+			// dictionary value being dropped.
+			if (r.action === 'remove') {
+				if (!phrases.has(r.source)) throw new Error(`word correction ${r.scheme} ${r.source}: not in the phrase dictionary`);
+				phrases.delete(r.source);
+			} else phrases.set(r.source, r.result);
 			continue;
 		}
 		if (!chars) throw new Error(`character correction ${r.scheme} ${r.source}: the stage has no character dictionary`);

@@ -2,7 +2,9 @@
 //
 // Corpus lines: source<TAB>answers<TAB>basis[<TAB>note]. Trap characters in the source are wrapped
 // in 〔〕. answers: groups separated by " | ", each "dirs=answer,answer,..." (one answer per 〔〕 span,
-// in order); dirs joined by "+", and "s2t" stands for s2gov+s2tw+s2hk. An answer may list
+// in order); dirs joined by "+", "s2t" stands for s2gov+s2tw+s2hk and "jp2t" for jp2gov+jp2tw+jp2hk.
+// A direction "to-" and a target (to-s, to-gov, to-tw, to-hk, to-jp) converts through the whole
+// pipeline, the script of each stretch detected as in the plugin. An answer may list
 // alternatives with "/". Every trap is right by default, wrong but listed for confirmation, or
 // silently wrong.
 
@@ -11,6 +13,9 @@ import { join } from 'node:path';
 import { parseCorrections } from '../../src/core/corrections.ts';
 import { parseDictionary } from '../../src/core/dictionary.ts';
 import { convertRun } from '../../src/core/doubt.ts';
+import type { Place } from '../../src/core/doubt.ts';
+import { Converter } from '../../src/core/convert.ts';
+import type { Target } from '../../src/core/convert.ts';
 import { CORRECTIONS_PATH, SchemeLibrary } from '../../src/core/schemes.ts';
 import type { SchemeId } from '../../src/core/schemes.ts';
 import { readData } from './data.ts';
@@ -28,12 +33,18 @@ export const DIRECTIONS: Record<string, SchemeId> = {
 	t2tw: 't2tw',
 	t2hk: 't2hk',
 	t2jp: 't2jp',
+	jp2s: 'jp2s',
+	jp2gov: 'jp2gov',
 	jp2tw: 'jp2tw',
 	jp2hk: 'jp2hk',
 };
-const FAMILY: Record<string, string[]> = { s2t: ['s2gov', 's2tw', 's2hk'] };
+// Directions through the whole pipeline, script detection included (decision 41).
+export const TARGETS: Record<string, Target> = { 'to-s': 's', 'to-gov': 'gov', 'to-tw': 'tw', 'to-hk': 'hk', 'to-jp': 'jp' };
+const FAMILY: Record<string, string[]> = { s2t: ['s2gov', 's2tw', 's2hk'], jp2t: ['jp2gov', 'jp2tw', 'jp2hk'], 'to-t': ['to-gov', 'to-tw', 'to-hk'] };
+// The directions a corpus name stands for.
+export const expandDirection = (name: string): string[] => FAMILY[name] ?? [name];
 // Directions scored on the exact characters; elsewhere a Taiwan or Hong Kong variant of the answer counts.
-const STRICT = new Set(['s2gov', 't2gov', 't2s']);
+const STRICT = new Set(['s2gov', 't2gov', 't2s', 'jp2s', 'jp2gov', 'to-s', 'to-gov']);
 // The glyph files test the regional glyph standards themselves, so every direction there is exact (decision 39).
 const exactFile = (file: string): boolean => file.startsWith('glyph-');
 
@@ -54,7 +65,7 @@ export interface Trap {
 const cps = (s: string): string[] => [...s];
 
 // The regional schemes' own character rows count only for that region (decision 39).
-const REGIONAL: Record<string, string> = { s2tw: 't2tw', s2hk: 't2hk' };
+const REGIONAL: Record<string, string> = { s2tw: 't2tw', s2hk: 't2hk', jp2tw: 't2tw', jp2hk: 't2hk', 'to-tw': 't2tw', 'to-hk': 't2hk' };
 
 function variantTable(regional: string | null): Map<string, Set<string>> {
 	const eq = new Map<string, Set<string>>();
@@ -80,7 +91,23 @@ function variantTable(regional: string | null): Map<string, Set<string>> {
 	return eq;
 }
 
+// Output and places (in code points of the text) for one direction.
+export function runDirection(lib: SchemeLibrary, converter: Converter, direction: string, text: string): { output: string; places: Place[] } {
+	const target = TARGETS[direction];
+	if (!target) return convertRun(lib.get(DIRECTIONS[direction]!), text);
+	let output = '';
+	let shift = 0;
+	const places: Place[] = [];
+	for (const piece of converter.convertText(target, text)) {
+		output += piece.output;
+		for (const p of piece.places) places.push({ ...p, start: p.start + shift, end: p.end + shift });
+		shift += cps(piece.source).length;
+	}
+	return { output, places };
+}
+
 export function scorePitfalls(lib = new SchemeLibrary(readData)): Trap[] {
+	const converter = new Converter(lib);
 	const tables = new Map<string | null, Map<string, Set<string>>>();
 	const same = (got: string, alts: string[], direction: string, exact: boolean): boolean => {
 		if (exact || STRICT.has(direction)) return alts.includes(got);
@@ -108,10 +135,9 @@ export function scorePitfalls(lib = new SchemeLibrary(readData)): Trap[] {
 				const wants = list.split(',');
 				if (wants.length !== spans.length) throw new Error(`${file}:${i + 1}: ${spans.length} traps, ${wants.length} answers`);
 				for (const d0 of dirs.split('+')) {
-					for (const direction of FAMILY[d0] ?? [d0]) {
-						const id = DIRECTIONS[direction];
-						if (!id) throw new Error(`${file}:${i + 1}: unknown direction ${direction}`);
-						const { output, places } = convertRun(lib.get(id), plain);
+					for (const direction of expandDirection(d0)) {
+						if (!DIRECTIONS[direction] && !TARGETS[direction]) throw new Error(`${file}:${i + 1}: unknown direction ${direction}`);
+						const { output, places } = runDirection(lib, converter, direction, plain);
 						const out = cps(output);
 						spans.forEach(([a, n], k) => {
 							const got = out.slice(a, a + n).join('');

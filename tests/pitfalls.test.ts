@@ -7,17 +7,27 @@ import assert from 'node:assert/strict';
 import { scorePitfalls, tallyByDirection } from './support/pitfalls.ts';
 
 const BAR: Record<string, { right: number; silent: number }> = {
-	s2gov: { right: 1614, silent: 8 },
+	s2gov: { right: 1615, silent: 8 },
 	s2tw: { right: 845, silent: 15 },
 	s2hk: { right: 840, silent: 16 },
-	s2jp: { right: 6, silent: 0 },
+	s2jp: { right: 48, silent: 0 },
 	t2s: { right: 138, silent: 1 },
 	t2gov: { right: 10, silent: 0 },
 	t2tw: { right: 6, silent: 0 },
 	t2hk: { right: 5, silent: 0 },
-	t2jp: { right: 6, silent: 0 },
-	jp2tw: { right: 3, silent: 0 },
-	jp2hk: { right: 2, silent: 0 },
+	t2jp: { right: 12, silent: 0 },
+	// The Japanese direction (decision 41): as it stood when its traps were written, then raised by
+	// the decided fixes (decisions 5, 19, 32) and the unification step, then by decision 42.
+	jp2s: { right: 106, silent: 0 },
+	jp2gov: { right: 105, silent: 0 },
+	jp2tw: { right: 109, silent: 0 },
+	jp2hk: { right: 103, silent: 0 },
+	// Through the whole pipeline, script detection included.
+	'to-s': { right: 47, silent: 0 },
+	'to-gov': { right: 47, silent: 0 },
+	'to-tw': { right: 47, silent: 0 },
+	'to-hk': { right: 47, silent: 0 },
+	'to-jp': { right: 28, silent: 0 },
 };
 
 test('pitfall corpus: no direction falls below its bar', () => {
@@ -33,6 +43,6 @@ test('pitfall corpus: no direction falls below its bar', () => {
 });
 
 test('pitfall corpus: a listed trap offers the right answer among its choices', () => {
-	const missing = scorePitfalls().filter(x => x.outcome === 'doubt' && !x.offered && (['s2gov', 't2s', 't2gov'].includes(x.direction) || x.file.startsWith('glyph-')));
+	const missing = scorePitfalls().filter(x => x.outcome === 'doubt' && !x.offered && (['s2gov', 't2s', 't2gov', 'jp2s', 'jp2gov', 'to-s', 'to-gov'].includes(x.direction) || x.file.startsWith('glyph-')));
 	assert.deepEqual(missing.map(x => `${x.file}:${x.line}`), []);
 });

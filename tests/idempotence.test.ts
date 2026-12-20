@@ -1,0 +1,47 @@
+// Invariant 6 (quality-plan §2.1): converting the output again to the same target changes nothing,
+// through the whole pipeline (the script of each stretch is judged first). Checked on every pitfall
+// sentence for every target; the cases that cannot hold are listed with the reason, and the list
+// must stay exact (a case that starts to hold is taken off).
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { SchemeLibrary } from '../src/core/schemes.ts';
+import { Converter } from '../src/core/convert.ts';
+import type { Target } from '../src/core/convert.ts';
+import { readData } from './support/data.ts';
+
+const DIR = join(import.meta.dirname, 'corpus', 'pitfalls');
+const TARGETS: Target[] = ['s', 'gov', 'tw', 'hk', 'jp'];
+
+// Each is listed for confirmation on the second pass; none changes silently.
+const KNOWN: Record<string, string> = {
+	// Traditional 著 is 着 or 著 by context (decision 35).
+	'jp-words.corpus|gov|鲁迅著': 'Traditional 著 at the end of a clause',
+	'public-s2t.corpus|gov|对著干': 'Traditional 著 between two verbs',
+	'public-s2t.corpus|gov|老板板著脸': 'Traditional 著 between two verbs',
+	// No kana and no form that only one script writes: read as Traditional.
+	'jp-source.corpus|gov|昆虫採集': 'Japanese without kana or Japanese-only forms',
+	// The general standard keeps 术 in 蒼术 (a Simplified-only form beside a Traditional-only one).
+	's2t-annex.corpus|gov|苍术': 'one Simplified-only and one Traditional-only form',
+	// Taiwan writes 么, the same form as Simplified.
+	't2s-annex.corpus|tw|幺麽小丑': 'Taiwan form shared with Simplified',
+};
+
+test('a second conversion to the same target changes nothing', () => {
+	const converter = new Converter(new SchemeLibrary(readData));
+	const run = (target: Target, text: string): string => converter.convertText(target, text).map(p => p.output).join('');
+	const changed: string[] = [];
+	for (const file of readdirSync(DIR).filter(f => f.endsWith('.corpus')).sort()) {
+		for (const line of readFileSync(join(DIR, file), 'utf8').split('\n')) {
+			if (!line || line.startsWith('#')) continue;
+			const text = line.split('\t')[0]!.replace(/[〔〕]/g, '');
+			for (const target of TARGETS) {
+				const once = run(target, text);
+				if (run(target, once) !== once) changed.push(`${file}|${target}|${text}`);
+			}
+		}
+	}
+	assert.deepEqual(changed.sort(), Object.keys(KNOWN).sort());
+});

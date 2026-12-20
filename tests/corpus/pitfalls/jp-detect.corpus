@@ -1,0 +1,16 @@
+# Japanese without kana: book titles, publishers, institutions (decision 41). These go through the
+# whole pipeline, so the script of each stretch is detected as in the plugin. A character shared by
+# Japanese and Traditional Chinese (東 島 書 館), or by Japanese and Simplified Chinese (学 会), says
+# nothing on its own. Names invented or common nouns. to-t stands for to-gov+to-tw+to-hk.
+〔東〕京大学出版会	to-s=东 | to-t=東	東京 is Japanese: 会 and 学 are shared with Simplified, not evidence of it
+〔県〕立〔図〕書〔館〕	to-s=县,图,馆 | to-t=縣,圖,館	県 and 図 are Japanese only
+〔広〕〔島〕〔県〕立〔図〕書〔館〕	to-s=广,岛,县,图,馆 | to-t=廣,島,縣,圖,館	広 県 図 are Japanese only
+北山大学〔図〕書〔館〕〔蔵〕	to-s=图,馆,藏 | to-t=圖,館,藏	図 and 蔵 are Japanese only
+南海〔書〕店刊	to-s=书 | to-t=書	書 is shared with Traditional
+日本〔経〕〔済〕新〔聞〕社	to-s=经,济,闻 | to-t=經,濟,聞	経 and 済 are Japanese only
+〔国〕〔際〕〔関〕〔係〕〔論〕	to-s=国,际,关,系,论 | to-t=國,際,關,係,論	関 is Japanese only
+近代日本思想〔史〕〔研〕〔究〕	to-s=史,研,究 | to-t=史,研,究	nothing to change; nothing may change
+# The other way: Traditional or Simplified text with characters Japanese shares
+東京大〔學〕出版〔會〕	to-jp=学,会	Traditional Chinese title into Japanese
+东京大〔学〕出版〔会〕	to-jp=学,会	Simplified Chinese title into Japanese
+〔东〕京大学出版会	to-jp=東	Simplified Chinese title into Japanese

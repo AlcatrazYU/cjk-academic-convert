@@ -1,6 +1,7 @@
 # Corrections layered on OpenCC and TerryTian. One row per correction; lines starting with # are comments.
 # scheme: conversion direction. layer: char or word. action: default (make result the default candidate), add, remove, fold (offer result in the folded line),
-# map (replace the conversion with result), keep (the engine output is intended and documented). result: candidates separated by spaces, first is the default.
+# map (replace the conversion with result), keep (the engine output is intended and documented). Word rows: map, or remove (drop the dictionary's
+# phrase, so the word is converted character by character; result records the dropped value). result: candidates separated by spaces, first is the default.
 # doubt: yes if the place is still listed for confirmation. level: standard, dictionary, usage, either. gloss: our own short meanings for the confirmation dialog.
 # basis cites the official table (附件1 = Table of General Standard Chinese Characters, Annex 1) or the dictionary page; decision is the project decision number.
 scheme	layer	action	source	result	doubt	basis	level	gloss	decision	corpus
@@ -728,6 +729,8 @@ t2gov	word	map	祇園	祇園	no	附件1 注释11；TerryTian 现得「衹園」	
 t2gov	word	map	李勣	李勣	no	附件1 注释42；TerryTian 现得「李績」	standard		32	
 t2gov	word	map	叱吒	叱咤	no	附件1 注释52；TerryTian 现得「叱吒」	standard		32	
 t2gov	word	map	閤家	閤家	no	附件1 序号488；辨析字典「合」 110页；TerryTian 现得「闔家」	dictionary		32	
+t2gov	word	map	閤家歡	閤家歡	no	附件1 序号488；辨析字典「合」 110页；TerryTian 有更长的「閤家歡→闔家歡」盖过上一行	dictionary		32	
+t2gov	word	map	閤家子	閤家子	no	附件1 序号488；辨析字典「合」 110页；TerryTian 有更长的「閤家子→闔家子」盖过上一行	dictionary		32	
 t2gov	word	map	閤府	閤府	no	附件1 序号488；辨析字典「合」 110页；TerryTian 现得「闔府」	dictionary		32	
 t2gov	char	remove	㩁	搉	no	附件1：「㩁」只对应「榷」	standard		32	
 t2gov	char	remove	佔	佔	no	附件1：「佔」是异体字，只对应「占」	standard		32	
@@ -1766,3 +1769,491 @@ t2hk	char	remove	纔	纔	no	OpenCC 香港词典的候选「纔」不在《常用
 t2hk	char	remove	覈	覈	no	OpenCC 香港词典的候选「覈」不在《常用字字形表》，不作候选	standard		39
 t2tw	char	remove	樑	樑	no	OpenCC 台湾词典的候选「樑」：教育部辞典标为「梁」的異體字，简编本不用	dictionary		39
 t2tw	char	remove	麼	么	no	OpenCC 台湾词典给「麼」的候选「么」：么的用法（如 么兒）在简转繁第一段已分开，台湾段不重复列；教育部辞典「什麼」只作麼	dictionary		39
+jp2t	word	map	台風	颱風	no	第 5 条：台湾标准作「颱風」；「台風」是同音の漢字による書きかえ（1956）颱風→台風	standard		5	
+t2jp	char	map	颱	台	no	第 19 条做法（方案问题 7）；同音の漢字による書きかえ（1956）颱風→台風	standard		19	
+t2jp	char	map	檯	台	no	第 19 条做法（方案问题 7）；常用漢字表 台〔臺〕，日本写「台」	standard		19	
+s2jp	char	default	吃	吃	no	第 19 条做法（方案 R16）：日本字形下「吃」不改成「喫」	standard		19	
+s2gov	word	map	冲洗	冲洗	no	辨析字典「冲」 36页【特例】（第 32 条注释「冲：冲洗、地名」）	dictionary		32	
+# Japanese direction (decision 42): (1) 書きかえ words keep the word and change only the glyphs, both ways; (2) the merged characters
+# 台 予 余 欠 弁 芸 岳 are listed when alone, common words decided; (3) Japanese 著 stays; (4) kokuji stay.
+jp2t	word	remove	一獲千金	一攫千金	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「一攫千金」	usage		42	
+jp2t	word	remove	丁寧	叮嚀	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）叮嚀→丁寧	standard		42	
+jp2t	word	remove	丁重	鄭重	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「鄭重」	usage		42	
+jp2t	word	remove	三差路	三叉路	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「三叉路」	usage		42	
+jp2t	word	remove	世論	輿論	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「輿論」	usage		42	
+jp2t	word	remove	亜鈴	啞鈴	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「啞鈴」	usage		42	
+jp2t	word	remove	交差	交叉	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）交叉→交差	standard		42	
+jp2t	word	remove	供宴	饗宴	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「饗宴」	usage		42	
+jp2t	word	remove	俊馬	駿馬	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「駿馬」	usage		42	
+jp2t	word	remove	保塁	堡壘	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「堡壘」	usage		42	
+jp2t	word	remove	個条書	箇条書	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「箇条書」	usage		42	
+jp2t	word	remove	偏平	扁平	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「扁平」	usage		42	
+jp2t	word	remove	停泊	碇泊	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）碇泊→停泊	standard		42	
+jp2t	word	remove	優俊	優駿	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「優駿」	usage		42	
+jp2t	word	remove	先兵	尖兵	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「尖兵」	usage		42	
+jp2t	word	remove	先端	尖端	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）尖端→先端	standard		42	
+jp2t	word	remove	先鋭	尖銳	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「尖銳」	usage		42	
+jp2t	word	remove	共役	共軛	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「共軛」	usage		42	
+jp2t	word	remove	冗舌	饒舌	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「饒舌」	usage		42	
+jp2t	word	remove	凶器	兇器	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）兇器→凶器	standard		42	
+jp2t	word	remove	削岩	鑿岩	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「鑿岩」	usage		42	
+jp2t	word	remove	包丁	庖丁	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）庖丁→包丁	standard		42	
+jp2t	word	remove	包帯	繃帶	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「繃帶」	usage		42	
+jp2t	word	remove	区画	區劃	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「區劃」	usage		42	
+jp2t	word	remove	厳然	儼然	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）儼然→厳然	standard		42	
+jp2t	word	remove	友宜	友誼	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「友誼」	usage		42	
+jp2t	word	remove	反乱	叛亂	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「叛亂」	usage		42	
+jp2t	word	remove	収集	蒐集	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）蒐集→収集	standard		42	
+jp2t	word	remove	叙情	抒情	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）抒情→叙情	standard		42	
+jp2t	word	remove	台頭	擡頭	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「擡頭」	usage		42	
+jp2t	word	remove	合弁	合辦	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「合辦」	usage		42	
+jp2t	word	remove	喜遊曲	嬉遊曲	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「嬉遊曲」	usage		42	
+jp2t	word	remove	嘆願	歎願	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）歎願→嘆願	standard		42	
+jp2t	word	remove	回転	廻転	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）廻転→回転	standard		42	
+jp2t	word	remove	回遊	回游	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「回游」	usage		42	
+jp2t	word	remove	国際連盟	國際聯盟	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「國際聯盟」	usage		42	
+jp2t	word	remove	奉持	捧持	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「捧持」	usage		42	
+jp2t	word	remove	委縮	萎縮	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「萎縮」	usage		42	
+jp2t	word	remove	展転	輾轉	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「輾轉」	usage		42	
+jp2t	word	remove	希少	稀少	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）稀少→希少	standard		42	
+jp2t	word	remove	幻惑	眩惑	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「眩惑」	usage		42	
+jp2t	word	remove	広範	廣泛	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「廣泛」	usage		42	
+jp2t	word	remove	広野	曠野	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）曠野→広野	standard		42	
+jp2t	word	remove	廃虚	廢墟	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「廢墟」	usage		42	
+jp2t	word	remove	建坪率	建蔽率	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「建蔽率」	usage		42	
+jp2t	word	remove	弁髪	辮髮	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「辮髮」	usage		42	
+jp2t	word	remove	弦歌	絃歌	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）絃歌→弦歌	standard		42	
+jp2t	word	remove	恩義	恩誼	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）恩誼→恩義	standard		42	
+jp2t	word	remove	意向	意嚮	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「意嚮」	usage		42	
+jp2t	word	remove	慰謝料	慰藉料	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）慰藉料→慰謝料	standard		42	
+jp2t	word	remove	憶断	臆斷	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「臆斷」	usage		42	
+jp2t	word	remove	憶病	臆病	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「臆病」	usage		42	
+jp2t	word	remove	戦没	戰歿	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「戰歿」	usage		42	
+jp2t	word	remove	扇情	煽情	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）煽情→扇情	standard		42	
+jp2t	word	remove	手帳	手帖	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）手帖→手帳	standard		42	
+jp2t	word	remove	技量	伎倆	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「伎倆」	usage		42	
+jp2t	word	remove	抜粋	抜萃	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）抜萃→抜粋	standard		42	
+jp2t	word	remove	披歴	披瀝	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「披瀝」	usage		42	
+jp2t	word	remove	抵触	牴觸	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「牴觸」	usage		42	
+jp2t	word	remove	抽選	抽籤	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「抽籤」	usage		42	
+jp2t	word	remove	拘引	勾引	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「勾引」	usage		42	
+jp2t	word	remove	拠出	醵出	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「醵出」	usage		42	
+jp2t	word	remove	拠金	醵金	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「醵金」	usage		42	
+jp2t	word	remove	掘削	掘鑿	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）掘鑿→掘削	standard		42	
+jp2t	word	remove	控除	扣除	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）扣除→控除	standard		42	
+jp2t	word	remove	援護	掩護	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「掩護」	usage		42	
+jp2t	word	remove	放棄	抛棄	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）抛棄→放棄	standard		42	
+jp2t	word	remove	散水	撒水	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）撒水→散水	standard		42	
+jp2t	word	remove	敬謙	敬虔	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「敬虔」	usage		42	
+jp2t	word	remove	敷延	敷衍	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「敷衍」	usage		42	
+jp2t	word	remove	断固	斷乎	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「斷乎」	usage		42	
+jp2t	word	remove	族生	簇生	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）簇生→族生	standard		42	
+jp2t	word	remove	昇叙	陞敘	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「陞敘」	usage		42	
+jp2t	word	remove	暖房	煖房	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）煖房→暖房	standard		42	
+jp2t	word	remove	暗唱	暗誦	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）暗誦→暗唱	standard		42	
+jp2t	word	remove	暗夜	闇夜	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）闇夜→暗夜	standard		42	
+jp2t	word	remove	暴露	曝露	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）曝露→暴露	standard		42	
+jp2t	word	remove	枯渇	涸渴	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「涸渴」	usage		42	
+jp2t	word	remove	格好	恰好	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「恰好」	usage		42	
+jp2t	word	remove	格幅	恰幅	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「恰幅」	usage		42	
+jp2t	word	remove	棄損	毀損	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「毀損」	usage		42	
+jp2t	word	remove	模索	摸索	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）摸索→模索	standard		42	
+jp2t	word	remove	橋頭保	橋頭堡	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「橋頭堡」	usage		42	
+jp2t	word	remove	欧州	歐洲	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「歐洲」	usage		42	
+jp2t	word	remove	欧州連合	歐洲聯盟	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「歐洲聯盟」	usage		42	
+jp2t	word	remove	死体	屍體	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「屍體」	usage		42	
+jp2t	word	remove	殿部	臀部	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「臀部」	usage		42	
+jp2t	word	remove	母指	拇指	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「拇指」	usage		42	
+jp2t	word	remove	気迫	氣魄	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「氣魄」	usage		42	
+jp2t	word	remove	決別	訣別	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）訣別→決別	standard		42	
+jp2t	word	remove	決壊	決潰	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）決潰→決壊	standard		42	
+jp2t	word	remove	沈殿	沈澱	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）沈澱→沈殿	standard		42	
+jp2t	word	remove	油送船	油槽船	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「油槽船」	usage		42	
+jp2t	word	remove	波乱	波瀾	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「波瀾」	usage		42	
+jp2t	word	remove	注釈	註釋	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「註釋」	usage		42	
+jp2t	word	remove	洗浄	洗滌 洗淨	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）洗滌→洗浄	standard		42	
+jp2t	word	remove	活発	活潑	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「活潑」	usage		42	
+jp2t	word	remove	浸透	滲透	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）滲透→浸透	standard		42	
+jp2t	word	remove	浸食	浸蝕	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「浸蝕」	usage		42	
+jp2t	word	remove	消却	銷卻	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「銷卻」	usage		42	
+jp2t	word	remove	混然	渾然	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「渾然」	usage		42	
+jp2t	word	remove	湾曲	彎曲	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）彎曲→湾曲	standard		42	
+jp2t	word	remove	溶接	熔接	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）熔接→溶接	standard		42	
+jp2t	word	remove	漁労	漁撈	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）漁撈→漁労	standard		42	
+jp2t	word	remove	漂然	飄然	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「飄然」	usage		42	
+jp2t	word	remove	激高	激昂	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「激昂」	usage		42	
+jp2t	word	remove	火炎	火焰	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「火焰」	usage		42	
+jp2t	word	remove	焦燥	焦躁	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）焦躁→焦燥	standard		42	
+jp2t	word	remove	班点	斑點	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「斑點」	usage		42	
+jp2t	word	remove	留飲	溜飲	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「溜飲」	usage		42	
+jp2t	word	remove	略奪	掠奪	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）掠奪→略奪	standard		42	
+jp2t	word	remove	疎通	疏通	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）疏通→疎通	standard		42	
+jp2t	word	remove	発酵	醱酵	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「醱酵」	usage		42	
+jp2t	word	remove	白亜	白堊	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「白堊」	usage		42	
+jp2t	word	remove	相克	相剋	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）相剋→相克	standard		42	
+jp2t	word	remove	知恵	智慧	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）智慧→知恵	standard		42	
+jp2t	word	remove	破棄	破毀	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）破毀→破棄	standard		42	
+jp2t	word	remove	確固	確乎	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「確乎」	usage		42	
+jp2t	word	remove	禁固	禁錮	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「禁錮」	usage		42	
+jp2t	word	remove	符丁	符牒	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）符牒→符丁	standard		42	
+jp2t	word	remove	粉装	扮裝	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「扮裝」	usage		42	
+jp2t	word	remove	紫班	紫斑	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「紫斑」	usage		42	
+jp2t	word	remove	終息	終熄	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）終熄→終息	standard		42	
+jp2t	word	remove	総合	綜合	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）綜合→総合	standard		42	
+jp2t	word	remove	編集	編輯	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）編輯→編集	standard		42	
+jp2t	word	remove	義援	義捐	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「義捐」	usage		42	
+jp2t	word	remove	耕運機	耕耘機	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「耕耘機」	usage		42	
+jp2t	word	remove	肝心	肝腎	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）肝腎→肝心	standard		42	
+jp2t	word	remove	肩甲骨	肩胛骨	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「肩胛骨」	usage		42	
+jp2t	word	remove	背徳	悖德	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「悖德」	usage		42	
+jp2t	word	remove	脈拍	脈搏	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「脈搏」	usage		42	
+jp2t	word	remove	膨張	膨脹	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「膨脹」	usage		42	
+jp2t	word	remove	芳純	芳醇	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「芳醇」	usage		42	
+jp2t	word	remove	英知	叡智	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）叡智→英知	standard		42	
+jp2t	word	remove	蒸留	蒸溜	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）蒸溜→蒸留	standard		42	
+jp2t	word	remove	薫蒸	燻蒸	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「燻蒸」	usage		42	
+jp2t	word	remove	薫製	燻製	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）燻製→薫製	standard		42	
+jp2t	word	remove	衣装	衣裳	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）衣裳→衣装	standard		42	
+jp2t	word	remove	裕然	悠然	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「悠然」	usage		42	
+jp2t	word	remove	補佐	輔佐	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）輔佐→補佐	standard		42	
+jp2t	word	remove	訓戒	訓誡	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）訓誡→訓戒	standard		42	
+jp2t	word	remove	試練	試煉	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「試煉」	usage		42	
+jp2t	word	remove	講和	媾和	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「媾和」	usage		42	
+jp2t	word	remove	象眼	象嵌	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）象嵌→象眼	standard		42	
+jp2t	word	remove	貫録	貫祿	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「貫祿」	usage		42	
+jp2t	word	remove	買弁	買辦	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「買辦」	usage		42	
+jp2t	word	remove	賛辞	讚辭	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「讚辭」	usage		42	
+jp2t	word	remove	踏襲	蹈襲	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）蹈襲→踏襲	standard		42	
+jp2t	word	remove	車両	車輛	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）車輛→車両	standard		42	
+jp2t	word	remove	転倒	顛倒	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「顛倒」	usage		42	
+jp2t	word	remove	輪郭	輪廓	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）輪廓→輪郭	standard		42	
+jp2t	word	remove	退色	褪色	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）褪色→退色	standard		42	
+jp2t	word	remove	途絶	杜絕	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「杜絕」	usage		42	
+jp2t	word	remove	連係	連繫	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「連繫」	usage		42	
+jp2t	word	remove	連合	聯合	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）聯合→連合	standard		42	
+jp2t	word	remove	連合会	聯合會	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「聯合會」	usage		42	
+jp2t	word	remove	連合国	聯合國	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「聯合國」	usage		42	
+jp2t	word	remove	連合艦隊	聯合艦隊	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「聯合艦隊」	usage		42	
+jp2t	word	remove	連合軍	聯合軍	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「聯合軍」	usage		42	
+jp2t	word	remove	連名	聯名	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「聯名」	usage		42	
+jp2t	word	remove	連想	聯想	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）聯想→連想	standard		42	
+jp2t	word	remove	連携	聯攜	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「聯攜」	usage		42	
+jp2t	word	remove	連盟	聯盟	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）聯盟→連盟	standard		42	
+jp2t	word	remove	連立	聯立	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）聯立→連立	standard		42	
+jp2t	word	remove	連結	聯結	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「聯結」	usage		42	
+jp2t	word	remove	連結器	聯結器	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「聯結器」	usage		42	
+jp2t	word	remove	連結性	聯結性	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「聯結性」	usage		42	
+jp2t	word	remove	連絡	聯絡	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）聯絡→連絡	standard		42	
+jp2t	word	remove	連絡員	聯絡員	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「聯絡員」	usage		42	
+jp2t	word	remove	連絡網	聯絡網	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「聯絡網」	usage		42	
+jp2t	word	remove	連絡線	聯絡線	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「聯絡線」	usage		42	
+jp2t	word	remove	連絡船	聯絡船	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「聯絡船」	usage		42	
+jp2t	word	remove	連邦	聯邦	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）聯邦→連邦	standard		42	
+jp2t	word	remove	連邦共和国	聯邦共和國	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「聯邦共和國」	usage		42	
+jp2t	word	remove	連邦制	聯邦制	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「聯邦制」	usage		42	
+jp2t	word	remove	連邦国	聯邦國	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「聯邦國」	usage		42	
+jp2t	word	remove	連邦国家	聯邦國家	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「聯邦國家」	usage		42	
+jp2t	word	remove	連邦政府	聯邦政府	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「聯邦政府」	usage		42	
+jp2t	word	remove	連邦議会	聯邦議會	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「聯邦議會」	usage		42	
+jp2t	word	remove	連邦軍	聯邦軍	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「聯邦軍」	usage		42	
+jp2t	word	remove	連隊	聯隊	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「聯隊」	usage		42	
+jp2t	word	remove	選考	銓衡	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）銓衡→選考	standard		42	
+jp2t	word	remove	酢酸	醋酸	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）醋酸→酢酸	standard		42	
+jp2t	word	remove	野卑	野鄙	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）野鄙→野卑	standard		42	
+jp2t	word	remove	鉱石	礦石	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）礦石→鉱石	standard		42	
+jp2t	word	remove	間欠	間歇	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）間歇→間欠	standard		42	
+jp2t	word	remove	関数	函數	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「函數」	usage		42	
+jp2t	word	remove	関連	關聯	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「關聯」	usage		42	
+jp2t	word	remove	関連図	關聯圖	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「關聯圖」	usage		42	
+jp2t	word	remove	関連性	關聯性	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「關聯性」	usage		42	
+jp2t	word	remove	関連語	關聯語	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「關聯語」	usage		42	
+jp2t	word	remove	防御	防禦	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）防禦→防御	standard		42	
+jp2t	word	remove	険阻	嶮岨	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）嶮岨→険阻	standard		42	
+jp2t	word	remove	障壁	牆壁	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）牆壁→障壁	standard		42	
+jp2t	word	remove	障害	障礙	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「障礙」	usage		42	
+jp2t	word	remove	隠滅	湮滅	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「湮滅」	usage		42	
+jp2t	word	remove	集落	聚落	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）聚落→集落	standard		42	
+jp2t	word	remove	雇用	僱傭	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「僱傭」	usage		42	
+jp2t	word	remove	風諭	諷喩	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「諷喩」	usage		42	
+jp2t	word	remove	飛語	蜚語	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）蜚語→飛語	standard		42	
+jp2t	word	remove	香典	香奠	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）香奠→香典	standard		42	
+jp2t	word	remove	骨格	骨骼	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）骨骼→骨格	standard		42	
+jp2t	word	remove	高進	亢進	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「亢進」	usage		42	
+jp2t	word	remove	鳥観	鳥瞰	no	第 42 条（1）：書きかえ不改回；OpenCC 改回作「鳥瞰」	usage		42	
+jp2t	char	remove	連	聯	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）聯→連	standard		42	
+jp2t	char	remove	御	禦	no	第 42 条（1）：書きかえ不改回；同音の漢字による書きかえ（1956）防禦→防御	standard		42	
+t2jp	char	map	聯	聯	no	第 42 条（1）：中文转日文不做書きかえ（1956 聯→連）	standard		42	
+t2jp	char	map	禦	禦	no	第 42 条（1）：中文转日文不做書きかえ（1956 防禦→防御）	standard		42	
+jp2t	word	map	予備	預備 豫備	yes	第 42 条（1）：「予」转繁体默认「預」，列出「豫」	either	預：中文通行写法；豫：常用漢字表括号里的旧字形	42	
+jp2t	word	map	予告	預告 豫告	yes	第 42 条（1）：「予」转繁体默认「預」，列出「豫」	either	預：中文通行写法；豫：常用漢字表括号里的旧字形	42	
+jp2t	word	map	予定	預定 豫定	yes	第 42 条（1）：「予」转繁体默认「預」，列出「豫」	either	預：中文通行写法；豫：常用漢字表括号里的旧字形	42	
+jp2t	word	map	予感	預感 豫感	yes	第 42 条（1）：「予」转繁体默认「預」，列出「豫」	either	預：中文通行写法；豫：常用漢字表括号里的旧字形	42	
+jp2t	word	map	予測	預測 豫測	yes	第 42 条（1）：「予」转繁体默认「預」，列出「豫」	either	預：中文通行写法；豫：常用漢字表括号里的旧字形	42	
+jp2t	word	map	予算	預算 豫算	yes	第 42 条（1）：「予」转繁体默认「預」，列出「豫」	either	預：中文通行写法；豫：常用漢字表括号里的旧字形	42	
+jp2t	word	map	予約	預約 豫約	yes	第 42 条（1）：「予」转繁体默认「預」，列出「豫」	either	預：中文通行写法；豫：常用漢字表括号里的旧字形	42	
+jp2t	word	map	予習	預習 豫習	yes	第 42 条（1）：「予」转繁体默认「預」，列出「豫」	either	預：中文通行写法；豫：常用漢字表括号里的旧字形	42	
+jp2t	word	map	予言	預言 豫言	yes	第 42 条（1）：「予」转繁体默认「預」，列出「豫」	either	預：中文通行写法；豫：常用漢字表括号里的旧字形	42	
+jp2t	word	map	予防	預防 豫防	yes	第 42 条（1）：「予」转繁体默认「預」，列出「豫」	either	預：中文通行写法；豫：常用漢字表括号里的旧字形	42	
+jp2t	word	map	予想	預想 豫想	yes	第 42 条（1）：「予」转繁体默认「預」，列出「豫」	either	預：中文通行写法；豫：常用漢字表括号里的旧字形	42	
+jp2t	word	map	予報	預報 豫報	yes	第 42 条（1）：「予」转繁体默认「預」，列出「豫」	either	預：中文通行写法；豫：常用漢字表括号里的旧字形	42	
+jp2t	word	map	予期	預期 豫期	yes	第 42 条（1）：「予」转繁体默认「預」，列出「豫」	either	預：中文通行写法；豫：常用漢字表括号里的旧字形	42	
+jp2t	word	map	予知	預知 豫知	yes	第 42 条（1）：「予」转繁体默认「預」，列出「豫」	either	預：中文通行写法；豫：常用漢字表括号里的旧字形	42	
+jp2t	word	map	予断	預斷 豫斷	yes	第 42 条（1）：「予」转繁体默认「預」，列出「豫」	either	預：中文通行写法；豫：常用漢字表括号里的旧字形	42	
+jp2t	word	map	予兆	預兆 豫兆	yes	第 42 条（1）：「予」转繁体默认「預」，列出「豫」	either	預：中文通行写法；豫：常用漢字表括号里的旧字形	42	
+jp2t	word	map	予選	預選 豫選	yes	第 42 条（1）：「予」转繁体默认「預」，列出「豫」	either	預：中文通行写法；豫：常用漢字表括号里的旧字形	42	
+jp2t	word	map	予見	預見 豫見	yes	第 42 条（1）：「予」转繁体默认「預」，列出「豫」	either	預：中文通行写法；豫：常用漢字表括号里的旧字形	42	
+jp2t	word	map	予後	預後 豫後	yes	第 42 条（1）：「予」转繁体默认「預」，列出「豫」	either	預：中文通行写法；豫：常用漢字表括号里的旧字形	42	
+jp2t	word	map	予審	預審 豫審	yes	第 42 条（1）：「予」转繁体默认「預」，列出「豫」	either	預：中文通行写法；豫：常用漢字表括号里的旧字形	42	
+jp2t	word	map	予科	預科 豫科	yes	第 42 条（1）：「予」转繁体默认「預」，列出「豫」	either	預：中文通行写法；豫：常用漢字表括号里的旧字形	42	
+jp2t	char	add	台	台	yes	第 42 条（2）：日文合流字单字出现时列出；常用漢字表 台〔臺〕	either	臺：台子、讲台、台湾；台：天台（地名、宗派）	42	
+jp2t	char	add	予	預	yes	第 42 条（2）：日文合流字单字出现时列出；常用漢字表 予〔豫〕	either	豫：预先（旧字形）；預：预先（中文通行）；予：我（文言）	42	
+jp2t	char	add	予	予	yes	第 42 条（2）：日文合流字单字出现时列出；常用漢字表 予〔豫〕	either	豫：预先（旧字形）；預：预先（中文通行）；予：我（文言）	42	
+jp2t	char	add	余	余	yes	第 42 条（2）：日文合流字单字出现时列出；常用漢字表 余〔餘〕	either	餘：剩余、多余；余：我（文言）	42	
+jp2t	char	add	欠	欠	yes	第 42 条（2）：日文合流字单字出现时列出；常用漢字表 欠〔缺〕	either	缺：缺少、缺席；欠：欠伸（打哈欠）、亏欠	42	
+jp2t	char	add	弁	辦	yes	第 42 条（2）：日文合流字单字出现时列出；常用漢字表 弁〔辨瓣辯〕	either	辨：辨别、弁当；辯：辩论、方言；瓣：花瓣、阀门；辦：办理、合办；辮：辫子	42	
+jp2t	char	add	弁	辮	yes	第 42 条（2）：日文合流字单字出现时列出；常用漢字表 弁〔辨瓣辯〕	either	辨：辨别、弁当；辯：辩论、方言；瓣：花瓣、阀门；辦：办理、合办；辮：辫子	42	
+jp2t	char	add	芸	芸	yes	第 42 条（2）：日文合流字单字出现时列出；常用漢字表 芸〔藝〕	either	藝：艺术、技艺；芸：芸香（草名）	42	
+jp2t	char	add	岳	岳	yes	第 42 条（2）：日文合流字单字出现时列出；常用漢字表 岳〔嶽〕	either	嶽：高山；岳：岳父、姓	42	
+jp2t	word	map	舞台	舞臺	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	台湾	臺灣	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	台北	臺北	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	台南	臺南	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	台中	臺中	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	台東	臺東	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	台所	臺所	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	台本	臺本	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	台詞	臺詞	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	台地	臺地	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	屋台	屋臺	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	灯台	燈臺	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	燭台	燭臺	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	土台	土臺	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	寝台	寢臺	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	演台	演臺	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	鏡台	鏡臺	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	台座	臺座	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	台帳	臺帳	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	台紙	臺紙	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	台車	臺車	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	高台	高臺	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	番台	番臺	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	踏み台	踏み臺	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	台無し	臺無し	no	第 42 条（2）：常用词按词给默认；台作臺	standard		42	
+jp2t	word	map	天台	天台	no	第 42 条（2）：常用词按词给默认；台作台	usage		42	
+jp2t	word	map	台州	台州	no	第 42 条（2）：常用词按词给默认；台作台	usage		42	
+jp2t	word	map	余裕	餘裕	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余地	餘地	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余計	餘計	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余分	餘分	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余白	餘白	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余韻	餘韻	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余波	餘波	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余命	餘命	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余暇	餘暇	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余剰	餘剩	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余談	餘談	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余念	餘念	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余程	餘程	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余興	餘興	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余震	餘震	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余熱	餘熱	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余生	餘生	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余力	餘力	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余儀	餘儀	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余罪	餘罪	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余技	餘技	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余所	餘所	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	残余	殘餘	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	剰余	剩餘	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	有余	有餘	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余り	餘り	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余る	餘る	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余っ	餘っ	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余ら	餘ら	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余れ	餘れ	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	十余	十餘	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	百余	百餘	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	千余	千餘	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	万余	萬餘	no	第 42 条（2）：常用词按词给默认；余作餘	standard		42	
+jp2t	word	map	余は	余は	no	第 42 条（2）：常用词按词给默认；余作余	usage		42	
+jp2t	word	map	余が	余が	no	第 42 条（2）：常用词按词给默认；余作余	usage		42	
+jp2t	word	map	予め	豫め	no	第 42 条（2）：常用词按词给默认；予作豫	standard		42	
+jp2t	word	map	予て	豫て	no	第 42 条（2）：常用词按词给默认；予作豫	standard		42	
+jp2t	word	map	予は	予は	no	第 42 条（2）：常用词按词给默认；予作予	usage		42	
+jp2t	word	map	予が	予が	no	第 42 条（2）：常用词按词给默认；予作予	usage		42	
+jp2t	word	map	欠席	缺席	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	欠点	缺點	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	欠陥	缺陷	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	欠乏	缺乏	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	欠如	缺如	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	欠損	缺損	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	欠員	缺員	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	欠勤	缺勤	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	欠航	缺航	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	欠場	缺場	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	欠落	缺落	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	欠品	缺品	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	欠番	缺番	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	欠食	缺食	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	欠便	缺便	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	欠格	缺格	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	補欠	補缺	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	出欠	出缺	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	不可欠	不可缺	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	欠く	缺く	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	欠け	缺け	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	欠か	缺か	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	欠き	缺き	no	第 42 条（2）：常用词按词给默认；欠作缺	standard		42	
+jp2t	word	map	欠伸	欠伸	no	第 42 条（2）：常用词按词给默认；欠作欠	usage		42	
+jp2t	word	map	答弁	答辯	no	第 42 条（2）：常用词按词给默认；弁作辯	usage		42	
+jp2t	word	map	弁舌	辯舌	no	第 42 条（2）：常用词按词给默认；弁作辯	usage		42	
+jp2t	word	map	抗弁	抗辯	no	第 42 条（2）：常用词按词给默认；弁作辯	usage		42	
+jp2t	word	map	強弁	強辯	no	第 42 条（2）：常用词按词给默认；弁作辯	usage		42	
+jp2t	word	map	弁士	辯士	no	第 42 条（2）：常用词按词给默认；弁作辯	usage		42	
+jp2t	word	map	熱弁	熱辯	no	第 42 条（2）：常用词按词给默认；弁作辯	usage		42	
+jp2t	word	map	能弁	能辯	no	第 42 条（2）：常用词按词给默认；弁作辯	usage		42	
+jp2t	word	map	多弁	多辯	no	第 42 条（2）：常用词按词给默认；弁作辯	usage		42	
+jp2t	word	map	駄弁	駄辯	no	第 42 条（2）：常用词按词给默认；弁作辯	usage		42	
+jp2t	word	map	関西弁	關西辯	no	第 42 条（2）：常用词按词给默认；弁作辯	usage		42	
+jp2t	word	map	大阪弁	大阪辯	no	第 42 条（2）：常用词按词给默认；弁作辯	usage		42	
+jp2t	word	map	京都弁	京都辯	no	第 42 条（2）：常用词按词给默认；弁作辯	usage		42	
+jp2t	word	map	東北弁	東北辯	no	第 42 条（2）：常用词按词给默认；弁作辯	usage		42	
+jp2t	word	map	九州弁	九州辯	no	第 42 条（2）：常用词按词给默认；弁作辯	usage		42	
+jp2t	word	map	弁天	辯天	no	第 42 条（2）：常用词按词给默认；弁作辯	usage		42	
+jp2t	word	map	弁償	辨償	no	第 42 条（2）：常用词按词给默认；弁作辨	usage		42	
+jp2t	word	map	弁済	辨濟	no	第 42 条（2）：常用词按词给默认；弁作辨	usage		42	
+jp2t	word	map	弁理士	辨理士	no	第 42 条（2）：常用词按词给默认；弁作辨	usage		42	
+jp2t	word	map	勘弁	勘辨	no	第 42 条（2）：常用词按词给默认；弁作辨	usage		42	
+jp2t	word	map	弁え	辨え	no	第 42 条（2）：常用词按词给默认；弁作辨	usage		42	
+jp2t	word	map	芸術	藝術	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	芸能	藝能	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	園芸	園藝	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	文芸	文藝	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	工芸	工藝	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	学芸	學藝	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	手芸	手藝	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	演芸	演藝	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	曲芸	曲藝	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	武芸	武藝	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	芸人	藝人	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	芸者	藝者	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	芸妓	藝妓	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	芸名	藝名	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	多芸	多藝	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	無芸	無藝	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	芸道	藝道	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	民芸	民藝	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	陶芸	陶藝	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	話芸	話藝	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	芸当	藝當	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	芸風	藝風	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	技芸	技藝	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	芸大	藝大	no	第 42 条（2）：常用词按词给默认；芸作藝	standard		42	
+jp2t	word	map	芸亭	芸亭	no	第 42 条（2）：常用词按词给默认；芸作芸	usage		42	
+jp2t	word	map	芸香	芸香	no	第 42 条（2）：常用词按词给默认；芸作芸	usage		42	
+jp2t	word	map	芸草	芸草	no	第 42 条（2）：常用词按词给默认；芸作芸	usage		42	
+jp2t	word	map	山岳	山嶽	no	第 42 条（2）：常用词按词给默认；岳作嶽	standard		42	
+jp2t	word	map	富岳	富嶽	no	第 42 条（2）：常用词按词给默认；岳作嶽	standard		42	
+jp2t	word	map	五岳	五嶽	no	第 42 条（2）：常用词按词给默认；岳作嶽	standard		42	
+jp2t	word	map	岳父	岳父	no	第 42 条（2）：常用词按词给默认；岳作岳	usage		42	
+jp2t	word	map	岳母	岳母	no	第 42 条（2）：常用词按词给默认；岳作岳	usage		42	
+jp2t	word	map	岳丈	岳丈	no	第 42 条（2）：常用词按词给默认；岳作岳	usage		42	
+jp2t	word	map	岳飛	岳飛	no	第 42 条（2）：常用词按词给默认；岳作岳	usage		42	
+jp2s	word	map	予備	預備	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2s	word	map	予告	預告	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2s	word	map	予定	預定	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2s	word	map	予感	預感	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2s	word	map	予測	預測	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2s	word	map	予算	預算	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2s	word	map	予約	預約	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2s	word	map	予習	預習	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2s	word	map	予言	預言	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2s	word	map	予防	預防	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2s	word	map	予想	預想	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2s	word	map	予報	預報	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2s	word	map	予期	預期	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2s	word	map	予知	預知	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2s	word	map	予断	預斷	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2s	word	map	予兆	預兆	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2s	word	map	予選	預選	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2s	word	map	予見	預見	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2s	word	map	予後	預後	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2s	word	map	予審	預審	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2s	word	map	予科	預科	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2t	word	map	猶予期間	猶豫期間	no	第 42 条（2）：常用词按词给默认；免得和「予期」争「予」（第 36 条）	standard		42	
+jp2t	word	map	猶予期限	猶豫期限	no	第 42 条（2）：常用词按词给默认；免得和「予期」争「予」（第 36 条）	standard		42	
+jp2t	char	map	著	著	no	第 42 条（3）：日文的「著」不作助词「着」	standard		42	
+jp2t	char	map	働	働	no	第 42 条（4）：国字，中文转换段会改成「動／动」	standard		42	
+jp2t	char	map	咲	咲	no	第 42 条（4）的道理：日文「咲く」是开花，中文转换段会改成「笑」	usage		42	
+# Japanese forms that Hong Kong and Taiwan text should not keep (decision 39 (5), second pass, 2026-12-21): forms neither
+# regional table has get the regional form; OpenCC variants of common characters (晄 萠 倂) are not written.
+t2hk	char	map	䀋	鹽	no	日本文本写法（第 39 条（5））；《常用字字形表》作「鹽」，两地字表都没有「䀋」	standard		39	
+t2hk	char	map	竝	並	no	日本文本写法（第 39 条（5））；《常用字字形表》作「並」，两地字表都没有「竝」	standard		39	
+t2hk	char	map	倂	併	no	日本文本写法（第 39 条（5））；倂是「併」的旧字形，《常用字字形表》作「併」	standard		39	
+t2hk	char	map	侠	俠	no	日本文本写法（第 39 条（5））；《常用字字形表》作「俠」，两地字表都没有「侠」	standard		39	
+t2hk	char	map	倶	俱	no	日本文本写法（第 39 条（5））；《常用字字形表》作「俱」，两地字表都没有「倶」	standard		39	
+t2hk	char	map	匀	勻	no	日本文本写法（第 39 条（5））；《常用字字形表》作「勻」，两地字表都没有「匀」	standard		39	
+t2hk	char	map	嘘	噓	no	日本文本写法（第 39 条（5））；《常用字字形表》作「噓」，两地字表都没有「嘘」	standard		39	
+t2hk	char	map	姫	姬	no	日本文本写法（第 39 条（5））；《常用字字形表》作「姬」，两地字表都没有「姫」	standard		39	
+t2hk	char	map	愼	慎	no	日本文本写法（第 39 条（5））；《常用字字形表》作「慎」，两地字表都没有「愼」	standard		39	
+t2hk	char	map	擧	舉	no	日本文本写法（第 39 条（5））；《常用字字形表》作「舉」，两地字表都没有「擧」	standard		39	
+t2hk	char	map	掴	摑	no	日本文本写法（第 39 条（5））；《常用字字形表》作「摑」，两地字表都没有「掴」	standard		39	
+t2hk	char	map	曁	暨	no	日本文本写法（第 39 条（5））；《常用字字形表》作「暨」，两地字表都没有「曁」	standard		39	
+t2hk	char	map	楡	榆	no	日本文本写法（第 39 条（5））；《常用字字形表》作「榆」，两地字表都没有「楡」	standard		39	
+t2hk	char	map	槪	概	no	日本文本写法（第 39 条（5））；《常用字字形表》作「概」，两地字表都没有「槪」	standard		39	
+t2hk	char	map	汚	污	no	日本文本写法（第 39 条（5））；《常用字字形表》作「污」，两地字表都没有「汚」	standard		39	
+t2hk	char	map	涛	濤	no	日本文本写法（第 39 条（5））；《常用字字形表》作「濤」，两地字表都没有「涛」	standard		39	
+t2hk	char	map	溌	潑	no	日本文本写法（第 39 条（5））；《常用字字形表》作「潑」，两地字表都没有「溌」	standard		39	
+t2hk	char	map	焔	焰	no	日本文本写法（第 39 条（5））；《常用字字形表》作「焰」，两地字表都没有「焔」	standard		39	
+t2hk	char	map	甁	瓶	no	日本文本写法（第 39 条（5））；《常用字字形表》作「瓶」，两地字表都没有「甁」	standard		39	
+t2hk	char	map	産	產	no	日本文本写法（第 39 条（5））；《常用字字形表》作「產」，两地字表都没有「産」	standard		39	
+t2hk	char	map	畵	畫	no	日本文本写法（第 39 条（5））；《常用字字形表》作「畫」，两地字表都没有「畵」	standard		39	
+t2hk	char	map	硏	研	no	日本文本写法（第 39 条（5））；《常用字字形表》作「研」，两地字表都没有「硏」	standard		39	
+t2hk	char	map	砺	礪	no	日本文本写法（第 39 条（5））；《常用字字形表》作「礪」，两地字表都没有「砺」	standard		39	
+t2hk	char	map	竃	灶	no	日本文本写法（第 39 条（5））；《常用字字形表》作「灶」，两地字表都没有「竃」	standard		39	
+t2hk	char	map	繋	繫	no	日本文本写法（第 39 条（5））；《常用字字形表》作「繫」，两地字表都没有「繋」	standard		39	
+t2hk	char	map	聡	聰	no	日本文本写法（第 39 条（5））；《常用字字形表》作「聰」，两地字表都没有「聡」	standard		39	
+t2hk	char	map	舎	舍	no	日本文本写法（第 39 条（5））；《常用字字形表》作「舍」，两地字表都没有「舎」	standard		39	
+t2hk	char	map	舖	鋪	no	日本文本写法（第 39 条（5））；《常用字字形表》作「鋪」，两地字表都没有「舖」	standard		39	
+t2hk	char	map	舗	鋪	no	日本文本写法（第 39 条（5））；《常用字字形表》作「鋪」，两地字表都没有「舗」	standard		39	
+t2hk	char	map	艷	豔	no	日本文本写法（第 39 条（5））；《常用字字形表》作「豔」，两地字表都没有「艷」	standard		39	
+t2hk	char	map	茘	荔	no	日本文本写法（第 39 条（5））；《常用字字形表》作「荔」，两地字表都没有「茘」	standard		39	
+t2hk	char	map	莱	萊	no	日本文本写法（第 39 条（5））；《常用字字形表》作「萊」，两地字表都没有「莱」	standard		39	
+t2hk	char	map	蝉	蟬	no	日本文本写法（第 39 条（5））；《常用字字形表》作「蟬」，两地字表都没有「蝉」	standard		39	
+t2hk	char	map	襃	褒	no	日本文本写法（第 39 条（5））；《常用字字形表》作「褒」，两地字表都没有「襃」	standard		39	
+t2hk	char	map	輌	輛	no	日本文本写法（第 39 条（5））；《常用字字形表》作「輛」，两地字表都没有「輌」	standard		39	
+t2hk	char	map	鄕	鄉	no	日本文本写法（第 39 条（5））；《常用字字形表》作「鄉」，两地字表都没有「鄕」	standard		39	
+t2hk	char	map	鑛	礦	no	日本文本写法（第 39 条（5））；《常用字字形表》作「礦」，两地字表都没有「鑛」	standard		39	
+t2hk	char	map	鬭	鬥	no	日本文本写法（第 39 条（5））；《常用字字形表》作「鬥」，两地字表都没有「鬭」	standard		39	
+t2hk	char	map	餠	餅	no	日本文本写法（第 39 条（5））；《常用字字形表》作「餅」，两地字表都没有「餠」	standard		39	
+t2hk	char	map	駈	驅	no	日本文本写法（第 39 条（5））；《常用字字形表》作「驅」，两地字表都没有「駈」	standard		39	
+t2hk	char	map	鬪	鬥	no	日本文本写法（第 39 条（5））；《常用字字形表》作「鬥」，两地字表都没有「鬪」	standard		39	
+t2tw	char	map	䀋	鹽	no	日本文本写法（第 39 条（5））；台湾标准字表作「鹽」，两地字表都没有「䀋」	standard		39	
+t2tw	char	map	倶	俱	no	日本文本写法（第 39 条（5））；台湾标准字表作「俱」，两地字表都没有「倶」	standard		39	
+t2tw	char	map	嚙	齧	no	日本文本写法（第 39 条（5））；台湾标准字表作「齧」，两地字表都没有「嚙」	standard		39	
+t2tw	char	map	姫	姬	no	日本文本写法（第 39 条（5））；台湾标准字表作「姬」，两地字表都没有「姫」	standard		39	
+t2tw	char	map	愼	慎	no	日本文本写法（第 39 条（5））；台湾标准字表作「慎」，两地字表都没有「愼」	standard		39	
+t2tw	char	map	曁	暨	no	日本文本写法（第 39 条（5））；台湾标准字表作「暨」，两地字表都没有「曁」	standard		39	
+t2tw	char	map	楡	榆	no	日本文本写法（第 39 条（5））；台湾标准字表作「榆」，两地字表都没有「楡」	standard		39	
+t2tw	char	map	溌	潑	no	日本文本写法（第 39 条（5））；台湾标准字表作「潑」，两地字表都没有「溌」	standard		39	
+t2tw	char	map	焔	焰	no	日本文本写法（第 39 条（5））；台湾标准字表作「焰」，两地字表都没有「焔」	standard		39	
+t2tw	char	map	甁	瓶	no	日本文本写法（第 39 条（5））；台湾标准字表作「瓶」，两地字表都没有「甁」	standard		39	
+t2tw	char	map	産	產	no	日本文本写法（第 39 条（5））；台湾标准字表作「產」，两地字表都没有「産」	standard		39	
+t2tw	char	map	畵	畫	no	日本文本写法（第 39 条（5））；台湾标准字表作「畫」，两地字表都没有「畵」	standard		39	
+t2tw	char	map	皐	皋	no	日本文本写法（第 39 条（5））；台湾标准字表作「皋」，两地字表都没有「皐」	standard		39	
+t2tw	char	map	竃	灶	no	日本文本写法（第 39 条（5））；台湾标准字表作「灶」，两地字表都没有「竃」	standard		39	
+t2tw	char	map	繋	繫	no	日本文本写法（第 39 条（5））；台湾标准字表作「繫」，两地字表都没有「繋」	standard		39	
+t2tw	char	map	聡	聰	no	日本文本写法（第 39 条（5））；台湾标准字表作「聰」，两地字表都没有「聡」	standard		39	
+t2tw	char	map	舎	舍	no	日本文本写法（第 39 条（5））；台湾标准字表作「舍」，两地字表都没有「舎」	standard		39	
+t2tw	char	map	舖	鋪	no	日本文本写法（第 39 条（5））；台湾标准字表作「鋪」，两地字表都没有「舖」	standard		39	
+t2tw	char	map	舗	鋪	no	日本文本写法（第 39 条（5））；台湾标准字表作「鋪」，两地字表都没有「舗」	standard		39	
+t2tw	char	map	艷	豔	no	日本文本写法（第 39 条（5））；台湾标准字表作「豔」，两地字表都没有「艷」	standard		39	
+t2tw	char	map	茘	荔	no	日本文本写法（第 39 条（5））；台湾标准字表作「荔」，两地字表都没有「茘」	standard		39	
+t2tw	char	map	輌	輛	no	日本文本写法（第 39 条（5））；台湾标准字表作「輛」，两地字表都没有「輌」	standard		39	
+t2tw	char	map	醗	醱	no	日本文本写法（第 39 条（5））；台湾标准字表作「醱」，两地字表都没有「醗」	standard		39	
+t2tw	char	map	駈	驅	no	日本文本写法（第 39 条（5））；台湾标准字表作「驅」，两地字表都没有「駈」	standard		39	
+t2gov	char	map	倂	併	no	日本文本写法；倂是「併」的旧字形（常用漢字表 併〔倂〕），规范繁体作「併」（附件1 并：併）	standard		39	
+jp2t	char	map	晃	晃	no	OpenCC 日文字表把「晃」改成异体「晄」；中文三地都作「晃」	standard		42	
+jp2t	char	map	萌	萌	no	OpenCC 日文字表把「萌」改成异体「萠」；中文三地都作「萌」	standard		42	
+t2gov	char	map	働	働	no	第 42 条（4）：国字，繁体来源的文字里也不改成「動」	standard		42	
+t2s	char	map	働	働	no	第 42 条（4）：国字，繁体来源的文字里也不改成「动」	standard		42	

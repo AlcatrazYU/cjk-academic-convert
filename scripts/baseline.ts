@@ -14,10 +14,10 @@ import { join } from 'node:path';
 import { segment, tally } from '../src/core/segment.ts';
 import { readMarkdownCorpus } from '../tests/support/corpus.ts';
 import { render } from '../tests/support/render.ts';
-import { convertRun } from '../src/core/doubt.ts';
 import { SchemeLibrary } from '../src/core/schemes.ts';
 import { readData } from '../tests/support/data.ts';
-import { DIRECTIONS } from '../tests/support/pitfalls.ts';
+import { Converter } from '../src/core/convert.ts';
+import { expandDirection, runDirection } from '../tests/support/pitfalls.ts';
 
 const ROOT = join(import.meta.dirname, '..');
 const BASELINES = join(ROOT, '.baselines');
@@ -41,6 +41,7 @@ function output(): Map<string, string> {
 // file, direction, source, output, places; keyed by the first three.
 function conversion(): Map<string, string> {
 	const lib = new SchemeLibrary(readData);
+	const converter = new Converter(lib);
 	const dir = join(ROOT, 'tests', 'corpus', 'pitfalls');
 	const rows = new Map<string, string>();
 	for (const file of readdirSync(dir).filter(f => f.endsWith('.corpus')).sort()) {
@@ -48,9 +49,9 @@ function conversion(): Map<string, string> {
 			if (!line.trim() || line.startsWith('#')) continue;
 			const [raw = '', answers = ''] = line.split('\t');
 			const source = raw.replace(/[〔〕]/g, '');
-			const named = answers.split(' | ').flatMap(g => (g.split('=')[0] ?? '').split('+')).flatMap(d => (d === 's2t' ? ['s2gov', 's2tw', 's2hk'] : [d]));
+			const named = answers.split(' | ').flatMap(g => (g.split('=')[0] ?? '').split('+')).flatMap(expandDirection);
 			for (const direction of new Set(named)) {
-				const r = convertRun(lib.get(DIRECTIONS[direction]!), source);
+				const r = runDirection(lib, converter, direction, source);
 				const places = r.places.map(p => `${p.source}:${p.choices.join('/')}:${p.kind}${p.folded ? ':folded' : ''}`).join(' ');
 				rows.set(`${file}\t${direction}\t${source}`, `${r.output}\t${places}`);
 			}

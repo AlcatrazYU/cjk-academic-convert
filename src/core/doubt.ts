@@ -106,6 +106,8 @@ export function convertRun(scheme: BuiltScheme, s: string): Converted {
 					for (const m of trie.matchAll(s, k)) if (m.end > b && m.end - k <= 8 && (!best || m.end > best.end)) best = m;
 				}
 				if (!best) continue;
+				// A word that reaches further only by kana (Japanese 余は after 残余) claims no other word.
+				if (!/\p{Script=Han}/u.test(s.slice(b, best.end))) continue;
 				const theirs = best.values[0]!;
 				if (theirs.length !== best.key.length) continue;
 				const shared = theirs.slice(0, b - k);

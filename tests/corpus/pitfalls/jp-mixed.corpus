@@ -1,0 +1,14 @@
+# One selection mixing Simplified, Traditional and Japanese, converted to one target (decision 41).
+# Every character must end up in the target's writing, whichever script it came from. These go
+# through the whole pipeline, script detection included. Sentences invented.
+# to-t stands for to-gov+to-tw+to-hk.
+这本书由〔東〕京大〔学〕出版〔会〕出版	to-s=东,学,会 | to-t=東,學,會 | to-jp=東,学,会	a Japanese publisher inside a Simplified clause, no punctuation between
+〔県〕立〔図〕书馆藏有此书	to-s=县,图 | to-t=縣,圖 | to-jp=県,図	Japanese-only forms inside a Simplified clause
+鲁迅说过：「〔這〕是〔真〕的。」	to-s=这,真 | to-t=這,真 | to-jp=這,真	a Traditional quotation in Simplified text
+〔鲁〕〔迅〕は中国の作家である	to-s=鲁,迅 | to-t=魯,迅 | to-jp=魯,迅	a Simplified name inside a Japanese sentence
+魯迅の小説を〔読〕む	to-s=读 | to-t=讀 | to-jp=読	Japanese sentence with a Traditional-looking name
+〔広〕〔島〕と〔东〕京	to-s=广,岛,东 | to-t=廣,島,東 | to-jp=広,島,東	Japanese and Simplified place names side by side
+他在〔広〕〔島〕住了三年	to-s=广,岛 | to-t=廣,島 | to-jp=広,島	a Japanese place name inside a Simplified sentence
+這是〔东〕京的〔书〕	to-s=东,书 | to-t=東,書 | to-jp=東,書	Simplified characters inside a Traditional sentence
+〔経〕〔済〕学部の〔学〕生	to-s=经,济,学 | to-t=經,濟,學 | to-jp=経,済,学	Japanese with kana
+研究日本〔経〕〔済〕史的〔学〕者	to-s=经,济,学 | to-t=經,濟,學 | to-jp=経,済,学	Japanese forms inside a Simplified sentence

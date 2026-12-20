@@ -20,7 +20,7 @@ interface Part {
 	project: Project;
 	config: string;
 	// Our corrections: a corrections scheme for the first conversion stage of this config, or one
-	// per stage (null where a stage has none).
+	// per stage (null where a stage has none). 'a+b' layers scheme b's rows over scheme a's.
 	corrections?: string | readonly (string | null)[];
 }
 
@@ -38,11 +38,12 @@ export const SCHEMES = {
 	t2tw: [{ project: 'opencc', config: 't2tw', corrections: 't2tw' }],
 	t2hk: [{ project: 'opencc', config: 't2hk', corrections: 't2hk' }],
 	t2jp: [{ project: 'opencc', config: 't2jp', corrections: 't2jp' }],
-	// Japanese source
-	jp2s: [{ project: 'opencc', config: 'jp2t' }, { project: 'terrytian', config: 't2s', corrections: 't2s' }],
-	jp2gov: [{ project: 'opencc', config: 'jp2t' }, { project: 'terrytian', config: 't2gov', corrections: 't2gov' }],
-	jp2tw: [{ project: 'opencc', config: 'jp2t' }, { project: 'opencc', config: 't2tw', corrections: 't2tw' }],
-	jp2hk: [{ project: 'opencc', config: 'jp2t' }, { project: 'opencc', config: 't2hk', corrections: 't2hk' }],
+	// Japanese source: the first stage carries our corrections for Japanese words (decision 41).
+	// Into Simplified, the jp2s rows drop what only Traditional needs listed (豫 in 予定, decision 42).
+	jp2s: [{ project: 'opencc', config: 'jp2t', corrections: 'jp2t+jp2s' }, { project: 'terrytian', config: 't2s', corrections: 't2s' }],
+	jp2gov: [{ project: 'opencc', config: 'jp2t', corrections: 'jp2t' }, { project: 'terrytian', config: 't2gov', corrections: 't2gov' }],
+	jp2tw: [{ project: 'opencc', config: 'jp2t', corrections: 'jp2t' }, { project: 'opencc', config: 't2tw', corrections: 't2tw' }],
+	jp2hk: [{ project: 'opencc', config: 'jp2t', corrections: 'jp2t' }, { project: 'opencc', config: 't2hk', corrections: 't2hk' }],
 } as const satisfies Record<string, readonly Part[]>;
 
 export type SchemeId = keyof typeof SCHEMES;
@@ -101,7 +102,8 @@ export class SchemeLibrary {
 	}
 
 	correctionsFor(scheme: string): Correction[] {
-		return this.corrections.filter(r => r.scheme === scheme);
+		const ids = scheme.split('+');
+		return ids.flatMap(id => this.corrections.filter(r => r.scheme === id));
 	}
 
 	get(id: SchemeId): BuiltScheme {

@@ -12,6 +12,10 @@ export interface ScriptSets {
 	simplified: ReadonlySet<string>;
 	traditional: ReadonlySet<string>;
 	japanese: ReadonlySet<string>;
+	// Modern Japanese forms (shinjitai, also those Simplified shares: 学 会 内), and the old forms
+	// modern Japanese replaced (國 學 說).
+	japaneseForms: ReadonlySet<string>;
+	oldForms: ReadonlySet<string>;
 }
 
 // From OpenCC's character dictionaries. A Japanese shinjitai form counts as Japanese only when no
@@ -31,7 +35,9 @@ export function scriptSets(st: readonly Entry[], ts: readonly Entry[], jp: reado
 		}
 	}
 	const japanese = new Set(jp.map(([k]) => k).filter(k => !used.has(k)));
-	return { simplified, traditional, japanese };
+	const japaneseForms = new Set(jp.map(([k]) => k));
+	const oldForms = new Set(jp.flatMap(([, v]) => v).filter(c => !japaneseForms.has(c)));
+	return { simplified, traditional, japanese, japaneseForms, oldForms };
 }
 
 // Hiragana and katakana, without the middle dot and the long vowel mark Chinese text also uses.
@@ -48,23 +54,41 @@ interface Counts {
 	j: number;
 	kana: number;
 	han: number;
+	// Of s and t: forms modern Japanese also writes (学 会; 東 書), and the rest (这 书; 國 說).
+	sj: number;
+	tj: number;
+	sx: number;
+	tx: number;
 }
 
 function count(sets: ScriptSets, text: string): Counts {
-	const c: Counts = { s: 0, t: 0, j: 0, kana: 0, han: 0 };
+	const c: Counts = { s: 0, t: 0, j: 0, kana: 0, han: 0, sj: 0, tj: 0, sx: 0, tx: 0 };
 	for (const char of text) {
 		if (KANA.test(char)) c.kana++;
 		else if (HAN.test(char)) {
 			c.han++;
-			if (sets.simplified.has(char)) c.s++;
-			else if (sets.traditional.has(char)) c.t++;
-			else if (sets.japanese.has(char)) c.j++;
+			if (sets.simplified.has(char)) {
+				c.s++;
+				if (sets.japaneseForms.has(char)) c.sj++;
+				else c.sx++;
+			} else if (sets.traditional.has(char)) {
+				c.t++;
+				if (sets.oldForms.has(char)) c.tx++;
+				else c.tj++;
+			} else if (sets.japanese.has(char)) c.j++;
 		}
 	}
 	return c;
 }
 
-const isJapanese = (c: Counts): boolean => (c.kana > 0 && c.kana >= 0.05 * (c.kana + c.han)) || (c.j > 0 && c.j > c.s + c.t);
+// Kana decides. Without kana (titles, names, institutions; decision 42): Japanese-only forms
+// outnumber the forms only Chinese writes, counting neither the Simplified forms Japanese shares
+// (干渉内政: 内) nor the Traditional ones (東 書); or forms only Japanese writes together (東京大学:
+// 東 is not Simplified, 学 is not Traditional) with nothing only Chinese writes.
+const isJapanese = (c: Counts): boolean =>
+	(c.kana > 0 && c.kana >= 0.05 * (c.kana + c.han)) ||
+	(c.j > 0 && c.j > c.sx + c.tx) ||
+	(c.sj > 0 && c.tj > 0 && c.sx + c.tx === 0);
 
 const lean = (c: Counts): Script | null => (c.s > c.t ? 's' : c.t > c.s ? 't' : null);
 

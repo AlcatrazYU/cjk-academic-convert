@@ -11,7 +11,7 @@ import type { DetectUnit, Script, ScriptSets } from './detect.ts';
 import { tally } from './segment.ts';
 import type { Segmentation, Tally } from './segment.ts';
 import { SchemeLibrary } from './schemes.ts';
-import type { SchemeId } from './schemes.ts';
+import type { Project, SchemeId } from './schemes.ts';
 
 // What the user converts to: Simplified, Traditional by a standard, or Japanese shinjitai.
 export type Target = 's' | 'gov' | 'tw' | 'hk' | 'jp';
@@ -31,6 +31,21 @@ const ROUTES: Record<Target, Record<Script, SchemeId | null>> = {
 const FALLBACK: Record<Target, Script> = { s: 't', gov: 's', tw: 's', hk: 's', jp: 's' };
 
 export const routeOf = (target: Target, script: Script): SchemeId | null => ROUTES[target][script];
+
+const SCRIPTS: readonly Script[] = ['s', 't', 'j'];
+
+// The dictionaries whose output is written in each target, and our correction schemes for it: a
+// character they write is never foreign to that target (the general standard writes 冲, Japanese 芦).
+const TARGET_FORMS: Record<Target, { files: Array<[Project, string, 'keys' | 'values']>; corrections: string[] }> = {
+	s: { files: [['terrytian', 'TSCharacters', 'values'], ['terrytian', 'TSPhrases', 'values']], corrections: ['t2s'] },
+	gov: {
+		files: [['terrytian', 'STCharacters', 'values'], ['terrytian', 'STPhrases', 'values'], ['terrytian', 'TGCharacters', 'values'], ['terrytian', 'TGPhrases', 'values']],
+		corrections: ['s2gov', 't2gov'],
+	},
+	tw: { files: [['opencc', 'STCharacters', 'values'], ['opencc', 'STPhrases', 'values'], ['opencc', 'TWVariants', 'values']], corrections: ['s2tw', 't2tw'] },
+	hk: { files: [['opencc', 'STCharacters', 'values'], ['opencc', 'STPhrases', 'values'], ['opencc', 'HKVariants', 'values']], corrections: ['s2hk', 't2hk'] },
+	jp: { files: [['opencc', 'JPShinjitaiCharacters', 'keys'], ['opencc', 'JPShinjitaiPhrases', 'keys']], corrections: ['s2jp', 't2jp'] },
+};
 
 export interface Piece {
 	// UTF-16 span of the note.
@@ -72,6 +87,7 @@ export class Converter {
 	readonly library: SchemeLibrary;
 	readonly unit: DetectUnit;
 	private sets: ScriptSets | null = null;
+	private readonly foreign = new Map<Target, Set<string>>();
 
 	constructor(library: SchemeLibrary, unit: DetectUnit = 'clause') {
 		this.library = library;
@@ -96,15 +112,84 @@ export class Converter {
 			const source = text.slice(span.from, span.to);
 			const scheme = routeOf(target, span.script);
 			const base = { from: offset + span.from, to: offset + span.to, source, script: span.script, scheme, wikilink: null };
-			if (!scheme || ![...source].some(isHan)) {
+			if (![...source].some(isHan)) {
 				pieces.push({ ...base, output: source, places: [] });
 				continue;
 			}
-			const { output, places } = convertRun(this.library.get(scheme), source);
+			const run = scheme ? convertRun(this.library.get(scheme), source) : { output: source, places: [] };
+			const { output, places } = this.unify(target, span.script, source, run.output, run.places);
 			checkInvariant(source, output);
 			pieces.push({ ...base, output, places });
 		}
 		return pieces;
+	}
+
+	// Characters that cannot stand in the target's text: Traditional-only and Japanese-only forms in
+	// Simplified, Simplified-only and Japanese-only forms in Traditional, Simplified-only forms in
+	// Japanese (Japanese text may use any Traditional character); less whatever the target's own
+	// dictionaries and corrections write.
+	private foreignTo(target: Target): Set<string> {
+		const sets = this.scriptSets();
+		const foreign = new Set(target === 's' ? [...sets.traditional, ...sets.japanese] : target === 'jp' ? sets.simplified : [...sets.simplified, ...sets.japanese]);
+		const { files, corrections } = TARGET_FORMS[target];
+		for (const [project, file, side] of files) {
+			for (const [k, values] of this.library.entries(project, file)) for (const w of side === 'keys' ? [k] : values) for (const c of w) foreign.delete(c);
+		}
+		for (const id of corrections) for (const r of this.library.correctionsFor(id)) for (const w of r.result) for (const c of w) foreign.delete(c);
+		return foreign;
+	}
+
+	// One selection, one target (decision 41): a stretch detected as one script can still hold
+	// characters of another, such as a Japanese name in a Chinese sentence. Each character the target
+	// cannot have is written the way the route of another script writes it in this stretch, when
+	// that route changes it into a character the target can have. Places that route lists over the
+	// rewritten characters come along.
+	private unify(target: Target, script: Script, source: string, output: string, places: Place[]): { output: string; places: Place[] } {
+		let foreign = this.foreign.get(target);
+		if (!foreign) this.foreign.set(target, (foreign = this.foreignTo(target)));
+		const out = [...output];
+		const bad = out.flatMap((c, i) => (foreign.has(c) ? [i] : []));
+		if (!bad.length) return { output, places };
+		const sets = this.scriptSets();
+		const src = [...source];
+		const runs = new Map<Script, { output: string[]; places: Place[] }>();
+		const runOf = (other: Script): { output: string[]; places: Place[] } | null => {
+			const id = routeOf(target, other);
+			if (!id) return null;
+			let r = runs.get(other);
+			if (!r) {
+				const run = convertRun(this.library.get(id), source);
+				runs.set(other, (r = { output: [...run.output], places: run.places }));
+			}
+			return r;
+		};
+		const fixedBy = new Map<number, Script>();
+		for (const i of bad) {
+			const c = out[i]!;
+			// The script the character belongs to first, then the others.
+			const own: Script = sets.japanese.has(c) ? 'j' : sets.simplified.has(c) ? 's' : 't';
+			for (const other of [own, ...SCRIPTS.filter(x => x !== own)]) {
+				if (other === script) continue;
+				const fix = runOf(other)?.output[i];
+				if (fix && fix !== c && fix !== src[i] && !foreign.has(fix)) {
+					out[i] = fix;
+					fixedBy.set(i, other);
+					break;
+				}
+			}
+		}
+		if (!fixedBy.size) return { output, places };
+		const added: Place[] = [];
+		for (const [other, run] of runs) {
+			const alt = run.output;
+			for (const p of run.places) {
+				const span = Array.from({ length: p.end - p.start }, (_, k) => p.start + k);
+				if (!span.some(k => fixedBy.get(k) === other) || span.some(k => out[k] !== alt[k])) continue;
+				if ([...places, ...added].some(q => q.start < p.end && p.start < q.end)) continue;
+				added.push(p);
+			}
+		}
+		return { output: out.join(''), places: [...places, ...added].sort((a, b) => a.start - b.start) };
 	}
 
 	// Convert the text segments of the selections, and the targets of wikilinks without an alias.
@@ -169,7 +254,8 @@ function report(text: string, segmentation: Segmentation, pieces: readonly Piece
 	let changed = 0;
 	for (const p of pieces) {
 		const han = [...p.source].filter(isHan).length;
-		if (p.scheme) sent += han;
+		// A stretch with no scheme counts as sent when unifying changed some of it.
+		if (p.scheme || p.output !== p.source) sent += han;
 		else unrouted += han;
 		changed += hanChanged(p.source, p.output);
 	}
