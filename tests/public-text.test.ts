@@ -13,7 +13,7 @@ function textFiles(dir: string): string[] {
 	return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
 		const path = join(dir, entry.name);
 		if (entry.isDirectory()) return entry.name === 'node_modules' ? [] : textFiles(path);
-		return /\.(ts|mjs|js|json|md|css|txt)$/.test(entry.name) ? [path] : [];
+		return /\.(ts|mjs|js|json|md|css|txt|corpus)$/.test(entry.name) ? [path] : [];
 	});
 }
 

@@ -1,0 +1,351 @@
+# Markdown part of the reference corpus: which Han characters a selection may convert.
+# All text is invented. Format: "=== id", "why: ...", "--- md", the note, and optionally
+# "--- expect" followed by the expected rendering (omitted: same as the note).
+# In the note, ⦃ and ⦄ mark a selection (none: the whole note); several pairs are several selections.
+# In the rendering, only the selected text appears, selections joined by ⦙;
+# Han characters that stay as they are: ⟨structure⟩, ⟪kept and reported to the user⟫;
+# a wikilink target without an alias: ⟦whole target⟧ (it gets an alias, decision 23).
+
+=== plain
+why: Plain text, Chinese and Japanese, is converted.
+--- md
+普通段落里的汉字，日本語の仮名も混ざる。
+
+=== heading
+why: Heading text is converted; a Han "block id" is not a block id in Obsidian, so it is text.
+--- md
+# 第一章 绪论 ^块一
+正文的汉字。
+
+=== lists
+why: List, task and ordered list text is converted.
+--- md
+- 列表项
+- [ ] 任务项
+1. 有序项
+    - 缩进的子项
+
+=== quote-callout
+why: Quote and callout text, title included, is converted.
+--- md
+> 引用的话
+
+> [!note]- 可折叠标注的标题
+> 标注正文
+
+=== callout-han-type
+why: A callout type is an identifier, even when written in Han characters (decision 30).
+--- md
+> [!注意] 标注标题
+> 标注正文
+--- expect
+> [!⟨注意⟩] 标注标题
+> 标注正文
+
+=== table
+why: Table cells are converted.
+--- md
+| 表头 | 第二列 |
+| --- | --- |
+| 单元格 | 内容 |
+
+=== table-wikilinks
+why: In a table, a wikilink target stays; the escaped alias is converted; a target without alias gets one.
+--- md
+| 表头 | 第二列 |
+| --- | --- |
+| [[表格笔记]] | [[表格笔记\|表格别名]] |
+--- expect
+| 表头 | 第二列 |
+| --- | --- |
+| [[⟦表格笔记⟧]] | [[⟨表格笔记⟩\|表格别名]] |
+
+=== link
+why: Link text is converted; the address and the title stay (decision 24).
+--- md
+链接[显示文字](https://example.com/路径 "提示文字")之后。
+--- expect
+链接[显示文字](https://example.com/⟨路径⟩ "⟨提示文字⟩")之后。
+
+=== link-angle
+why: An address in angle brackets stays.
+--- md
+链接[显示文字](<笔记 名称.md>)之后。
+--- expect
+链接[显示文字](<⟨笔记⟩ ⟨名称⟩.md>)之后。
+
+=== image
+why: Image alt text is displayed text like link text and is converted; the file name stays (decision 30).
+--- md
+图片![描述文字](图片.png)之后，![描述|100](图片.png)之后。
+--- expect
+图片![描述文字](⟨图片⟩.png)之后，![描述|100](⟨图片⟩.png)之后。
+
+=== wikilinks
+why: A wikilink target names a note and stays; without an alias the whole target gets one (decision 23).
+--- md
+双链[[目标笔记]]之后，别名[[目标笔记|别名文字]]之后，标题[[目标笔记#小节标题]]之后，块[[目标笔记#^abc123]]之后，路径[[文件夹/笔记名]]之后。
+--- expect
+双链[[⟦目标笔记⟧]]之后，别名[[⟨目标笔记⟩|别名文字]]之后，标题[[⟦目标笔记#小节标题⟧]]之后，块[[⟦目标笔记#^abc123⟧]]之后，路径[[⟦文件夹/笔记名⟧]]之后。
+
+=== wikilink-heading-alias
+why: With an alias, the target and heading stay and the alias is converted.
+--- md
+[[目标笔记#小节|显示的文字]]之后。
+--- expect
+[[⟨目标笔记⟩#⟨小节⟩|显示的文字]]之后。
+
+=== embeds
+why: Embeds are file names and stay (decision 23).
+--- md
+嵌入![[图片文件.png]]之后，![[另一篇笔记]]之后，![[另一篇笔记#小节]]之后。
+--- expect
+嵌入![[⟨图片文件⟩.png]]之后，![[⟨另一篇笔记⟩]]之后，![[⟨另一篇笔记⟩#⟨小节⟩]]之后。
+
+=== wikilink-in-formatting
+why: Wikilinks inside headings, bold and highlight are handled the same way.
+--- md
+# 标题里的[[双链]]
+**粗体[[双链]]**，==高亮[[双链|别名]]==
+--- expect
+# 标题里的[[⟦双链⟧]]
+**粗体[[⟦双链⟧]]**，==高亮[[⟨双链⟩|别名]]==
+
+=== inline-code
+why: Inline code stays, also inside highlight.
+--- md
+代码`代码里的汉字`之后，==高亮`代码`==之后。
+--- expect
+代码`⟨代码里的汉字⟩`之后，==高亮`⟨代码⟩`==之后。
+
+=== code-blocks
+why: Fenced code blocks stay, with or without a language, backticks or tildes.
+--- md
+```
+没有语言的代码块
+```
+之后的汉字。
+
+```js
+const s = "代码块";
+```
+
+~~~
+波浪线代码块
+~~~
+--- expect
+```
+⟨没有语言的代码块⟩
+```
+之后的汉字。
+
+```js
+const s = "⟨代码块⟩";
+```
+
+~~~
+⟨波浪线代码块⟩
+~~~
+
+=== code-indented
+why: Text indented by four spaces after a blank line is a code block in Obsidian.
+--- md
+段落的汉字。
+
+    缩进的代码
+
+之后的汉字。
+--- expect
+段落的汉字。
+
+    ⟨缩进的代码⟩
+
+之后的汉字。
+
+=== math
+why: Inline and block maths stay, Han characters in \text included.
+--- md
+公式$\text{公式汉字}$之后，$甲+乙$之后。
+
+$$
+\text{块公式汉字}
+$$
+之后。
+--- expect
+公式$\text{⟨公式汉字⟩}$之后，$⟨甲⟩+⟨乙⟩$之后。
+
+$$
+\text{⟨块公式汉字⟩}
+$$
+之后。
+
+=== dollar-not-math
+why: Dollar signs that do not form maths leave the text as text.
+--- md
+价格 $5 和 $6 之间。
+
+=== tags
+why: Tags stay; Obsidian's editor does not start a tag at a "#" right after a Han character or CJK punctuation.
+--- md
+正文 #标签 之后， #上级/下级 之后，标签#不是标签，#也不是标签 之后。
+--- expect
+正文 #⟨标签⟩ 之后， #⟨上级⟩/⟨下级⟩ 之后，标签#不是标签，#也不是标签 之后。
+
+=== footnotes
+why: Footnote labels are identifiers and stay; footnote text, inline or defined, is converted (decision 24).
+--- md
+脚注[^注一]之后，行内脚注^[行内脚注的汉字]之后。
+
+[^注一]: 脚注定义的汉字
+--- expect
+脚注[^⟨注一⟩]之后，行内脚注^[行内脚注的汉字]之后。
+
+[^⟨注一⟩]: 脚注定义的汉字
+
+=== reference-links
+why: Reference labels are identifiers and stay; so do the defined address and title (decision 24).
+--- md
+参见[文字][引用]之后，[引用]之后。
+
+[引用]: https://example.com/引用 "引用提示"
+--- expect
+参见[文字][⟨引用⟩]之后，[⟨引用⟩]之后。
+
+[⟨引用⟩]: https://example.com/⟨引用⟩ "⟨引用提示⟩"
+
+=== formatting
+why: Bold, italic, highlight and strikethrough text is converted, nested too.
+--- md
+**粗体**、*斜体*、==高亮==、~~删除~~、**粗*斜*体**、***粗斜***。
+
+=== comments
+why: Comments are the user's own text and are converted (decision 24).
+--- md
+注释%%注释里的汉字%%之后。
+
+%%
+多行注释的汉字
+%%
+之后。
+
+=== urls
+why: Bare and angle-bracket addresses stay.
+--- md
+网址 https://example.com/汉字 之后，<https://example.com/汉字>之后。
+--- expect
+网址 https://example.com/⟨汉字⟩ 之后，<https://example.com/⟨汉字⟩>之后。
+
+=== escapes
+why: Escaped characters are text.
+--- md
+转义\[不是链接\]之后，\#不是标签，\*不是斜体\*。
+
+=== html
+why: Text between HTML tags is converted; tag names and attributes stay (decision 24).
+--- md
+HTML<span title="属性汉字">标签里的汉字</span>之后，<br>之后。
+
+<div>
+块里的汉字
+</div>
+--- expect
+HTML<span title="⟨属性汉字⟩">标签里的汉字</span>之后，<br>之后。
+
+<div>
+块里的汉字
+</div>
+
+=== html-comment
+why: An HTML comment is the user's own text like a %% comment (decisions 24 and 30).
+--- md
+<!-- 网页注释的汉字 -->之后。
+
+=== properties
+why: Properties stay and are reported to the user (decision 24).
+--- md
+---
+title: 标题属性
+tags: [标签属性]
+---
+正文。
+--- expect
+---
+title: ⟪标题属性⟫
+tags: [⟪标签属性⟫]
+---
+正文。
+
+=== block-id
+why: A block id is an identifier and stays; the text before it is converted.
+--- md
+段落的汉字 ^abc123
+
+=== astral
+why: Extension and compatibility ideographs are text like any other Han character.
+--- md
+扩展区的𠀀字和兼容的﨑字。
+
+=== sel-inside-link-text
+why: A selection inside link text converts only the selected characters.
+--- md
+链接[显⦃示文⦄字](地址)
+--- expect
+示文
+
+=== sel-starts-in-wikilink
+why: A partly selected wikilink target cannot get an alias; it stays and is reported.
+--- md
+双链[[目⦃标笔记]]之后⦄。
+--- expect
+⟪标笔记⟫]]之后
+
+=== sel-ends-in-code
+why: A selection that ends inside inline code keeps the code part.
+--- md
+前面⦃的汉字`代码⦄里`之后
+--- expect
+的汉字`⟨代码⟩
+
+=== sel-in-properties
+why: A selection that starts inside the properties keeps that part and reports it.
+--- md
+---
+title: 标⦃题
+---
+正⦄文
+--- expect
+⟪题⟫
+---
+正
+
+=== sel-across-paragraphs
+why: A selection across paragraphs is one range.
+--- md
+第一段⦃的汉字。
+
+第二⦄段。
+--- expect
+的汉字。
+
+第二
+
+=== sel-multiple
+why: Several selections are converted together, each on its own.
+--- md
+⦃甲段⦄中间⦃乙段⦄
+--- expect
+甲段⦙乙段
+
+=== sel-exact-wikilink-target
+why: A selection that is exactly a wikilink target covers the whole target.
+--- md
+前[[⦃目标笔记⦄]]后
+--- expect
+⟦目标笔记⟧
+
+=== sel-whole-wikilink
+why: A selection around a whole wikilink covers its target.
+--- md
+前⦃[[目标笔记]]⦄后
+--- expect
+[[⟦目标笔记⟧]]
