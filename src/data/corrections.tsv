@@ -985,3 +985,232 @@ t2jp	char	map	釐	厘	no	常用漢字表（2010）只收「厘」	standard		32
 t2jp	char	map	樸	朴	no	常用漢字表（2010）只收「朴」	usage		32	
 t2jp	char	map	兇	凶	no	常用漢字表（2010）只收「凶」	usage		32	
 s2jp	char	map	岩	岩	no	常用漢字表收「岩」，不经繁体	standard		32	
+# Batch 2 (decision 35, 2026-12-20): s2gov single-character defaults back to OpenCC (钟 累 制), dictionary word lists those defaults relied on,
+# longer TerryTian phrases made consistent with corrected shorter words, 錶 only for portable timepieces, and guards against cross-word steals.
+s2gov	char	default	钟	鍾	yes	易错表：人名 钟繇、钟南山；OpenCC 单字默认鍾，鐘 的词都有词条	usage	鍾：姓、钟情；鐘：钟表、乐器	35	
+s2gov	char	default	累	累	yes	辨析字典「累」：劳累、连累用累；积聚义用纍，其词另列词条	dictionary	累：劳累、连累；纍：积累、累计、果实累累	35	
+s2gov	char	default	制	制	yes	辨析字典「制」：制度、制约用制；制造义用製，其词另列词条	dictionary	制：制度、控制；製：制造、复制	35	
+s2gov	word	map	编制	編製 編制	yes	辨析字典「制」词语举要；编制（人员编制）另一义也常用，两个都列	dictionary	編製：编织、编订；編制：人员编制	35	
+s2gov	word	map	草制	草製	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	吹制	吹製	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	纺制	紡製	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	割制	割製	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	合制	合製	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	金制	金製	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	烤制	烤製	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	刻制	刻製	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	冷制	冷製	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	拍制	拍製	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	晒制	曬製	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	石制	石製	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	丝制	絲製	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	苏制	蘇製	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	塑制	塑製	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	糖制	糖製	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	修制	修製	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	绣制	綉製	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	织制	織製	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	制笔	製筆	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	制黄	製黄	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	制碱	製碱	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	制酒	製酒	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	制麻	製麻	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	制帽	製帽	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	制呢	製呢	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	制球	製球	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	制曲	製麯	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	制热	製熱	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	制水	製水	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	制宪	製憲	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	制油	製油	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	制种	製種	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	家累千金	家纍千金	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
+s2gov	word	map	累次	纍次	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
+s2gov	word	map	累代	纍代	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
+s2gov	word	map	累犯	纍犯	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
+s2gov	word	map	累积	纍積	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
+s2gov	word	map	累计	纍計	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
+s2gov	word	map	累加	纍加	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
+s2gov	word	map	累减	纍减	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
+s2gov	word	map	累建功勋	纍建功勛	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
+s2gov	word	map	累进	纍進	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
+s2gov	word	map	累累	纍纍	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
+s2gov	word	map	累年	纍年	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
+s2gov	word	map	累迁	纍遷	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
+s2gov	word	map	累日	纍日	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
+s2gov	word	map	累世	纍世	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
+s2gov	word	map	累岁	纍歲	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
+s2gov	word	map	累退	纍退	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
+s2gov	word	map	累月	纍月	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
+s2gov	word	map	日积月累	日積月纍	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
+s2gov	word	map	累赘	纍贅	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
+s2gov	word	map	克服不了	剋服不了 克服不了	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	克服困难	剋服困難 克服困難	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	战无不胜攻无不克	戰無不勝攻無不剋 戰無不勝攻無不克	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	攻无不克战无不胜	攻無不剋戰無不勝 攻無不克戰無不勝	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	克敌制胜	剋敵制勝 克敵制勝	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	克己主义	剋己主義 克己主義	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	克己复礼	克己復禮 剋己復禮	yes	辨析字典前后不一：「复」词语举要作克己復禮，「克」词语举要作克己↔剋己；默认取整词条目	dictionary		35	
+s2gov	word	map	克己奉公	剋己奉公 克己奉公	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	复礼克己	復禮克己 復禮剋己	yes	同「克己复礼」，倒装；剋 留作候选	dictionary		35	
+s2gov	word	map	克丝钳子	剋絲鉗子 克絲鉗子	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	合家大小	閤家大小	no	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	吃合家欢	吃閤家歡	no	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	业精于勤	業精於勤 業精于勤	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	重见复出	重見復出	no	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	织锦回文	織錦迴文 織錦回文	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	四海皆准	四海皆準 四海皆准	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	卷叶蛾	捲葉蛾 卷葉蛾	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	诸葛亮借东风	諸葛亮藉東風 諸葛亮借東風	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	复习考	復習考 複習考	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	课后复习	課後復習 課後複習	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	复决权	復决權 複决權	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	折刀儿	摺刀兒 折刀兒	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	春困秋乏	春睏秋乏 春困秋乏	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	坐台子	坐臺子 坐檯子	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	坐台小姐	坐臺小姐 坐檯小姐	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	刘阮上天台	劉阮上天台	no	天台 指天台山（地名），不作臺	dictionary		35	
+s2gov	word	map	犯罪团伙	犯罪團夥 犯罪團伙	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	夸诞不经	誇誕不經 夸誕不經	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	葱葱郁郁	葱葱鬱鬱 葱葱郁郁	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	朱红	朱紅	no	辨析字典「朱¹」例词朱红	dictionary		35	
+s2gov	word	map	朱红色	朱紅色	no	同上	dictionary		35	
+s2gov	word	map	近朱者赤	近硃者赤	no	辨析字典「朱²」词语举要	dictionary		35	
+s2gov	word	map	盐卤	鹽鹵	no	附件1：鹵 盐卤义，滷 烹调义	dictionary		35	
+s2gov	word	map	景致	景致	no	附件1：緻 只表细密	dictionary		35	
+s2gov	word	map	蒙昧	蒙昧	no	附件1：矇 欺骗、眼睛看不清	dictionary		35	
+s2gov	word	map	弥天	瀰天	no	辨析字典词语举要：弥天↔瀰天	dictionary		35	
+s2gov	word	map	弥天大谎	瀰天大謊	no	同上	dictionary		35	
+s2gov	word	map	水表	水表	no	辨析字典「表」【特例】：錶只用于随身计时器	dictionary		35	
+s2gov	word	map	电表	電表	no	同上	dictionary		35	
+s2gov	word	map	击筑	擊筑	no	附件1：筑 古乐器	dictionary		35	
+s2gov	word	map	蒙在鼓里	蒙在鼓裏	no	辨析字典词语举要	dictionary		35	
+s2gov	word	map	葛洲坝	葛洲垻	no	辨析字典 4 页原图：葛洲坝↔葛洲垻（地名）	dictionary		35	
+s2gov	word	map	面向	面向	no	附件1：嚮 只用于引导、向往等义；面向 是朝着	dictionary		35	
+s2gov	word	map	压力表	壓力表	no	辨析字典「表」【特例】：錶只用于手錶、鐘錶、懷錶、秒錶等	dictionary	表：仪表、表格；錶：随身计时器	35	
+s2gov	word	map	煤气表	煤氣表	no	辨析字典「表」【特例】：錶只用于手錶、鐘錶、懷錶、秒錶等	dictionary	表：仪表、表格；錶：随身计时器	35	
+s2gov	word	map	转速表	轉速表	no	辨析字典「表」【特例】：錶只用于手錶、鐘錶、懷錶、秒錶等	dictionary	表：仪表、表格；錶：随身计时器	35	
+s2gov	word	map	里程表	里程表	no	辨析字典「表」【特例】：錶只用于手錶、鐘錶、懷錶、秒錶等	dictionary	表：仪表、表格；錶：随身计时器	35	
+s2gov	word	map	码表	碼表	no	辨析字典「表」【特例】：錶只用于手錶、鐘錶、懷錶、秒錶等	dictionary	表：仪表、表格；錶：随身计时器	35	
+s2gov	word	map	星历表	星曆表	no	辨析字典「表」【特例】：錶只用于手錶、鐘錶、懷錶、秒錶等	dictionary	表：仪表、表格；錶：随身计时器	35	
+s2gov	word	map	显示表	顯示表	no	辨析字典「表」【特例】：錶只用于手錶、鐘錶、懷錶、秒錶等	dictionary	表：仪表、表格；錶：随身计时器	35	
+s2gov	word	map	破表	破表	no	辨析字典「表」【特例】：錶只用于手錶、鐘錶、懷錶、秒錶等	dictionary	表：仪表、表格；錶：随身计时器	35	
+s2gov	word	map	跳表	跳表	no	辨析字典「表」【特例】：錶只用于手錶、鐘錶、懷錶、秒錶等	dictionary	表：仪表、表格；錶：随身计时器	35	
+s2gov	word	map	基金发行	基金發行	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	开头发表	開頭發表	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	空白发票	空白發票	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	前头发生	前頭發生	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	足额发放	足額發放	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	办理发到	辦理發到	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	不间断发布	不間斷發布	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	中断发行	中斷發行	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	被发明	被發明	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	被发射	被發射	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	被发掘	被發掘	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	被发表	被發表	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	学生发现	學生發現	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	先生发怒	先生發怒	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	点头发了	點頭發了	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	维护发展	維護發展	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	皮肤发	皮膚發 皮膚髮	yes	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	伟大历程	偉大歷程	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	年历史	年歷史	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	年历届	年歷届	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	录制度	録制度	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	调制度	調制度	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	订制度	訂制度	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	定制度	定制度	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	裁制度	裁制度	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	重制裁	重制裁	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	观影后	觀影後 觀影后	yes	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	控球后卫	控球後衛	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	老斗士	老鬥士	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	大斗师	大鬥師 大斗師	yes	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	在台风	在颱風 在臺風	yes	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	金发票	金發票	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	金发布	金發布	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	定制度假	定製度假	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	订制度假	訂製度假	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	程十发	程十髮	no	人名（画家），取头发义	usage		35	
+s2gov	word	map	凌云翰	凌雲翰	no	人名（元末明初诗人）	usage		35	
+s2gov	word	map	当当网	當當網	no	企业名	usage		35	
+s2gov	word	map	姜斋	姜齋	no	王夫之的号	usage		35	
+s2gov	word	map	积累	積纍	no	辨析字典「累」词语举要（OCR 截断，按原表补）	dictionary		35	
+s2gov	word	map	倍赏累罚	倍賞纍罰	no	辨析字典「累」词语举要（OCR 截断，按原表补）	dictionary		35	
+s2gov	word	map	累教不改	纍教不改	no	辨析字典「累」词语举要（OCR 截断，按原表补）	dictionary		35	
+s2gov	word	map	累卵	纍卵	no	辨析字典「累」词语举要（OCR 截断，按原表补）	dictionary		35	
+s2gov	word	map	危如累卵	危如纍卵	no	辨析字典「累」词语举要（OCR 截断，按原表补）	dictionary		35	
+s2gov	word	map	铢积寸累	銖積寸纍	no	辨析字典「累」词语举要（OCR 截断，按原表补）	dictionary		35	
+s2gov	word	map	成千累万	成千纍萬	no	辨析字典「累」词语举要（OCR 截断，按原表补）	dictionary		35	
+s2gov	word	map	松心	鬆心	no	辨析字典「松」词语举要	dictionary		35	
+s2gov	word	map	松一些	鬆一些	no	辨析字典「松」词语举要	dictionary		35	
+s2gov	word	map	剥制	剥製	no	辨析字典「制」词语举要	dictionary		35	
+s2gov	word	map	赶制	趕製	no	辨析字典「制」词语举要	dictionary		35	
+s2gov	word	map	制铁	製鐵	no	辨析字典「制」：製 用于制造义	dictionary	製：制造	35	
+s2gov	word	map	制钢	製鋼	no	辨析字典「制」：製 用于制造义	dictionary	製：制造	35	
+s2gov	word	map	制瓷	製瓷	no	辨析字典「制」：製 用于制造义	dictionary	製：制造	35	
+s2gov	word	map	制模	製模	no	辨析字典「制」：製 用于制造义	dictionary	製：制造	35	
+s2gov	word	map	制样	製樣	no	辨析字典「制」：製 用于制造义	dictionary	製：制造	35	
+s2gov	word	map	制砖	製磚	no	辨析字典「制」：製 用于制造义	dictionary	製：制造	35	
+s2gov	word	map	制粉	製粉	no	辨析字典「制」：製 用于制造义	dictionary	製：制造	35	
+s2gov	word	map	制丝	製絲	no	辨析字典「制」：製 用于制造义	dictionary	製：制造	35	
+s2gov	word	map	铸制	鑄製	no	辨析字典「制」：製 用于制造义	dictionary	製：制造	35	
+s2gov	word	map	锻制	鍛製	no	辨析字典「制」：製 用于制造义	dictionary	製：制造	35	
+s2gov	word	map	人员编制	人員編制	no	辨析字典「制」应区别：编制 指机构设置及人员定额时作 編制	dictionary		35	
+s2gov	word	map	编制内	編制内	no	同上	dictionary		35	
+s2gov	word	map	编制外	編制外	no	同上	dictionary		35	
+s2gov	word	map	新制	新制 新製	yes	辨析字典「应区别」：两义两写	dictionary	新制：新的制度；新製：新近制造	35	
+s2gov	word	map	舞后	舞后 舞後	yes	辨析字典「应区别」：两义两写	dictionary	舞后：女舞星之最；舞後：跳舞之后	35	
+s2gov	word	map	脏象	臟象 髒象	yes	辨析字典「应区别」：两义两写	dictionary	臟象：中医脏腑学说；髒象：肮脏的现象	35	
+s2gov	word	map	复音	複音 復音	yes	辨析字典「应区别」：两义两写	dictionary	複音：多个纯音组成的声音；復音：回信	35	
+s2gov	word	map	旧表	舊表 舊錶	yes	辨析字典「应区别」：两义两写	dictionary	舊表：旧的表格；舊錶：旧手表	35	
+s2gov	word	map	阿坝	阿垻	no	辨析字典词语举要	dictionary	垻：平地、地名	35	
+s2gov	word	map	坝子	垻子	no	辨析字典词语举要	dictionary	垻：平地、地名	35	
+s2gov	word	map	地坝	地垻	no	辨析字典词语举要	dictionary	垻：平地、地名	35	
+s2gov	word	map	留坝	留垻	no	辨析字典词语举要	dictionary	垻：平地、地名	35	
+s2gov	word	map	马坝人	馬垻人	no	辨析字典词语举要	dictionary	垻：平地、地名	35	
+s2gov	word	map	平坝	平垻	no	辨析字典词语举要	dictionary	垻：平地、地名	35	
+s2gov	word	map	田坝	田垻	no	辨析字典词语举要	dictionary	垻：平地、地名	35	
+s2gov	word	map	院坝	院垻	no	辨析字典词语举要	dictionary	垻：平地、地名	35	
+s2gov	word	map	坝上	垻上 壩上	yes	辨析字典词语举要只列一义；两义都常用，默认取常见义	dictionary	垻：平地、地名；壩：堤坝	35	
+s2gov	word	map	坝底	垻底 壩底	yes	辨析字典词语举要只列一义；两义都常用，默认取常见义	dictionary	垻：平地、地名；壩：堤坝	35	
+s2gov	word	map	沙坝	沙垻 沙壩	yes	辨析字典词语举要只列一义；两义都常用，默认取常见义	dictionary	垻：平地、地名；壩：堤坝	35	
+s2gov	word	map	石坝	石垻 石壩	yes	辨析字典词语举要只列一义；两义都常用，默认取常见义	dictionary	垻：平地、地名；壩：堤坝	35	
+s2gov	word	map	塘坝	塘垻 塘壩	yes	辨析字典词语举要只列一义；两义都常用，默认取常见义	dictionary	垻：平地、地名；壩：堤坝	35	
+s2gov	word	map	汇交	彙交	no	辨析字典词语举要	dictionary	彙：聚集、汇编	35	
+s2gov	word	map	汇缴	彙繳	no	辨析字典词语举要	dictionary	彙：聚集、汇编	35	
+s2gov	word	map	汇校	彙校	no	辨析字典词语举要	dictionary	彙：聚集、汇编	35	
+s2gov	word	map	汇聚	彙聚	no	辨析字典词语举要	dictionary	彙：聚集、汇编	35	
+s2gov	word	map	汇刻	彙刻	no	辨析字典词语举要	dictionary	彙：聚集、汇编	35	
+s2gov	word	map	汇拢	彙攏	no	辨析字典词语举要	dictionary	彙：聚集、汇编	35	
+s2gov	word	map	汇释	彙釋	no	辨析字典词语举要	dictionary	彙：聚集、汇编	35	
+s2gov	word	map	汇演	彙演	no	辨析字典词语举要	dictionary	彙：聚集、汇编	35	
+s2gov	word	map	汇印	彙印	no	辨析字典词语举要	dictionary	彙：聚集、汇编	35	
+s2gov	word	map	汇展	彙展	no	辨析字典词语举要	dictionary	彙：聚集、汇编	35	
+s2gov	word	map	菜团	菜糰	no	辨析字典词语举要	dictionary	糰：米面团子	35	
+s2gov	word	map	糍团	糍糰	no	辨析字典词语举要	dictionary	糰：米面团子	35	
+s2gov	word	map	粉团	粉糰	no	辨析字典词语举要	dictionary	糰：米面团子	35	
+s2gov	word	map	麻团	麻糰	no	辨析字典词语举要	dictionary	糰：米面团子	35	
+s2gov	word	map	米粉团	米粉糰	no	辨析字典词语举要	dictionary	糰：米面团子	35	
+s2gov	word	map	油饺团	油餃糰	no	辨析字典词语举要	dictionary	糰：米面团子	35	
+s2gov	word	map	玉米团	玉米糰	no	辨析字典词语举要	dictionary	糰：米面团子	35	
+s2gov	word	map	弥蒙	瀰濛	no	辨析字典词语举要	dictionary	瀰：水满、弥漫	35	
+s2gov	word	map	弥满	瀰滿	no	辨析字典词语举要	dictionary	瀰：水满、弥漫	35	
+s2gov	word	map	弥目	瀰目	no	辨析字典词语举要	dictionary	瀰：水满、弥漫	35	
+s2gov	word	map	弥散	瀰散	no	辨析字典词语举要	dictionary	瀰：水满、弥漫	35	
+s2gov	word	map	弥望	瀰望	no	辨析字典词语举要	dictionary	瀰：水满、弥漫	35	
+s2gov	word	map	弥月	瀰月	no	辨析字典词语举要	dictionary	瀰：水满、弥漫	35	
+s2gov	word	map	价签	價籤	no	辨析字典词语举要	dictionary		35	
+s2gov	word	map	签儿	籤兒	no	辨析字典词语举要	dictionary		35	
+s2gov	word	map	凶签	凶籤	no	辨析字典词语举要	dictionary		35	
+s2gov	word	map	松骨	鬆骨	no	辨析字典词语举要	dictionary		35	
+s2gov	word	map	纤绳	縴繩	no	辨析字典词语举要	dictionary		35	
+s2gov	word	map	家伙	傢夥 傢伙	yes	辨析字典前后不一：「伙」词语举要作傢夥，「家」词语举要作傢伙；默认取「伙」字头	dictionary		35	
+s2gov	word	map	御风而行	御風而行	no	辨析字典词语举要	dictionary	列子御风而行，驾驭义	35	
+s2gov	word	map	克复	剋復 克復	yes	辨析字典词语举要只列一义；两义都常用，默认取常见义	dictionary		35	
+s2gov	word	map	克尽	剋盡 克盡	yes	辨析字典词语举要只列一义；两义都常用，默认取常见义	dictionary		35	
+s2gov	word	map	松嫩	鬆嫩 松嫩	yes	辨析字典词语举要只列一义；两义都常用，默认取常见义	dictionary	鬆嫩：松软鲜嫩；松嫩：松花江与嫩江	35	
+s2gov	word	map	松嫩平原	松嫩平原	no	辨析字典词语举要	dictionary	地名	35	
+s2gov	word	map	干枝	幹枝 乾枝	yes	辨析字典词语举要只列一义；两义都常用，默认取常见义	dictionary	幹枝：树枝；乾枝：枯枝	35	
+s2gov	word	map	谷神	穀神 谷神	yes	辨析字典词语举要只列一义；两义都常用，默认取常见义	dictionary	穀神：五谷之神；谷神：道家语	35	
+s2gov	word	map	谷神不死	谷神不死	no	辨析字典词语举要	dictionary	《老子》语	35	

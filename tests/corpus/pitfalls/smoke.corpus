@@ -1,0 +1,5 @@
+# Smoke test for the pitfalls scorer: the three examples the maintainer gave (decision 34). Sentences invented.
+〔钟〕繇的小楷与〔钟〕嵘的诗论	s2t=鍾,鍾	钟 作姓用鍾
+庙里那口大〔钟〕响了	s2t=鐘	钟 指乐器、报时器用鐘
+〔子云〕：「必也正名乎。」	s2t=子云	云 作「说」保留云
+魯迅〔著〕《吶喊》，看〔著〕窗外	t2s=著,着	著 读 zhù 作「写作」保留著；助词作着
