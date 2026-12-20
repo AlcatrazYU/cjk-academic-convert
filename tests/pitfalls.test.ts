@@ -23,11 +23,11 @@ const BAR: Record<string, { right: number; silent: number }> = {
 	jp2tw: { right: 109, silent: 0 },
 	jp2hk: { right: 103, silent: 0 },
 	// Through the whole pipeline, script detection included.
-	'to-s': { right: 47, silent: 0 },
-	'to-gov': { right: 47, silent: 0 },
-	'to-tw': { right: 47, silent: 0 },
-	'to-hk': { right: 47, silent: 0 },
-	'to-jp': { right: 28, silent: 0 },
+	'to-s': { right: 57, silent: 0 },
+	'to-gov': { right: 57, silent: 0 },
+	'to-tw': { right: 57, silent: 0 },
+	'to-hk': { right: 57, silent: 0 },
+	'to-jp': { right: 38, silent: 0 },
 };
 
 test('pitfall corpus: no direction falls below its bar', () => {

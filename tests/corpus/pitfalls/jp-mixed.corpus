@@ -12,3 +12,13 @@
 這是〔东〕京的〔书〕	to-s=东,书 | to-t=東,書 | to-jp=東,書	Simplified characters inside a Traditional sentence
 〔経〕〔済〕学部の〔学〕生	to-s=经,济,学 | to-t=經,濟,學 | to-jp=経,済,学	Japanese with kana
 研究日本〔経〕〔済〕史的〔学〕者	to-s=经,济,学 | to-t=經,濟,學 | to-jp=経,済,学	Japanese forms inside a Simplified sentence
+# Forms the target's own standard does not write, whatever script the stretch is read as (decisions 39 (5), 42 (5)).
+我把身分〔証〕弄丢了	to-s=证 | to-t=證 | to-jp=証	a Japanese form inside a Simplified sentence; Taiwan's dictionary calls 証 a variant of 證
+这本书的封面是〔緑〕色的	to-s=绿 | to-gov=緑 | to-tw=綠 | to-hk=綠 | to-jp=緑	the general standard keeps the mainland glyph 緑; neither regional table has it
+這杯〔緑〕茶很香	to-s=绿 | to-gov=緑 | to-tw=綠 | to-hk=綠 | to-jp=緑	the same inside a Traditional sentence
+我〔閲〕读了这篇文章	to-s=阅 | to-gov=閲 | to-tw=閱 | to-hk=閲 | to-jp=閲	Hong Kong's table has 閲, Taiwan's 閱
+研究〔顔〕料的历史	to-s=颜 | to-gov=顔 | to-tw=顏 | to-hk=顏 | to-jp=顔	a Japanese form neither regional table has
+这是一本〔記〕〔録〕片	to-s=记,录 | to-gov=記,録 | to-tw=記,錄 | to-hk=記,錄 | to-jp=記,録	a Japanese form next to a shared one
+这是台灣的〔內〕容	to-s=内 | to-gov=内 | to-tw=內 | to-hk=內 | to-jp=内	a Taiwan glyph inside a Simplified sentence; the general standard writes 内
+他〔爭〕取到了机会	to-s=争 | to-gov=争 | to-tw=爭 | to-hk=爭 | to-jp=争	a Taiwan glyph inside a Simplified sentence; the general standard writes 争
+我很喜欢看京剧和歌舞伎这类〔戯〕剧	to-s=戏 | to-t=戲 | to-jp=戯	a Japanese form OpenCC takes for a Simplified one (戯 → 戱)

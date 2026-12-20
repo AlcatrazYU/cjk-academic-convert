@@ -47,6 +47,17 @@ const TARGET_FORMS: Record<Target, { files: Array<[Project, string, 'keys' | 'va
 	jp: { files: [['opencc', 'JPShinjitaiCharacters', 'keys'], ['opencc', 'JPShinjitaiPhrases', 'keys']], corrections: ['s2jp', 't2jp'] },
 };
 
+// Each Chinese target's own standard rewrites some Traditional forms: Simplified writes 它 for 牠,
+// the general standard 丢 for 丟, Taiwan 裡 for 裏, and both regions 綠 for 緑. Whatever the route
+// from Traditional changes there is foreign to the target too, though another dictionary may write it.
+// (Japanese text may keep any old form.)
+const STANDARD_STAGE: Partial<Record<Target, { scheme: SchemeId; files: Array<[Project, string]> }>> = {
+	s: { scheme: 't2s', files: [['terrytian', 'TSCharacters']] },
+	gov: { scheme: 't2gov', files: [['terrytian', 'TGCharacters']] },
+	tw: { scheme: 't2tw', files: [['opencc', 'TWVariants']] },
+	hk: { scheme: 't2hk', files: [['opencc', 'HKVariants']] },
+};
+
 export interface Piece {
 	// UTF-16 span of the note.
 	from: number;
@@ -135,7 +146,21 @@ export class Converter {
 		for (const [project, file, side] of files) {
 			for (const [k, values] of this.library.entries(project, file)) for (const w of side === 'keys' ? [k] : values) for (const c of w) foreign.delete(c);
 		}
-		for (const id of corrections) for (const r of this.library.correctionsFor(id)) for (const w of r.result) for (const c of w) foreign.delete(c);
+		const stage = STANDARD_STAGE[target];
+		if (stage) {
+			const scheme = this.library.get(stage.scheme);
+			const keys = new Set<string>();
+			for (const [project, file] of stage.files) for (const [k] of this.library.entries(project, file)) if ([...k].length === 1) keys.add(k);
+			for (const r of this.library.correctionsFor(stage.scheme)) if (r.layer === 'char') keys.add(r.source);
+			for (const c of keys) {
+				const run = convertRun(scheme, c);
+				// Not where the standard keeps the form as one of the choices (著).
+				if (run.output !== c && !run.places.some(p => p.choices.includes(c))) foreign.add(c);
+			}
+		}
+		// What our corrections write, the target writes (Hong Kong line names keep 綫); a removed row's
+		// result is what it takes away.
+		for (const id of corrections) for (const r of this.library.correctionsFor(id)) if (r.action !== 'remove') for (const w of r.result) for (const c of w) foreign.delete(c);
 		return foreign;
 	}
 
@@ -152,6 +177,9 @@ export class Converter {
 		if (!bad.length) return { output, places };
 		const sets = this.scriptSets();
 		const src = [...source];
+		// What the stretch's own route pins stays (Japanese 咲 is not Chinese 笑).
+		const own = routeOf(target, script);
+		const pinned = own ? this.library.get(own).pinned : new Map<string, string>();
 		const runs = new Map<Script, { output: string[]; places: Place[] }>();
 		const runOf = (other: Script): { output: string[]; places: Place[] } | null => {
 			const id = routeOf(target, other);
@@ -166,6 +194,7 @@ export class Converter {
 		const fixedBy = new Map<number, Script>();
 		for (const i of bad) {
 			const c = out[i]!;
+			if (c === src[i] && pinned.has(c)) continue;
 			// The script the character belongs to first, then the others.
 			const own: Script = sets.japanese.has(c) ? 'j' : sets.simplified.has(c) ? 's' : 't';
 			for (const other of [own, ...SCRIPTS.filter(x => x !== own)]) {

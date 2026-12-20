@@ -2257,3 +2257,23 @@ jp2t	char	map	晃	晃	no	OpenCC 日文字表把「晃」改成异体「晄」；
 jp2t	char	map	萌	萌	no	OpenCC 日文字表把「萌」改成异体「萠」；中文三地都作「萌」	standard		42	
 t2gov	char	map	働	働	no	第 42 条（4）：国字，繁体来源的文字里也不改成「動」	standard		42	
 t2s	char	map	働	働	no	第 42 条（4）：国字，繁体来源的文字里也不改成「动」	standard		42	
+# The same forms in Chinese text (decision 39 (5), third pass, 2026-12-21): a stretch read as Traditional or Simplified can hold
+# them too, and the route from Traditional kept them for Taiwan and Hong Kong.
+t2tw	char	map	殻	殼	no	日本文本写法（第 39 条（5））；台湾标准字表作「殼」，两地字表都没有「殻」	standard		39	
+t2tw	char	map	緑	綠	no	日本文本写法（第 39 条（5））；台湾标准字表作「綠」，两地字表都没有「緑」	standard		39	
+t2tw	char	map	録	錄	no	日本文本写法（第 39 条（5））；台湾标准字表作「錄」，两地字表都没有「録」	standard		39	
+t2tw	char	map	顔	顏	no	日本文本写法（第 39 条（5））；台湾标准字表作「顏」，两地字表都没有「顔」	standard		39	
+t2tw	char	map	閲	閱	no	日本文本写法（第 39 条（5））；台湾标准字表作「閱」，没有「閲」（香港字表有）	standard		39	
+t2tw	char	map	戯	戲	no	日本文本写法（第 39 条（5））；台湾标准字表作「戲」，两地字表都没有「戯」	standard		39	
+t2tw	char	map	戱	戲	no	日本文本写法（第 39 条（5））；台湾标准字表作「戲」，两地字表都没有「戱」	standard		39	
+t2tw	char	map	亘	亙	no	日本文本写法（第 39 条（5））；台湾标准字表作「亙」，两地字表都没有「亘」	standard		39	
+t2hk	char	map	殻	殼	no	日本文本写法（第 39 条（5））；《常用字字形表》作「殼」，两地字表都没有「殻」	standard		39	
+t2hk	char	map	緑	綠	no	日本文本写法（第 39 条（5））；《常用字字形表》作「綠」，两地字表都没有「緑」	standard		39	
+t2hk	char	map	録	錄	no	日本文本写法（第 39 条（5））；《常用字字形表》作「錄」，两地字表都没有「録」	standard		39	
+t2hk	char	map	顔	顏	no	日本文本写法（第 39 条（5））；《常用字字形表》作「顏」，两地字表都没有「顔」	standard		39	
+t2hk	char	map	戯	戲	no	日本文本写法（第 39 条（5））；《常用字字形表》作「戲」，两地字表都没有「戯」	standard		39	
+t2hk	char	map	戱	戲	no	日本文本写法（第 39 条（5））；《常用字字形表》作「戲」，两地字表都没有「戱」	standard		39	
+t2hk	char	map	亘	亙	no	日本文本写法（第 39 条（5））；《常用字字形表》作「亙」，两地字表都没有「亘」	standard		39	
+t2hk	char	map	証	證	no	日本文本写法（第 39 条（5））；《常用字字形表》作「證」，没有「証」（台湾字表有）	standard		39	
+t2tw	char	map	証	證	no	日本文本写法（第 39 条（5））；台湾标准字表收「証」，但教育部重编国语辞典注为「證」的異體字，本义「諫正」只见于古籍	dictionary		39	
+s2jp	char	map	戯	戯	no	常用汉字作「戯」；OpenCC 简繁字表把「戯」当作「戱」的简化字，转日文不该先变成「戱」	standard		39	
