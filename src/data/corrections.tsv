@@ -1,0 +1,987 @@
+# Corrections layered on OpenCC and TerryTian. One row per correction; lines starting with # are comments.
+# scheme: conversion direction. layer: char or word. action: default (make result the default candidate), add, remove, fold (offer result in the folded line),
+# map (replace the conversion with result), keep (the engine output is intended and documented). result: candidates separated by spaces, first is the default.
+# doubt: yes if the place is still listed for confirmation. level: standard, dictionary, usage, either. gloss: our own short meanings for the confirmation dialog.
+# basis cites the official table (附件1 = Table of General Standard Chinese Characters, Annex 1) or the dictionary page; decision is the project decision number.
+scheme	layer	action	source	result	doubt	basis	level	gloss	decision	corpus
+s2gov	char	default	苧	薴	no	附件1 序号6660；辨析字典「苧」 231页	standard	薴：有机化合物名（柠檬烯等）；苧：苎麻	32	
+s2gov	char	default	签	簽	no	附件1 序号2953；辨析字典「签」 249页【特例】	dictionary	簽：签名、签字，通用；籤：竹签、标签、抽签	31	
+s2gov	char	default	卤	鹵	no	附件1 序号711；辨析字典「卤」 200页	either	鹵：盐卤、卤素；滷：卤味、卤肉	31	
+s2gov	char	fold	儿	儿	no	附件1 序号12，无「～」；部首名（儿部）要用原字，补词条会误伤「女儿部分」一类句子，所以留作折叠候选	usage	儿：部首名	32	
+s2gov	char	fold	气	气	no	附件1 序号122，无「～」；部首名（气部）要用原字，补词条会误伤「女儿部分」一类句子，所以留作折叠候选	usage	气：部首名	32	
+s2gov	char	fold	隶	隶	no	附件1 序号1305，无「～」；部首名（隶部）要用原字，补词条会误伤「女儿部分」一类句子，所以留作折叠候选	usage	隶：部首名	32	
+s2gov	char	remove	厂	厂	no	附件1 序号6，无「～」；辨析字典「厂」 31页一对一	standard		32	
+s2gov	char	remove	亏	亏	no	附件1 序号25，无「～」；辨析字典「亏」 171页一对一	standard		32	
+s2gov	char	remove	么	么	no	附件1 序号48，无「～」；辨析字典「么」 213页一对一	standard		32	
+s2gov	char	remove	广	广	no	附件1 序号53，无「～」；辨析字典「广」 103页一对一	standard		32	
+s2gov	char	remove	扑	扑	no	附件1 序号199，无「～」；辨析字典「扑」 241页一对一	standard		32	
+s2gov	char	remove	号	号	no	附件1 序号243，无「～」；辨析字典「号」 109页一对一	standard		32	
+s2gov	char	remove	宁	宁	no	附件1 序号312，无「～」；辨析字典「宁」 230页一对一	standard		32	
+s2gov	char	remove	机	机	no	附件1 序号377，无「～」；辨析字典「机」 130页一对一	standard		32	
+s2gov	char	remove	达	达	no	附件1 序号398，无「～」；辨析字典「达」 47页一对一	standard		32	
+s2gov	char	remove	虫	虫	no	附件1 序号423，无「～」；辨析字典「虫」 36页一对一	standard		32	
+s2gov	char	remove	坏	坏	no	附件1 序号616，无「～」；辨析字典「坏」 121页一对一	standard		32	
+s2gov	char	remove	极	极	no	附件1 序号687，无「～」；辨析字典「极」 132页一对一	standard		32	
+s2gov	char	remove	医	医	no	附件1 序号700，无「～」；辨析字典「医」 357页一对一	standard		32	
+s2gov	char	remove	园	园	no	附件1 序号726，无「～」；辨析字典「园」 374页一对一	standard		32	
+s2gov	char	remove	听	听	no	附件1 序号739，无「～」；辨析字典「听」 306页一对一	standard		32	
+s2gov	char	remove	体	体	no	附件1 序号770，无「～」；辨析字典「体」 304页一对一	standard		32	
+s2gov	char	remove	灵	灵	no	附件1 序号900，无「～」；辨析字典「灵」 194页一对一	standard		32	
+s2gov	char	remove	担	担	no	附件1 序号963，无「～」；辨析字典「担」 49页一对一	standard		32	
+s2gov	char	remove	苹	苹	no	附件1 序号1004，无「～」；辨析字典「苹」 240页一对一	standard		32	
+s2gov	char	remove	岭	岭	no	附件1 序号1111，无「～」；辨析字典「岭」 195页一对一	standard		32	
+s2gov	char	remove	凭	凭	no	附件1 序号1148，无「～」；辨析字典「凭」 240页一对一	standard		32	
+s2gov	char	remove	泞	泞	no	附件1 序号1254，无「～」；辨析字典「泞」 231页一对一	standard		32	
+s2gov	char	remove	怜	怜	no	附件1 序号1270，无「～」；辨析字典「怜」 188页一对一	standard		32	
+s2gov	char	remove	荐	荐	no	附件1 序号1405，无「～」；辨析字典「荐」 141页一对一	standard		32	
+s2gov	char	remove	胆	胆	no	附件1 序号1593，无「～」；辨析字典「胆」 49页一对一	standard		32	
+s2gov	char	remove	胜	胜	no	附件1 序号1594，无「～」；辨析字典「胜」 279页一对一	standard		32	
+s2gov	char	remove	蚕	蚕	no	附件1 序号1777，无「～」；辨析字典「蚕」 24页一对一	standard		32	
+s2gov	char	remove	赶	赶	no	附件1 序号1788，无「～」；辨析字典「赶」 91页一对一	standard		32	
+s2gov	char	remove	离	离	no	附件1 序号2035，无「～」；辨析字典「离」 181页一对一	standard		32	
+s2gov	char	remove	袜	袜	no	附件1 序号2115，无「～」；辨析字典「袜」 312页一对一	standard		32	
+s2gov	char	remove	痒	痒	no	附件1 序号2382，无「～」；辨析字典「痒」 353页一对一	standard		32	
+s2gov	char	remove	霉	霉	no	附件1 序号3231，无「～」；辨析字典「霉」 214页一对一	standard		32	
+s2gov	char	remove	籴	籴	no	附件1 序号3974，无「～」；辨析字典「籴」 54页一对一	standard		32	
+s2gov	char	remove	肮	肮	no	附件1 序号1187，无「～」；辨析字典「肮」 3页一对一	standard		32	
+s2gov	char	remove	洼	洼	no	附件1 序号1662，无「～」；辨析字典「洼」 312页一对一	standard		32	
+s2gov	char	remove	洒	洒	no	附件1 序号1665，无「～」；辨析字典「洒」 269页一对一	standard		32	
+s2gov	char	remove	个	箇	no	附件1 序号45，「箇」不是它的繁体字	standard		32	
+s2gov	char	remove	鉴	鑑	no	附件1 序号2894，「鑑」不是它的繁体字	standard		32	
+s2gov	char	remove	缐	綫	no	附件1 序号7459，「綫」不是它的繁体字	standard		32	
+s2gov	char	remove	熏	薰	no	附件1 序号3119，「薰」不是它的繁体字	standard		32	
+s2gov	char	remove	呆	待	no	附件1 序号722，「待」不是它的繁体字	standard		32	
+s2gov	char	remove	里	哩	no	附件1 序号721，「哩」不是它的繁体字	standard		32	
+s2gov	char	remove	复	覆	no	附件1 序号1553，「覆」不是它的繁体字	standard		32	
+s2gov	char	remove	具	俱	no	附件1 无「具」行，「俱」不是它的繁体字	standard		32	
+s2gov	char	remove	坐	座	no	附件1 无「坐」行，「座」不是它的繁体字	standard		32	
+s2gov	char	remove	夫	伕	no	附件1 无「夫」行，「伕」不是它的繁体字	standard		32	
+s2gov	char	remove	象	像	no	附件1 无「象」行，「像」不是它的繁体字	standard		32	
+s2gov	char	fold	摆	襬	no	辨析字典「摆」 5页【特例】	dictionary	襬：衣服下摆	32	
+s2gov	char	fold	板	闆	no	辨析字典「板」 6页【特例】	dictionary	闆：老板	32	
+s2gov	char	fold	表	錶	no	辨析字典「表」 15页【特例】	dictionary	錶：手表等计时器	32	
+s2gov	char	fold	别	彆	no	辨析字典「别」 16页【特例】	dictionary	彆：彆扭	32	
+s2gov	char	fold	卜	蔔	no	辨析字典「卜」 21页【特例】	dictionary	蔔：萝卜	32	
+s2gov	char	fold	出	齣	no	辨析字典「出」 39页【特例】	dictionary	齣：戏剧量词	32	
+s2gov	char	fold	冬	鼕	no	辨析字典「冬」 60页【特例】	dictionary	鼕：鼓声	32	
+s2gov	char	fold	恶	噁	no	辨析字典「恶」 69页【特例】	dictionary	噁：恶心	32	
+s2gov	char	fold	刮	颳	no	辨析字典「刮」 99页【特例】	dictionary	颳：风吹	32	
+s2gov	char	fold	合	閤	no	辨析字典「合」 110页【特例】	dictionary	閤：整个的	32	
+s2gov	char	fold	胡	鬍	no	辨析字典「胡」 117页【特例】	dictionary	鬍：胡须	32	
+s2gov	char	fold	家	傢	no	辨析字典「家」 136页【特例】	dictionary	傢：家具、家伙	32	
+s2gov	char	fold	了	瞭	no	辨析字典「了」 192页【特例】	dictionary	瞭：明白、看清	32	
+s2gov	char	fold	千	韆	no	辨析字典「千」 248页【特例】	dictionary	韆：秋千	32	
+s2gov	char	fold	秋	鞦	no	辨析字典「秋」 258页【特例】	dictionary	鞦：秋千	32	
+s2gov	char	fold	症	癥	no	辨析字典「症」 395页【特例】	dictionary	癥：症结	32	
+s2gov	char	fold	芸	蕓	no	辨析字典「芸」 377页【特例】	dictionary	蕓：芸薹	32	
+s2gov	char	fold	漓	灕	no	辨析字典「漓」 181页【特例】	dictionary	灕：漓江	32	
+s2gov	char	fold	苏	囌	no	辨析字典「苏」 292页【特例】	dictionary	囌：噜苏（啰唆）	32	
+s2gov	char	fold	冲	冲	no	辨析字典「冲」 36页【特例】	dictionary	冲：冲洗、地名	32	
+s2gov	char	fold	柜	柜	no	辨析字典「柜」 104页【特例】	dictionary	柜：柜柳	32	
+s2gov	char	fold	价	价	no	辨析字典「价」 137页【特例】	dictionary	价：旧称差役	32	
+s2gov	char	fold	据	据	no	辨析字典「据」 157页【特例】	dictionary	据：拮据	32	
+s2gov	char	fold	腊	腊	no	辨析字典「腊」 174页【特例】	dictionary	腊：干肉	32	
+s2gov	char	fold	蜡	蜡	no	辨析字典「蜡」 174页【特例】	dictionary	蜡：年终祭祀	32	
+s2gov	char	fold	确	确	no	辨析字典「确」 262页【特例】	dictionary	确：硗确（土地瘠薄）	32	
+s2gov	char	fold	适	适	no	辨析字典「适」 284页【特例】	dictionary	适：人名、急速	32	
+s2gov	char	fold	术	术	no	辨析字典「术」 286页【特例】	dictionary	术：白术等药名	32	
+s2gov	char	fold	万	万	no	辨析字典「万」 313页【特例】	dictionary	万：万俟（复姓）	32	
+s2gov	char	fold	叶	叶	no	辨析字典「叶」 356页【特例】	dictionary	叶：叶韵	32	
+s2gov	char	fold	沄	沄	no	辨析字典「沄」 377页【特例】	dictionary	沄：沄沄（水流貌）	32	
+s2gov	char	fold	佣	佣	no	辨析字典「佣」 366页【特例】	dictionary	佣：佣金	32	
+s2gov	char	fold	愿	愿	no	辨析字典「愿」 374页【特例】	dictionary	愿：谨厚老实	32	
+s2gov	char	fold	党	党	no	辨析字典「党」 52页【特例】	dictionary	党：党项、姓（作姓时请核对）	32	
+s2gov	char	fold	种	种	no	辨析字典「种」 402页【特例】	dictionary	种：姓，读 Chóng（作姓时请核对）	32	
+s2gov	char	fold	当	噹	no	辨析字典「当」 51页【特例】	either	噹：叮当（象声）	32	
+s2gov	char	fold	汇	彙	no	辨析字典「汇」 125页【特例】	either	彙：词汇、汇编	32	
+s2gov	char	fold	弥	瀰	no	辨析字典「弥」 216页【特例】	either	瀰：弥漫（水满）	32	
+s2gov	char	fold	团	糰	no	辨析字典「团」 308页【特例】	either	糰：饭团、汤团	32	
+s2gov	char	fold	坝	垻	no	辨析字典「坝」 4页【特例】	either	垻：坝子（平地）	32	
+s2gov	char	fold	签	籤	no	辨析字典「签」 249页【特例】	dictionary	籤：竹签、标签、抽签	32	
+s2gov	char	fold	卤	滷	no	辨析字典「卤」 200页【特例】	either	滷：卤味、卤肉	32	
+s2gov	char	fold	沈	瀋	no	辨析字典「沈」 277页【特例】	dictionary	瀋：沈阳、墨汁	32	
+s2gov	word	keep	价古	价古	no	辨析字典「价」 137页（传承字用法）	dictionary		32	
+s2gov	word	keep	价川	价川	no	辨析字典「价」 137页（传承字用法）	dictionary		32	
+s2gov	word	keep	小价	小价	no	辨析字典「价」 137页（传承字用法）	dictionary		32	
+s2gov	word	keep	恕乏价催	恕乏价催	no	辨析字典「价」 137页（传承字用法）	dictionary		32	
+s2gov	word	keep	无价事	無价事	no	辨析字典「价」 137页（传承字用法）	dictionary		32	
+s2gov	word	keep	洞山良价	洞山良价	no	辨析字典「价」 137页（传承字用法）	dictionary		32	
+s2gov	word	keep	盛价	盛价	no	辨析字典「价」 137页（传承字用法）	dictionary		32	
+s2gov	word	keep	良价	良价	no	辨析字典「价」 137页（传承字用法）	dictionary		32	
+s2gov	word	keep	贵价	貴价	no	辨析字典「价」 137页（传承字用法）	dictionary		32	
+s2gov	word	keep	佣金	佣金	no	辨析字典「佣」 366页（传承字用法）	dictionary		32	
+s2gov	word	keep	佣金收益	佣金收益	no	辨析字典「佣」 366页（传承字用法）	dictionary		32	
+s2gov	word	keep	佣金费用	佣金費用	no	辨析字典「佣」 366页（传承字用法）	dictionary		32	
+s2gov	word	keep	佣钱	佣錢	no	辨析字典「佣」 366页（传承字用法）	dictionary		32	
+s2gov	word	keep	佣钿	佣鈿	no	辨析字典「佣」 366页（传承字用法）	dictionary		32	
+s2gov	word	keep	回佣	回佣	no	辨析字典「佣」 366页（传承字用法）	dictionary		32	
+s2gov	word	keep	行佣	行佣	no	辨析字典「佣」 366页（传承字用法）	dictionary		32	
+s2gov	word	keep	返佣	返佣	no	辨析字典「佣」 366页（传承字用法）	dictionary		32	
+s2gov	word	keep	俭确之教	儉确之教	no	辨析字典「确」 262页（传承字用法）	dictionary		32	
+s2gov	word	keep	关弓与我确	關弓與我确	no	辨析字典「确」 262页（传承字用法）	dictionary		32	
+s2gov	word	keep	数与虏确	數與虜确	no	辨析字典「确」 262页（传承字用法）	dictionary		32	
+s2gov	word	keep	硗确	磽确	no	辨析字典「确」 262页（传承字用法）	dictionary		32	
+s2gov	word	keep	确瘠	确瘠	no	辨析字典「确」 262页（传承字用法）	dictionary		32	
+s2gov	word	keep	荦确	犖确	no	辨析字典「确」 262页（传承字用法）	dictionary		32	
+s2gov	word	keep	言辩而确	言辯而确	no	辨析字典「确」 262页（传承字用法）	dictionary		32	
+s2gov	word	keep	乡愿	鄉愿	no	辨析字典「愿」 374页（传承字用法）	dictionary		32	
+s2gov	word	keep	愿朴	愿樸	no	辨析字典「愿」 374页（传承字用法）	dictionary		32	
+s2gov	word	keep	愿而恭	愿而恭	no	辨析字典「愿」 374页（传承字用法）	dictionary		32	
+s2gov	word	keep	高清愿	高清愿	no	辨析字典「愿」 374页（传承字用法）	dictionary		32	
+s2gov	word	keep	八蜡	八蜡	no	辨析字典「蜡」 174页（传承字用法）	dictionary		32	
+s2gov	word	keep	大蜡	大蜡	no	辨析字典「蜡」 174页（传承字用法）	dictionary		32	
+s2gov	word	keep	蜡月	蜡月	no	辨析字典「蜡」 174页（传承字用法）	dictionary		32	
+s2gov	word	keep	蜡祭	蜡祭	no	辨析字典「蜡」 174页（传承字用法）	dictionary		32	
+s2gov	word	keep	不食干腊	不食乾腊	no	辨析字典「腊」 174页（传承字用法）	dictionary		32	
+s2gov	word	keep	腊之以为饵	腊之以爲餌	no	辨析字典「腊」 174页（传承字用法）	dictionary		32	
+s2gov	word	keep	南宫适	南宫适	no	辨析字典「适」 284页（传承字用法）	dictionary		32	
+s2gov	word	keep	洪适	洪适	no	辨析字典「适」 284页（传承字用法）	dictionary		32	
+s2gov	word	keep	柜柳	柜柳	no	辨析字典「柜」 104页（传承字用法）	dictionary		32	
+s2gov	word	keep	崖广	崖广	no	广读 yǎn，本是另一个字	usage		32	
+s2gov	word	keep	广部	广部	no	康熙字典部首名	usage		32	
+s2gov	word	keep	厂部	厂部	no	康熙字典部首名	usage		32	
+s2gov	word	keep	虫部	虫部	no	康熙字典部首名	usage		32	
+s2gov	word	keep	么凤士多	么鳳士多	no	专名的实际写法	usage		32	
+s2gov	word	keep	手冢治虫	手冢治虫	no	专名的实际写法	usage		32	
+s2gov	word	keep	修脯	脩脯	no	附件1 注释33	standard		32	
+s2gov	word	keep	修金	脩金	no	附件1 注释33	standard		32	
+s2gov	word	keep	束修	束脩	no	附件1 注释33	standard		32	
+s2gov	word	keep	叱吒风云	叱咤風雲	no	附件1 注释52	standard		32	
+s2gov	word	keep	扞御	捍禦	no	附件1 注释35	standard		32	
+s2gov	word	keep	复雠	復仇	no	附件1 注释10	standard		32	
+s2gov	word	keep	家具	傢俱	no	辨析字典「家」 136页	dictionary		31	
+s2gov	word	keep	家具行	傢俱行	no	辨析字典「家」 136页	dictionary		31	
+s2gov	word	map	赵孟𫖯	趙孟頫	no	TerryTian 词条留了原字「赵」；附件1 序号1378	standard		32	
+s2gov	word	map	之八九只	之八九衹	no	TerryTian 词条留了原字「只」；附件1 序号246	standard		32	
+s2gov	word	map	其八九只	其八九衹	no	TerryTian 词条留了原字「只」；附件1 序号246	standard		32	
+s2gov	word	map	发踊冲冠	髮踴衝冠	no	TerryTian 词条留了原字「踊」；附件1 序号3104	standard		32	
+s2gov	word	map	踊跃发言	踴躍發言	no	TerryTian 词条留了原字「踊」；附件1 序号3104	standard		32	
+s2gov	word	map	录录	録録	no	TerryTian 词条留了原字「录」；附件1 序号1304	standard		32	
+s2gov	word	map	倒霉	倒黴	no	TerryTian 词条留了原字「霉」；附件1 序号3231	standard		32	
+s2gov	word	map	湟潦生苹	湟潦生蘋 湟潦生苹	yes	附件1 序号1004；辨析字典「苹」 240页一对一；原字是古籍或术语用法	dictionary	蘋：苹果等；苹：古籍里的艾蒿	32	
+s2gov	word	map	苹萦	蘋縈 苹縈	yes	附件1 序号1004；辨析字典「苹」 240页一对一；原字是古籍或术语用法	dictionary	蘋：苹果等；苹：古籍里的艾蒿	32	
+s2gov	word	map	青苹	青蘋 青苹	yes	附件1 序号1004；辨析字典「苹」 240页一对一；原字是古籍或术语用法	dictionary	蘋：苹果等；苹：古籍里的艾蒿	32	
+s2gov	word	map	食野之苹	食野之蘋 食野之苹	yes	附件1 序号1004；辨析字典「苹」 240页一对一；原字是古籍或术语用法	dictionary	蘋：苹果等；苹：古籍里的艾蒿	32	
+s2gov	word	map	草荐	草薦 草荐	yes	附件1 序号1405；辨析字典「荐」 141页一对一；原字是古籍或术语用法	dictionary	薦：推荐；荐：草垫、屡次	32	
+s2gov	word	map	荐居	薦居 荐居	yes	附件1 序号1405；辨析字典「荐」 141页一对一；原字是古籍或术语用法	dictionary	薦：推荐；荐：草垫、屡次	32	
+s2gov	word	map	荐臻	薦臻 荐臻	yes	附件1 序号1405；辨析字典「荐」 141页一对一；原字是古籍或术语用法	dictionary	薦：推荐；荐：草垫、屡次	32	
+s2gov	word	map	荐饥	薦饑 荐饑	yes	附件1 序号1405；辨析字典「荐」 141页一对一；原字是古籍或术语用法	dictionary	薦：推荐；荐：草垫、屡次	32	
+s2gov	word	map	双胜类	雙胜類 雙勝類	yes	附件1 序号1594；辨析字典「胜」 279页一对一；原字是古籍或术语用法	usage	勝：胜利；胜：有机化合物肽	32	
+s2gov	word	map	胜肽	胜肽 勝肽	yes	附件1 序号1594；辨析字典「胜」 279页一对一；原字是古籍或术语用法	usage	勝：胜利；胜：有机化合物肽	32	
+s2gov	word	map	胜键	胜鍵 勝鍵	yes	附件1 序号1594；辨析字典「胜」 279页一对一；原字是古籍或术语用法	usage	勝：胜利；胜：有机化合物肽	32	
+s2gov	word	map	于乎	於乎 于乎	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	map	于劣	於劣 于劣	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	map	于勤	於勤 于勤	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	map	于呼哀哉	於呼哀哉 于呼哀哉	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	map	于夫罗	於夫羅 于夫羅	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	map	于戏	於戲 于戲	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	map	于梨华	於梨華 于梨華	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	map	于穆	於穆 于穆	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	map	于菟	於菟 于菟	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	map	于邑	於邑 于邑	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	map	樊于期	樊於期 樊于期	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	keep	于正升	于正昇	no	人名的实际写法（台湾配音员）；附件1 注释8	usage		32	
+s2gov	word	map	何小升	何小升 何小昇	yes	人名写法没能核实，按附件1；附件1 注释8许用「昇」	usage		32	
+s2gov	word	map	刘志升	劉志升 劉志昇	yes	人名写法没能核实，按附件1；附件1 注释8许用「昇」	usage		32	
+s2gov	word	map	吴皓升	吴皓升 吴皓昇	yes	人名写法没能核实，按附件1；附件1 注释8许用「昇」	usage		32	
+s2gov	word	keep	吴育升	吴育昇	no	人名的实际写法（台湾人名）；附件1 注释8	usage		32	
+s2gov	word	map	姚升志	姚升志 姚昇志	yes	人名写法没能核实，按附件1；附件1 注释8许用「昇」	usage		32	
+s2gov	word	map	徐赞升	徐贊升 徐贊昇	yes	人名写法没能核实，按附件1；附件1 注释8许用「昇」	usage		32	
+s2gov	word	map	施佳升	施佳升 施佳昇	yes	人名写法没能核实，按附件1；附件1 注释8许用「昇」	usage		32	
+s2gov	word	map	柳升耀	柳升耀 柳昇耀	yes	人名写法没能核实，按附件1；附件1 注释8许用「昇」	usage		32	
+s2gov	word	keep	梁升卿	梁昇卿	no	人名的实际写法（唐代书法家）；附件1 注释8	usage		32	
+s2gov	word	keep	毕升	畢昇	no	人名的实际写法（注释8 的例子）；附件1 注释8	standard		32	
+s2gov	word	keep	河升镇	河昇鎮	no	人名的实际写法（韩国人名的汉字）；附件1 注释8	usage		32	
+s2gov	word	keep	管道升	管道昇	no	人名的实际写法（元代书画家）；附件1 注释8	usage		32	
+s2gov	word	keep	金升圭	金昇圭	no	人名的实际写法（韩国人名的汉字）；附件1 注释8	usage		32	
+s2gov	word	keep	陈升	陳昇	no	人名的实际写法（台湾歌手）；附件1 注释8	usage		32	
+s2gov	word	map	陈汉升	陳漢升 陳漢昇	yes	人名写法没能核实，按附件1；附件1 注释8许用「昇」	usage		32	
+s2gov	word	keep	韩升洙	韓昇洙	no	人名的实际写法（韩国人名的汉字）；附件1 注释8	usage		32	
+s2gov	word	map	高政升	高政升 高政昇	yes	人名写法没能核实，按附件1；附件1 注释8许用「昇」	usage		32	
+s2gov	word	map	黄旭升	黄旭升 黄旭昇	yes	人名写法没能核实，按附件1；附件1 注释8许用「昇」	usage		32	
+s2gov	word	keep	宁中则	甯中則	no	人名的实际写法（金庸小说人物）；附件1 注释12	usage		32	
+s2gov	word	keep	宁庄子	甯莊子	no	人名的实际写法（春秋卫国甯氏）；附件1 注释12	usage		32	
+s2gov	word	keep	宁悼子	甯悼子	no	人名的实际写法（春秋卫国甯氏）；附件1 注释12	usage		32	
+s2gov	word	keep	宁惠子	甯惠子	no	人名的实际写法（春秋卫国甯氏）；附件1 注释12	usage		32	
+s2gov	word	map	宁成子	寧成子 甯成子	yes	人名写法没能核实，按附件1；附件1 注释12许用「甯」	usage	寧：安宁、姓（读 Níng）；甯：姓（读 nìng）	32	
+s2gov	word	keep	宁戚	甯戚	no	人名的实际写法（春秋人物）；附件1 注释12	usage		32	
+s2gov	word	map	宁斧成	寧斧成 甯斧成	yes	人名写法没能核实，按附件1；附件1 注释12许用「甯」	usage	寧：安宁、姓（读 Níng）；甯：姓（读 nìng）	32	
+s2gov	word	keep	宁武子	甯武子	no	人名的实际写法（春秋卫国甯氏）；附件1 注释12	usage		32	
+s2gov	word	map	宁浩	寧浩	no	辨析字典「宁」 230页：宁作姓（读 Níng）只对应「寧」	dictionary		31	
+s2gov	word	map	宁猛力	寧猛力 甯猛力	yes	人名写法没能核实，按附件1；附件1 注释12许用「甯」	usage	寧：安宁、姓（读 Níng）；甯：姓（读 nìng）	32	
+s2gov	word	map	宁调元	寧調元 甯調元	yes	人名写法没能核实，按附件1；附件1 注释12许用「甯」	usage	寧：安宁、姓（读 Níng）；甯：姓（读 nìng）	32	
+s2gov	word	keep	宁越	甯越	no	人名的实际写法（战国人物）；附件1 注释12	usage		32	
+s2gov	word	keep	禽滑厘	禽滑釐	no	人名的实际写法（墨子弟子）；附件1 注释31	usage		32	
+s2gov	word	keep	泛胜之	氾勝之	no	人名的实际写法（西汉农学家）；附件1 注释21	usage		32	
+s2gov	word	keep	杨苏棣	楊甦棣	no	人名的实际写法（外交官的中文名）；附件1 注释19	usage		32	
+s2gov	word	map	李巨峰	李巨峰 李鉅峰	yes	人名写法没能核实，按附件1；附件1 注释7许用「鉅」	usage		32	
+s2gov	word	keep	玉溪生	玉谿生	no	人名的实际写法（李商隐的号）；附件1 注释47	usage		32	
+s2gov	word	map	五溪	五溪	no	附件1 序号3012；TerryTian 用了附件1 以外的写法（溪→谿）	standard		32	
+s2gov	word	map	后溪穴	後溪穴	no	附件1 序号3012；TerryTian 用了附件1 以外的写法（溪→谿）	standard		32	
+s2gov	word	map	太溪	太溪	no	附件1 序号3012；TerryTian 用了附件1 以外的写法（溪→谿）	standard		32	
+s2gov	word	map	太溪穴	太溪穴	no	附件1 序号3012；TerryTian 用了附件1 以外的写法（溪→谿）	standard		32	
+s2gov	word	map	棠溪	棠溪	no	附件1 序号3012；TerryTian 用了附件1 以外的写法（溪→谿）	standard		32	
+s2gov	word	map	樠溪	樠溪	no	附件1 序号3012；TerryTian 用了附件1 以外的写法（溪→谿）	standard		32	
+s2gov	word	map	溪卡	溪卡	no	附件1 序号3012；TerryTian 用了附件1 以外的写法（溪→谿）	standard		32	
+s2gov	word	map	潕溪	潕溪	no	附件1 序号3012；TerryTian 用了附件1 以外的写法（溪→谿）	standard		32	
+s2gov	word	map	綦溪利跂	綦溪利跂	no	附件1 序号3012；TerryTian 用了附件1 以外的写法（溪→谿）	standard		32	
+s2gov	word	map	解溪	解溪	no	附件1 序号3012；TerryTian 用了附件1 以外的写法（溪→谿）	standard		32	
+s2gov	word	map	解溪穴	解溪穴	no	附件1 序号3012；TerryTian 用了附件1 以外的写法（溪→谿）	standard		32	
+s2gov	word	map	酉溪	酉溪	no	附件1 序号3012；TerryTian 用了附件1 以外的写法（溪→谿）	standard		32	
+s2gov	word	map	阳溪穴	陽溪穴	no	附件1 序号3012；TerryTian 用了附件1 以外的写法（溪→谿）	standard		32	
+s2gov	word	map	𣗊溪	𣗊溪	no	附件1 序号3012；TerryTian 用了附件1 以外的写法（溪→谿）	standard		32	
+s2gov	word	map	𣲘溪	潕溪	no	附件1 序号3012；TerryTian 用了附件1 以外的写法（溪→谿）	standard		32	
+s2gov	word	map	仆夫	僕夫	no	附件1 无「夫」行；TerryTian 用了附件1 以外的写法（夫→伕）	standard		32	
+s2gov	word	map	伙夫	伙夫	no	附件1 无「夫」行；TerryTian 用了附件1 以外的写法（夫→伕）	standard		32	
+s2gov	word	map	夫力	夫力	no	附件1 无「夫」行；TerryTian 用了附件1 以外的写法（夫→伕）	standard		32	
+s2gov	word	map	夫役	夫役	no	附件1 无「夫」行；TerryTian 用了附件1 以外的写法（夫→伕）	standard		32	
+s2gov	word	map	脚夫	脚夫	no	附件1 无「夫」行；TerryTian 用了附件1 以外的写法（夫→伕）	standard		32	
+s2gov	word	map	船夫	船夫	no	附件1 无「夫」行；TerryTian 用了附件1 以外的写法（夫→伕）	standard		32	
+s2gov	word	map	车夫	車夫	no	附件1 无「夫」行；TerryTian 用了附件1 以外的写法（夫→伕）	standard		32	
+s2gov	word	map	车马夫	車馬夫	no	附件1 无「夫」行；TerryTian 用了附件1 以外的写法（夫→伕）	standard		32	
+s2gov	word	map	轿夫	轎夫	no	附件1 无「夫」行；TerryTian 用了附件1 以外的写法（夫→伕）	standard		32	
+s2gov	word	map	送报夫	送報夫	no	附件1 无「夫」行；TerryTian 用了附件1 以外的写法（夫→伕）	standard		32	
+s2gov	word	map	马夫	馬夫	no	附件1 无「夫」行；TerryTian 用了附件1 以外的写法（夫→伕）	standard		32	
+s2gov	word	map	马车夫	馬車夫	no	附件1 无「夫」行；TerryTian 用了附件1 以外的写法（夫→伕）	standard		32	
+s2gov	word	map	詹氏年鉴	詹氏年鑒	no	附件1 序号2894；TerryTian 用了附件1 以外的写法（鉴→鑑）	standard		32	
+s2gov	word	map	资治通鉴	資治通鑒	no	附件1 序号2894；TerryTian 用了附件1 以外的写法（鉴→鑑）	standard		32	
+s2gov	word	map	通鉴	通鑒	no	附件1 序号2894；TerryTian 用了附件1 以外的写法（鉴→鑑）	standard		32	
+s2gov	word	map	风月宝鉴	風月寶鑒	no	附件1 序号2894；TerryTian 用了附件1 以外的写法（鉴→鑑）	standard		32	
+s2gov	word	map	陈炼	陳煉	no	附件1 序号1655；TerryTian 用了附件1 以外的写法（炼→鍊）	standard		32	
+s2gov	word	map	李链福	李鏈福	no	附件1 序号2658；TerryTian 用了附件1 以外的写法（链→鍊）	standard		32	
+s2gov	word	map	干戚	干戚	no	附件1 序号2239；TerryTian 用了附件1 以外的写法（戚→鏚）	standard		32	
+s2gov	word	map	朱干玉戚	朱干玉戚	no	附件1 序号2239；TerryTian 用了附件1 以外的写法（戚→鏚）	standard		32	
+s2gov	word	map	炊臼之戚	炊臼之戚	no	附件1 序号2239；TerryTian 用了附件1 以外的写法（戚→鏚）	standard		32	
+s2gov	word	map	祝厘	祝厘	no	附件1 序号1448；TerryTian 用了附件1 以外的写法（厘→釐）	standard		32	
+s2gov	word	map	米厘米突	米厘米突	no	附件1 序号1448；TerryTian 用了附件1 以外的写法（厘→釐）	standard		32	
+s2gov	word	map	彗泛画涂	彗泛畫塗	no	附件1 序号865；TerryTian 用了附件1 以外的写法（泛→氾）	standard		32	
+s2gov	word	map	荫庇	蔭庇	no	附件1 序号1420；TerryTian 用了附件1 以外的写法（荫→廕）	standard		32	
+s2gov	word	map	萨列里	薩列裏	no	附件1 序号721；TerryTian 用了附件1 以外的写法（里→裡）	standard		32	
+s2gov	word	map	范公偁	范公偁	no	附件1 无「偁」行；TerryTian 用了附件1 以外的写法（偁→稱）	standard		32	
+s2gov	word	map	柏辽兹	柏遼兹	no	附件1 无「兹」行；TerryTian 用了附件1 以外的写法（兹→茲）	standard		32	
+s2gov	word	map	潜丘札记	潜丘札記	no	附件1 序号3290；TerryTian 用了附件1 以外的写法（潜→潛）	standard		32	
+s2gov	word	map	爱丽舍宫	愛麗舍宫	no	附件1 无「宫」行；TerryTian 用了附件1 以外的写法（宫→宮）	standard		32	
+s2gov	word	map	利欲熏心	利欲熏心	no	附件1 序号3119；TerryTian 用了附件1 以外的写法（熏→薰）	standard		32	
+s2gov	word	map	权欲熏心	權欲熏心	no	附件1 序号3119；TerryTian 用了附件1 以外的写法（熏→薰）	standard		32	
+s2gov	word	map	熏染	熏染	no	附件1 序号3119；TerryTian 用了附件1 以外的写法（熏→薰）	standard		32	
+s2gov	word	map	熏沐	熏沐	no	附件1 序号3119；TerryTian 用了附件1 以外的写法（熏→薰）	standard		32	
+s2gov	word	map	熏衣	熏衣	no	附件1 序号3119；TerryTian 用了附件1 以外的写法（熏→薰）	standard		32	
+s2gov	word	map	熏衣草	熏衣草	no	附件1 序号3119；TerryTian 用了附件1 以外的写法（熏→薰）	standard		32	
+s2gov	word	map	熏陶	熏陶	no	附件1 序号3119；TerryTian 用了附件1 以外的写法（熏→薰）	standard		32	
+s2gov	word	map	熏风	熏風	no	附件1 序号3119；TerryTian 用了附件1 以外的写法（熏→薰）	standard		32	
+s2gov	word	map	熏香	熏香	no	附件1 序号3119；TerryTian 用了附件1 以外的写法（熏→薰）	standard		32	
+s2gov	word	map	香熏	香熏	no	附件1 序号3119；TerryTian 用了附件1 以外的写法（熏→薰）	standard		32	
+s2gov	word	map	香熏疗法	香熏療法	no	附件1 序号3119；TerryTian 用了附件1 以外的写法（熏→薰）	standard		32	
+s2gov	word	map	合中	合中	no	附件1 序号488；TerryTian 用了附件1 以外的写法（合→閣）	standard		32	
+s2gov	word	map	合儿	合兒	no	附件1 序号488；TerryTian 用了附件1 以外的写法（合→閣）	standard		32	
+s2gov	word	map	滴里嘟噜	滴裏嘟嚕	no	附件1 序号721；TerryTian 用了附件1 以外的写法（里→哩）	standard		32	
+s2gov	word	map	滴里搭拉	滴裏搭拉	no	附件1 序号721；TerryTian 用了附件1 以外的写法（里→哩）	standard		32	
+s2gov	word	map	滴里耷拉	滴裏耷拉	no	附件1 序号721；TerryTian 用了附件1 以外的写法（里→哩）	standard		32	
+s2gov	word	map	富于想象	富于想象	no	附件1 无「象」行；TerryTian 用了附件1 以外的写法（象→像）	standard		32	
+s2gov	word	map	想象	想象	no	附件1 无「象」行；TerryTian 用了附件1 以外的写法（象→像）	standard		32	
+s2gov	word	map	神魂荡飏	神魂蕩颺	no	附件1 序号6607；TerryTian 用了附件1 以外的写法（飏→揚）	standard		32	
+s2gov	word	map	饥附饱飏	飢附飽颺	no	附件1 序号6607；TerryTian 用了附件1 以外的写法（飏→揚）	standard		32	
+s2gov	word	map	细炼	細煉	no	附件1 序号1655；TerryTian 用了附件1 以外的写法（炼→鏈）	standard		32	
+s2gov	word	map	脚炼	脚煉	no	附件1 序号1655；TerryTian 用了附件1 以外的写法（炼→鏈）	standard		32	
+s2gov	word	map	肘手链足	肘手鏈足	no	附件1 序号2658；TerryTian 用了附件1 以外的写法（链→煉）	standard		32	
+s2gov	word	map	呆着	呆着	no	附件1 序号722；TerryTian 用了附件1 以外的写法（呆→待）	standard		32	
+s2gov	word	map	彷彿	彷彿	no	附件1 无「彷」行；TerryTian 用了附件1 以外的写法（彷→仿）	standard		32	
+s2gov	word	map	家赀万贯	家貲萬貫	no	附件1 序号6981；TerryTian 用了附件1 以外的写法（赀→資）	standard		32	
+s2gov	word	map	钜万	鉅萬	no	附件1 序号6845；TerryTian 用了附件1 以外的写法（钜→巨）	standard		32	
+s2gov	word	map	仇仇	仇仇	no	附件1 序号133；TerryTian 用了附件1 以外的写法（仇→讎）	standard		32	
+s2gov	word	map	合家	閤家	no	附件1 序号488；辨析字典「合」 110页	dictionary		32	
+s2gov	word	map	合家欢	閤家歡	no	附件1 序号488；辨析字典「合」 110页	dictionary		32	
+s2gov	word	map	上复	上復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	云翻雨复	雲翻雨復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	函复	函復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	反反复复	反反復復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	反复	反復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	反复不一	反復不一	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	反复不定	反復不定	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	反复不常	反復不常	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	反复思维	反復思維	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	反复思量	反復思量	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	反复性	反復性	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	反复无常	反復無常	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	名复金瓯	名復金甌	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	复信	復信	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	复函	復函	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	复呈	復呈	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	复命	復命	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	复墓	復墓	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	复帐	復帳	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	复按	復按	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	复文	復文	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	复校	復校	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	复电	復電	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	布复	布復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	循环反复	循環反復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	批复	批復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	拜复	拜復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	明复	明復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	核复	核復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	检复	檢復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	泐复	泐復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	申复	申復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	电复	電復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	示复	示復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	禀复	禀復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	答复	答復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	见复	見復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	钧复	鈞復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	芸苔	蕓苔	no	只换字形，不替用户改词（硬规则13）	standard		32	
+s2gov	word	map	菜苔	菜苔	no	只换字形，不替用户改词（硬规则13）	standard		32	
+s2gov	word	map	蒜苔	蒜苔	no	只换字形，不替用户改词（硬规则13）	standard		32	
+s2gov	word	map	参考座标	參考座標	no	只换字形，不替用户改词（硬规则13）	standard		32	
+s2gov	word	map	斜座标系	斜座標系	no	只换字形，不替用户改词（硬规则13）	standard		32	
+s2gov	word	map	沈不住气	沈不住氣	no	只换字形，不替用户改词（硬规则13）	standard		32	
+s2gov	word	map	沈沦	沈淪	no	只换字形，不替用户改词（硬规则13）	standard		32	
+s2gov	word	map	后摆	後襬 後擺	yes	辨析字典「摆」 5页「应区别」	dictionary	襬：衣服下摆；擺：摆放、摆动	32	
+s2gov	word	map	下摆	下襬 下擺	yes	辨析字典「摆」 5页「应区别」	dictionary	襬：衣服下摆；擺：摆放、摆动	32	
+s2gov	word	map	表面	表面 錶面	yes	辨析字典「表」 15页「应区别」	dictionary	表：表格、外表、表亲；錶：手表等计时器	32	
+s2gov	word	map	别扭	彆扭 别扭	yes	辨析字典「别」 16页「应区别」	dictionary	彆：彆扭；别：区别、别的	32	
+s2gov	word	map	别过来	别過來 彆過來	yes	辨析字典「别」 16页「应区别」	dictionary	别：区别、别的；彆：彆扭	32	
+s2gov	word	map	才干	才幹 纔幹	yes	辨析字典「才」 22页「应区别」	dictionary	才：才能、人才；纔：刚刚、仅仅	32	
+s2gov	word	map	发白	發白 髮白	yes	辨析字典「发」 74页「应区别」	dictionary	發：发出、发生；髮：头发	32	
+s2gov	word	map	干将	干將 幹將	yes	辨析字典「干」 90页「应区别」	dictionary	干：干涉、天干；幹：主干、做事	32	
+s2gov	word	map	干枝	乾枝 幹枝	yes	辨析字典「干」 90页「应区别」	dictionary	乾：干燥、空；幹：主干、做事	32	
+s2gov	word	map	刮掉	刮掉 颳掉	yes	辨析字典「刮」 99页「应区别」	dictionary	刮：刮削、刮掉；颳：风吹	32	
+s2gov	word	map	刮走	颳走 刮走	yes	辨析字典「刮」 99页「应区别」	dictionary	颳：风吹；刮：刮削、刮掉	32	
+s2gov	word	map	太后	太后 太後	yes	辨析字典「后」 116页「应区别」	dictionary	后：君主之妻、皇后；後：前后的后	32	
+s2gov	word	map	后父	後父 后父	yes	辨析字典「后」 116页「应区别」	dictionary	後：前后的后；后：君主之妻、皇后	32	
+s2gov	word	map	歌后	歌后 歌後	yes	辨析字典「后」 116页「应区别」	dictionary	后：君主之妻、皇后；後：前后的后	32	
+s2gov	word	map	划出	劃出 划出	yes	辨析字典「划」 29页「应区别」	dictionary	劃：划分、划火柴；划：划船	32	
+s2gov	word	map	回文	迴文 回文	yes	辨析字典「回」 124页「应区别」	dictionary	迴：环绕、曲折；回：返回、量词	32	
+s2gov	word	map	回游	迴游 回游	yes	辨析字典「回」 124页「应区别」	dictionary	迴：环绕、曲折；回：返回、量词	32	
+s2gov	word	map	搭伙	搭夥 搭伙	yes	辨析字典「伙」 128页「应区别」	dictionary	夥：同伙、很多；伙：伙食、伙伴	32	
+s2gov	word	map	入伙	入夥 入伙	yes	辨析字典「伙」 128页「应区别」	dictionary	夥：同伙、很多；伙：伙食、伙伴	32	
+s2gov	word	map	退伙	退夥 退伙	yes	辨析字典「伙」 128页「应区别」	dictionary	夥：同伙、很多；伙：伙食、伙伴	32	
+s2gov	word	map	尽量	儘量 盡量	yes	辨析字典「尽」 150页「应区别」	dictionary	儘：尽量、尽管；盡：完、全部	32	
+s2gov	word	map	乡里	鄉里 鄉裏	yes	辨析字典「里」 184页「应区别」	dictionary		32	
+s2gov	word	map	市里	市裏 市里	yes	辨析字典「里」 184页「应区别」	dictionary		32	
+s2gov	word	map	白面	白麵 白面	yes	辨析字典「面」 218页「应区别」	dictionary	麵：面粉、面条；面：脸面、表面	32	
+s2gov	word	map	粉面	粉面 粉麵	yes	辨析字典「面」 218页「应区别」	dictionary	面：脸面、表面；麵：面粉、面条	32	
+s2gov	word	map	辟邪	辟邪 闢邪	yes	辨析字典「辟」 239页「应区别」	dictionary	辟：复辟、辟邪；闢：开辟、驳斥	32	
+s2gov	word	map	台风	颱風 臺風	yes	辨析字典「台」 298页「应区别」	dictionary	颱：台风；臺：平台、讲台	32	
+s2gov	word	map	向着	向着 嚮着	yes	辨析字典「向」 332页「应区别」	dictionary	向：朝着、向来；嚮：方向、向往	32	
+s2gov	word	map	郁郁	鬱鬱 郁郁	yes	辨析字典「郁」 371页「应区别」；TerryTian 现得「鬱郁」	dictionary	鬱：茂盛、苦闷；郁：文采、香气	32	
+s2gov	word	map	折成	折成 摺成	yes	辨析字典「折」 391页「应区别」	dictionary	折：折断、打折、折扣；摺：折叠	32	
+s2gov	word	map	美制	美製 美制	yes	辨析字典「制」 399页「应区别」	dictionary	製：制造；制：制度、限制	32	
+s2gov	word	map	后周	後周 后周	yes	辨析字典「后」 115页「应区别」	dictionary	後：前后的后；后：君主之妻、皇后	32	
+s2gov	word	map	朱墨	朱墨 硃墨	yes	辨析字典「朱」 404页「应区别」	dictionary	朱：红色、姓；硃：朱砂一类颜料	32	
+s2gov	word	map	皆准	皆準 皆准	yes	辨析字典「准」 410页「应区别」	dictionary	準：准确、标准；准：允许	32	
+s2gov	word	map	没准	没準 没准	yes	辨析字典「准」 410页「应区别」	dictionary	準：准确、标准；准：允许	32	
+s2gov	word	map	斗大	斗大 鬥大	yes	辨析字典「斗」 63页「应区别」	dictionary		32	
+s2gov	word	map	松气	鬆氣 松氣	yes	辨析字典「松」 290页「应区别」	dictionary	鬆：不紧、放松；松：松树、姓	32	
+s2gov	word	map	神曲	神曲 神麯	yes	辨析字典「曲」 260页「应区别」	dictionary	曲：弯曲、歌曲；麯：酿酒的曲	32	
+s2gov	word	map	小曲	小曲 小麯	yes	辨析字典「曲」 260页「应区别」	dictionary	曲：弯曲、歌曲；麯：酿酒的曲	32	
+s2gov	word	map	球台	球檯 球臺	yes	辨析字典「台」 297页「应区别」	dictionary	檯：桌案；臺：平台、讲台	32	
+s2gov	word	map	不准	不准 不準	yes	辨析字典「准」 410页「应区别」；TerryTian 现得「不準」	dictionary	准：允许；準：准确、标准	32	
+s2gov	word	map	艾卷	艾捲 艾卷	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	被卷	被捲 被卷	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	成卷	成捲 成卷	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	蛋卷儿	蛋捲兒 蛋卷兒	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	迭卷	迭捲 迭卷	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	翻卷	翻捲 翻卷	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	风驰云卷	風馳雲捲 風馳雲卷	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	金银卷儿	金銀捲兒 金銀卷兒	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	卷笔刀	捲筆刀 卷筆刀	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	卷窗	捲窗 卷窗	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	卷拱	捲拱 卷拱	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	卷好	捲好 卷好	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	卷积云	捲積雲 卷積雲	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	卷面	卷面 捲麵	yes	辨析字典「卷」 158页词语举要；字典列的是另一义，常用义排前	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗；麵：面粉、面条；面：脸面、表面	31	
+s2gov	word	map	卷旗息鼓	捲旗息鼓 卷旗息鼓	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	卷儿	捲兒 卷兒	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	卷伞	捲傘 卷傘	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	卷席	捲席 卷席	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	卷须	捲鬚 卷鬚	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	卷甲束兵	捲甲束兵 卷甲束兵	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	卷叶	捲葉 卷葉	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	卷闸	捲閘 卷閘	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	卷子	卷子 捲子	yes	辨析字典「卷」 158页词语举要；字典列的是另一义，常用义排前	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	棉卷	棉捲 棉卷	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	漫卷	漫捲 漫卷	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	盘卷	盤捲 盤卷	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	邮卷	郵捲 郵卷	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	鱼卷	魚捲 魚卷	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	纸卷儿	紙捲兒 紙卷兒	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	纸媒卷儿	紙媒捲兒 紙媒卷兒	yes	辨析字典「卷」 158页词语举要	dictionary	捲：卷起、卷成的东西；卷：书卷、试卷、卷宗	31	
+s2gov	word	map	攻必克	攻必剋 攻必克	yes	辨析字典「克」 165页词语举要	dictionary	剋：战胜、克制、克扣、限定；克：能够、重量单位	31	
+s2gov	word	map	攻而未克	攻而未剋 攻而未克	yes	辨析字典「克」 165页词语举要	dictionary	剋：战胜、克制、克扣、限定；克：能够、重量单位	31	
+s2gov	word	map	攻克	攻剋 攻克	yes	辨析字典「克」 165页词语举要	dictionary	剋：战胜、克制、克扣、限定；克：能够、重量单位	31	
+s2gov	word	map	攻无不克	攻無不剋 攻無不克	yes	辨析字典「克」 165页词语举要	dictionary	剋：战胜、克制、克扣、限定；克：能够、重量单位	31	
+s2gov	word	map	克除	剋除 克除	yes	辨析字典「克」 165页词语举要	dictionary	剋：战胜、克制、克扣、限定；克：能够、重量单位	31	
+s2gov	word	map	克敌	剋敵 克敵	yes	辨析字典「克」 165页词语举要	dictionary	剋：战胜、克制、克扣、限定；克：能够、重量单位	31	
+s2gov	word	map	克服	剋服 克服	yes	辨析字典「克」 165页词语举要	dictionary	剋：战胜、克制、克扣、限定；克：能够、重量单位	31	
+s2gov	word	map	克化	剋化 克化	yes	辨析字典「克」 165页词语举要	dictionary	剋：战胜、克制、克扣、限定；克：能够、重量单位	31	
+s2gov	word	map	克己	剋己 克己	yes	辨析字典「克」 166页词语举要	dictionary	剋：战胜、克制、克扣、限定；克：能够、重量单位	31	
+s2gov	word	map	克斤扣两	剋斤扣兩 克斤扣兩	yes	辨析字典「克」 166页词语举要	dictionary	剋：战胜、克制、克扣、限定；克：能够、重量单位	31	
+s2gov	word	map	克难	剋難 克難	yes	辨析字典「克」 165页词语举要	dictionary	剋：战胜、克制、克扣、限定；克：能够、重量单位	31	
+s2gov	word	map	克食	剋食 克食	yes	辨析字典「克」 166页词语举要	dictionary	剋：战胜、克制、克扣、限定；克：能够、重量单位	31	
+s2gov	word	map	克丝	剋絲 克絲	yes	辨析字典「克」 166页词语举要	dictionary	剋：战胜、克制、克扣、限定；克：能够、重量单位	31	
+s2gov	word	map	力克	力剋 力克	yes	辨析字典「克」 166页词语举要	dictionary	剋：战胜、克制、克扣、限定；克：能够、重量单位	31	
+s2gov	word	map	连克数城	連剋數城 連克數城	yes	辨析字典「克」 166页词语举要	dictionary	剋：战胜、克制、克扣、限定；克：能够、重量单位	31	
+s2gov	word	map	柔能克刚	柔能剋剛 柔能克剛	yes	辨析字典「克」 166页词语举要	dictionary	剋：战胜、克制、克扣、限定；克：能够、重量单位	31	
+s2gov	word	map	以柔克刚	以柔剋剛 以柔克剛	yes	辨析字典「克」 166页词语举要	dictionary	剋：战胜、克制、克扣、限定；克：能够、重量单位	31	
+s2gov	word	map	假借	假藉 假借	yes	辨析字典「借」 148页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
+s2gov	word	map	借船出海	藉船出海 借船出海	yes	辨析字典「借」 148页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
+s2gov	word	map	借刀杀人	藉刀殺人 借刀殺人	yes	辨析字典「借」 148页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
+s2gov	word	map	借东风	藉東風 借東風	yes	辨析字典「借」 148页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
+s2gov	word	map	借风使船	藉風使船 借風使船	yes	辨析字典「借」 148页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
+s2gov	word	map	借古讽今	藉古諷今 借古諷今	yes	辨析字典「借」 148页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
+s2gov	word	map	借公行私	藉公行私 借公行私	yes	辨析字典「借」 148页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
+s2gov	word	map	借花献佛	藉花獻佛 借花獻佛	yes	辨析字典「借」 148页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
+s2gov	word	map	借鸡生蛋	藉鷄生蛋 借鷄生蛋	yes	辨析字典「借」 148页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
+s2gov	word	map	借鉴	藉鑒 借鑒	yes	辨析字典「借」 149页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
+s2gov	word	map	借酒浇愁	藉酒澆愁 借酒澆愁	yes	辨析字典「借」 148页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
+s2gov	word	map	借尸还魂	藉尸還魂 借尸還魂	yes	辨析字典「借」 148页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
+s2gov	word	map	借势	藉勢 借勢	yes	辨析字典「借」 148页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
+s2gov	word	map	借事生端	藉事生端 借事生端	yes	辨析字典「借」 148页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
+s2gov	word	map	借水行舟	藉水行舟 借水行舟	yes	辨析字典「借」 148页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
+s2gov	word	map	借题发挥	藉題發揮 借題發揮	yes	辨析字典「借」 149页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
+s2gov	word	map	借重	藉重 借重	yes	辨析字典「借」 148页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
+s2gov	word	map	缆系	纜繫 纜系	yes	辨析字典「系」 324页词语举要	dictionary	繫：拴、结、牵挂；系：系统、院系	31	
+s2gov	word	map	收系	收繫 收系	yes	辨析字典「系」 324页词语举要	dictionary	繫：拴、结、牵挂；系：系统、院系	31	
+s2gov	word	map	系下去	繫下去 系下去	yes	辨析字典「系」 324页词语举要	dictionary	繫：拴、结、牵挂；系：系统、院系	31	
+s2gov	word	map	系舟	繫舟 系舟	yes	辨析字典「系」 324页词语举要	dictionary	繫：拴、结、牵挂；系：系统、院系	31	
+s2gov	word	map	系足	繫足 系足	yes	辨析字典「系」 323页词语举要	dictionary	繫：拴、结、牵挂；系：系统、院系	31	
+s2gov	word	map	索系	索繫 索系	yes	辨析字典「系」 323页词语举要	dictionary	繫：拴、结、牵挂；系：系统、院系	31	
+s2gov	word	map	系安全带	繫安全帶 系安全帶	yes	辨析字典「系」 324页词语举要	dictionary	繫：拴、结、牵挂；系：系统、院系	31	
+s2gov	word	map	系蝴蝶结	繫蝴蝶結 系蝴蝶結	yes	辨析字典「系」 324页词语举要	dictionary	繫：拴、结、牵挂；系：系统、院系	31	
+s2gov	word	map	系皮带	繫皮帶 系皮帶	yes	辨析字典「系」 324页词语举要	dictionary	繫：拴、结、牵挂；系：系统、院系	31	
+s2gov	word	map	系裙子	繫裙子 系裙子	yes	辨析字典「系」 324页词语举要	dictionary	繫：拴、结、牵挂；系：系统、院系	31	
+s2gov	word	map	表匠	錶匠 表匠	yes	辨析字典「表」 15页词语举要	dictionary	錶：手表等计时器；表：表格、外表、表亲	31	
+s2gov	word	map	表膜	錶膜 表膜	yes	辨析字典「表」 15页词语举要	dictionary	錶：手表等计时器；表：表格、外表、表亲	31	
+s2gov	word	map	表中之王	錶中之王 表中之王	yes	辨析字典「表」 15页词语举要	dictionary	錶：手表等计时器；表：表格、外表、表亲	31	
+s2gov	word	map	老表	老表 老錶	yes	辨析字典「表」 15页词语举要；字典列的是另一义，常用义排前	dictionary	錶：手表等计时器；表：表格、外表、表亲	31	
+s2gov	word	map	马蹄表	馬蹄錶 馬蹄表	yes	辨析字典「表」 15页词语举要	dictionary	錶：手表等计时器；表：表格、外表、表亲	31	
+s2gov	word	map	男表	男錶 男表	yes	辨析字典「表」 15页词语举要	dictionary	錶：手表等计时器；表：表格、外表、表亲	31	
+s2gov	word	map	女表	女錶 女表	yes	辨析字典「表」 15页词语举要	dictionary	錶：手表等计时器；表：表格、外表、表亲	31	
+s2gov	word	map	跑表	跑錶 跑表	yes	辨析字典「表」 15页词语举要	dictionary	錶：手表等计时器；表：表格、外表、表亲	31	
+s2gov	word	map	制表业	製錶業 製表業	yes	辨析字典「表」 15页词语举要	dictionary	錶：手表等计时器；表：表格、外表、表亲	31	
+s2gov	word	map	铜表	銅錶 銅表	yes	辨析字典「表」 15页词语举要	dictionary	錶：手表等计时器；表：表格、外表、表亲	31	
+s2gov	word	map	复查	復查 複查	yes	辨析字典「复」 84页词语举要	dictionary	復：返回、再次、答复；複：重叠、繁复	31	
+s2gov	word	map	复核	復核 複核	yes	辨析字典「复」 85页词语举要	dictionary	復：返回、再次、答复；複：重叠、繁复	31	
+s2gov	word	map	复检	復檢 複檢	yes	辨析字典「复」 85页词语举要	dictionary	復：返回、再次、答复；複：重叠、繁复	31	
+s2gov	word	map	复决	復决 複决	yes	辨析字典「复」 85页词语举要	dictionary	復：返回、再次、答复；複：重叠、繁复	31	
+s2gov	word	map	复评	復評 複評	yes	辨析字典「复」 85页词语举要	dictionary	復：返回、再次、答复；複：重叠、繁复	31	
+s2gov	word	map	复赛	復賽 複賽	yes	辨析字典「复」 85页词语举要	dictionary	復：返回、再次、答复；複：重叠、繁复	31	
+s2gov	word	map	复审	復審 複審	yes	辨析字典「复」 85页词语举要	dictionary	復：返回、再次、答复；複：重叠、繁复	31	
+s2gov	word	map	复试	復試 複試	yes	辨析字典「复」 85页词语举要	dictionary	復：返回、再次、答复；複：重叠、繁复	31	
+s2gov	word	map	复习	復習 複習	yes	辨析字典「复」 85页词语举要	dictionary	復：返回、再次、答复；複：重叠、繁复	31	
+s2gov	word	map	复验	復驗 複驗	yes	辨析字典「复」 85页词语举要	dictionary	復：返回、再次、答复；複：重叠、繁复	31	
+s2gov	word	map	复议	復議 複議	yes	辨析字典「复」 85页词语举要	dictionary	復：返回、再次、答复；複：重叠、繁复	31	
+s2gov	word	map	折被	摺被 折被	yes	辨析字典「折」 391页词语举要	dictionary	摺：折叠；折：折断、打折、折扣	31	
+s2gov	word	map	折床	摺床 折床	yes	辨析字典「折」 391页词语举要	dictionary	摺：折叠；折：折断、打折、折扣	31	
+s2gov	word	map	折刀	摺刀 折刀	yes	辨析字典「折」 391页词语举要	dictionary	摺：折叠；折：折断、打折、折扣	31	
+s2gov	word	map	折凳	摺凳 折凳	yes	辨析字典「折」 391页词语举要	dictionary	摺：折叠；折：折断、打折、折扣	31	
+s2gov	word	map	折巾	摺巾 折巾	yes	辨析字典「折」 391页词语举要	dictionary	摺：折叠；折：折断、打折、折扣	31	
+s2gov	word	map	折门	摺門 折門	yes	辨析字典「折」 391页词语举要	dictionary	摺：折叠；折：折断、打折、折扣	31	
+s2gov	word	map	折屏风	摺屏風 折屏風	yes	辨析字典「折」 391页词语举要	dictionary	摺：折叠；折：折断、打折、折扣	31	
+s2gov	word	map	折起来	摺起來 折起來	yes	辨析字典「折」 391页词语举要	dictionary	摺：折叠；折：折断、打折、折扣	31	
+s2gov	word	map	折伞	摺傘 折傘	yes	辨析字典「折」 391页词语举要	dictionary	摺：折叠；折：折断、打折、折扣	31	
+s2gov	word	map	折衣服	摺衣服 折衣服	yes	辨析字典「折」 391页词语举要	dictionary	摺：折叠；折：折断、打折、折扣	31	
+s2gov	word	map	折桌	摺桌 折桌	yes	辨析字典「折」 391页词语举要	dictionary	摺：折叠；折：折断、打折、折扣	31	
+s2gov	word	map	干松	乾鬆 幹松	yes	辨析字典「松」 290页词语举要	dictionary	鬆：不紧、放松；松：松树、姓；乾：干燥、空；幹：主干、做事	31	
+s2gov	word	map	骨松质	骨鬆質 骨松質	yes	辨析字典「松」 290页词语举要	dictionary	鬆：不紧、放松；松：松树、姓	31	
+s2gov	word	map	鸡松	鷄鬆 鷄松	yes	辨析字典「松」 289页词语举要	dictionary	鬆：不紧、放松；松：松树、姓	31	
+s2gov	word	map	宽衣松带	寬衣鬆帶 寬衣松帶	yes	辨析字典「松」 289页词语举要	dictionary	鬆：不紧、放松；松：松树、姓	31	
+s2gov	word	map	摆松	擺鬆 擺松	yes	辨析字典「松」 290页词语举要	dictionary	鬆：不紧、放松；松：松树、姓	31	
+s2gov	word	map	松活	鬆活 松活	yes	辨析字典「松」 290页词语举要	dictionary	鬆：不紧、放松；松：松树、姓	31	
+s2gov	word	map	松嫩	松嫩 鬆嫩	yes	辨析字典「松」 290页词语举要；字典列的是另一义，常用义排前	dictionary	鬆：不紧、放松；松：松树、姓	31	
+s2gov	word	map	松爽	鬆爽 松爽	yes	辨析字典「松」 290页词语举要	dictionary	鬆：不紧、放松；松：松树、姓	31	
+s2gov	word	map	又松又脆	又鬆又脆 又松又脆	yes	辨析字典「松」 290页词语举要	dictionary	鬆：不紧、放松；松：松树、姓	31	
+s2gov	word	map	俱舍	俱舍 俱捨	yes	辨析字典「舍」 275页词语举要；字典列的是另一义，常用义排前	dictionary	捨：舍弃、施舍；舍：房舍、宿舍	31	
+s2gov	word	map	抛舍	抛捨 抛舍	yes	辨析字典「舍」 275页词语举要	dictionary	捨：舍弃、施舍；舍：房舍、宿舍	31	
+s2gov	word	map	舍赐	捨賜 舍賜	yes	辨析字典「舍」 276页词语举要	dictionary	捨：舍弃、施舍；舍：房舍、宿舍	31	
+s2gov	word	map	舍饭	捨飯 舍飯	yes	辨析字典「舍」 276页词语举要	dictionary	捨：舍弃、施舍；舍：房舍、宿舍	31	
+s2gov	word	map	舍脸	捨臉 舍臉	yes	辨析字典「舍」 276页词语举要	dictionary	捨：舍弃、施舍；舍：房舍、宿舍	31	
+s2gov	word	map	舍却	捨却 舍却	yes	辨析字典「舍」 276页词语举要	dictionary	捨：舍弃、施舍；舍：房舍、宿舍	31	
+s2gov	word	map	舍施	捨施 舍施	yes	辨析字典「舍」 276页词语举要	dictionary	捨：舍弃、施舍；舍：房舍、宿舍	31	
+s2gov	word	map	舍药	捨藥 舍藥	yes	辨析字典「舍」 276页词语举要	dictionary	捨：舍弃、施舍；舍：房舍、宿舍	31	
+s2gov	word	map	舍粥	捨粥 舍粥	yes	辨析字典「舍」 276页词语举要	dictionary	捨：舍弃、施舍；舍：房舍、宿舍	31	
+s2gov	word	map	舍卒保车	捨卒保車 舍卒保車	yes	辨析字典「舍」 276页词语举要	dictionary	捨：舍弃、施舍；舍：房舍、宿舍	31	
+s2gov	word	map	赤发	赤髮 赤發	yes	辨析字典「发」 73页词语举要	dictionary	髮：头发；發：发出、发生	31	
+s2gov	word	map	发露	發露 髮露	yes	辨析字典「发」 73页词语举要；字典列的是另一义，常用义排前	dictionary	髮：头发；發：发出、发生	31	
+s2gov	word	map	发毛	發毛 髮毛	yes	辨析字典「发」 74页词语举要；字典列的是另一义，常用义排前	dictionary	髮：头发；發：发出、发生	31	
+s2gov	word	map	发刷	髮刷 發刷	yes	辨析字典「发」 73页词语举要	dictionary	髮：头发；發：发出、发生	31	
+s2gov	word	map	散发	散發 散髮	yes	辨析字典「发」 74页词语举要；字典列的是另一义，常用义排前	dictionary	髮：头发；發：发出、发生	31	
+s2gov	word	map	细发	細髮 細發	yes	辨析字典「发」 74页词语举要	dictionary	髮：头发；發：发出、发生	31	
+s2gov	word	map	干板	乾板 幹板	yes	辨析字典「干」 89页词语举要	dictionary	乾：干燥、空；幹：主干、做事	31	
+s2gov	word	map	干冬	乾冬 幹冬	yes	辨析字典「干」 89页词语举要	dictionary	乾：干燥、空；幹：主干、做事	31	
+s2gov	word	map	干豆	乾豆 幹豆	yes	辨析字典「干」 88页词语举要	dictionary	乾：干燥、空；幹：主干、做事	31	
+s2gov	word	map	干酒	乾酒 幹酒	yes	辨析字典「干」 89页词语举要	dictionary	乾：干燥、空；幹：主干、做事	31	
+s2gov	word	map	干啰	乾囉 幹囉	yes	辨析字典「干」 90页词语举要	dictionary	乾：干燥、空；幹：主干、做事	31	
+s2gov	word	map	干租	乾租 幹租	yes	辨析字典「干」 89页词语举要	dictionary	乾：干燥、空；幹：主干、做事	31	
+s2gov	word	map	瘦精干巴	瘦精乾巴 瘦精幹巴	yes	辨析字典「干」 89页词语举要	dictionary	乾：干燥、空；幹：主干、做事	31	
+s2gov	word	map	油干灯尽	油乾燈盡 油幹燈盡	yes	辨析字典「干」 90页词语举要	dictionary	乾：干燥、空；幹：主干、做事	31	
+s2gov	word	map	苞谷	苞穀 苞谷	yes	辨析字典「谷」 98页词语举要	dictionary	穀：庄稼、粮食；谷：山谷、姓	31	
+s2gov	word	map	瘪谷	癟穀 癟谷	yes	辨析字典「谷」 98页词语举要	dictionary	穀：庄稼、粮食；谷：山谷、姓	31	
+s2gov	word	map	谷囤	穀囤 谷囤	yes	辨析字典「谷」 98页词语举要	dictionary	穀：庄稼、粮食；谷：山谷、姓	31	
+s2gov	word	map	谷秸	穀秸 谷秸	yes	辨析字典「谷」 98页词语举要	dictionary	穀：庄稼、粮食；谷：山谷、姓	31	
+s2gov	word	map	谷胚	穀胚 谷胚	yes	辨析字典「谷」 98页词语举要	dictionary	穀：庄稼、粮食；谷：山谷、姓	31	
+s2gov	word	map	谷神	谷神 穀神	yes	辨析字典「谷」 98页词语举要；字典列的是另一义，常用义排前	dictionary	穀：庄稼、粮食；谷：山谷、姓	31	
+s2gov	word	map	谷芽	穀芽 谷芽	yes	辨析字典「谷」 98页词语举要	dictionary	穀：庄稼、粮食；谷：山谷、姓	31	
+s2gov	word	map	谷种	穀種 谷種	yes	辨析字典「谷」 98页词语举要	dictionary	穀：庄稼、粮食；谷：山谷、姓	31	
+s2gov	word	map	杂谷	雜穀 雜谷	yes	辨析字典「谷」 98页词语举要	dictionary	穀：庄稼、粮食；谷：山谷、姓	31	
+s2gov	word	map	红曲	紅麯 紅曲	yes	辨析字典「曲」 260页词语举要	dictionary	麯：酿酒的曲；曲：弯曲、歌曲	31	
+s2gov	word	map	黄曲	黄麯 黄曲	yes	辨析字典「曲」 260页词语举要	dictionary	麯：酿酒的曲；曲：弯曲、歌曲	31	
+s2gov	word	map	麦曲	麥麯 麥曲	yes	辨析字典「曲」 260页词语举要	dictionary	麯：酿酒的曲；曲：弯曲、歌曲	31	
+s2gov	word	map	米曲	米麯 米曲	yes	辨析字典「曲」 260页词语举要	dictionary	麯：酿酒的曲；曲：弯曲、歌曲	31	
+s2gov	word	map	蘖曲	蘖麯 蘖曲	yes	辨析字典「曲」 260页词语举要	dictionary	麯：酿酒的曲；曲：弯曲、歌曲	31	
+s2gov	word	map	曲剂	麯劑 曲劑	yes	辨析字典「曲」 260页词语举要	dictionary	麯：酿酒的曲；曲：弯曲、歌曲	31	
+s2gov	word	map	曲种	麯種 曲種	yes	辨析字典「曲」 260页词语举要	dictionary	麯：酿酒的曲；曲：弯曲、歌曲	31	
+s2gov	word	map	酒旋	酒鏇 酒旋	yes	辨析字典「旋」 342页词语举要	dictionary	鏇：车床切削、温酒器；旋：旋转、回旋	31	
+s2gov	word	map	旋床	鏇床 旋床	yes	辨析字典「旋」 342页词语举要	dictionary	鏇：车床切削、温酒器；旋：旋转、回旋	31	
+s2gov	word	map	旋掉	鏇掉 旋掉	yes	辨析字典「旋」 342页词语举要	dictionary	鏇：车床切削、温酒器；旋：旋转、回旋	31	
+s2gov	word	map	旋工	鏇工 旋工	yes	辨析字典「旋」 342页词语举要	dictionary	鏇：车床切削、温酒器；旋：旋转、回旋	31	
+s2gov	word	map	旋果皮	鏇果皮 旋果皮	yes	辨析字典「旋」 342页词语举要	dictionary	鏇：车床切削、温酒器；旋：旋转、回旋	31	
+s2gov	word	map	旋零件	鏇零件 旋零件	yes	辨析字典「旋」 342页词语举要	dictionary	鏇：车床切削、温酒器；旋：旋转、回旋	31	
+s2gov	word	map	旋去	鏇去 旋去	yes	辨析字典「旋」 342页词语举要	dictionary	鏇：车床切削、温酒器；旋：旋转、回旋	31	
+s2gov	word	map	旋锅	鏇鍋 旋鍋	yes	辨析字典「旋」 342页词语举要	dictionary	鏇：车床切削、温酒器；旋：旋转、回旋	31	
+s2gov	word	map	旋子	旋子 鏇子	yes	辨析字典「旋」 342页词语举要；字典列的是另一义，常用义排前	dictionary	鏇：车床切削、温酒器；旋：旋转、回旋	31	
+s2gov	word	map	靠蒙	靠矇 靠蒙	yes	辨析字典「蒙」 215页词语举要	dictionary	矇：欺瞒、瞎猜；蒙：蒙受、蒙古	31	
+s2gov	word	map	坑蒙拐骗	坑矇拐騙 坑蒙拐騙	yes	辨析字典「蒙」 215页词语举要	dictionary	矇：欺瞒、瞎猜；蒙：蒙受、蒙古	31	
+s2gov	word	map	蒙错	矇錯 蒙錯	yes	辨析字典「蒙」 215页词语举要	dictionary	矇：欺瞒、瞎猜；蒙：蒙受、蒙古	31	
+s2gov	word	map	蒙对	矇對 蒙對	yes	辨析字典「蒙」 215页词语举要	dictionary	矇：欺瞒、瞎猜；蒙：蒙受、蒙古	31	
+s2gov	word	map	蒙人	矇人 蒙人	yes	辨析字典「蒙」 215页词语举要	dictionary	矇：欺瞒、瞎猜；蒙：蒙受、蒙古	31	
+s2gov	word	map	欺上蒙下	欺上矇下 欺上蒙下	yes	辨析字典「蒙」 215页词语举要	dictionary	矇：欺瞒、瞎猜；蒙：蒙受、蒙古	31	
+s2gov	word	map	瞎蒙	瞎矇 瞎蒙	yes	辨析字典「蒙」 215页词语举要	dictionary	矇：欺瞒、瞎猜；蒙：蒙受、蒙古	31	
+s2gov	word	map	蒙叟	蒙叟 矇叟	yes	辨析字典「蒙」 215页词语举要；字典列的是另一义，常用义排前	dictionary	矇：欺瞒、瞎猜；蒙：蒙受、蒙古	31	
+s2gov	word	map	纯系	純係 純系	yes	辨析字典「系」 324页词语举要	dictionary	係：是、关联；系：系统、院系	31	
+s2gov	word	map	均系	均係 均系	yes	辨析字典「系」 324页词语举要	dictionary	係：是、关联；系：系统、院系	31	
+s2gov	word	map	实系	實係 實系	yes	辨析字典「系」 324页词语举要	dictionary	係：是、关联；系：系统、院系	31	
+s2gov	word	map	系词	係詞 系詞	yes	辨析字典「系」 324页词语举要	dictionary	係：是、关联；系：系统、院系	31	
+s2gov	word	map	显系	顯係 顯系	yes	辨析字典「系」 324页词语举要	dictionary	係：是、关联；系：系统、院系	31	
+s2gov	word	map	系之	係之 繫之	yes	辨析字典「系」 324页词语举要	dictionary	係：是、关联；系：系统、院系	31	
+s2gov	word	map	系子	係子 繫子	yes	辨析字典「系」 324页词语举要	dictionary	係：是、关联；系：系统、院系	31	
+s2gov	word	map	复层	複層 復層	yes	辨析字典「复」 85页词语举要	dictionary	複：重叠、繁复；復：返回、再次、答复	31	
+s2gov	word	map	复调	複調 復調	yes	辨析字典「复」 85页词语举要	dictionary	複：重叠、繁复；復：返回、再次、答复	31	
+s2gov	word	map	复叠	複叠 復叠	yes	辨析字典「复」 85页词语举要	dictionary	複：重叠、繁复；復：返回、再次、答复	31	
+s2gov	word	map	复胃	複胃 復胃	yes	辨析字典「复」 85页词语举要	dictionary	複：重叠、繁复；復：返回、再次、答复	31	
+s2gov	word	map	复衣	複衣 復衣	yes	辨析字典「复」 85页词语举要	dictionary	複：重叠、繁复；復：返回、再次、答复	31	
+s2gov	word	map	大饥	大饑 大飢	yes	辨析字典「饥」 130页词语举要	dictionary	饑：年成不好；飢：肚子饿	31	
+s2gov	word	map	饥馁	饑餒 飢餒	yes	辨析字典「饥」 130页词语举要	dictionary	饑：年成不好；飢：肚子饿	31	
+s2gov	word	map	饥歉	饑歉 飢歉	yes	辨析字典「饥」 130页词语举要	dictionary	饑：年成不好；飢：肚子饿	31	
+s2gov	word	map	饥殍	饑殍 飢殍	yes	辨析字典「饥」 130页词语举要	dictionary	饑：年成不好；飢：肚子饿	31	
+s2gov	word	map	饥色	饑色 飢色	yes	辨析字典「饥」 130页词语举要	dictionary	饑：年成不好；飢：肚子饿	31	
+s2gov	word	map	饥岁	饑歲 飢歲	yes	辨析字典「饥」 130页词语举要	dictionary	饑：年成不好；飢：肚子饿	31	
+s2gov	word	map	制书	制書 製書	yes	辨析字典「制」 398页词语举要；字典列的是另一义，常用义排前	dictionary	製：制造；制：制度、限制	31	
+s2gov	word	map	划着了	劃着了 划着了	yes	辨析字典「划」 29页词语举要	dictionary	劃：划分、划火柴；划：划船	31	
+s2gov	word	map	划动	劃動 划動	yes	辨析字典「划」 29页词语举要	dictionary	劃：划分、划火柴；划：划船	31	
+s2gov	word	map	划进	劃進 划進	yes	辨析字典「划」 29页词语举要	dictionary	劃：划分、划火柴；划：划船	31	
+s2gov	word	map	划来	劃來 划來	yes	辨析字典「划」 29页词语举要	dictionary	劃：划分、划火柴；划：划船	31	
+s2gov	word	map	划走	劃走 划走	yes	辨析字典「划」 29页词语举要	dictionary	劃：划分、划火柴；划：划船	31	
+s2gov	word	map	回轮	迴輪 回輪	yes	辨析字典「回」 124页词语举要	dictionary	迴：环绕、曲折；回：返回、量词	31	
+s2gov	word	map	回曲	迴曲 回曲	yes	辨析字典「回」 124页词语举要	dictionary	迴：环绕、曲折；回：返回、量词	31	
+s2gov	word	map	回形针	迴形針 回形針	yes	辨析字典「回」 124页词语举要	dictionary	迴：环绕、曲折；回：返回、量词	31	
+s2gov	word	map	绕回	繞迴 繞回	yes	辨析字典「回」 124页词语举要	dictionary	迴：环绕、曲折；回：返回、量词	31	
+s2gov	word	map	山回水曲	山迴水曲 山回水曲	yes	辨析字典「回」 124页词语举要	dictionary	迴：环绕、曲折；回：返回、量词	31	
+s2gov	word	map	饥困	飢睏 飢困	yes	辨析字典「困」 130页词语举要	dictionary	睏：犯困想睡；困：困难、围困	31	
+s2gov	word	map	春困	春睏 春困	yes	辨析字典「困」 173页词语举要	dictionary	睏：犯困想睡；困：困难、围困	31	
+s2gov	word	map	犯困	犯睏 犯困	yes	辨析字典「困」 173页词语举要	dictionary	睏：犯困想睡；困：困难、围困	31	
+s2gov	word	map	困中觉	睏中覺 困中覺	yes	辨析字典「困」 173页词语举要	dictionary	睏：犯困想睡；困：困难、围困	31	
+s2gov	word	map	醒困	醒睏 醒困	yes	辨析字典「困」 173页词语举要	dictionary	睏：犯困想睡；困：困难、围困	31	
+s2gov	word	map	尽里头	儘裏頭 盡裏頭	yes	辨析字典「尽」 151页词语举要	dictionary	儘：尽量、尽管；盡：完、全部	31	
+s2gov	word	map	尽前头	儘前頭 盡前頭	yes	辨析字典「尽」 151页词语举要	dictionary	儘：尽量、尽管；盡：完、全部	31	
+s2gov	word	map	尽上边	儘上邊 盡上邊	yes	辨析字典「尽」 151页词语举要	dictionary	儘：尽量、尽管；盡：完、全部	31	
+s2gov	word	map	尽着	儘着 盡着	yes	辨析字典「尽」 151页词语举要	dictionary	儘：尽量、尽管；盡：完、全部	31	
+s2gov	word	map	先尽	先儘 先盡	yes	辨析字典「尽」 151页词语举要	dictionary	儘：尽量、尽管；盡：完、全部	31	
+s2gov	word	map	了了	了了 瞭瞭	yes	辨析字典「了」 192页词语举要；字典列的是另一义，常用义排前	dictionary	瞭：明白、看清；了：完结、助词	31	
+s2gov	word	map	了若	瞭若 了若	yes	辨析字典「了」 192页词语举要	dictionary	瞭：明白、看清；了：完结、助词	31	
+s2gov	word	map	了悟	瞭悟 了悟	yes	辨析字典「了」 192页词语举要	dictionary	瞭：明白、看清；了：完结、助词	31	
+s2gov	word	map	晓了	曉瞭 曉了	yes	辨析字典「了」 192页词语举要	dictionary	瞭：明白、看清；了：完结、助词	31	
+s2gov	word	map	刮跑	颳跑 刮跑	yes	辨析字典「刮」 99页词语举要	dictionary	颳：风吹；刮：刮削、刮掉	31	
+s2gov	word	map	刮强风	颳强風 刮强風	yes	辨析字典「刮」 99页词语举要	dictionary	颳：风吹；刮：刮削、刮掉	31	
+s2gov	word	map	刮台风	颳颱風 刮颱風	yes	辨析字典「刮」 99页词语举要	dictionary	颳：风吹；刮：刮削、刮掉	31	
+s2gov	word	map	垂胡	垂鬍 垂胡	yes	辨析字典「胡」 117页词语举要	dictionary	鬍：胡须；胡：胡乱、姓	31	
+s2gov	word	map	胡荏	鬍荏 胡荏	yes	辨析字典「胡」 117页词语举要	dictionary	鬍：胡须；胡：胡乱、姓	31	
+s2gov	word	map	连鬓胡	連鬢鬍 連鬢胡	yes	辨析字典「胡」 117页词语举要	dictionary	鬍：胡须；胡：胡乱、姓	31	
+s2gov	word	map	仁丹胡	仁丹鬍 仁丹胡	yes	辨析字典「胡」 117页词语举要	dictionary	鬍：胡须；胡：胡乱、姓	31	
+s2gov	word	map	傣历	傣曆	no	辨析字典「历」 185页词语举要；TerryTian 得「傣歷」，义项不合	dictionary		31	
+s2gov	word	map	古历	古曆	no	辨析字典「历」 185页词语举要；TerryTian 得「古歷」，义项不合	dictionary		31	
+s2gov	word	map	老历	老曆	no	辨析字典「历」 185页词语举要；TerryTian 得「老歷」，义项不合	dictionary		31	
+s2gov	word	map	天文历	天文曆	no	辨析字典「历」 184页词语举要；TerryTian 得「天文歷」，义项不合	dictionary		31	
+s2gov	word	map	台秤	臺秤 檯秤	yes	辨析字典「台」 297页词语举要	dictionary	臺：平台、讲台；檯：桌案	31	
+s2gov	word	map	总台	總臺 總檯	yes	辨析字典「台」 297页词语举要	dictionary	臺：平台、讲台；檯：桌案	31	
+s2gov	word	map	坐台	坐臺 坐檯	yes	辨析字典「台」 297页词语举要	dictionary	臺：平台、讲台；檯：桌案	31	
+s2gov	word	map	天台	天台 天臺	yes	辨析字典「台」 298页词语举要；字典列的是另一义，常用义排前	dictionary	臺：平台、讲台	31	
+s2gov	word	map	指挥台	指揮臺 指揮台	yes	辨析字典「台」 297页词语举要	dictionary	臺：平台、讲台	31	
+s2gov	word	map	八仙台	八仙臺 八仙檯	yes	辨析字典「台」 297页词语举要	dictionary	臺：平台、讲台	31	
+s2gov	word	map	控制台	控制臺 控制檯	yes	辨析字典「台」 297页词语举要	dictionary	臺：平台、讲台	31	
+s2gov	word	map	纤缆	縴纜 纖纜	yes	辨析字典「纤」 326页词语举要	dictionary	縴：拉船的绳；纖：细小	31	
+s2gov	word	map	纤路	縴路 纖路	yes	辨析字典「纤」 326页词语举要	dictionary	縴：拉船的绳；纖：细小	31	
+s2gov	word	map	千钟	千鍾	no	辨析字典「钟」 277页词语举要；TerryTian 得「千鐘」，义项不合	dictionary		31	
+s2gov	word	map	情之所钟	情之所鍾	no	辨析字典「钟」 277页词语举要；TerryTian 得「情之所鐘」，义项不合	dictionary		31	
+s2gov	word	map	姓钟	姓鍾	no	辨析字典「钟」 277页词语举要；TerryTian 得「姓鐘」，义项不合	dictionary		31	
+s2gov	word	map	钟灵毓秀	鍾靈毓秀	no	辨析字典「钟」 277页词语举要；TerryTian 得「鐘靈毓秀」，义项不合	dictionary		31	
+s2gov	word	map	浮签	浮籤 浮簽	yes	辨析字典「签」 248页词语举要	dictionary	籤：竹签、标签、抽签；簽：签名、签字，通用	31	
+s2gov	word	map	瑞签	瑞籤 瑞簽	yes	辨析字典「签」 248页词语举要	dictionary	籤：竹签、标签、抽签；簽：签名、签字，通用	31	
+s2gov	word	map	题签	題籤 題簽	yes	辨析字典「签」 249页词语举要	dictionary	籤：竹签、标签、抽签；簽：签名、签字，通用	31	
+s2gov	word	map	羊只	羊隻	no	辨析字典「只」 395页词语举要；TerryTian 得「羊衹」，义项不合	dictionary		31	
+s2gov	word	map	只只	隻隻 衹衹	yes	辨析字典「只」 395页词语举要	dictionary	隻：量词、单独；衹：仅仅、只是	31	
+s2gov	word	map	适才	適纔 適才	yes	辨析字典「才」 22页词语举要	dictionary	纔：刚刚、仅仅；才：才能、人才	31	
+s2gov	word	map	合城	閤城 合城	yes	辨析字典「合」 110页词语举要	dictionary	閤：整个的	31	
+s2gov	word	map	合村	閤村 合村	yes	辨析字典「合」 110页词语举要	dictionary	閤：整个的	31	
+s2gov	word	map	团伙	團夥 團伙	yes	辨析字典「伙」 128页词语举要	dictionary	夥：同伙、很多；伙：伙食、伙伴	31	
+s2gov	word	map	几几乎	幾幾乎	no	辨析字典「几」 132页词语举要；TerryTian 得「几几乎」，义项不合	dictionary		31	
+s2gov	word	map	尽性	盡性 儘性	yes	辨析字典「尽」 150页词语举要	dictionary	盡：完、全部；儘：尽量、尽管	31	
+s2gov	word	map	弥蒙	彌濛 彌矇	yes	辨析字典「蒙」 215页词语举要	dictionary	濛：细雨、迷茫；矇：欺瞒、瞎猜	31	
+s2gov	word	map	蒙厚	懞厚 蒙厚	yes	辨析字典「蒙」 215页词语举要	dictionary	懞：朴实厚道；蒙：蒙受、蒙古	31	
+s2gov	word	map	敦蒙	敦懞 敦蒙	yes	辨析字典「蒙」 215页词语举要	dictionary	懞：朴实厚道；蒙：蒙受、蒙古	31	
+s2gov	word	map	辟邪说	闢邪説 辟邪説	yes	辨析字典「辟」 239页词语举要	dictionary	闢：开辟、驳斥；辟：复辟、辟邪	31	
+s2gov	word	map	鞭辟入里	鞭闢入裏 鞭辟入裏	yes	辨析字典「辟」 238页词语举要	dictionary	闢：开辟、驳斥；辟：复辟、辟邪	31	
+s2gov	word	map	厚朴	厚朴 厚樸	yes	辨析字典「朴」 242页词语举要；字典列的是另一义，常用义排前	dictionary	樸：朴素、质朴；朴：朴树、姓	31	
+s2gov	word	map	朴茂	樸茂 朴茂	yes	辨析字典「朴」 242页词语举要	dictionary	樸：朴素、质朴；朴：朴树、姓	31	
+s2gov	word	map	共御	共禦 共御	yes	辨析字典「御」 372页词语举要	dictionary		31	
+s2gov	word	map	御风	御風 禦風	yes	辨析字典「御」 372页词语举要；字典列的是另一义，常用义排前	dictionary		31	
+s2gov	word	map	准此	準此 准此	yes	辨析字典「准」 409页词语举要	dictionary	準：准确、标准；准：允许	31	
+s2gov	word	map	准尉	準尉 准尉	yes	辨析字典「准」 410页词语举要	dictionary	準：准确、标准；准：允许	31	
+s2gov	word	map	创获	創獲	no	辨析字典「获」 129页词语举要；TerryTian 得「創穫」，义项不合	dictionary		31	
+s2gov	word	map	获稻	穫稻	no	辨析字典「获」 129页词语举要；TerryTian 得「獲稻」，义项不合	dictionary		31	
+s2gov	word	map	夸诞	誇誕 夸誕	yes	辨析字典「夸」 169页词语举要	dictionary	誇：夸奖、夸大；夸：夸父（古人名）	31	
+s2gov	word	map	台制	臺制 臺製	yes	辨析字典「制」 399页词语举要	dictionary	制：制度、限制；製：制造	31	
+s2gov	word	map	系扣子	繫扣子	no	辨析字典「系」 323页词语举要；TerryTian 得「係扣子」，义项不合	dictionary		31	
+s2gov	word	map	向日	嚮日 向日	yes	辨析字典「向」 332页词语举要	dictionary	嚮：方向、向往；向：朝着、向来	31	
+s2gov	word	map	脏象	臟象	no	辨析字典「脏」 381页词语举要；TerryTian 得「髒象」，义项不合	dictionary		31	
+s2gov	word	map	秋征	秋徵 秋征	yes	辨析字典「征」 394页词语举要	dictionary	徵：征召、征收；征：出征、征途	31	
+s2gov	word	map	详致	詳緻 詳致	yes	辨析字典「致」 399页词语举要	dictionary	緻：细密；致：给予、导致	31	
+s2gov	word	map	沄沄	沄沄	no	辨析字典「沄」 377页【特例】	dictionary		32	
+s2gov	word	map	谨愿	謹愿	no	辨析字典「愿」 374页	dictionary		32	
+t2gov	char	fold	鉅	鉅	no	附件1 注释7	standard	鉅：注释7限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	逕	逕	no	附件1 注释28	standard	逕：注释28限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	線	線	no	附件1 注释30	standard	線：注释30限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	麴	麴	no	附件1 注释15	standard	麴：注释15限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	讎	讎	no	附件1 注释10	standard	讎：注释10限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	訢	訢	no	附件1 注释26	standard	訢：注释26限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	颺	颺	no	附件1 注释13	standard	颺：注释13限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	勣	勣	no	附件1 注释42	standard	勣：注释42限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	椏	椏	no	附件1 注释5	standard	椏：注释5限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	貲	貲	no	附件1 注释40	standard	貲：注释40限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	鑪	鑪	no	附件1 注释29	standard	鑪：注释29限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	頫	頫	no	附件1 注释39	standard	頫：注释39限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	迺	迺	no	附件1 注释2	standard	迺：注释2限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	迺	迺	no	附件1 注释2	standard	迺：注释2限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	耑	耑	no	附件1 注释6	standard	耑：注释6限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	耑	耑	no	附件1 注释6	standard	耑：注释6限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	昇	昇	no	附件1 注释8	standard	昇：注释8限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	昇	昇	no	附件1 注释8	standard	昇：注释8限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	陞	陞	no	附件1 注释9	standard	陞：注释9限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	陞	陞	no	附件1 注释9	standard	陞：注释9限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	甯	甯	no	附件1 注释12	standard	甯：注释12限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	甯	甯	no	附件1 注释12	standard	甯：注释12限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	仝	仝	no	附件1 注释16	standard	仝：注释16限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	仝	仝	no	附件1 注释16	standard	仝：注释16限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	甦	甦	no	附件1 注释19	standard	甦：注释19限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	甦	甦	no	附件1 注释19	standard	甦：注释19限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	邨	邨	no	附件1 注释20	standard	邨：注释20限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	邨	邨	no	附件1 注释20	standard	邨：注释20限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	氾	氾	no	附件1 注释21	standard	氾：注释21限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	氾	氾	no	附件1 注释21	standard	氾：注释21限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	堃	堃	no	附件1 注释22	standard	堃：注释22限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	堃	堃	no	附件1 注释22	standard	堃：注释22限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	犇	犇	no	附件1 注释24	standard	犇：注释24限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	犇	犇	no	附件1 注释24	standard	犇：注释24限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	龢	龢	no	附件1 注释25	standard	龢：注释25限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	龢	龢	no	附件1 注释25	standard	龢：注释25限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	釐	釐	no	附件1 注释31	standard	釐：注释31限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	釐	釐	no	附件1 注释31	standard	釐：注释31限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	絜	絜	no	附件1 注释34	standard	絜：注释34限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	絜	絜	no	附件1 注释34	standard	絜：注释34限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	喆	喆	no	附件1 注释36	standard	喆：注释36限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	喆	喆	no	附件1 注释36	standard	喆：注释36限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	祕	祕	no	附件1 注释37	standard	祕：注释37限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	祕	祕	no	附件1 注释37	standard	祕：注释37限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	叚	叚	no	附件1 注释41	standard	叚：注释41限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	叚	叚	no	附件1 注释41	standard	叚：注释41限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	菉	菉	no	附件1 注释43	standard	菉：注释43限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	菉	菉	no	附件1 注释43	standard	菉：注释43限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	淼	淼	no	附件1 注释45	standard	淼：注释45限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	淼	淼	no	附件1 注释45	standard	淼：注释45限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	谿	谿	no	附件1 注释47	standard	谿：注释47限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	谿	谿	no	附件1 注释47	standard	谿：注释47限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	筦	筦	no	附件1 注释48	standard	筦：注释48限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	筦	筦	no	附件1 注释48	standard	筦：注释48限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	澂	澂	no	附件1 注释49	standard	澂：注释49限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	澂	澂	no	附件1 注释49	standard	澂：注释49限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	祇	祇	no	附件1 注释11	standard	祇：注释11限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	祇	祇	no	附件1 注释11	standard	祇：注释11限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	袷	袷	no	附件1 注释14	standard	袷：注释14限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	袷	袷	no	附件1 注释14	standard	袷：注释14限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	脩	脩	no	附件1 注释33	standard	脩：注释33限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	脩	脩	no	附件1 注释33	standard	脩：注释33限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	扞	扞	no	附件1 注释35	standard	扞：注释35限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	扞	扞	no	附件1 注释35	standard	扞：注释35限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	蒐	蒐	no	附件1 注释44	standard	蒐：注释44限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	蒐	蒐	no	附件1 注释44	standard	蒐：注释44限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	椀	椀	no	附件1 注释46	standard	椀：注释46限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	椀	椀	no	附件1 注释46	standard	椀：注释46限定的用途（人名、地名或窄义项）	32	
+t2gov	char	fold	劄	劄	no	附件1 注释50	standard	劄：注释50限定的用途（人名、地名或窄义项）	32	
+t2s	char	fold	劄	劄	no	附件1 注释50	standard	劄：注释50限定的用途（人名、地名或窄义项）	32	
+t2gov	word	map	趙孟頫	趙孟頫	no	附件1 注释39；TerryTian 现得「趙孟俯」	standard		32	
+t2gov	word	map	不貲	不貲	no	附件1 注释40；TerryTian 现得「不資」	standard		32	
+t2gov	word	map	春蒐	春蒐	no	附件1 注释44；TerryTian 现得「春搜」	standard		32	
+t2gov	word	map	地祇	地祇	no	附件1 注释11；TerryTian 现得「地衹」	standard		32	
+t2gov	word	map	土祇	土祇	no	附件1 注释11；TerryTian 现得「土衹」	standard		32	
+t2gov	word	map	祇園	祇園	no	附件1 注释11；TerryTian 现得「衹園」	standard		32	
+t2gov	word	map	李勣	李勣	no	附件1 注释42；TerryTian 现得「李績」	standard		32	
+t2gov	word	map	叱吒	叱咤	no	附件1 注释52；TerryTian 现得「叱吒」	standard		32	
+t2gov	word	map	閤家	閤家	no	附件1 序号488；辨析字典「合」 110页；TerryTian 现得「闔家」	dictionary		32	
+t2gov	word	map	閤府	閤府	no	附件1 序号488；辨析字典「合」 110页；TerryTian 现得「闔府」	dictionary		32	
+t2gov	char	remove	㩁	搉	no	附件1：「㩁」只对应「榷」	standard		32	
+t2gov	char	remove	佔	佔	no	附件1：「佔」是异体字，只对应「占」	standard		32	
+t2gov	char	remove	俛	俛	no	附件1：「俛」是异体字，只对应「俯」	standard		32	
+t2gov	char	remove	偪	避	no	附件1：「偪」只对应「逼」	standard		32	
+t2gov	char	remove	偪	偪	no	附件1：「偪」是异体字，只对应「逼」	standard		32	
+t2gov	char	remove	傑	桀	no	附件1：「傑」只对应「杰」	standard		32	
+t2gov	char	remove	儌	儌	no	附件1：「儌」是异体字，只对应「僥」	standard		32	
+t2gov	char	remove	儗	儗	no	附件1：「儗」是异体字，只对应「擬」	standard		32	
+t2gov	char	remove	儵	儵	no	附件1：「儵」是异体字，只对应「倏」	standard		32	
+t2gov	char	remove	剹	剹	no	附件1：「剹」是异体字，只对应「戮」	standard		32	
+t2gov	char	remove	劵	倦	no	附件1：「劵」只对应「券」	standard		32	
+t2gov	char	remove	勑	勑	no	附件1：「勑」是异体字，只对应「敕」	standard		32	
+t2gov	char	remove	叡	叡	no	附件1：「叡」是异体字，只对应「睿」	standard		32	
+t2gov	char	remove	啑	啑	no	附件1：「啑」是异体字，只对应「喋」	standard		32	
+t2gov	char	remove	坏	壞	no	附件1：「坏」只对应「坏」	standard		32	
+t2gov	char	remove	坏	坯	no	附件1：「坏」只对应「坏」	standard		32	
+t2gov	char	remove	坿	坿	no	附件1：「坿」是异体字，只对应「附」	standard		32	
+t2gov	char	remove	埜	埜	no	附件1：「埜」是异体字，只对应「野」	standard		32	
+t2gov	char	remove	媮	愉	no	附件1：「媮」只对应「偷」	standard		32	
+t2gov	char	remove	媿	媿	no	附件1：「媿」是异体字，只对应「愧」	standard		32	
+t2gov	char	remove	嬾	嬾	no	附件1：「嬾」是异体字，只对应「懶」	standard		32	
+t2gov	char	remove	寔	寔	no	附件1：「寔」是异体字，只对应「實」	standard		32	
+t2gov	char	remove	寘	寘	no	附件1：「寘」是异体字，只对应「置」	standard		32	
+t2gov	char	remove	尅	克	no	附件1：「尅」只对应「剋」	standard		32	
+t2gov	char	remove	屍	屍	no	附件1：「屍」是异体字，只对应「尸」	standard		32	
+t2gov	char	remove	崐	崐	no	附件1：「崐」是异体字，只对应「昆」	standard		32	
+t2gov	char	remove	崑	崑	no	附件1：「崑」是异体字，只对应「昆」	standard		32	
+t2gov	char	remove	崘	崘	no	附件1：「崘」是异体字，只对应「侖」	standard		32	
+t2gov	char	remove	崙	崙	no	附件1：「崙」是异体字，只对应「侖」	standard		32	
+t2gov	char	remove	嶽	嶽	no	附件1：「嶽」是异体字，只对应「岳」	standard		32	
+t2gov	char	remove	廼	迺	no	附件1：「廼」只对应「乃」	standard		32	
+t2gov	char	remove	彊	疆	no	附件1：「彊」只对应「强」	standard		32	
+t2gov	char	remove	彊	僵	no	附件1：「彊」只对应「强」	standard		32	
+t2gov	char	remove	彊	彊	no	附件1：「彊」是异体字，只对应「强」	standard		32	
+t2gov	char	remove	彫	凋	no	附件1：「彫」只对应「雕」	standard		32	
+t2gov	char	remove	彷	仿	no	附件1：「彷」只对应「彷」	standard		32	
+t2gov	char	remove	惏	惏	no	附件1：「惏」是异体字，只对应「婪」	standard		32	
+t2gov	char	remove	拏	拏	no	附件1：「拏」是异体字，只对应「拿」	standard		32	
+t2gov	char	remove	挐	挐	no	附件1：「挐」是异体字，只对应「拿」	standard		32	
+t2gov	char	remove	捄	捄	no	附件1：「捄」是异体字，只对应「救」	standard		32	
+t2gov	char	remove	搉	搉	no	附件1：「搉」是异体字，只对应「榷」	standard		32	
+t2gov	char	remove	搥	槌	no	附件1：「搥」只对应「捶」	standard		32	
+t2gov	char	remove	搨	搨	no	附件1：「搨」是异体字，只对应「拓」	standard		32	
+t2gov	char	remove	擣	擣	no	附件1：「擣」是异体字，只对应「搗」	standard		32	
+t2gov	char	remove	攩	攩	no	附件1：「攩」是异体字，只对应「擋」	standard		32	
+t2gov	char	remove	敺	毆	no	附件1：「敺」只对应「驅」	standard		32	
+t2gov	char	remove	旂	旂	no	附件1：「旂」是异体字，只对应「旗」	standard		32	
+t2gov	char	remove	昚	昚	no	附件1：「昚」是异体字，只对应「慎」	standard		32	
+t2gov	char	remove	晻	晻	no	附件1：「晻」是异体字，只对应「暗」	standard		32	
+t2gov	char	remove	暎	暎	no	附件1：「暎」是异体字，只对应「映」	standard		32	
+t2gov	char	remove	暠	暠	no	附件1：「暠」是异体字，只对应「皓」	standard		32	
+t2gov	char	remove	枏	枏	no	附件1：「枏」是异体字，只对应「楠」	standard		32	
+t2gov	char	remove	枒	枒	no	附件1：「枒」是异体字，只对应「丫」	standard		32	
+t2gov	char	remove	楥	楥	no	附件1：「楥」是异体字，只对应「楦」	standard		32	
+t2gov	char	remove	榦	榦	no	附件1：「榦」是异体字，只对应「幹」	standard		32	
+t2gov	char	remove	橤	橤	no	附件1：「橤」是异体字，只对应「蕊」	standard		32	
+t2gov	char	remove	欬	欬	no	附件1：「欬」是异体字，只对应「咳」	standard		32	
+t2gov	char	remove	殽	殽	no	附件1：「殽」是异体字，只对应「淆」	standard		32	
+t2gov	char	remove	氂	氂	no	附件1：「氂」是异体字，只对应「牦」	standard		32	
+t2gov	char	remove	汎	汎	no	附件1：「汎」是异体字，只对应「泛」	standard		32	
+t2gov	char	remove	沈	沉	no	附件1：「沈」只对应「沈」	standard		32	
+t2gov	char	remove	淚	淚	no	附件1：「淚」是异体字，只对应「泪」	standard		32	
+t2gov	char	remove	濬	濬	no	附件1：「濬」是异体字，只对应「浚」	standard		32	
+t2gov	char	remove	煇	煇	no	附件1：「煇」是异体字，只对应「輝」	standard		32	
+t2gov	char	remove	燬	燬	no	附件1：「燬」是异体字，只对应「毁」	standard		32	
+t2gov	char	remove	燿	燿	no	附件1：「燿」是异体字，只对应「耀」	standard		32	
+t2gov	char	remove	獧	儇	no	附件1：「獧」只对应「狷」	standard		32	
+t2gov	char	remove	璿	瓊	no	附件1：「璿」只对应「璇」	standard		32	
+t2gov	char	remove	畊	畊	no	附件1：「畊」是异体字，只对应「耕」	standard		32	
+t2gov	char	remove	疋	雅	no	附件1：「疋」只对应「匹」	standard		32	
+t2gov	char	remove	疋	疋	no	附件1：「疋」是异体字，只对应「匹」	standard		32	
+t2gov	char	remove	瘉	瘉	no	附件1：「瘉」是异体字，只对应「愈」	standard		32	
+t2gov	char	remove	癒	瘉	no	附件1：「癒」只对应「愈」	standard		32	
+t2gov	char	remove	稺	稺	no	附件1：「稺」是异体字，只对应「稚」	standard		32	
+t2gov	char	remove	穉	稺	no	附件1：「穉」只对应「稚」	standard		32	
+t2gov	char	remove	筍	筍	no	附件1：「筍」是异体字，只对应「笋」	standard		32	
+t2gov	char	remove	筴	筴	no	附件1：「筴」是异体字，只对应「策」	standard		32	
+t2gov	char	remove	籑	撰	no	附件1：「籑」只对应「饌」	standard		32	
+t2gov	char	remove	紥	劄	no	附件1：「紥」只对应「扎」	standard		32	
+t2gov	char	remove	紮	劄	no	附件1：「紮」只对应「扎」	standard		32	
+t2gov	char	remove	繙	繙	no	附件1：「繙」是异体字，只对应「翻」	standard		32	
+t2gov	char	remove	耡	耡	no	附件1：「耡」是异体字，只对应「鋤」	standard		32	
+t2gov	char	remove	臝	臝	no	附件1：「臝」是异体字，只对应「裸」	standard		32	
+t2gov	char	remove	荍	荍	no	附件1：「荍」是异体字，只对应「蕎」	standard		32	
+t2gov	char	remove	菴	菴	no	附件1：「菴」是异体字，只对应「庵」	standard		32	
+t2gov	char	remove	菸	菸	no	附件1：「菸」是异体字，只对应「烟」	standard		32	
+t2gov	char	remove	薙	薙	no	附件1：「薙」是异体字，只对应「剃」	standard		32	
+t2gov	char	remove	藷	藷	no	附件1：「藷」是异体字，只对应「薯」	standard		32	
+t2gov	char	remove	蜺	蜺	no	附件1：「蜺」是异体字，只对应「霓」	standard		32	
+t2gov	char	remove	袴	袴	no	附件1：「袴」是异体字，只对应「褲」	standard		32	
+t2gov	char	remove	裌	袷	no	附件1：「裌」只对应「夾」	standard		32	
+t2gov	char	remove	裡	里	no	附件1：「裡」只对应「裏」	standard		32	
+t2gov	char	remove	褭	褭	no	附件1：「褭」是异体字，只对应「裊」	standard		32	
+t2gov	char	remove	襢	襢	no	附件1：「襢」是异体字，只对应「袒」	standard		32	
+t2gov	char	remove	覜	覜	no	附件1：「覜」是异体字，只对应「眺」	standard		32	
+t2gov	char	remove	觔	筋	no	附件1：「觔」只对应「斤」	standard		32	
+t2gov	char	remove	諠	諠	no	附件1：「諠」是异体字，只对应「喧」	standard		32	
+t2gov	char	remove	譔	譔	no	附件1：「譔」是异体字，只对应「撰」	standard		32	
+t2gov	char	remove	讌	讌	no	附件1：「讌」是异体字，只对应「宴」	standard		32	
+t2gov	char	remove	讙	譁	no	附件1：「讙」只对应「歡」	standard		32	
+t2gov	char	remove	貍	霾	no	附件1：「貍」只对应「狸」	standard		32	
+t2gov	char	remove	賸	賸	no	附件1：「賸」是异体字，只对应「剩」	standard		32	
+t2gov	char	remove	踰	踰	no	附件1：「踰」是异体字，只对应「逾」	standard		32	
+t2gov	char	remove	蹻	屩	no	附件1：「蹻」只对应「蹺」	standard		32	
+t2gov	char	remove	蹻	蹻	no	附件1：「蹻」是异体字，只对应「蹺」	standard		32	
+t2gov	char	remove	輓	輓	no	附件1：「輓」是异体字，只对应「挽」	standard		32	
+t2gov	char	remove	遯	遯	no	附件1：「遯」是异体字，只对应「遁」	standard		32	
+t2gov	char	remove	酖	酖	no	附件1：「酖」是异体字，只对应「鴆」	standard		32	
+t2gov	char	remove	釐	禧	no	附件1：「釐」只对应「厘」「釐」	standard		32	
+t2gov	char	remove	釦	釦	no	附件1：「釦」是异体字，只对应「扣」	standard		32	
+t2gov	char	remove	釬	釬	no	附件1：「釬」是异体字，只对应「焊」	standard		32	
+t2gov	char	remove	鉏	鉏	no	附件1：「鉏」是异体字，只对应「鋤」	standard		32	
+t2gov	char	remove	鍊	鏈	no	附件1：「鍊」只对应「煉」	standard		32	
+t2gov	char	remove	鍊	鍊	no	附件1：「鍊」是异体字，只对应「煉」	standard		32	
+t2gov	char	remove	鍼	鍼	no	附件1：「鍼」是异体字，只对应「針」	standard		32	
+t2gov	char	remove	鎗	鎗	no	附件1：「鎗」是异体字，只对应「槍」	standard		32	
+t2gov	char	remove	鑑	鑑	no	附件1：「鑑」是异体字，只对应「鑒」	standard		32	
+t2gov	char	remove	鑛	壙	no	附件1：「鑛」只对应「礦」	standard		32	
+t2gov	char	remove	閒	間	no	附件1：「閒」只对应「閑」	standard		32	
+t2gov	char	remove	閤	闔	no	附件1：「閤」只对应「閣」「閤」	standard		32	
+t2gov	char	remove	闇	諳	no	附件1：「闇」只对应「暗」	standard		32	
+t2gov	char	remove	闇	闇	no	附件1：「闇」是异体字，只对应「暗」	standard		32	
+t2gov	char	remove	阯	阯	no	附件1：「阯」是异体字，只对应「址」	standard		32	
+t2gov	char	remove	陿	峽	no	附件1：「陿」只对应「狹」	standard		32	
+t2gov	char	remove	霑	霑	no	附件1：「霑」是异体字，只对应「沾」	standard		32	
+t2gov	char	remove	餧	餒	no	附件1：「餧」只对应「喂」	standard		32	
+t2gov	char	remove	驩	驩	no	附件1：「驩」是异体字，只对应「歡」	standard		32	
+t2gov	char	remove	髴	髴	no	附件1：「髴」是异体字，只对应「佛」	standard		32	
+t2gov	char	remove	鱓	鼉	no	附件1：「鱓」只对应「鱔」	standard		32	
+t2gov	char	remove	麐	麐	no	附件1：「麐」是异体字，只对应「麟」	standard		32	
+t2gov	char	default	著	着	yes	规范字「着」「著」分工；辨析字典词语表的繁体一边用「着」（如「劃着了」）	dictionary	着：看着、着急、着手；著：著作、显著	31	
+t2gov	word	map	著作	著作	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	著名	著名	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	顯著	顯著	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	名著	名著	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	著者	著者	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	著述	著述	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	論著	論著	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	原著	原著	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	編著	編著	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	專著	專著	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	巨著	巨著	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	遺著	遺著	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	著稱	著稱	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	昭著	昭著	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	卓著	卓著	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	土著	土著	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	著錄	著錄	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	譯著	譯著	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	撰著	撰著	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	拙著	拙著	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	新著	新著	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	合著	合著	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	著書	著書	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	著說	著說	no	读 zhù，规范字「著」	dictionary		31	
+t2gov	word	map	著譯	著譯	no	读 zhù，规范字「著」	dictionary		31	
+t2s	char	default	著	着	yes	规范字「着」「著」分工，简体文本助词等用「着」	standard	着：看着、着急、着手；著：著作、显著	31	
+t2s	word	map	著作	著作	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	著名	著名	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	顯著	显著	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	名著	名著	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	著者	著者	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	著述	著述	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	論著	论著	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	原著	原著	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	編著	编著	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	專著	专著	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	巨著	巨著	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	遺著	遗著	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	著稱	著称	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	昭著	昭著	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	卓著	卓著	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	土著	土著	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	著錄	著录	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	譯著	译著	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	撰著	撰著	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	拙著	拙著	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	新著	新著	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	合著	合著	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	著書	著书	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	著說	著说	no	读 zhù，规范字「著」	standard		31	
+t2s	word	map	著譯	著译	no	读 zhù，规范字「著」	standard		31	
+t2gov	char	map	菑	災 菑	yes	附件1：「菑」是「灾」的异体字	standard	菑：古籍用字，原字保留请选	32	
+t2s	char	map	菑	灾 菑	yes	附件1：「菑」是「灾」的异体字	standard	菑：古籍用字，原字保留请选	32	
+t2gov	char	map	虖	呼 虖	yes	附件1：「虖」是「呼」的异体字	standard	虖：古籍用字，原字保留请选	32	
+t2s	char	map	虖	呼 虖	yes	附件1：「虖」是「呼」的异体字	standard	虖：古籍用字，原字保留请选	32	
+t2gov	char	map	罣	掛 罣	yes	附件1：「罣」是「挂」的异体字	standard	罣：古籍用字，原字保留请选	32	
+t2s	char	map	罣	挂 罣	yes	附件1：「罣」是「挂」的异体字	standard	罣：古籍用字，原字保留请选	32	
+t2gov	char	map	鬨	哄 鬨	yes	附件1：「鬨」是「哄」的异体字	standard	鬨：古籍用字，原字保留请选	32	
+t2s	char	map	鬨	哄 鬨	yes	附件1：「鬨」是「哄」的异体字	standard	鬨：古籍用字，原字保留请选	32	
+t2gov	char	map	閧	哄 閧	yes	附件1：「閧」是「哄」的异体字	standard	閧：古籍用字，原字保留请选	32	
+t2s	char	map	閧	哄 閧	yes	附件1：「閧」是「哄」的异体字	standard	閧：古籍用字，原字保留请选	32	
+t2gov	char	map	紬	綢 紬	yes	附件1：「紬」是「绸」的异体字	standard	紬：古籍用字，原字保留请选	32	
+t2s	char	map	紬	绸 紬	yes	附件1：「紬」是「绸」的异体字	standard	紬：古籍用字，原字保留请选	32	
+t2gov	char	map	冣	最 冣	yes	附件1：「冣」是「最」的异体字	standard	冣：古籍用字，原字保留请选	32	
+t2s	char	map	冣	最 冣	yes	附件1：「冣」是「最」的异体字	standard	冣：古籍用字，原字保留请选	32	
+t2gov	char	map	哶	咩 哶	yes	附件1：「哶」是「咩」的异体字	standard	哶：古籍用字，原字保留请选	32	
+t2s	char	map	哶	咩 哶	yes	附件1：「哶」是「咩」的异体字	standard	哶：古籍用字，原字保留请选	32	
+t2gov	char	map	讇	諂 讇	yes	附件1：「讇」是「谄」的异体字	standard	讇：古籍用字，原字保留请选	32	
+t2s	char	map	讇	谄 讇	yes	附件1：「讇」是「谄」的异体字	standard	讇：古籍用字，原字保留请选	32	
+t2gov	char	map	椷	緘 椷	yes	附件1：「椷」是「缄」的异体字	standard	椷：古籍用字，原字保留请选	32	
+t2s	char	map	椷	缄 椷	yes	附件1：「椷」是「缄」的异体字	standard	椷：古籍用字，原字保留请选	32	
+t2gov	char	map	鰌	鰍 鰌	yes	附件1：「鰌」是「鳅」的异体字	standard	鰌：古籍用字，原字保留请选	32	
+t2s	char	map	鰌	鳅 鰌	yes	附件1：「鰌」是「鳅」的异体字	standard	鰌：古籍用字，原字保留请选	32	
+t2gov	char	map	篹	纂 篹	yes	附件1：「篹」是「纂」的异体字	standard	篹：古籍用字，原字保留请选	32	
+t2s	char	map	篹	纂 篹	yes	附件1：「篹」是「纂」的异体字	standard	篹：古籍用字，原字保留请选	32	
+t2gov	char	map	衖	弄 衖	yes	附件1：「衖」是「弄」的异体字	standard	衖：古籍用字，原字保留请选	32	
+t2s	char	map	衖	弄 衖	yes	附件1：「衖」是「弄」的异体字	standard	衖：古籍用字，原字保留请选	32	
+t2gov	char	map	壄	野 壄	yes	附件1：「壄」是「野」的异体字	standard	壄：古籍用字，原字保留请选	32	
+t2s	char	map	壄	野 壄	yes	附件1：「壄」是「野」的异体字	standard	壄：古籍用字，原字保留请选	32	
+t2gov	char	map	並	并 並	no	附件1：「並」是「并」的异体字；辨析字典「并」 4页	standard		32	
+t2gov	char	fold	並	並	no	「並」只在音韵学的声母名里保留	standard	並：音韵学声母名（並母）	32	
+t2s	char	map	並	并 並	no	附件1：「並」是「并」的异体字；辨析字典「并」 4页	standard		32	
+t2s	char	fold	並	並	no	「並」只在音韵学的声母名里保留	standard	並：音韵学声母名（並母）	32	
+t2gov	char	map	竝	并 竝	no	附件1：「竝」是「并」的异体字；辨析字典「并」 4页	standard		32	
+t2gov	char	fold	竝	竝	no	「並」只在音韵学的声母名里保留	standard	並：音韵学声母名（並母）	32	
+t2s	char	map	竝	并 竝	no	附件1：「竝」是「并」的异体字；辨析字典「并」 4页	standard		32	
+t2s	char	fold	竝	竝	no	「並」只在音韵学的声母名里保留	standard	並：音韵学声母名（並母）	32	
+t2gov	word	map	並母	並母	no	音韵学声母名	usage		32	
+t2s	word	map	並母	並母	no	音韵学声母名	usage		32	
+t2gov	char	add	獘	弊	yes	附件1：「獘」分属「毙」「弊」	either	斃：倒下、死；弊：弊病	32	
+t2gov	char	add	粇	粳	yes	附件1：「粇」分属「糠」「粳」	either	糠：谷皮；粳：粳稻	32	
+t2s	char	add	獘	弊	yes	附件1：「獘」分属「毙」「弊」	either	毙：倒下、死；弊：弊病	32	
+t2s	char	add	粇	粳	yes	附件1：「粇」分属「糠」「粳」	either	糠：谷皮；粳：粳稻	32	
+t2s	char	default	妳	你	yes	附件1：「妳」分属「奶」「你」	usage	你：第二人称；奶：乳、奶奶	32	
+t2s	word	map	地祇	地祇	no	附件1 注释11；TerryTian 现得「地只」	standard		32	
+t2s	word	map	土祇	土祇	no	附件1 注释11；TerryTian 现得「土只」	standard		32	
+t2s	word	map	祇園	祇园	no	附件1 注释11；TerryTian 现得「只园」	standard		32	
+t2s	word	map	幺麽	幺麽	no	附件1 注释4；TerryTian 现得「幺么」	standard		32	
+t2s	word	map	白蘋	白𬞟	no	附件1 注释23；TerryTian 现得「白苹」	standard		32	
+t2s	word	map	蘋藻	𬞟藻	no	附件1 注释23；TerryTian 现得「苹藻」	standard		32	
+t2s	word	map	采蘋	采𬞟	no	附件1 注释23；TerryTian 现得「采苹」	standard		32	
+t2s	word	map	閤下	阁下	no	附件1 序号1639；TerryTian 现得「合下」	standard		32	
+t2s	word	map	趙孟頫	赵孟𫖯	no	附件1 注释39；TerryTian 现得「赵孟俯」	standard		32	
+t2s	word	map	叱吒	叱咤	no	附件1 注释52；TerryTian 现得「叱吒」	standard		32	
+t2s	word	map	李勣	李𪟝	no	附件1 注释42；TerryTian 现得「李绩」	standard		32	
+t2s	char	map	叅	参	no	附件1：「叅」是「参」的异体字	standard		32	
+t2s	char	map	劔	剑	no	附件1：「劔」是「剑」的异体字	standard		32	
+t2s	char	map	燉	炖	no	规范字表收「炖」，「燉」不在附件1	usage		32	
+t2s	char	remove	閤	𬮤	no	附件1：「閤」只对应「合」「阁」	standard		32	
+t2s	char	remove	閤	阖	no	附件1：「閤」只对应「合」「阁」	standard		32	
+t2jp	char	map	懼	惧	no	常用漢字表（2010）只收「惧」	standard		32	
+t2jp	char	map	攜	携	no	常用漢字表（2010）只收「携」	standard		32	
+t2jp	char	map	淒	凄	no	常用漢字表（2010）只收「凄」	standard		32	
+t2jp	char	map	悽	凄	no	常用漢字表（2010）只收「凄」	standard		32	
+t2jp	char	map	蹤	踪	no	常用漢字表（2010）只收「踪」	standard		32	
+t2jp	char	map	溯	遡	no	常用漢字表（2010）只收「遡」	standard		32	
+t2jp	char	map	鐮	鎌	no	常用漢字表（2010）只收「鎌」	standard		32	
+t2jp	char	map	豔	艶	no	常用漢字表（2010）只收「艶」	standard		32	
+t2jp	char	map	佔	占	no	常用漢字表（2010）只收「占」	standard		32	
+t2jp	char	map	僱	雇	no	常用漢字表（2010）只收「雇」	standard		32	
+t2jp	char	map	冢	塚	no	常用漢字表（2010）只收「塚」	standard		32	
+t2jp	char	map	釐	厘	no	常用漢字表（2010）只收「厘」	standard		32	
+t2jp	char	map	樸	朴	no	常用漢字表（2010）只收「朴」	usage		32	
+t2jp	char	map	兇	凶	no	常用漢字表（2010）只收「凶」	usage		32	
+s2jp	char	map	岩	岩	no	常用漢字表收「岩」，不经繁体	standard		32	
