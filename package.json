@@ -1,0 +1,15 @@
+{
+  "name": "cjk-academic-convert",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Convert selected text between Simplified Chinese, Traditional Chinese and Japanese shinjitai in Obsidian.",
+  "author": "AlcatrazYU",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.ts\""
+  }
+}
