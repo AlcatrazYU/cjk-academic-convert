@@ -54,6 +54,18 @@ test('engine: stages in order, spans of the original input, candidates kept', ()
 	assert.deepEqual(r.first.map(t => [t.from, t.to, t.out]), [[0, 2, '丙丁'], [2, 3, 'x'], [3, 4, '己']]);
 });
 
+test('engine: candidates of a later stage inside an earlier word cover the whole word', () => {
+	const engine = new Engine({
+		normalization: [],
+		segmentation: null,
+		chain: [trie('甲乙\t丙丁\n', 'first'), trie('丁\t戊 丁\n', 'second')],
+	});
+	const r = engine.inspect('甲乙x');
+	assert.equal(r.output, '丙戊x');
+	const amb = r.tokens.flatMap(t => t.amb);
+	assert.deepEqual(amb.map(a => [a.key, a.from, a.to, a.next, a.candidates]), [['丁', 0, 2, 2, ['丙戊', '丙丁']]]);
+});
+
 test('engine: phrases never cross segmentation pieces', () => {
 	const seg = trie('甲乙\t甲乙\n');
 	const chain = [trie('乙丙\t一二\n乙\t三\n')];

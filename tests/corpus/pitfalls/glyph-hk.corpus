@@ -1,0 +1,15 @@
+# Hong Kong glyph standard (decision 39): 常用字字形表 (2007). OpenCC's Hong Kong forms are listed for confirmation.
+# Scored on the exact characters. Format as in s2t-annex.corpus. Sentences invented.
+这本书〔启〕发了很多人	s2hk=啟	字形表作啟；OpenCC 香港作啓，列出确认
+他轻轻〔叹〕了一口气	s2hk=歎	字形表作歎
+他长期便〔秘〕，常去看医生	s2hk=祕	字形表作祕
+屋〔檐〕下挂着灯笼	s2hk=簷	字形表作簷
+她咬着嘴〔唇〕不说话	s2hk=脣	字形表作脣
+我坐东涌〔线〕去机场	s2hk=綫	港铁线名，OpenCC 香港词典
+嘴〔脣〕乾裂了	t2hk=脣	字形表作脣
+他點了一枝香〔菸〕	t2hk=煙	字形表菸、煙都收；香港通行作煙（如吸煙），菸列出确认
+長期便〔祕〕要看醫生	t2hk=祕	字形表作祕
+這條〔綫〕索很重要	t2hk=線	字形表作線
+這是〔眞〕的	t2hk=真	字形表作真
+〔戸〕籍を調べる	jp2hk=户	字形表作户
+〔猫〕が好きだ	jp2hk=貓	字形表作貓

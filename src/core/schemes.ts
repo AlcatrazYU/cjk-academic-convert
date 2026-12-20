@@ -19,30 +19,30 @@ export type Project = 'opencc' | 'terrytian';
 interface Part {
 	project: Project;
 	config: string;
-	// Our corrections for this scheme are layered on the first conversion stage of this config.
-	corrections?: string;
+	// Our corrections: a corrections scheme for the first conversion stage of this config, or one
+	// per stage (null where a stage has none).
+	corrections?: string | readonly (string | null)[];
 }
 
 // The general standard (TerryTian plus our corrections) is the default Traditional target (decision 9).
 export const SCHEMES = {
 	// Simplified source
 	s2gov: [{ project: 'terrytian', config: 's2t', corrections: 's2gov' }],
-	s2t: [{ project: 'opencc', config: 's2t' }],
-	s2tw: [{ project: 'opencc', config: 's2tw' }],
-	s2hk: [{ project: 'opencc', config: 's2hk' }],
+	// Taiwan and Hong Kong: the regional stage carries the regional corrections (decision 39).
+	s2tw: [{ project: 'opencc', config: 's2tw', corrections: ['s2tw', 't2tw'] }],
+	s2hk: [{ project: 'opencc', config: 's2hk', corrections: ['s2hk', 't2hk'] }],
 	s2jp: [{ project: 'opencc', config: 's2t', corrections: 's2jp' }, { project: 'opencc', config: 't2jp', corrections: 't2jp' }],
 	// Traditional source
 	t2s: [{ project: 'terrytian', config: 't2s', corrections: 't2s' }],
 	t2gov: [{ project: 'terrytian', config: 't2gov', corrections: 't2gov' }],
-	t2tw: [{ project: 'opencc', config: 't2tw' }],
-	t2hk: [{ project: 'opencc', config: 't2hk' }],
+	t2tw: [{ project: 'opencc', config: 't2tw', corrections: 't2tw' }],
+	t2hk: [{ project: 'opencc', config: 't2hk', corrections: 't2hk' }],
 	t2jp: [{ project: 'opencc', config: 't2jp', corrections: 't2jp' }],
 	// Japanese source
-	jp2t: [{ project: 'opencc', config: 'jp2t' }],
 	jp2s: [{ project: 'opencc', config: 'jp2t' }, { project: 'terrytian', config: 't2s', corrections: 't2s' }],
 	jp2gov: [{ project: 'opencc', config: 'jp2t' }, { project: 'terrytian', config: 't2gov', corrections: 't2gov' }],
-	jp2tw: [{ project: 'opencc', config: 'jp2t' }, { project: 'opencc', config: 't2tw' }],
-	jp2hk: [{ project: 'opencc', config: 'jp2t' }, { project: 'opencc', config: 't2hk' }],
+	jp2tw: [{ project: 'opencc', config: 'jp2t' }, { project: 'opencc', config: 't2tw', corrections: 't2tw' }],
+	jp2hk: [{ project: 'opencc', config: 'jp2t' }, { project: 'opencc', config: 't2hk', corrections: 't2hk' }],
 } as const satisfies Record<string, readonly Part[]>;
 
 export type SchemeId = keyof typeof SCHEMES;
@@ -165,34 +165,41 @@ export class SchemeLibrary {
 		const pinned = new Map<string, string>();
 		parts.forEach((part, i) => {
 			const config = this.config(part.project, part.config);
-			// Our corrections replace the phrase and character dictionaries of the first conversion stage.
-			let overlay: Map<string, Entry[]> | null = null;
-			if (part.corrections) {
-				const rows = this.correctionsFor(part.corrections);
-				const stageFiles = files(config.conversion_chain[0]!.dict);
-				const phraseFile = stageFiles.find(f => /Phrases/.test(f));
-				const charFile = stageFiles.find(f => /Characters/.test(f));
-				const phrases = phraseFile ? toMap(this.entries(part.project, phraseFile)) : null;
-				const chars = charFile ? toMap(this.entries(part.project, charFile)) : null;
-				applyCorrections(rows, phrases, chars);
-				overlay = new Map();
-				if (phraseFile && phrases) overlay.set(baseName(phraseFile), [...phrases]);
-				if (charFile && chars) overlay.set(baseName(charFile), [...chars]);
-				// Listing rules, by the dictionary the key is matched in.
-				for (const [key, rule] of listingRules(rows)) {
-					const file = [...key].length > 1 ? phraseFile : charFile;
-					if (file) listing.set(listingKey(`${part.project}/${baseName(file)}`, key), rule);
-				}
-				// A character mapped to itself is written that way in the target, phrases included.
-				for (const r of rows) if (r.layer === 'char' && r.action === 'map' && r.result.length === 1 && r.result[0] === r.source) pinned.set(r.source, r.source);
-			}
+			const ids = typeof part.corrections === 'string' ? [part.corrections] : (part.corrections ?? []);
+			const overlays = config.conversion_chain.map((st, j) => {
+				const id = ids[j];
+				return id ? this.overlay(part.project, st.dict, id, listing, pinned) : null;
+			});
 			if (i === 0) {
 				for (const st of config.normalization ?? []) normalization.push(this.matcher(part.project, st.dict, null));
-				if (config.segmentation) segmentation = this.matcher(part.project, config.segmentation.dict, null);
+				// Our word rows join the segmentation dictionary too, as if they were in the phrase file.
+				if (config.segmentation) segmentation = this.matcher(part.project, config.segmentation.dict, overlays[0] ?? null);
 			}
-			config.conversion_chain.forEach((st, j) => chain.push(this.matcher(part.project, st.dict, j === 0 ? overlay : null)));
+			config.conversion_chain.forEach((st, j) => chain.push(this.matcher(part.project, st.dict, overlays[j] ?? null)));
 		});
 		return { engine: new Engine({ normalization, segmentation, chain }), listing, pinned };
+	}
+
+	// Our corrections replace the phrase and character dictionaries of one conversion stage.
+	private overlay(project: Project, dict: DictSpec, id: string, listing: Map<string, ListingRule>, pinned: Map<string, string>): Map<string, Entry[]> {
+		const rows = this.correctionsFor(id);
+		const stageFiles = files(dict);
+		const phraseFile = stageFiles.find(f => /Phrases/.test(f));
+		const charFile = stageFiles.find(f => !/Phrases/.test(f));
+		const phrases = phraseFile ? toMap(this.entries(project, phraseFile)) : null;
+		const chars = charFile ? toMap(this.entries(project, charFile)) : null;
+		applyCorrections(rows, phrases, chars);
+		const overlay = new Map<string, Entry[]>();
+		if (phraseFile && phrases) overlay.set(baseName(phraseFile), [...phrases]);
+		if (charFile && chars) overlay.set(baseName(charFile), [...chars]);
+		// Listing rules, by the dictionary the key is matched in.
+		for (const [key, rule] of listingRules(rows)) {
+			const file = [...key].length > 1 ? phraseFile : charFile;
+			if (file) listing.set(listingKey(`${project}/${baseName(file)}`, key), rule);
+		}
+		// A character mapped to itself is written that way in the target, phrases included.
+		for (const r of rows) if (r.layer === 'char' && r.action === 'map' && r.result.length === 1 && r.result[0] === r.source) pinned.set(r.source, r.source);
+		return overlay;
 	}
 
 	// Rare Traditional characters whose Simplified form is in a CJK extension block (decision 22).

@@ -14,7 +14,7 @@ import { SchemeLibrary } from './schemes.ts';
 import type { SchemeId } from './schemes.ts';
 
 // What the user converts to: Simplified, Traditional by a standard, or Japanese shinjitai.
-export type Target = 's' | 'gov' | 'tw' | 'hk' | 'oc' | 'jp';
+export type Target = 's' | 'gov' | 'tw' | 'hk' | 'jp';
 
 // The scheme for each source script; null where the text is already in the target script.
 // Traditional to OpenCC general Traditional is settled in the Taiwan and Hong Kong phase
@@ -24,12 +24,11 @@ const ROUTES: Record<Target, Record<Script, SchemeId | null>> = {
 	gov: { s: 's2gov', t: 't2gov', j: 'jp2gov' },
 	tw: { s: 's2tw', t: 't2tw', j: 'jp2tw' },
 	hk: { s: 's2hk', t: 't2hk', j: 'jp2hk' },
-	oc: { s: 's2t', t: null, j: 'jp2t' },
 	jp: { s: 's2jp', t: 't2jp', j: null },
 };
 
 // Where nothing in the text tells the script, assume the one the user is converting from.
-const FALLBACK: Record<Target, Script> = { s: 't', gov: 's', tw: 's', hk: 's', oc: 's', jp: 's' };
+const FALLBACK: Record<Target, Script> = { s: 't', gov: 's', tw: 's', hk: 's', jp: 's' };
 
 export const routeOf = (target: Target, script: Script): SchemeId | null => ROUTES[target][script];
 

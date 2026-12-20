@@ -2,25 +2,40 @@
 //
 // Corpus lines: source<TAB>answers<TAB>basis[<TAB>note]. Trap characters in the source are wrapped
 // in 〔〕. answers: groups separated by " | ", each "dirs=answer,answer,..." (one answer per 〔〕 span,
-// in order); dirs joined by "+", and "s2t" stands for s2gov+s2oc+s2tw+s2hk. An answer may list
+// in order); dirs joined by "+", and "s2t" stands for s2gov+s2tw+s2hk. An answer may list
 // alternatives with "/". Every trap is right by default, wrong but listed for confirmation, or
 // silently wrong.
 
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { parseCorrections } from '../../src/core/corrections.ts';
 import { parseDictionary } from '../../src/core/dictionary.ts';
 import { convertRun } from '../../src/core/doubt.ts';
-import { SchemeLibrary } from '../../src/core/schemes.ts';
+import { CORRECTIONS_PATH, SchemeLibrary } from '../../src/core/schemes.ts';
 import type { SchemeId } from '../../src/core/schemes.ts';
 import { readData } from './data.ts';
 
 const DIR = join(import.meta.dirname, '..', 'corpus', 'pitfalls');
 
 // Corpus direction names and the schemes they test.
-export const DIRECTIONS: Record<string, SchemeId> = { s2gov: 's2gov', s2oc: 's2t', s2tw: 's2tw', s2hk: 's2hk', t2s: 't2s', t2gov: 't2gov' };
-const FAMILY: Record<string, string[]> = { s2t: ['s2gov', 's2oc', 's2tw', 's2hk'] };
+export const DIRECTIONS: Record<string, SchemeId> = {
+	s2gov: 's2gov',
+	s2tw: 's2tw',
+	s2hk: 's2hk',
+	s2jp: 's2jp',
+	t2s: 't2s',
+	t2gov: 't2gov',
+	t2tw: 't2tw',
+	t2hk: 't2hk',
+	t2jp: 't2jp',
+	jp2tw: 'jp2tw',
+	jp2hk: 'jp2hk',
+};
+const FAMILY: Record<string, string[]> = { s2t: ['s2gov', 's2tw', 's2hk'] };
 // Directions scored on the exact characters; elsewhere a Taiwan or Hong Kong variant of the answer counts.
 const STRICT = new Set(['s2gov', 't2gov', 't2s']);
+// The glyph files test the regional glyph standards themselves, so every direction there is exact (decision 39).
+const exactFile = (file: string): boolean => file.startsWith('glyph-');
 
 export type Outcome = 'right' | 'doubt' | 'silent';
 
@@ -38,7 +53,10 @@ export interface Trap {
 
 const cps = (s: string): string[] => [...s];
 
-function variantTable(): Map<string, Set<string>> {
+// The regional schemes' own character rows count only for that region (decision 39).
+const REGIONAL: Record<string, string> = { s2tw: 't2tw', s2hk: 't2hk' };
+
+function variantTable(regional: string | null): Map<string, Set<string>> {
 	const eq = new Map<string, Set<string>>();
 	const link = (a: string, b: string): void => {
 		if (!eq.has(a)) eq.set(a, new Set());
@@ -52,13 +70,25 @@ function variantTable(): Map<string, Set<string>> {
 			}
 		}
 	}
+	for (const r of regional ? parseCorrections(readData(CORRECTIONS_PATH)) : []) {
+		if (r.layer !== 'char' || r.scheme !== regional) continue;
+		for (const v of r.result) {
+			link(r.source, v);
+			link(v, r.source);
+		}
+	}
 	return eq;
 }
 
 export function scorePitfalls(lib = new SchemeLibrary(readData)): Trap[] {
-	const eq = variantTable();
-	const same = (got: string, alts: string[], strict: boolean): boolean =>
-		alts.some(a => a === got || (!strict && cps(a).length === cps(got).length && cps(a).every((c, i) => c === cps(got)[i] || eq.get(c)?.has(cps(got)[i]!))));
+	const tables = new Map<string | null, Map<string, Set<string>>>();
+	const same = (got: string, alts: string[], direction: string, exact: boolean): boolean => {
+		if (exact || STRICT.has(direction)) return alts.includes(got);
+		const regional = REGIONAL[direction] ?? null;
+		if (!tables.has(regional)) tables.set(regional, variantTable(regional));
+		const eq = tables.get(regional)!;
+		return alts.some(a => a === got || (cps(a).length === cps(got).length && cps(a).every((c, i) => c === cps(got)[i] || eq.get(c)?.has(cps(got)[i]!))));
+	};
 	const traps: Trap[] = [];
 	for (const file of readdirSync(DIR).filter(f => f.endsWith('.corpus')).sort()) {
 		readFileSync(join(DIR, file), 'utf8').split('\n').forEach((text, i) => {
@@ -87,7 +117,7 @@ export function scorePitfalls(lib = new SchemeLibrary(readData)): Trap[] {
 							const got = out.slice(a, a + n).join('');
 							const alts = wants[k]!.split('/');
 							const base = { file, line: i + 1, direction, source: raw, got, want: wants[k]! };
-							if (same(got, alts, STRICT.has(direction))) {
+							if (same(got, alts, direction, exactFile(file))) {
 								traps.push({ ...base, outcome: 'right', offered: false });
 								return;
 							}

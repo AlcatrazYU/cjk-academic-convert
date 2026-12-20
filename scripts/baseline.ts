@@ -48,7 +48,7 @@ function conversion(): Map<string, string> {
 			if (!line.trim() || line.startsWith('#')) continue;
 			const [raw = '', answers = ''] = line.split('\t');
 			const source = raw.replace(/[〔〕]/g, '');
-			const named = answers.split(' | ').flatMap(g => (g.split('=')[0] ?? '').split('+')).flatMap(d => (d === 's2t' ? ['s2gov', 's2oc', 's2tw', 's2hk'] : [d]));
+			const named = answers.split(' | ').flatMap(g => (g.split('=')[0] ?? '').split('+')).flatMap(d => (d === 's2t' ? ['s2gov', 's2tw', 's2hk'] : [d]));
 			for (const direction of new Set(named)) {
 				const r = convertRun(lib.get(DIRECTIONS[direction]!), source);
 				const places = r.places.map(p => `${p.source}:${p.choices.join('/')}:${p.kind}${p.folded ? ':folded' : ''}`).join(' ');

@@ -18,7 +18,7 @@ const run = (id: SchemeId, s: string) => convertRun(lib.get(id), s);
 const brief = (places: Place[]) => places.map(p => `${p.source}:${p.choices.join('/')}:${p.kind}${p.folded ? ':folded' : ''}`);
 
 test('every scheme builds and keeps text that is not Han', () => {
-	for (const id of ['s2gov', 's2t', 's2tw', 's2hk', 's2jp', 't2s', 't2gov', 't2tw', 't2hk', 't2jp', 'jp2t', 'jp2s', 'jp2gov', 'jp2tw', 'jp2hk'] as const) {
+	for (const id of ['s2gov', 's2tw', 's2hk', 's2jp', 't2s', 't2gov', 't2tw', 't2hk', 't2jp', 'jp2s', 'jp2gov', 'jp2tw', 'jp2hk'] as const) {
 		const out = run(id, 'Note 1: 汉字 and kana かな, 2026.').output;
 		assert.equal(out.replace(/\p{Script=Han}/gu, ''), 'Note 1:  and kana かな, 2026.', id);
 	}

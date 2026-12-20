@@ -1,0 +1,14 @@
+# Japanese glyph standard (decision 39): 常用漢字表 (2010) and the print-standard forms of 表外漢字字体表 (2000).
+# Scored on the exact characters. Format as in s2t-annex.corpus. Sentences invented.
+森〔鷗〕外的小說	t2jp=鷗	表外漢字字体表：印刷標準字体
+樹上的〔蟬〕叫個不停	t2jp=蟬	表外漢字字体表：印刷標準字体
+波〔濤〕洶湧	t2jp=濤	表外漢字字体表：印刷標準字体
+〔檜〕木的香氣	t2jp=檜	表外漢字字体表：印刷標準字体
+〔噓〕，小聲點	t2jp=噓	表外漢字字体表：印刷標準字体
+心中充滿恐〔懼〕	t2jp=惧	常用漢字表（2010）
+森〔鸥〕外的小说	s2jp=鷗	表外漢字字体表：印刷標準字体
+树上的〔蝉〕叫个不停	s2jp=蟬	表外漢字字体表：印刷標準字体
+这里的灌〔溉〕工程	s2jp=漑	表外漢字字体表：印刷標準字体
+〔磷〕酸肥料	s2jp=燐	表外漢字字体表：印刷標準字体
+一架〔屏〕风	s2jp=屛	表外漢字字体表：印刷標準字体
+他的〔侄〕子来了	s2jp=姪	日文作姪

@@ -1214,3 +1214,555 @@ s2gov	word	map	松嫩平原	松嫩平原	no	辨析字典词语举要	dictionary	
 s2gov	word	map	干枝	幹枝 乾枝	yes	辨析字典词语举要只列一义；两义都常用，默认取常见义	dictionary	幹枝：树枝；乾枝：枯枝	35	
 s2gov	word	map	谷神	穀神 谷神	yes	辨析字典词语举要只列一义；两义都常用，默认取常见义	dictionary	穀神：五谷之神；谷神：道家语	35	
 s2gov	word	map	谷神不死	谷神不死	no	辨析字典词语举要	dictionary	《老子》语	35	
+# Batch 3 (decision 39, 2026-12-20): Taiwan regional stage. Character rows: OpenCC Taiwan rules the MOE dictionaries contradict, and other regions' standard forms
+# (Annex 1 Traditional, Japanese, Hong Kong table) changed to the Taiwan standard form.
+t2tw	char	remove	脣	唇	no	教育部《國語辭典簡編本》用字：脣 17 词，唇 0；OpenCC 台湾规则「脣→唇」与之相反	dictionary		39
+t2tw	char	remove	祕	秘	no	教育部《國語辭典簡編本》用字：祕 17 词，秘 2（秘魯 等译名）；OpenCC 台湾规则「祕→秘」与之相反	dictionary		39
+t2tw	char	remove	泄	洩	no	教育部《國語辭典簡編本》用字：泄 9 词，洩 15，两字分工；OpenCC 台湾规则「泄→洩」与之相反	dictionary		39
+t2tw	char	map	侠	俠	no	日本文本写法；台湾标准字表作「俠」，教育部辞典标为「俠」的異體字	standard		39
+t2tw	char	map	倂	併	no	日本文本写法；台湾标准字表作「併」，教育部辞典标为「併」的異體字	standard		39
+t2tw	char	map	値	值	no	日本写法；台湾标准字表作「值」，教育部辞典标为「值」的異體字	standard		39
+t2tw	char	map	兎	兔	no	日本写法；台湾标准字表作「兔」，教育部辞典标为「兔」的異體字	standard		39
+t2tw	char	map	内	內	no	日本写法；台湾标准字表作「內」，教育部辞典标为「內」的異體字	standard		39
+t2tw	char	map	凛	凜	no	日本写法；台湾标准字表作「凜」	standard		39
+t2tw	char	map	刹	剎	no	日本写法；台湾标准字表作「剎」，教育部辞典标为「剎」的異體字	standard		39
+t2tw	char	map	勳	勛	no	日本写法；台湾标准字表作「勛」，教育部辞典标为「勛」的異體字	standard		39
+t2tw	char	map	匀	勻	no	日本文本写法；台湾标准字表作「勻」，教育部辞典标为「勻」的異體字	standard		39
+t2tw	char	map	却	卻	no	日本写法；台湾标准字表作「卻」，教育部辞典标为「卻」的異體字	standard		39
+t2tw	char	map	卽	即	no	日本写法；台湾标准字表作「即」	standard		39
+t2tw	char	map	厠	廁	no	规范繁体写法；台湾标准字表作「廁」，教育部辞典标为「廁」的異體字	standard		39
+t2tw	char	map	呉	吳	no	日本写法；台湾标准字表作「吳」	standard		39
+t2tw	char	map	呪	咒	no	日本写法；台湾标准字表作「咒」，教育部辞典标为「咒」的異體字	standard		39
+t2tw	char	map	嘘	噓	no	日本文本写法；台湾标准字表作「噓」	standard		39
+t2tw	char	map	垻	壩	no	规范繁体写法；台湾标准字表作「壩」，教育部辞典标为「壩」的異體字	standard		39
+t2tw	char	map	塡	填	no	日本写法；台湾标准字表作「填」，教育部辞典标为「填」的異體字	standard		39
+t2tw	char	map	墻	牆	no	规范繁体写法；台湾标准字表作「牆」，教育部辞典标为「牆」的異體字	standard		39
+t2tw	char	map	奬	獎	no	规范繁体、日本写法；台湾标准字表作「獎」，教育部辞典标为「獎」的異體字	standard		39
+t2tw	char	map	姉	姊	no	日本写法；台湾标准字表作「姊」，教育部辞典标为「姊」的異體字	standard		39
+t2tw	char	map	幷	并	no	日本写法；台湾标准字表作「并」，教育部辞典标为「并」的異體字	standard		39
+t2tw	char	map	庄	莊	no	日本写法；台湾标准字表作「莊」，教育部辞典标为「莊」的異體字	standard		39
+t2tw	char	map	廻	迴	no	日本写法；台湾标准字表作「迴」，教育部辞典标为「迴」的異體字	standard		39
+t2tw	char	map	彦	彥	no	日本写法；台湾标准字表作「彥」，教育部辞典标为「彥」的異體字	standard		39
+t2tw	char	map	悦	悅	no	日本、香港字形表写法；台湾标准字表作「悅」	standard		39
+t2tw	char	map	戸	戶	no	日本写法；台湾标准字表作「戶」	standard		39
+t2tw	char	map	抛	拋	no	日本文本写法；台湾标准字表作「拋」，教育部辞典标为「拋」的異體字	standard		39
+t2tw	char	map	掴	摑	no	日本文本写法；台湾标准字表作「摑」	standard		39
+t2tw	char	map	擧	舉	no	日本文本写法；台湾标准字表作「舉」，教育部辞典标为「舉」的異體字	standard		39
+t2tw	char	map	敍	敘	no	日本、香港字形表写法；台湾标准字表作「敘」，教育部辞典标为「敘」的異體字	standard		39
+t2tw	char	map	晋	晉	no	日本写法；台湾标准字表作「晉」，教育部辞典标为「晉」的異體字	standard		39
+t2tw	char	map	曬	晒	no	规范繁体、香港字形表写法；台湾标准字表作「晒」，教育部辞典标为「晒」的異體字	standard		39
+t2tw	char	map	査	查	no	日本写法；台湾标准字表作「查」	standard		39
+t2tw	char	map	椀	碗	no	日本写法；台湾标准字表作「碗」，教育部辞典标为「碗」的異體字	standard		39
+t2tw	char	map	槪	概	no	日本文本写法；台湾标准字表作「概」，教育部辞典标为「概」的異體字	standard		39
+t2tw	char	map	欞	櫺	no	规范繁体写法；台湾标准字表作「櫺」	standard		39
+t2tw	char	map	氷	冰	no	日本写法；台湾标准字表作「冰」，教育部辞典标为「冰」的異體字	standard		39
+t2tw	char	map	汚	汙	no	日本写法；台湾标准字表作「汙」，教育部辞典标为「汙」的異體字	standard		39
+t2tw	char	map	没	沒	no	日本写法；台湾标准字表作「沒」，教育部辞典标为「沒」的異體字	standard		39
+t2tw	char	map	涛	濤	no	日本文本写法；台湾标准字表作「濤」，教育部辞典标为「濤」的異體字	standard		39
+t2tw	char	map	澁	澀	no	日本写法；台湾标准字表作「澀」，教育部辞典标为「澀」的異體字	standard		39
+t2tw	char	map	猫	貓	no	日本写法；台湾标准字表作「貓」，教育部辞典标为「貓」的異體字	standard		39
+t2tw	char	map	眞	真	no	日本写法；台湾标准字表作「真」，教育部辞典标为「真」的異體字	standard		39
+t2tw	char	map	砺	礪	no	日本文本写法；台湾标准字表作「礪」	standard		39
+t2tw	char	map	硏	研	no	日本文本写法；台湾标准字表作「研」，教育部辞典标为「研」的異體字	standard		39
+t2tw	char	map	税	稅	no	日本、香港字形表写法；台湾标准字表作「稅」	standard		39
+t2tw	char	map	竝	並	no	日本文本写法；台湾标准字表作「並」，教育部辞典标为「並」的異體字	standard		39
+t2tw	char	map	竪	豎	no	规范繁体、日本写法；台湾标准字表作「豎」，教育部辞典标为「豎」的異體字	standard		39
+t2tw	char	map	粧	妝	no	日本写法；台湾标准字表作「妝」，教育部辞典标为「妝」的異體字	standard		39
+t2tw	char	map	絶	絕	no	规范繁体、日本写法；台湾标准字表作「絕」	standard		39
+t2tw	char	map	綉	繡	no	规范繁体写法；台湾标准字表作「繡」，教育部辞典标为「繡」的異體字	standard		39
+t2tw	char	map	綫	線	no	规范繁体写法；台湾标准字表作「線」，教育部辞典标为「線」的異體字	standard		39
+t2tw	char	map	綳	繃	no	规范繁体写法；台湾标准字表作「繃」，教育部辞典标为「繃」的異體字	standard		39
+t2tw	char	map	緖	緒	no	日本写法；台湾标准字表作「緒」	standard		39
+t2tw	char	map	莱	萊	no	日本文本写法；台湾标准字表作「萊」	standard		39
+t2tw	char	map	葱	蔥	no	日本、香港字形表写法；台湾标准字表作「蔥」，教育部辞典标为「蔥」的異體字	standard		39
+t2tw	char	map	蒓	蓴	no	规范繁体写法；台湾标准字表作「蓴」	standard		39
+t2tw	char	map	蝉	蟬	no	日本文本写法；台湾标准字表作「蟬」	standard		39
+t2tw	char	map	衞	衛	no	日本、香港字形表写法；台湾标准字表作「衛」，教育部辞典标为「衛」的異體字	standard		39
+t2tw	char	map	襃	褒	no	日本文本写法；台湾标准字表作「褒」，教育部辞典标为「褒」的異體字	standard		39
+t2tw	char	map	説	說	no	规范繁体、日本、香港字形表写法；台湾标准字表作「說」	standard		39
+t2tw	char	map	謚	諡	no	规范繁体写法；台湾标准字表作「諡」，教育部辞典标为「諡」的異體字	standard		39
+t2tw	char	map	謡	謠	no	规范繁体、日本写法；台湾标准字表作「謠」	standard		39
+t2tw	char	map	賫	齎	no	规范繁体写法；台湾标准字表作「齎」，教育部辞典标为「齎」的異體字	standard		39
+t2tw	char	map	贋	贗	no	规范繁体、日本、香港字形表写法；台湾标准字表作「贗」，教育部辞典标为「贗」的異體字	standard		39
+t2tw	char	map	贜	贓	no	规范繁体写法；台湾标准字表作「贓」，教育部辞典标为「贓」的異體字	standard		39
+t2tw	char	map	遡	溯	no	日本写法；台湾标准字表作「溯」，教育部辞典标为「溯」的異體字	standard		39
+t2tw	char	map	郞	郎	no	日本写法；台湾标准字表作「郎」	standard		39
+t2tw	char	map	鄕	鄉	no	日本文本写法；台湾标准字表作「鄉」	standard		39
+t2tw	char	map	鈎	鉤	no	规范繁体、香港字形表写法；台湾标准字表作「鉤」，教育部辞典标为「鉤」的異體字	standard		39
+t2tw	char	map	銹	鏽	no	规范繁体写法；台湾标准字表作「鏽」，教育部辞典标为「鏽」的異體字	standard		39
+t2tw	char	map	鋭	銳	no	规范繁体、日本、香港字形表写法；台湾标准字表作「銳」	standard		39
+t2tw	char	map	鎭	鎮	no	日本写法；台湾标准字表作「鎮」	standard		39
+t2tw	char	map	鑛	礦	no	日本文本写法；台湾标准字表作「礦」，教育部辞典标为「礦」的異體字	standard		39
+t2tw	char	map	隣	鄰	no	日本写法；台湾标准字表作「鄰」，教育部辞典标为「鄰」的異體字	standard		39
+t2tw	char	map	頴	穎	no	日本写法；台湾标准字表作「穎」，教育部辞典标为「穎」的異體字	standard		39
+t2tw	char	map	飜	翻	no	日本写法；台湾标准字表作「翻」，教育部辞典标为「翻」的異體字	standard		39
+t2tw	char	map	餠	餅	no	日本文本写法；台湾标准字表作「餅」，教育部辞典标为「餅」的異體字	standard		39
+t2tw	char	map	鬪	鬥	no	日本文本写法；台湾标准字表作「鬥」，教育部辞典标为「鬥」的異體字	standard		39
+t2tw	char	map	鬭	鬥	no	日本文本写法；台湾标准字表作「鬥」，教育部辞典标为「鬥」的異體字	standard		39
+t2tw	char	map	鮝	鯗	no	规范繁体写法；台湾标准字表作「鯗」	standard		39
+t2tw	char	map	鰐	鱷	no	规范繁体、日本写法；台湾标准字表作「鱷」，教育部辞典标为「鱷」的異體字	standard		39
+t2tw	char	map	鷄	雞	no	规范繁体、日本写法；台湾标准字表作「雞」，教育部辞典标为「雞」的異體字	standard		39
+t2tw	char	map	麯	麴	no	规范繁体写法；台湾标准字表作「麴」，教育部辞典标为「麴」的異體字	standard		39
+t2tw	char	map	麽	麼	no	规范繁体写法；台湾标准字表作「麼」，教育部辞典标为「麼」的異體字	standard		39
+t2tw	char	map	鼈	鱉	no	香港字形表、日本文本写法；台湾标准字表作「鱉」，教育部辞典标为「鱉」的異體字	standard		39
+t2tw	char	map	彝	彞	no	教育部辞典以「彞」立正字条目，词中只用「彞」	standard		39
+t2tw	char	map	吣	唚	no	教育部辞典作「唚」	standard		39
+t2tw	char	map	唇	脣	no	教育部辞典标为「脣」的異體字	standard		39
+# Taiwan word rows (decision 39): simplified words the MOE 國語辭典簡編本 writes in one way only, on the first stage of s2tw; listed where the dictionaries
+# give several forms none of which OpenCC writes. t2tw word rows keep MOE words the Taiwan stage would otherwise change.
+s2tw	word	map	霸占	霸占	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	波光荡漾	波光蕩漾	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	背负	背負	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	背带	背帶	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	悲戚	悲戚	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	饱尝	飽嚐	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	颁布	頒布	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	帮凶	幫凶	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	鼻烟壶	鼻煙壺	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	庇荫	庇蔭	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	遍布	遍布	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	不了解	不了解	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	不逾矩	不踰矩	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	布满	布滿	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	布防	布防	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	布道	布道	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	布告	布告	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	布告栏	布告欄	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	布景	布景	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	布局	布局	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	布置	布置	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	疱疹	疱疹	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	攀岩	攀岩	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	拼斗	拚鬥	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	疲困	疲困	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	麻疯病	痲瘋病	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	马表	馬表	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	霉气	霉氣	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	霉味	霉味	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	霉运	霉運	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	蒙头	蒙頭	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	蒙在鼓里	蒙在鼓裡	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	眯眼	瞇眼	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	密布	密布	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	面线	麵線	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	发布	發布	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	发霉	發霉	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	珐琅	琺瑯	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	珐琅质	琺瑯質	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	分布	分布	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	氛氛	雰雰	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	焚毁	焚毀	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	方志	方志	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	附注	附注	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	带状疱疹	帶狀疱疹	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	单糖	單醣	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	诋毁	詆毀	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	吊膀子	弔膀子	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	电表	電表	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	电焊	電銲	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	电子布告栏	電子布告欄	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	都市计划	都市計畫	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	独占	獨占	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	对折	對折	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	台子	檯子	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	糖类	醣類	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	铁链	鐵鍊	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	铁拐李	鐵拐李	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	跳表	跳表	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	天机不可泄漏	天機不可洩漏	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	推杆	推桿	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	内侄	內姪	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	闹哄哄	鬧哄哄	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	捏坯	捏坏	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	钮扣	鈕扣	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	娘家	娘家	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	拉炼	拉鍊	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	老娘	老娘	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	老么	老么	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	琅琊	瑯琊	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	里干事	里幹事	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	力拼	力拚	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	利益均沾	利益均霑	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	个中滋味	個中滋味	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	个中三昧	個中三昧	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	干贝	干貝	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	杆弟	桿弟	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	雇工	雇工	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	雇主	雇主	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	雇员	雇員	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	寡占	寡占	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	寡欲	寡欲	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	管弦	管弦	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	管弦乐	管弦樂	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	广布	廣布	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	攻占	攻占	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	公布	公布	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	克制	克制	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	开诚布公	開誠布公	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	扣人心弦	扣人心弦	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	困乏	困乏	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	浩叹	浩歎	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	哗喇喇	嘩喇喇	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	画饼充饥	畫餅充饑	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	伙伕	伙伕	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	回归	回歸 迴歸	yes	教育部《國語辭典簡編本》作「回歸」；统计学常作「迴歸」	dictionary		39
+s2tw	word	map	回音	回音	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	回文	回文	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	毁誉	毀譽	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	毁誉参半	毀譽參半	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	荒冢	荒塚	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	晃荡	晃蕩	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	饥民	飢民	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	计划经济	計畫經濟	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	家庭计划	家庭計畫	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	轿夫	轎夫	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	斤斗	觔斗	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	尽可能	盡可能	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	奖杯	獎杯	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	惊叹号	驚嘆號	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	局蹐	跼蹐	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	巨著	巨著	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	巨作	巨作	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	巨着	鉅著	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	卷云	卷雲	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	均沾	均霑	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	凄美	淒美	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	凄迷	淒迷	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	凄风苦雨	淒風苦雨	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	气焰高张	氣燄高張	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	千锤百炼	千錘百鍊	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	侵占	侵占	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	琴弦	琴弦	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	穷凶恶极	窮凶惡極	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	西北台	西北颱	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	洗炼	洗鍊	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	泄密	洩密	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	泄愤	洩憤	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	泄底	洩底	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	泄恨	洩恨	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	泄气	洩氣	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	销毁	銷毀	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	休戚相关	休戚相關	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	休戚与共	休戚與共	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	袖扣	袖扣	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	弦歌不辍	弦歌不輟	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	弦乐	弦樂	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	弦乐器	弦樂器	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	心弦	心弦	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	星罗棋布	星羅棋布	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	行凶	行凶	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	行尸走肉	行尸走肉	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	宣布	宣布	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	悬岩	懸岩	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	悬岩峭壁	懸岩峭壁	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	凶巴巴	凶巴巴	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	凶暴	凶暴	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	凶猛	凶猛	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	凶悍	凶悍	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	凶狠	凶狠	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	凶器	凶器	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	凶嫌	凶嫌	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	凶险	凶險	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	凶杀	凶殺	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	凶手	凶手	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	凶残	凶殘	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	凶恶	凶惡	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	凶案	凶案	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	枝丫	枝椏	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	侄女	姪女	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	侄儿	姪兒	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	扎根	扎根	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	折合	折合	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	照准	照准	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	周转	周轉	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	周转不灵	周轉不靈	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	占便宜	占便宜	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	占地	占地	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	占领	占領	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	占尽便宜	占盡便宜	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	占据	占據	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	占上风	占上風	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	占有	占有	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	占为己有	占為己有	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	占用	占用	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	战云密布	戰雲密布	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	丈母娘	丈母娘	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	薯蔗	藷蔗	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	注解	注解	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	注脚	注腳	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	注释	注釋	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	注疏	注疏	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	车夫	車夫	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	逞凶	逞凶	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	除旧布新	除舊布新	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	传布	傳布	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	史迹	史跡	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	屎蚵螂	屎蚵蜋	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	市场占有率	市場占有率	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	烧毁	燒毀	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	叔侄	叔姪	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	水表	水表	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	人欲	人欲	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	咨请	咨請	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	咨文	咨文	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	总汇	總匯	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	采风	采風	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	村里	村裡 村里	yes	教育部辞典「村里」指村和里；常义「村子里」作「村裡」	dictionary		39
+s2tw	word	map	死胡同	死胡同	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	洒家	洒家	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	色眯眯	色瞇瞇	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	散布	散布	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	哀戚	哀戚	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	挨揍	挨揍	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	挨饿	挨餓	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	么儿	么兒	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	优游自在	優游自在	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	游侠	游俠	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	岩壁	岩壁	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	岩洞	岩洞	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	岩岸	岩岸	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	乌云密布	烏雲密布	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	无缺点计划	無缺點計畫	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	捂住	摀住	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	舞娘	舞孃	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	物欲	物欲	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	卧薪尝胆	臥薪嘗膽	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	元凶	元凶	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	公厘	公厘	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	僶俯	僶俛	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	疗愈	療癒	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	凄风	淒風	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	面团	麵團	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	捆扎	綑紮	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	拼搏	拚搏	no	教育部《國語辭典簡編本》词形	dictionary		39
+s2tw	word	map	独占鳌头	獨占鰲頭 獨占鼇頭	yes	教育部《國語辭典簡編本》词形；辞典收几种写法	dictionary		39
+s2tw	word	map	拐杖	拐杖 枴杖	yes	教育部辞典收「拐杖」「枴杖」两种，默认用常用字表的「拐」	dictionary		39
+s2tw	word	map	丫杈	枒杈 椏杈	yes	教育部《國語辭典簡編本》词形；辞典收几种写法	dictionary		39
+t2tw	word	map	檢覈	檢覈	no	教育部《國語辭典簡編本》词形（台湾段原样保留）	dictionary		39
+t2tw	word	map	張勳	張勳	no	教育部《國語辭典簡編本》词形（台湾段原样保留）	dictionary		39
+t2tw	word	map	王襃	王襃	no	教育部《國語辭典簡編本》词形（台湾段原样保留）	dictionary		39
+# Hong Kong regional stage (decision 39): the 常用字字形表 (2007) form first with OpenCC's Hong Kong form listed; other regions' glyph variants
+# changed to the table form. Taiwan standard characters the table lacks (蹟, 群, 床) are left alone: Hong Kong uses them too.
+t2hk	char	default	媼	媼	yes	《常用字字形表》作「媼」；OpenCC 香港方案改作「媪」，列出确认	standard		39
+t2hk	char	default	祕	祕	yes	《常用字字形表》作「祕」；OpenCC 香港方案改作「秘」，列出确认	standard		39
+t2hk	char	default	脣	脣	yes	《常用字字形表》作「脣」；OpenCC 香港方案改作「唇」，列出确认	standard		39
+t2hk	char	default	冗	宂	yes	《常用字字形表》作「宂」；OpenCC 香港方案作「冗」，列出确认	standard		39
+t2hk	char	default	勖	勗	yes	《常用字字形表》作「勗」；OpenCC 香港方案作「勖」，列出确认	standard		39
+t2hk	char	default	勳	勛	yes	《常用字字形表》作「勛」；OpenCC 香港方案作「勳」，列出确认	standard		39
+t2hk	char	default	唇	脣	yes	《常用字字形表》作「脣」；OpenCC 香港方案作「唇」，列出确认	standard		39
+t2hk	char	default	啓	啟	yes	《常用字字形表》作「啟」；OpenCC 香港方案作「啓」，列出确认	standard		39
+t2hk	char	default	嘆	歎	yes	《常用字字形表》作「歎」；OpenCC 香港方案作「嘆」，列出确认	standard		39
+t2hk	char	default	媪	媼	yes	《常用字字形表》作「媼」；OpenCC 香港方案作「媪」，列出确认	standard		39
+t2hk	char	default	嫺	嫻	yes	《常用字字形表》作「嫻」；OpenCC 香港方案作「嫺」，列出确认	standard		39
+t2hk	char	default	檐	簷	yes	《常用字字形表》作「簷」；OpenCC 香港方案作「檐」，列出确认	standard		39
+t2hk	char	default	痹	痺	yes	《常用字字形表》作「痺」；OpenCC 香港方案作「痹」，列出确认	standard		39
+t2hk	char	default	秘	祕	yes	《常用字字形表》作「祕」；OpenCC 香港方案作「秘」，列出确认	standard		39
+t2hk	char	default	繮	韁	yes	《常用字字形表》作「韁」；OpenCC 香港方案作「繮」，列出确认	standard		39
+t2hk	char	default	胄	冑	yes	《常用字字形表》作「冑」；OpenCC 香港方案作「胄」，列出确认	standard		39
+t2hk	char	default	贗	贋	yes	《常用字字形表》作「贋」；OpenCC 香港方案作「贗」，列出确认	standard		39
+t2hk	char	default	餚	肴	yes	《常用字字形表》作「肴」；OpenCC 香港方案作「餚」，列出确认	standard		39
+t2hk	char	default	饋	餽	yes	《常用字字形表》作「餽」；OpenCC 香港方案作「饋」，列出确认	standard		39
+t2hk	char	default	鰲	鼇	yes	《常用字字形表》作「鼇」；OpenCC 香港方案作「鰲」，列出确认	standard		39
+t2hk	char	default	鱉	鼈	yes	《常用字字形表》作「鼈」；OpenCC 香港方案作「鱉」，列出确认	standard		39
+t2hk	char	map	値	值	no	日本写法；《常用字字形表》作「值」	standard		39
+t2hk	char	map	兎	兔	no	日本写法；《常用字字形表》作「兔」	standard		39
+t2hk	char	map	内	內	no	日本写法；《常用字字形表》作「內」	standard		39
+t2hk	char	map	凛	凜	no	日本写法；《常用字字形表》作「凜」	standard		39
+t2hk	char	map	刹	剎	no	日本写法；《常用字字形表》作「剎」	standard		39
+t2hk	char	map	却	卻	no	日本写法；《常用字字形表》作「卻」	standard		39
+t2hk	char	map	卽	即	no	日本写法；《常用字字形表》作「即」	standard		39
+t2hk	char	map	厠	廁	no	规范繁体写法；《常用字字形表》作「廁」	standard		39
+t2hk	char	map	呉	吳	no	日本写法；《常用字字形表》作「吳」	standard		39
+t2hk	char	map	呪	咒	no	日本写法；《常用字字形表》作「咒」	standard		39
+t2hk	char	map	垻	壩	no	规范繁体写法；《常用字字形表》作「壩」	standard		39
+t2hk	char	map	塡	填	no	日本写法；《常用字字形表》作「填」	standard		39
+t2hk	char	map	墻	牆	no	规范繁体写法；《常用字字形表》作「牆」	standard		39
+t2hk	char	map	奬	獎	no	规范繁体、日本写法；《常用字字形表》作「獎」	standard		39
+t2hk	char	map	姉	姊	no	日本写法；《常用字字形表》作「姊」	standard		39
+t2hk	char	map	幷	并	no	日本写法；《常用字字形表》作「并」	standard		39
+t2hk	char	map	庄	莊	no	日本写法；《常用字字形表》作「莊」	standard		39
+t2hk	char	map	彦	彥	no	日本写法；《常用字字形表》作「彥」	standard		39
+t2hk	char	map	戸	户	no	日本写法；《常用字字形表》作「户」	standard		39
+t2hk	char	map	晋	晉	no	日本写法；《常用字字形表》作「晉」	standard		39
+t2hk	char	map	査	查	no	日本写法；《常用字字形表》作「查」	standard		39
+t2hk	char	map	氷	冰	no	日本写法；《常用字字形表》作「冰」	standard		39
+t2hk	char	map	没	沒	no	日本写法；《常用字字形表》作「沒」	standard		39
+t2hk	char	map	澁	澀	no	日本写法；《常用字字形表》作「澀」	standard		39
+t2hk	char	map	猫	貓	no	日本写法；《常用字字形表》作「貓」	standard		39
+t2hk	char	map	眞	真	no	日本写法；《常用字字形表》作「真」	standard		39
+t2hk	char	map	竪	豎	no	规范繁体、日本写法；《常用字字形表》作「豎」	standard		39
+t2hk	char	map	粧	妝	no	日本写法；《常用字字形表》作「妝」	standard		39
+t2hk	char	map	絶	絕	no	规范繁体、日本写法；《常用字字形表》作「絕」	standard		39
+t2hk	char	map	綉	繡	no	规范繁体写法；《常用字字形表》作「繡」	standard		39
+t2hk	char	map	綫	線	no	规范繁体写法；《常用字字形表》作「線」	standard		39
+t2hk	char	map	綳	繃	no	规范繁体写法；《常用字字形表》作「繃」	standard		39
+t2hk	char	map	緖	緒	no	日本写法；《常用字字形表》作「緒」	standard		39
+t2hk	char	map	謡	謠	no	规范繁体、日本写法；《常用字字形表》作「謠」	standard		39
+t2hk	char	map	贜	贓	no	规范繁体写法；《常用字字形表》作「贓」	standard		39
+t2hk	char	map	遡	溯	no	日本写法；《常用字字形表》作「溯」	standard		39
+t2hk	char	map	郞	郎	no	日本写法；《常用字字形表》作「郎」	standard		39
+t2hk	char	map	銹	鏽	no	规范繁体写法；《常用字字形表》作「鏽」	standard		39
+t2hk	char	map	鎭	鎮	no	日本写法；《常用字字形表》作「鎮」	standard		39
+t2hk	char	map	隣	鄰	no	日本写法；《常用字字形表》作「鄰」	standard		39
+t2hk	char	map	頴	穎	no	日本写法；《常用字字形表》作「穎」	standard		39
+t2hk	char	map	飜	翻	no	日本写法；《常用字字形表》作「翻」	standard		39
+t2hk	char	map	鰐	鱷	no	规范繁体、日本写法；《常用字字形表》作「鱷」	standard		39
+t2hk	char	map	鷄	雞	no	规范繁体、日本写法；《常用字字形表》作「雞」	standard		39
+t2hk	char	map	麽	麼	no	规范繁体写法；《常用字字形表》作「麼」	standard		39
+t2hk	word	map	北港島綫	北港島綫	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	北環綫	北環綫	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	南港島綫	南港島綫	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	唇茶	唇茶	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	啓思中學	啓思中學	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	大學教育資助委員會秘書處	大學教育資助委員會秘書處	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	將軍澳綫	將軍澳綫	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	屯馬綫	屯馬綫	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	張頴康	張頴康	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	截取通訊及監察事務專員秘書處	截取通訊及監察事務專員秘書處	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	李啓傑	李啓傑	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	東九龍綫	東九龍綫	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	東涌綫	東涌綫	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	東鐵綫	東鐵綫	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	機場快綫	機場快綫	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	沙中綫	沙中綫	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	港島綫	港島綫	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	無綫新聞	無綫新聞	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	無綫新聞台	無綫新聞台	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	聯合秘書處	聯合秘書處	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	荃灣綫	荃灣綫	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	薪諮會聯合秘書處	薪諮會聯合秘書處	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	西鐵綫	西鐵綫	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	觀塘綫	觀塘綫	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	迪士尼綫	迪士尼綫	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	銀綫灣道	銀綫灣道	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	鋼綫灣道	鋼綫灣道	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	錦綉大道	錦綉大道	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	錦綉花園	錦綉花園	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	鰲磡	鰲磡	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	鰲磡沙	鰲磡沙	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	鰲磡石	鰲磡石	no	OpenCC 香港词典里的专名，原样保留	usage		39
+t2hk	word	map	鰲魚頭	鰲魚頭	no	OpenCC 香港词典里的专名，原样保留	usage		39
+s2hk	word	map	联合秘书处	聯合秘書處	no	OpenCC 香港词典里的专名，原样保留	usage		39
+s2hk	word	map	薪咨会联合秘书处	薪諮會聯合秘書處	no	OpenCC 香港词典里的专名，原样保留	usage		39
+# Japanese (decision 39): hyogai characters keep the 表外漢字字体表 print-standard form; Chinese forms change to the Japanese one.
+t2jp	char	remove	焰	焔	no	《表外漢字字体表》（2000）印刷标准字体作「焰」；OpenCC 改作表外没有的扩展新字体「焔」	standard		39
+t2jp	char	remove	檜	桧	no	《表外漢字字体表》（2000）印刷标准字体作「檜」；OpenCC 改作表外没有的扩展新字体「桧」	standard		39
+t2jp	char	remove	摑	掴	no	《表外漢字字体表》（2000）印刷标准字体作「摑」；OpenCC 改作表外没有的扩展新字体「掴」	standard		39
+t2jp	char	remove	噓	嘘	no	《表外漢字字体表》（2000）印刷标准字体作「噓」；OpenCC 改作表外没有的扩展新字体「嘘」	standard		39
+t2jp	char	remove	俠	侠	no	《表外漢字字体表》（2000）印刷标准字体作「俠」；OpenCC 改作表外没有的扩展新字体「侠」	standard		39
+t2jp	char	remove	俱	倶	no	《表外漢字字体表》（2000）印刷标准字体作「俱」；OpenCC 改作表外没有的扩展新字体「倶」	standard		39
+t2jp	char	remove	繫	繋	no	《表外漢字字体表》（2000）印刷标准字体作「繫」；OpenCC 改作表外没有的扩展新字体「繋」	standard		39
+t2jp	char	remove	蟬	蝉	no	《表外漢字字体表》（2000）印刷标准字体作「蟬」；OpenCC 改作表外没有的扩展新字体「蝉」	standard		39
+t2jp	char	remove	竈	竃	no	《表外漢字字体表》（2000）印刷标准字体作「竈」；OpenCC 改作表外没有的扩展新字体「竃」	standard		39
+t2jp	char	remove	濤	涛	no	《表外漢字字体表》（2000）印刷标准字体作「濤」；OpenCC 改作表外没有的扩展新字体「涛」	standard		39
+t2jp	char	remove	禰	祢	no	《表外漢字字体表》（2000）印刷标准字体作「禰」；OpenCC 改作表外没有的扩展新字体「祢」	standard		39
+t2jp	char	remove	潑	溌	no	《表外漢字字体表》（2000）印刷标准字体作「潑」；OpenCC 改作表外没有的扩展新字体「溌」	standard		39
+t2jp	char	remove	醱	醗	no	《表外漢字字体表》（2000）印刷标准字体作「醱」；OpenCC 改作表外没有的扩展新字体「醗」	standard		39
+t2jp	char	remove	萊	莱	no	《表外漢字字体表》（2000）印刷标准字体作「萊」；OpenCC 改作表外没有的扩展新字体「莱」	standard		39
+t2jp	char	remove	啞	唖	no	《表外漢字字体表》（2000）印刷标准字体作「啞」；OpenCC 改作简易惯用字体「唖」	standard		39
+t2jp	char	remove	穎	頴	no	《表外漢字字体表》（2000）印刷标准字体作「穎」；OpenCC 改作简易惯用字体「頴」	standard		39
+t2jp	char	remove	鷗	鴎	no	《表外漢字字体表》（2000）印刷标准字体作「鷗」；OpenCC 改作简易惯用字体「鴎」	standard		39
+t2jp	char	remove	攪	撹	no	《表外漢字字体表》（2000）印刷标准字体作「攪」；OpenCC 改作简易惯用字体「撹」	standard		39
+t2jp	char	remove	麴	麹	no	《表外漢字字体表》（2000）印刷标准字体作「麴」；OpenCC 改作简易惯用字体「麹」	standard		39
+t2jp	char	remove	鹼	鹸	no	《表外漢字字体表》（2000）印刷标准字体作「鹼」；OpenCC 改作简易惯用字体「鹸」	standard		39
+t2jp	char	remove	嚙	噛	no	《表外漢字字体表》（2000）印刷标准字体作「嚙」；OpenCC 改作简易惯用字体「噛」	standard		39
+t2jp	char	remove	繡	繍	no	《表外漢字字体表》（2000）印刷标准字体作「繡」；OpenCC 改作简易惯用字体「繍」	standard		39
+t2jp	char	remove	蔣	蒋	no	《表外漢字字体表》（2000）印刷标准字体作「蔣」；OpenCC 改作简易惯用字体「蒋」	standard		39
+t2jp	char	remove	醬	醤	no	《表外漢字字体表》（2000）印刷标准字体作「醬」；OpenCC 改作简易惯用字体「醤」	standard		39
+t2jp	char	remove	搔	掻	no	《表外漢字字体表》（2000）印刷标准字体作「搔」；OpenCC 改作简易惯用字体「掻」	standard		39
+t2jp	char	remove	禱	祷	no	《表外漢字字体表》（2000）印刷标准字体作「禱」；OpenCC 改作简易惯用字体「祷」	standard		39
+t2jp	char	remove	枡	桝	no	《表外漢字字体表》（2000）印刷标准字体作「枡」；OpenCC 改作简易惯用字体「桝」	standard		39
+t2jp	char	remove	濾	沪	no	《表外漢字字体表》（2000）印刷标准字体作「濾」；OpenCC 改作简易惯用字体「沪」	standard		39
+t2jp	char	remove	蘆	芦	no	《表外漢字字体表》（2000）印刷标准字体作「蘆」；OpenCC 改作简易惯用字体「芦」	standard		39
+t2jp	char	remove	蠟	蝋	no	《表外漢字字体表》（2000）印刷标准字体作「蠟」；OpenCC 改作简易惯用字体「蝋」	standard		39
+t2jp	char	remove	彎	弯	no	《表外漢字字体表》（2000）印刷标准字体作「彎」；OpenCC 改作简易惯用字体「弯」	standard		39
+t2jp	char	map	溉	漑	no	日文作「漑」（《表外漢字字体表》印刷标准字体）；「溉」是中文写法	standard		39
+t2jp	char	map	妍	姸	no	日文作「姸」（《表外漢字字体表》印刷标准字体）；「妍」是中文写法	standard		39
+t2jp	char	map	豎	竪	no	日文作「竪」（《表外漢字字体表》印刷标准字体）；「豎」是中文写法	standard		39
+t2jp	char	map	韌	靱	no	日文作「靱」（《表外漢字字体表》印刷标准字体）；「韌」是中文写法	standard		39
+t2jp	char	map	頹	頽	no	日文作「頽」（《表外漢字字体表》印刷标准字体）；「頹」是中文写法	standard		39
+t2jp	char	map	顛	顚	no	日文作「顚」（《表外漢字字体表》印刷标准字体）；「顛」是中文写法	standard		39
+t2jp	char	map	鱷	鰐	no	日文作「鰐」（《表外漢字字体表》印刷标准字体）；「鱷」是中文写法	standard		39
+t2jp	char	map	櫸	欅	no	日文作「欅」（《表外漢字字体表》印刷标准字体）；「櫸」是中文写法	standard		39
+t2jp	char	map	侄	姪	no	日文作「姪」（《表外漢字字体表》印刷标准字体）；「侄」是中文写法	standard		39
+t2jp	char	map	毗	毘	no	日文作「毘」（《表外漢字字体表》印刷标准字体）；「毗」是中文写法	standard		39
+t2jp	char	map	韭	韮	no	日文作「韮」（《表外漢字字体表》印刷标准字体）；「韭」是中文写法	standard		39
+t2jp	char	map	蟆	蟇	no	日文作「蟇」（《表外漢字字体表》印刷标准字体）；「蟆」是中文写法	standard		39
+t2jp	char	map	磷	燐	no	日文作「燐」（《表外漢字字体表》印刷标准字体）；「磷」是中文写法	standard		39
+t2jp	char	map	屏	屛	no	日文作「屛」（《表外漢字字体表》印刷标准字体）；「屏」是简易惯用字体	standard		39
+# Taiwan word rows, second pass (decision 39): the concise dictionary has one form only, the revised one also lists OpenCC's.
+s2tw	word	map	摆布	擺布	no	教育部《國語辭典簡編本》词形；重編本另收「擺佈」	dictionary		39
+s2tw	word	map	标致	標致	no	教育部《國語辭典簡編本》词形；重編本另收「標緻」	dictionary		39
+s2tw	word	map	布施	布施	no	教育部《國語辭典簡編本》词形；重編本另收「佈施」	dictionary		39
+s2tw	word	map	拼命	拚命	no	教育部《國語辭典簡編本》词形；重編本另收「拼命」	dictionary		39
+s2tw	word	map	默念	默念	no	教育部《國語辭典簡編本》词形；重編本另收「默唸」	dictionary		39
+s2tw	word	map	蒙昧	蒙昧	no	教育部《國語辭典簡編本》词形；重編本另收「矇昧」	dictionary		39
+s2tw	word	map	蒙住	蒙住	no	教育部《國語辭典簡編本》词形；重編本另收「矇住」	dictionary		39
+s2tw	word	map	命中注定	命中注定	no	教育部《國語辭典簡編本》词形；重編本另收「命中註定」	dictionary		39
+s2tw	word	map	发泄	發洩	no	教育部《國語辭典簡編本》词形；重編本另收「發泄」	dictionary		39
+s2tw	word	map	打拼	打拚	no	教育部《國語辭典簡編本》词形；重編本另收「打拼」	dictionary		39
+s2tw	word	map	豆干	豆干	no	教育部《國語辭典簡編本》词形；重編本另收「豆乾」	dictionary		39
+s2tw	word	map	吊死	弔死	no	教育部《國語辭典簡編本》词形；重編本另收「吊死」	dictionary		39
+s2tw	word	map	电杆	電桿	no	教育部《國語辭典簡編本》词形；重編本另收「電杆」	dictionary		39
+s2tw	word	map	电线杆	電線桿	no	教育部《國語辭典簡編本》词形；重編本另收「電線杆」	dictionary		39
+s2tw	word	map	敦煌	燉煌	no	教育部《國語辭典簡編本》词形；重編本另收「敦煌」	dictionary		39
+s2tw	word	map	贪欲	貪欲	no	教育部《國語辭典簡編本》词形；重編本另收「貪慾」	dictionary		39
+s2tw	word	map	叹服	嘆服	no	教育部《國語辭典簡編本》词形；重編本另收「歎服」	dictionary		39
+s2tw	word	map	叹为观止	嘆為觀止	no	教育部《國語辭典簡編本》词形；重編本另收「歎為觀止」	dictionary		39
+s2tw	word	map	铁锤	鐵鎚	no	教育部《國語辭典簡編本》词形；重編本另收「鐵錘」	dictionary		39
+s2tw	word	map	天台	天臺	no	教育部《國語辭典簡編本》词形；重編本另收「天台」	dictionary		39
+s2tw	word	map	念白	念白	no	教育部《國語辭典簡編本》词形；重編本另收「唸白」	dictionary		39
+s2tw	word	map	冷面	冷面	no	教育部《國語辭典簡編本》词形；重編本另收「冷麵」	dictionary		39
+s2tw	word	map	了然	了然	no	教育部《國語辭典簡編本》词形；重編本另收「瞭然」	dictionary		39
+s2tw	word	map	琳琅满目	琳瑯滿目	no	教育部《國語辭典簡編本》词形；重編本另收「琳琅滿目」	dictionary		39
+s2tw	word	map	挂碍	罣礙	no	教育部《國語辭典簡編本》词形；重編本另收「掛礙」	dictionary		39
+s2tw	word	map	合家	合家	no	教育部《國語辭典簡編本》词形；重編本另收「閤家」	dictionary		39
+s2tw	word	map	焊接	銲接	no	教育部《國語辭典簡編本》词形；重編本另收「焊接」	dictionary		39
+s2tw	word	map	哄堂大笑	哄堂大笑	no	教育部《國語辭典簡編本》词形；重編本另收「鬨堂大笑」	dictionary		39
+s2tw	word	map	家具	家具	no	教育部《國語辭典簡編本》词形；重編本另收「傢俱」	dictionary		39
+s2tw	word	map	胶卷	膠卷	no	教育部《國語辭典簡編本》词形；重編本另收「膠捲」	dictionary		39
+s2tw	word	map	鸠占鹊巢	鳩占鵲巢	no	教育部《國語辭典簡編本》词形；重編本另收「鳩佔鵲巢」	dictionary		39
+s2tw	word	map	惊叹	驚嘆	no	教育部《國語辭典簡編本》词形；重編本另收「驚歎」	dictionary		39
+s2tw	word	map	七情六欲	七情六欲	no	教育部《國語辭典簡編本》词形；重編本另收「七情六慾」	dictionary		39
+s2tw	word	map	凄婉	淒婉	no	教育部《國語辭典簡編本》词形；重編本另收「悽婉」	dictionary		39
+s2tw	word	map	戚戚	戚戚	no	教育部《國語辭典簡編本》词形；重編本另收「慼慼」	dictionary		39
+s2tw	word	map	缉凶	緝凶	no	教育部《國語辭典簡編本》词形；重編本另收「緝兇」	dictionary		39
+s2tw	word	map	球果	毬果	no	教育部《國語辭典簡編本》词形；重編本另收「球果」	dictionary		39
+s2tw	word	map	浅尝	淺嚐	no	教育部《國語辭典簡編本》词形；重編本另收「淺嘗」	dictionary		39
+s2tw	word	map	栖栖	栖栖	no	教育部《國語辭典簡編本》词形；重編本另收「棲棲」	dictionary		39
+s2tw	word	map	泄漏	洩漏	no	教育部《國語辭典簡編本》词形；重編本另收「泄漏」	dictionary		39
+s2tw	word	map	香烟	香煙	no	教育部《國語辭典簡編本》词形；重編本另收「香菸」	dictionary		39
+s2tw	word	map	续弦	續弦	no	教育部《國語辭典簡編本》词形；重編本另收「續絃」	dictionary		39
+s2tw	word	map	宣泄	宣洩	no	教育部《國語辭典簡編本》词形；重編本另收「宣泄」	dictionary		39
+s2tw	word	map	扎实	扎實	no	教育部《國語辭典簡編本》词形；重編本另收「紮實」	dictionary		39
+s2tw	word	map	炸毁	炸毀	no	教育部《國語辭典簡編本》词形；重編本另收「炸燬」	dictionary		39
+s2tw	word	map	朱红	朱紅	no	教育部《國語辭典簡編本》词形；重編本另收「硃紅」	dictionary		39
+s2tw	word	map	抓周	抓週	no	教育部《國語辭典簡編本》词形；重編本另收「抓周」	dictionary		39
+s2tw	word	map	傻里傻气	傻里傻氣	no	教育部《國語辭典簡編本》词形；重編本另收「傻裡傻氣」	dictionary		39
+s2tw	word	map	赞叹	讚嘆	no	教育部《國語辭典簡編本》词形；重編本另收「讚歎」	dictionary		39
+s2tw	word	map	挨骂	挨罵	no	教育部《國語辭典簡編本》词形；重編本另收「捱罵」	dictionary		39
+s2tw	word	map	挨打	挨打	no	教育部《國語辭典簡編本》词形；重編本另收「捱打」	dictionary		39
+s2tw	word	map	二手烟	二手煙	no	教育部《國語辭典簡編本》词形；重編本另收「二手菸」	dictionary		39
+s2tw	word	map	一目了然	一目了然	no	教育部《國語辭典簡編本》词形；重編本另收「一目瞭然」	dictionary		39
+s2tw	word	map	一哄而散	一哄而散	no	教育部《國語辭典簡編本》词形；重編本另收「一鬨而散」	dictionary		39
+s2tw	word	map	衣冠冢	衣冠塚	no	教育部《國語辭典簡編本》词形；重編本另收「衣冠冢」	dictionary		39
+s2tw	word	map	遗迹	遺跡	no	教育部《國語辭典簡編本》词形；重編本另收「遺蹟」	dictionary		39
+s2tw	word	map	优游	優游	no	教育部《國語辭典簡編本》词形；重編本另收「優遊」	dictionary		39
+s2tw	word	map	游丝	游絲	no	教育部《國語辭典簡編本》词形；重編本另收「遊絲」	dictionary		39
+s2tw	word	map	银丝卷	銀絲卷	no	教育部《國語辭典簡編本》词形；重編本另收「銀絲捲」	dictionary		39
+s2tw	word	map	逾矩	踰矩	no	教育部《國語辭典簡編本》词形；重編本另收「逾矩」	dictionary		39
+s2tw	word	map	玉佩	玉珮	no	教育部《國語辭典簡編本》词形；重編本另收「玉佩」	dictionary		39
+s2tw	word	map	景致	景致	no	教育部《國語辭典簡編本》词形；重編本另收「景緻」	dictionary		39
+s2tw	word	map	计划	計畫 計劃	yes	教育部《國語辭典簡編本》：「計畫」是名词（方案），「計劃」是动词（拟定）；默认名词，列出确认	dictionary		39
+# Candidates the regional OpenCC dictionaries offer that the regional standard does not have (decision 39).
+t2hk	char	remove	只	衹	no	OpenCC 香港词典的候选「衹」不在《常用字字形表》，不作候选	standard		39
+t2hk	char	remove	妝	粧	no	OpenCC 香港词典的候选「粧」不在《常用字字形表》，不作候选	standard		39
+t2hk	char	remove	敘	敘	no	OpenCC 香港词典的候选「敘」不在《常用字字形表》，不作候选	standard		39
+t2hk	char	remove	棱	棱	no	OpenCC 香港词典的候选「棱」不在《常用字字形表》，不作候选	standard		39
+t2hk	char	remove	糉	糉	no	OpenCC 香港词典的候选「糉」不在《常用字字形表》，不作候选	standard		39
+t2hk	char	remove	糉	糭	no	OpenCC 香港词典的候选「糭」不在《常用字字形表》，不作候选	standard		39
+t2hk	char	remove	線	綫	no	OpenCC 香港词典的候选「綫」不在《常用字字形表》，不作候选	standard		39
+t2hk	char	remove	纔	纔	no	OpenCC 香港词典的候选「纔」不在《常用字字形表》，不作候选	standard		39
+t2hk	char	remove	覈	覈	no	OpenCC 香港词典的候选「覈」不在《常用字字形表》，不作候选	standard		39
+t2tw	char	remove	樑	樑	no	OpenCC 台湾词典的候选「樑」：教育部辞典标为「梁」的異體字，简编本不用	dictionary		39
+t2tw	char	remove	麼	么	no	OpenCC 台湾词典给「麼」的候选「么」：么的用法（如 么兒）在简转繁第一段已分开，台湾段不重复列；教育部辞典「什麼」只作麼	dictionary		39

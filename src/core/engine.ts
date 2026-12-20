@@ -136,7 +136,18 @@ function compose(prev: readonly Token[], tokens: readonly StageToken[], next: nu
 			amb.push(...prev[q]!.amb);
 		}
 		const from = prev[p]!.from;
-		if (t.amb) amb.push({ ...t.amb, from, to, next });
+		if (t.amb) {
+			// A candidate inside a longer token of an earlier stage stands for that whole token, so the
+			// place keeps the span of the original input (decision 39: Hong Kong 叹气, 嘆氣 or 歎氣).
+			const span = prev
+				.slice(p, q + 1)
+				.map(x => x.out)
+				.join('');
+			const a = t.from - starts[p]!;
+			const b = t.to - starts[p]!;
+			const candidates = a === 0 && b === span.length ? t.amb.candidates : t.amb.candidates.map(c => span.slice(0, a) + c + span.slice(b));
+			amb.push({ ...t.amb, candidates, from, to, next });
+		}
 		out.push({ from, to, out: t.out, amb });
 	}
 	return out;
