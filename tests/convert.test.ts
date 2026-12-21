@@ -121,3 +121,16 @@ test('a chosen candidate replaces the written one', () => {
 	assert.equal(writtenText(piece, new Map([[0, '護發']])), '保護發展');
 	assert.equal(writtenText(piece, new Map([[0, '不在候选里']])), '保護髮展');
 });
+
+test('every written character says why, and a rule held back is recorded (decision 46)', () => {
+	const why = (target: 'gov' | 'hk', text: string) => {
+		const [p] = converter.convertText(target, text);
+		assert.ok(p);
+		return { output: p.output, basis: p.basis.flatMap((b, i) => (b === 'route' || b === 'source' ? [] : [`${i}:${b}`])), conflicts: p.conflicts };
+	};
+	// A variant both regions write stays, though the general standard's route changes it.
+	assert.deepEqual(why('gov', '他把舊屋毀了。'), { output: '他把舊屋毀了。', basis: ['4:general'], conflicts: [{ i: 4, rule: 'foreign', over: 'general', held: 'regional-variant' }] });
+	assert.deepEqual(why('gov', '敵軍日强，我軍日弱。').basis, ['3:general']);
+	assert.deepEqual(why('gov', '涂先生来了').basis, ['0:surname']);
+	assert.deepEqual(why('hk', '鳥の群れ'), { output: '鳥の羣れ', basis: ['2:japanese'], conflicts: [] });
+});

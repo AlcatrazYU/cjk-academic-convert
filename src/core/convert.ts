@@ -11,6 +11,8 @@ import type { DetectUnit, Script, ScriptSets } from './detect.ts';
 import { tally } from './segment.ts';
 import type { Segmentation, Tally } from './segment.ts';
 import { SchemeLibrary } from './schemes.ts';
+import { Stretch } from './stretch.ts';
+import type { Basis, Conflict, Hold } from './stretch.ts';
 import type { Project, SchemeId } from './schemes.ts';
 
 // What the user converts to: Simplified, Traditional by a standard, or Japanese shinjitai.
@@ -82,6 +84,25 @@ const STANDARD_STAGE: Partial<Record<Target, { scheme: SchemeId; files: Array<[P
 	hk: { scheme: 't2hk', files: [['opencc', 'HKVariants']] },
 };
 
+// The rules after the route, in order, and the scripts of the stretches each reads (decision 46).
+// 'unify' is decision 42 (with the Japanese route's own choices, 42 (5)) and decision 43.
+type Rule = 'general' | 'surname' | 'foreign' | 'common';
+const RULES: ReadonlyArray<{ rule: 'general' | 'surname' | 'unify'; scripts: readonly Script[]; route: boolean }> = [
+	{ rule: 'general', scripts: ['s', 't', 'j'], route: true },
+	{ rule: 'surname', scripts: ['s'], route: false },
+	{ rule: 'unify', scripts: ['s', 't', 'j'], route: false },
+];
+
+// What holds each rule back (decision 46): it writes no character one of these holds for. Measured
+// on the copy of the notes, 2026-12-21: the regions' variant held decision 42 back 6,413 times (毀),
+// Japanese characters held decisions 42 and 43 back about 1,000 times, words 230.
+const HELD_BY: Record<Rule, readonly Hold[]> = {
+	general: ['regions-write'],
+	surname: ['word'],
+	foreign: ['pinned', 'regional-variant'],
+	common: ['pinned', 'listed', 'japanese-keep', 'word-list', 'surname-context'],
+};
+
 export interface Piece {
 	// UTF-16 span of the note.
 	from: number;
@@ -93,6 +114,9 @@ export interface Piece {
 	scheme: SchemeId | null;
 	// Places within this piece, in code points of source and output.
 	places: Place[];
+	// Per code point of the output, the evidence that wrote it, and where rules met (decision 46).
+	basis: Basis[];
+	conflicts: Conflict[];
 	// A wikilink target without an alias: written as `target|output` (decision 23).
 	wikilink: { inTable: boolean } | null;
 }
@@ -156,15 +180,20 @@ export class Converter {
 			const scheme = routeOf(target, span.script);
 			const base = { from: offset + span.from, to: offset + span.to, source, script: span.script, scheme, wikilink: null };
 			if (![...source].some(isHan)) {
-				pieces.push({ ...base, output: source, places: [] });
+				pieces.push({ ...base, output: source, places: [], basis: [...source].map(() => 'source'), conflicts: [] });
 				continue;
 			}
 			const converted = scheme ? convertRun(this.library.get(scheme), source) : { output: source, places: [] };
-			const general = scheme ? this.general(target, span.script, source, converted) : converted;
-			const run = span.script === 's' ? this.surnames(target, source, general) : general;
-			const { output, places } = this.unify(target, span.script, source, run.output, run.places);
+			const st = new Stretch(source, span.script, converted, scheme ? 'route' : 'source');
+			for (const { rule, scripts, route } of RULES) {
+				if (!scripts.includes(span.script) || (route && !scheme)) continue;
+				if (rule === 'general') this.general(target, st);
+				else if (rule === 'surname') this.surnames(target, st);
+				else this.unify(target, st);
+			}
+			const output = st.output;
 			checkInvariant(source, output);
-			pieces.push({ ...base, output, places });
+			pieces.push({ ...base, output, places: st.places, basis: st.basis, conflicts: st.conflicts });
 		}
 		return pieces;
 	}
@@ -199,12 +228,11 @@ export class Converter {
 	// Taiwan and Hong Kong both write it here (決定, 關於, 合併, 并州); where they differ, the standard
 	// character stays if one of them writes it (峰 峯), else the form the character usually takes
 	// (捲煙 for 卷烟, 捲菸 and 捲煙). The regions' choices come along.
-	private general(target: Target, script: Script, source: string, run: { output: string; places: Place[] }): { output: string; places: Place[] } {
+	private general(target: Target, st: Stretch): void {
 		const rows = this.generalRows(target);
-		const src = [...source];
-		const out = [...run.output];
+		const { src, out, script, source } = st;
 		const at = (i: number): string => (script === 's' ? src[i]! : out[i]!);
-		if (!rows.size || !out.some((_, i) => rows.has(at(i)))) return run;
+		if (!rows.size || !out.some((_, i) => rows.has(at(i)))) return;
 		const regions = GENERAL_FROM.map(t => convertRun(this.library.get(routeOf(t, script)!), source));
 		// The dictionary's words first (Simplified text only: its words are Simplified).
 		const decided = new Map<number, string[]>();
@@ -225,13 +253,18 @@ export class Converter {
 			fromS ??= GENERAL_FROM.map(t => [...convertRun(this.library.get(routeOf(t, 's')!), source).output]);
 			return [fromS[0]![i]!, fromS[1]![i]!];
 		};
-		let places = run.places;
+		const initial = st.places;
 		for (let i = 0; i < src.length; i++) {
 			const x = at(i);
 			const forms = rows.get(x);
 			// Traditional or Japanese text keeps the character only where the regions write it too (于 并 游);
 			// one they never write (强 晋 却) is a mainland or Japanese form there as well.
-			if (!forms || (script !== 's' && src[i] === x && this.regionsKeep(x))) continue;
+			if (!forms) continue;
+			const hold = this.held('general', target, st, i);
+			if (hold) {
+				st.hold(i, 'general', hold);
+				continue;
+			}
 			const [a, b] = regional(i, x);
 			const dict = decided.get(i);
 			// Traditional or Japanese text: what both regions write as the source has it stays (古书的彊), decision 45 (4).
@@ -239,24 +272,54 @@ export class Converter {
 			const form = dict ? dict[0]! : asSource ? src[i]! : a === b ? a : a !== x && b !== x && [a, b].includes(forms[0]!) ? forms[0]! : x;
 			if (form === out[i] || (!dict && !asSource && a === b && !forms.includes(form))) continue;
 			const was = out[i]!;
-			out[i] = form;
+			st.write(i, form, 'general');
 			// The regions' own choices at this character, where both list the same ones; else what they write.
 			const listed = regions.map(r => r.places.find(q => q.start === i && q.end === i + 1));
 			const choices = dict ? [...dict, a] : a !== b ? [a, b, x] : listed[0] && listed[1] && listed[0].choices.join() === listed[1].choices.join() ? listed[0].choices.filter(c => forms.includes(c)) : [];
-			places = places.flatMap(q => {
+			st.places = st.places.flatMap(q => {
 				if (q.end <= i || q.start > i) return [q];
 				if (q.end - q.start > 1) return [{ ...q, choices: unique(q.choices.map((c, k) => (k === 0 ? [...c].map((y, j) => (q.start + j === i ? form : y)).join('') : c))) }];
 				return [];
 			});
-			const old = run.places.find(q => q.start === i && q.end === i + 1);
+			const old = initial.find(q => q.start === i && q.end === i + 1);
 			// A character the regions also write in Traditional text (于 姓、古义；并州) stays a choice.
 			const own = unique([form, ...choices, ...(old ? old.choices.filter(c => c !== was || forms.includes(c)) : []), ...(form !== x && this.regionsKeep(x) ? [x] : [])]);
-			if (own.length > 1 && !places.some(q => q.start <= i && i < q.end)) {
+			if (own.length > 1 && !st.covered(i)) {
 				const like = listed[0] ?? old;
-				places = [...places, { start: i, end: i + 1, source: src[i]!, choices: own, kind: like?.kind ?? 'multiple', folded: like?.folded ?? true, gloss: like?.gloss ?? '' }];
+				st.places = [...st.places, { start: i, end: i + 1, source: src[i]!, choices: own, kind: like?.kind ?? 'multiple', folded: like?.folded ?? true, gloss: like?.gloss ?? '' }];
 			}
 		}
-		return { output: out.join(''), places: places.sort((a, b) => a.start - b.start) };
+		st.sort();
+	}
+
+	// Whether a hold applies at i (decision 46): one definition each, whichever rule asks.
+	private holds(h: Hold, target: Target, st: Stretch, i: number): boolean {
+		const { src, out, script } = st;
+		const c = out[i]!;
+		switch (h) {
+			case 'pinned': {
+				const id = routeOf(target, script);
+				return c === src[i] && !!id && this.library.get(id).pinned.has(c);
+			}
+			case 'regions-write':
+				return script !== 's' && c === src[i] && this.regionsKeep(c);
+			case 'regional-variant':
+				return c === src[i] && this.regionalVariant(target, c);
+			case 'japanese-keep':
+				return script === 'j' && this.japaneseKeeps().has(c);
+			case 'word':
+				return st.inWord(i);
+			case 'word-list':
+				return script !== 'j' && this.inTraditionalWord(target, c, i, src, out);
+			case 'listed':
+				return st.covered(i);
+			case 'surname-context':
+				return script !== 'j' && this.surnameRows(target).get(c)?.forms[0] === c && surnameContext(src, i);
+		}
+	}
+
+	private held(rule: Rule, target: Target, st: Stretch, i: number): Hold | null {
+		return HELD_BY[rule].find(h => this.holds(h, target, st, i)) ?? null;
 	}
 
 	// Decision 45: whether the character is a Traditional character in its own right: OpenCC's
@@ -300,21 +363,24 @@ export class Converter {
 
 	// Decision 44: in a Simplified stretch, a surname in a surname context (姓涂, 涂先生) is written as
 	// the surname, the usual form a choice; not where a longer word decided the character.
-	private surnames(target: Target, source: string, { output, places }: { output: string; places: Place[] }): { output: string; places: Place[] } {
+	private surnames(target: Target, st: Stretch): void {
 		const rows = this.surnameRows(target);
-		if (!rows.size) return { output, places };
-		const src = [...source];
-		const out = [...output];
-		let next = places;
+		if (!rows.size) return;
+		const { src, out } = st;
+		let changed = false;
 		for (let i = 0; i < src.length; i++) {
 			const row = rows.get(src[i]!);
 			if (!row || out[i] === row.forms[0] || !row.forms.includes(out[i]!) || !surnameContext(src, i)) continue;
-			if (next.some(q => q.start <= i && i < q.end && q.end - q.start > 1)) continue;
-			out[i] = row.forms[0]!;
-			next = [...next.filter(q => q.start !== i), { start: i, end: i + 1, source: src[i]!, choices: row.forms, kind: 'multiple', folded: true, gloss: row.gloss }];
+			const hold = this.held('surname', target, st, i);
+			if (hold) {
+				st.hold(i, 'surname', hold);
+				continue;
+			}
+			st.write(i, row.forms[0]!, 'surname');
+			st.places = [...st.places.filter(q => q.start !== i), { start: i, end: i + 1, source: src[i]!, choices: row.forms, kind: 'multiple', folded: true, gloss: row.gloss }];
+			changed = true;
 		}
-		if (next === places) return { output, places };
-		return { output: out.join(''), places: next.sort((a, b) => a.start - b.start) };
+		if (changed) st.sort();
 	}
 
 	// Decision 43: common readings for the target (its table lacks the character, the reading it has).
@@ -405,18 +471,14 @@ export class Converter {
 	// cannot have is written the way the route of another script writes it in this stretch, when
 	// that route changes it into a character the target can have. Places that route lists over the
 	// rewritten characters come along.
-	private unify(target: Target, script: Script, source: string, output: string, places: Place[]): { output: string; places: Place[] } {
+	private unify(target: Target, st: Stretch): void {
 		let foreign = this.foreign.get(target);
 		if (!foreign) this.foreign.set(target, (foreign = this.foreignTo(target)));
-		const out = [...output];
+		const { src, out, script, source } = st;
 		const bad = out.flatMap((c, i) => (foreign.has(c) ? [i] : []));
 		const common = script === 's' ? new Map<string, string>() : this.commonReadings(target);
-		if (!bad.length && ![...output].some(c => common.has(c))) return { output, places };
+		if (!bad.length && !out.some(c => common.has(c))) return;
 		const sets = this.scriptSets();
-		const src = [...source];
-		// What the stretch's own route pins stays (Japanese 咲 is not Chinese 笑).
-		const own = routeOf(target, script);
-		const pinned = own ? this.library.get(own).pinned : new Map<string, string>();
 		const runs = new Map<Script, { output: string[]; places: Place[] }>();
 		const runOf = (other: Script): { output: string[]; places: Place[] } | null => {
 			const id = routeOf(target, other);
@@ -432,20 +494,22 @@ export class Converter {
 		let rewritten = false;
 		for (const i of bad) {
 			const c = out[i]!;
-			if (c === src[i] && pinned.has(c)) continue;
+			const hold = this.held('foreign', target, st, i);
+			if (hold) {
+				st.hold(i, 'foreign', hold);
+				continue;
+			}
 			// A character Japanese writes is Japanese in Japanese text, not a stray Simplified one
-			// (机 is a desk, 剥 is written by the Japanese route's own rows).
-			// Decision 45 (4): a variant both regions write as the source has it stays (古书的彊).
-			if (c === src[i] && this.regionalVariant(target, c)) continue;
-			// The Japanese route's own choice the target writes still wins (群: 羣 for Hong Kong); 机 has none.
+			// (机 is a desk, 剥 is written by the Japanese route's own rows); the Japanese route's own
+			// choice the target writes still wins (群: 羣 for Hong Kong), 机 has none.
 			if (script === 'j' && c === src[i] && this.japaneseKeeps().has(c)) {
-				const q = places.find(p => p.start === i && p.end === i + 1);
+				const q = st.single(i);
 				const alt = q?.choices.find(ch => ch !== c && !foreign.has(ch));
 				if (q && alt) {
-					out[i] = alt;
+					st.write(i, alt, 'japanese');
 					rewritten = true;
-					places = places.map(p => (p === q ? { ...p, choices: unique([alt, ...p.choices]) } : p));
-				}
+					st.places = st.places.map(p => (p === q ? { ...p, choices: unique([alt, ...p.choices]) } : p));
+				} else st.hold(i, 'foreign', 'japanese-keep');
 				continue;
 			}
 			// The script the character belongs to first, then the others.
@@ -454,7 +518,7 @@ export class Converter {
 				if (other === script) continue;
 				const fix = runOf(other)?.output[i];
 				if (fix && fix !== c && fix !== src[i] && !foreign.has(fix)) {
-					out[i] = fix;
+					st.write(i, fix, 'foreign');
 					fixedBy.set(i, other);
 					break;
 				}
@@ -468,29 +532,33 @@ export class Converter {
 		for (let i = 0; i < out.length; i++) {
 			const c = out[i]!;
 			const reading = common.get(c);
-			if (!reading || c !== src[i] || pinned.has(c) || places.some(q => q.start <= i && i < q.end)) continue;
+			if (!reading || c !== src[i]) continue;
+			// Pinned or already listed: nothing to add. Held otherwise (a word, a Japanese character, a
+			// surname in a surname context such as 涂先生): it stays, the common reading folded.
+			const hold = this.held('common', target, st, i);
+			if (hold) st.hold(i, 'common', hold);
+			if (hold === 'pinned' || hold === 'listed') continue;
 			let written = c;
-			// A surname in a surname context stays (涂先生, decision 44).
-			const kept = script === 'j' ? this.japaneseKeeps().has(c) : this.inTraditionalWord(target, c, i, src, out) || (this.surnameRows(target).get(c)?.forms[0] === c && surnameContext(src, i));
-			if (!kept) {
+			if (!hold) {
 				const fix = runOf('s')?.output[i];
 				if (fix && fix !== c && !foreign.has(fix)) written = fix;
 			}
-			out[i] = written;
+			st.write(i, written, 'common');
 			soft.push({ start: i, end: i + 1, source: c, choices: written === c ? [c, reading] : [written, c], kind: 'multiple', folded: true, gloss: '' });
 		}
-		if (!fixedBy.size && !soft.length && !rewritten) return { output, places };
+		if (!fixedBy.size && !soft.length && !rewritten) return;
 		const added: Place[] = [...soft];
 		for (const [other, run] of runs) {
 			const alt = run.output;
 			for (const p of run.places) {
 				const span = Array.from({ length: p.end - p.start }, (_, k) => p.start + k);
 				if (!span.some(k => fixedBy.get(k) === other) || span.some(k => out[k] !== alt[k])) continue;
-				if ([...places, ...added].some(q => q.start < p.end && p.start < q.end)) continue;
+				if ([...st.places, ...added].some(q => q.start < p.end && p.start < q.end)) continue;
 				added.push(p);
 			}
 		}
-		return { output: out.join(''), places: [...places, ...added].sort((a, b) => a.start - b.start) };
+		st.places = [...st.places, ...added];
+		st.sort();
 	}
 
 	// Convert the text segments of the selections, and the targets of wikilinks without an alias.
@@ -510,9 +578,11 @@ export class Converter {
 				// One piece for the whole target: the alias is the converted target.
 				const output = converted.map(p => p.output).join('');
 				const places: Place[] = [];
+				const conflicts: Conflict[] = [];
 				let shift = 0;
 				for (const p of converted) {
 					for (const place of p.places) places.push({ ...place, start: place.start + shift, end: place.end + shift });
+					for (const c of p.conflicts) conflicts.push({ ...c, i: c.i + shift });
 					shift += [...p.source].length;
 				}
 				pieces.push({
@@ -523,6 +593,8 @@ export class Converter {
 					script: converted[0]?.script ?? fallback,
 					scheme: converted.find(p => p.scheme)?.scheme ?? null,
 					places,
+					basis: converted.flatMap(p => p.basis),
+					conflicts,
 					wikilink: { inTable: seg.inTable },
 				});
 			}
