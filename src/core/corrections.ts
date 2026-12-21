@@ -4,7 +4,7 @@
 
 import type { Entry } from './dictionary.ts';
 
-export type CorrectionAction = 'default' | 'add' | 'remove' | 'fold' | 'map' | 'keep';
+export type CorrectionAction = 'default' | 'add' | 'remove' | 'fold' | 'map' | 'keep' | 'common' | 'surname' | 'general';
 
 export interface Correction {
 	scheme: string;
@@ -21,7 +21,7 @@ export interface Correction {
 	decision: string;
 }
 
-const ACTIONS = new Set<string>(['default', 'add', 'remove', 'fold', 'map', 'keep']);
+const ACTIONS = new Set<string>(['default', 'add', 'remove', 'fold', 'map', 'keep', 'common', 'surname', 'general']);
 
 export function parseCorrections(text: string): Correction[] {
 	const rows = text.split('\n').filter(line => line.trim() && !line.startsWith('#'));
@@ -40,7 +40,9 @@ export function parseCorrections(text: string): Correction[] {
 // they belong to (both given as maps, changed in place).
 export function applyCorrections(rows: readonly Correction[], phrases: Map<string, readonly string[]> | null, chars: Map<string, readonly string[]> | null): void {
 	for (const r of rows) {
-		if (r.action === 'keep' || r.action === 'fold') continue;
+		// Common readings (decision 43), surname forms (decision 44) and the regions' general forms
+		// (decision 45) depend on the sentence, so the converter applies them, not the dictionaries.
+		if (r.action === 'keep' || r.action === 'fold' || r.action === 'common' || r.action === 'surname' || r.action === 'general') continue;
 		if (r.layer === 'word') {
 			if (r.action !== 'map' && r.action !== 'remove') throw new Error(`word correction ${r.scheme} ${r.source}: only map and remove are allowed`);
 			if (!phrases) throw new Error(`word correction ${r.scheme} ${r.source}: the stage has no phrase dictionary`);
@@ -89,7 +91,7 @@ export interface ListingRule {
 export function listingRules(rows: readonly Correction[]): Map<string, ListingRule> {
 	const rules = new Map<string, ListingRule>();
 	for (const r of rows) {
-		if (r.action === 'keep' || r.action === 'remove') continue;
+		if (r.action === 'keep' || r.action === 'remove' || r.action === 'common' || r.action === 'surname' || r.action === 'general') continue;
 		const old = rules.get(r.source);
 		const gloss = r.gloss || old?.gloss || '';
 		if (r.action === 'fold') rules.set(r.source, { listed: true, fold: r.result[0]!, gloss });

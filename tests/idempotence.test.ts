@@ -21,8 +21,6 @@ const KNOWN: Record<string, string> = {
 	'jp-words.corpus|gov|鲁迅著': 'Traditional 著 at the end of a clause',
 	'public-s2t.corpus|gov|对著干': 'Traditional 著 between two verbs',
 	'public-s2t.corpus|gov|老板板著脸': 'Traditional 著 between two verbs',
-	// No kana and no form that only one script writes: read as Traditional.
-	'jp-source.corpus|gov|昆虫採集': 'Japanese without kana or Japanese-only forms',
 	// The general standard keeps 术 in 蒼术 (a Simplified-only form beside a Traditional-only one).
 	's2t-annex.corpus|gov|苍术': 'one Simplified-only and one Traditional-only form',
 	// Taiwan writes 么, the same form as Simplified.

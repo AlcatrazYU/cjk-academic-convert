@@ -1,6 +1,10 @@
 # Corrections layered on OpenCC and TerryTian. One row per correction; lines starting with # are comments.
 # scheme: conversion direction. layer: char or word. action: default (make result the default candidate), add, remove, fold (offer result in the folded line),
-# map (replace the conversion with result), keep (the engine output is intended and documented). Word rows: map, or remove (drop the dictionary's
+# map (replace the conversion with result), keep (the engine output is intended and documented), common (decision 43: a character the target's
+# table lacks, left as it is by a Traditional or Japanese stretch, is read the common way, result, unless a word keeps it; folded either way;
+# a jp2t keep row marks a character Japanese words write), general (decision 45: an s2gov row marks a character Annex 1 gives only variants for;
+# where Taiwan and Hong Kong agree on one of result, the general standard writes it), surname (decision 44: where the sentence shows the character is a surname, it is
+# written as result, the surname forms first and the usual form last; folded). Word rows: map, or remove (drop the dictionary's
 # phrase, so the word is converted character by character; result records the dropped value). result: candidates separated by spaces, first is the default.
 # doubt: yes if the place is still listed for confirmation. level: standard, dictionary, usage, either. gloss: our own short meanings for the confirmation dialog.
 # basis cites the official table (附件1 = Table of General Standard Chinese Characters, Annex 1) or the dictionary page; decision is the project decision number.
@@ -170,17 +174,17 @@ s2gov	word	map	荐饥	薦饑 荐饑	yes	附件1 序号1405；辨析字典「荐�
 s2gov	word	map	双胜类	雙胜類 雙勝類	yes	附件1 序号1594；辨析字典「胜」 279页一对一；原字是古籍或术语用法	usage	勝：胜利；胜：有机化合物肽	32	
 s2gov	word	map	胜肽	胜肽 勝肽	yes	附件1 序号1594；辨析字典「胜」 279页一对一；原字是古籍或术语用法	usage	勝：胜利；胜：有机化合物肽	32	
 s2gov	word	map	胜键	胜鍵 勝鍵	yes	附件1 序号1594；辨析字典「胜」 279页一对一；原字是古籍或术语用法	usage	勝：胜利；胜：有机化合物肽	32	
-s2gov	word	map	于乎	於乎 于乎	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
-s2gov	word	map	于劣	於劣 于劣	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
-s2gov	word	map	于勤	於勤 于勤	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
-s2gov	word	map	于呼哀哉	於呼哀哉 于呼哀哉	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
-s2gov	word	map	于夫罗	於夫羅 于夫羅	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
-s2gov	word	map	于戏	於戲 于戲	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
-s2gov	word	map	于梨华	於梨華 于梨華	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
-s2gov	word	map	于穆	於穆 于穆	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
-s2gov	word	map	于菟	於菟 于菟	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
-s2gov	word	map	于邑	於邑 于邑	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
-s2gov	word	map	樊于期	樊於期 樊于期	yes	附件1 无「于」行；旧简化字规定「於」并入「于」，老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	map	于乎	於乎 于乎	yes	「於」是《通用规范汉字表》第 6716 号规范字（第 45 条），老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	map	于劣	於劣 于劣	yes	「於」是《通用规范汉字表》第 6716 号规范字（第 45 条），老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	map	于勤	於勤 于勤	yes	「於」是《通用规范汉字表》第 6716 号规范字（第 45 条），老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	map	于呼哀哉	於呼哀哉 于呼哀哉	yes	「於」是《通用规范汉字表》第 6716 号规范字（第 45 条），老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	map	于夫罗	於夫羅 于夫羅	yes	「於」是《通用规范汉字表》第 6716 号规范字（第 45 条），老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	map	于戏	於戲 于戲	yes	「於」是《通用规范汉字表》第 6716 号规范字（第 45 条），老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	map	于梨华	於梨華 于梨華	yes	「於」是《通用规范汉字表》第 6716 号规范字（第 45 条），老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	map	于穆	於穆 于穆	yes	「於」是《通用规范汉字表》第 6716 号规范字（第 45 条），老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	map	于菟	於菟 于菟	yes	「於」是《通用规范汉字表》第 6716 号规范字（第 45 条），老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	map	于邑	於邑 于邑	yes	「於」是《通用规范汉字表》第 6716 号规范字（第 45 条），老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
+s2gov	word	map	樊于期	樊於期 樊于期	yes	「於」是《通用规范汉字表》第 6716 号规范字（第 45 条），老文本的「于菟」即「於菟」	usage	於：於菟、於乎、姓；于：介词	32	
 s2gov	word	keep	于正升	于正昇	no	人名的实际写法（台湾配音员）；附件1 注释8	usage		32	
 s2gov	word	map	何小升	何小升 何小昇	yes	人名写法没能核实，按附件1；附件1 注释8许用「昇」	usage		32	
 s2gov	word	map	刘志升	劉志升 劉志昇	yes	人名写法没能核实，按附件1；附件1 注释8许用「昇」	usage		32	
@@ -650,11 +654,9 @@ s2gov	word	map	秋征	秋徵 秋征	yes	辨析字典「征」 394页词语举要
 s2gov	word	map	详致	詳緻 詳致	yes	辨析字典「致」 399页词语举要	dictionary	緻：细密；致：给予、导致	31	
 s2gov	word	map	沄沄	沄沄	no	辨析字典「沄」 377页【特例】	dictionary		32	
 s2gov	word	map	谨愿	謹愿	no	辨析字典「愿」 374页	dictionary		32	
-t2gov	char	fold	鉅	鉅	no	附件1 注释7	standard	鉅：注释7限定的用途（人名、地名或窄义项）	32	
 t2gov	char	fold	逕	逕	no	附件1 注释28	standard	逕：注释28限定的用途（人名、地名或窄义项）	32	
 t2gov	char	fold	線	線	no	附件1 注释30	standard	線：注释30限定的用途（人名、地名或窄义项）	32	
 t2gov	char	fold	麴	麴	no	附件1 注释15	standard	麴：注释15限定的用途（人名、地名或窄义项）	32	
-t2gov	char	fold	讎	讎	no	附件1 注释10	standard	讎：注释10限定的用途（人名、地名或窄义项）	32	
 t2gov	char	fold	訢	訢	no	附件1 注释26	standard	訢：注释26限定的用途（人名、地名或窄义项）	32	
 t2gov	char	fold	颺	颺	no	附件1 注释13	standard	颺：注释13限定的用途（人名、地名或窄义项）	32	
 t2gov	char	fold	勣	勣	no	附件1 注释42	standard	勣：注释42限定的用途（人名、地名或窄义项）	32	
@@ -666,7 +668,6 @@ t2gov	char	fold	迺	迺	no	附件1 注释2	standard	迺：注释2限定的用途
 t2s	char	fold	迺	迺	no	附件1 注释2	standard	迺：注释2限定的用途（人名、地名或窄义项）	32	
 t2gov	char	fold	耑	耑	no	附件1 注释6	standard	耑：注释6限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	耑	耑	no	附件1 注释6	standard	耑：注释6限定的用途（人名、地名或窄义项）	32	
-t2gov	char	fold	昇	昇	no	附件1 注释8	standard	昇：注释8限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	昇	昇	no	附件1 注释8	standard	昇：注释8限定的用途（人名、地名或窄义项）	32	
 t2gov	char	fold	陞	陞	no	附件1 注释9	standard	陞：注释9限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	陞	陞	no	附件1 注释9	standard	陞：注释9限定的用途（人名、地名或窄义项）	32	
@@ -678,7 +679,6 @@ t2gov	char	fold	甦	甦	no	附件1 注释19	standard	甦：注释19限定的用�
 t2s	char	fold	甦	甦	no	附件1 注释19	standard	甦：注释19限定的用途（人名、地名或窄义项）	32	
 t2gov	char	fold	邨	邨	no	附件1 注释20	standard	邨：注释20限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	邨	邨	no	附件1 注释20	standard	邨：注释20限定的用途（人名、地名或窄义项）	32	
-t2gov	char	fold	氾	氾	no	附件1 注释21	standard	氾：注释21限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	氾	氾	no	附件1 注释21	standard	氾：注释21限定的用途（人名、地名或窄义项）	32	
 t2gov	char	fold	堃	堃	no	附件1 注释22	standard	堃：注释22限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	堃	堃	no	附件1 注释22	standard	堃：注释22限定的用途（人名、地名或窄义项）	32	
@@ -686,13 +686,11 @@ t2gov	char	fold	犇	犇	no	附件1 注释24	standard	犇：注释24限定的用�
 t2s	char	fold	犇	犇	no	附件1 注释24	standard	犇：注释24限定的用途（人名、地名或窄义项）	32	
 t2gov	char	fold	龢	龢	no	附件1 注释25	standard	龢：注释25限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	龢	龢	no	附件1 注释25	standard	龢：注释25限定的用途（人名、地名或窄义项）	32	
-t2gov	char	fold	釐	釐	no	附件1 注释31	standard	釐：注释31限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	釐	釐	no	附件1 注释31	standard	釐：注释31限定的用途（人名、地名或窄义项）	32	
 t2gov	char	fold	絜	絜	no	附件1 注释34	standard	絜：注释34限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	絜	絜	no	附件1 注释34	standard	絜：注释34限定的用途（人名、地名或窄义项）	32	
 t2gov	char	fold	喆	喆	no	附件1 注释36	standard	喆：注释36限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	喆	喆	no	附件1 注释36	standard	喆：注释36限定的用途（人名、地名或窄义项）	32	
-t2gov	char	fold	祕	祕	no	附件1 注释37	standard	祕：注释37限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	祕	祕	no	附件1 注释37	standard	祕：注释37限定的用途（人名、地名或窄义项）	32	
 t2gov	char	fold	叚	叚	no	附件1 注释41	standard	叚：注释41限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	叚	叚	no	附件1 注释41	standard	叚：注释41限定的用途（人名、地名或窄义项）	32	
@@ -700,25 +698,20 @@ t2gov	char	fold	菉	菉	no	附件1 注释43	standard	菉：注释43限定的用�
 t2s	char	fold	菉	菉	no	附件1 注释43	standard	菉：注释43限定的用途（人名、地名或窄义项）	32	
 t2gov	char	fold	淼	淼	no	附件1 注释45	standard	淼：注释45限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	淼	淼	no	附件1 注释45	standard	淼：注释45限定的用途（人名、地名或窄义项）	32	
-t2gov	char	fold	谿	谿	no	附件1 注释47	standard	谿：注释47限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	谿	谿	no	附件1 注释47	standard	谿：注释47限定的用途（人名、地名或窄义项）	32	
 t2gov	char	fold	筦	筦	no	附件1 注释48	standard	筦：注释48限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	筦	筦	no	附件1 注释48	standard	筦：注释48限定的用途（人名、地名或窄义项）	32	
-t2gov	char	fold	澂	澂	no	附件1 注释49	standard	澂：注释49限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	澂	澂	no	附件1 注释49	standard	澂：注释49限定的用途（人名、地名或窄义项）	32	
 t2gov	char	fold	祇	祇	no	附件1 注释11	standard	祇：注释11限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	祇	祇	no	附件1 注释11	standard	祇：注释11限定的用途（人名、地名或窄义项）	32	
 t2gov	char	fold	袷	袷	no	附件1 注释14	standard	袷：注释14限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	袷	袷	no	附件1 注释14	standard	袷：注释14限定的用途（人名、地名或窄义项）	32	
-t2gov	char	fold	脩	脩	no	附件1 注释33	standard	脩：注释33限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	脩	脩	no	附件1 注释33	standard	脩：注释33限定的用途（人名、地名或窄义项）	32	
 t2gov	char	fold	扞	扞	no	附件1 注释35	standard	扞：注释35限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	扞	扞	no	附件1 注释35	standard	扞：注释35限定的用途（人名、地名或窄义项）	32	
-t2gov	char	fold	蒐	蒐	no	附件1 注释44	standard	蒐：注释44限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	蒐	蒐	no	附件1 注释44	standard	蒐：注释44限定的用途（人名、地名或窄义项）	32	
 t2gov	char	fold	椀	椀	no	附件1 注释46	standard	椀：注释46限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	椀	椀	no	附件1 注释46	standard	椀：注释46限定的用途（人名、地名或窄义项）	32	
-t2gov	char	fold	劄	劄	no	附件1 注释50	standard	劄：注释50限定的用途（人名、地名或窄义项）	32	
 t2s	char	fold	劄	劄	no	附件1 注释50	standard	劄：注释50限定的用途（人名、地名或窄义项）	32	
 t2gov	word	map	趙孟頫	趙孟頫	no	附件1 注释39；TerryTian 现得「趙孟俯」	standard		32	
 t2gov	word	map	不貲	不貲	no	附件1 注释40；TerryTian 现得「不資」	standard		32	
@@ -733,11 +726,9 @@ t2gov	word	map	閤家歡	閤家歡	no	附件1 序号488；辨析字典「合」 
 t2gov	word	map	閤家子	閤家子	no	附件1 序号488；辨析字典「合」 110页；TerryTian 有更长的「閤家子→闔家子」盖过上一行	dictionary		32	
 t2gov	word	map	閤府	閤府	no	附件1 序号488；辨析字典「合」 110页；TerryTian 现得「闔府」	dictionary		32	
 t2gov	char	remove	㩁	搉	no	附件1：「㩁」只对应「榷」	standard		32	
-t2gov	char	remove	佔	佔	no	附件1：「佔」是异体字，只对应「占」	standard		32	
 t2gov	char	remove	俛	俛	no	附件1：「俛」是异体字，只对应「俯」	standard		32	
 t2gov	char	remove	偪	避	no	附件1：「偪」只对应「逼」	standard		32	
 t2gov	char	remove	偪	偪	no	附件1：「偪」是异体字，只对应「逼」	standard		32	
-t2gov	char	remove	傑	桀	no	附件1：「傑」只对应「杰」	standard		32	
 t2gov	char	remove	儌	儌	no	附件1：「儌」是异体字，只对应「僥」	standard		32	
 t2gov	char	remove	儗	儗	no	附件1：「儗」是异体字，只对应「擬」	standard		32	
 t2gov	char	remove	儵	儵	no	附件1：「儵」是异体字，只对应「倏」	standard		32	
@@ -756,12 +747,9 @@ t2gov	char	remove	嬾	嬾	no	附件1：「嬾」是异体字，只对应「懶�
 t2gov	char	remove	寔	寔	no	附件1：「寔」是异体字，只对应「實」	standard		32	
 t2gov	char	remove	寘	寘	no	附件1：「寘」是异体字，只对应「置」	standard		32	
 t2gov	char	remove	尅	克	no	附件1：「尅」只对应「剋」	standard		32	
-t2gov	char	remove	屍	屍	no	附件1：「屍」是异体字，只对应「尸」	standard		32	
 t2gov	char	remove	崐	崐	no	附件1：「崐」是异体字，只对应「昆」	standard		32	
-t2gov	char	remove	崑	崑	no	附件1：「崑」是异体字，只对应「昆」	standard		32	
 t2gov	char	remove	崘	崘	no	附件1：「崘」是异体字，只对应「侖」	standard		32	
 t2gov	char	remove	崙	崙	no	附件1：「崙」是异体字，只对应「侖」	standard		32	
-t2gov	char	remove	嶽	嶽	no	附件1：「嶽」是异体字，只对应「岳」	standard		32	
 t2gov	char	remove	廼	迺	no	附件1：「廼」只对应「乃」	standard		32	
 t2gov	char	remove	彊	疆	no	附件1：「彊」只对应「强」	standard		32	
 t2gov	char	remove	彊	僵	no	附件1：「彊」只对应「强」	standard		32	
@@ -769,7 +757,6 @@ t2gov	char	remove	彊	彊	no	附件1：「彊」是异体字，只对应「强�
 t2gov	char	remove	彫	凋	no	附件1：「彫」只对应「雕」	standard		32	
 t2gov	char	remove	彷	仿	no	附件1：「彷」只对应「彷」	standard		32	
 t2gov	char	remove	惏	惏	no	附件1：「惏」是异体字，只对应「婪」	standard		32	
-t2gov	char	remove	拏	拏	no	附件1：「拏」是异体字，只对应「拿」	standard		32	
 t2gov	char	remove	挐	挐	no	附件1：「挐」是异体字，只对应「拿」	standard		32	
 t2gov	char	remove	捄	捄	no	附件1：「捄」是异体字，只对应「救」	standard		32	
 t2gov	char	remove	搉	搉	no	附件1：「搉」是异体字，只对应「榷」	standard		32	
@@ -791,12 +778,8 @@ t2gov	char	remove	橤	橤	no	附件1：「橤」是异体字，只对应「蕊�
 t2gov	char	remove	欬	欬	no	附件1：「欬」是异体字，只对应「咳」	standard		32	
 t2gov	char	remove	殽	殽	no	附件1：「殽」是异体字，只对应「淆」	standard		32	
 t2gov	char	remove	氂	氂	no	附件1：「氂」是异体字，只对应「牦」	standard		32	
-t2gov	char	remove	汎	汎	no	附件1：「汎」是异体字，只对应「泛」	standard		32	
 t2gov	char	remove	沈	沉	no	附件1：「沈」只对应「沈」	standard		32	
-t2gov	char	remove	淚	淚	no	附件1：「淚」是异体字，只对应「泪」	standard		32	
-t2gov	char	remove	濬	濬	no	附件1：「濬」是异体字，只对应「浚」	standard		32	
 t2gov	char	remove	煇	煇	no	附件1：「煇」是异体字，只对应「輝」	standard		32	
-t2gov	char	remove	燬	燬	no	附件1：「燬」是异体字，只对应「毁」	standard		32	
 t2gov	char	remove	燿	燿	no	附件1：「燿」是异体字，只对应「耀」	standard		32	
 t2gov	char	remove	獧	儇	no	附件1：「獧」只对应「狷」	standard		32	
 t2gov	char	remove	璿	瓊	no	附件1：「璿」只对应「璇」	standard		32	
@@ -804,19 +787,15 @@ t2gov	char	remove	畊	畊	no	附件1：「畊」是异体字，只对应「耕�
 t2gov	char	remove	疋	雅	no	附件1：「疋」只对应「匹」	standard		32	
 t2gov	char	remove	疋	疋	no	附件1：「疋」是异体字，只对应「匹」	standard		32	
 t2gov	char	remove	瘉	瘉	no	附件1：「瘉」是异体字，只对应「愈」	standard		32	
-t2gov	char	remove	癒	瘉	no	附件1：「癒」只对应「愈」	standard		32	
 t2gov	char	remove	稺	稺	no	附件1：「稺」是异体字，只对应「稚」	standard		32	
 t2gov	char	remove	穉	稺	no	附件1：「穉」只对应「稚」	standard		32	
-t2gov	char	remove	筍	筍	no	附件1：「筍」是异体字，只对应「笋」	standard		32	
 t2gov	char	remove	筴	筴	no	附件1：「筴」是异体字，只对应「策」	standard		32	
 t2gov	char	remove	籑	撰	no	附件1：「籑」只对应「饌」	standard		32	
 t2gov	char	remove	紥	劄	no	附件1：「紥」只对应「扎」	standard		32	
-t2gov	char	remove	紮	劄	no	附件1：「紮」只对应「扎」	standard		32	
 t2gov	char	remove	繙	繙	no	附件1：「繙」是异体字，只对应「翻」	standard		32	
 t2gov	char	remove	耡	耡	no	附件1：「耡」是异体字，只对应「鋤」	standard		32	
 t2gov	char	remove	臝	臝	no	附件1：「臝」是异体字，只对应「裸」	standard		32	
 t2gov	char	remove	荍	荍	no	附件1：「荍」是异体字，只对应「蕎」	standard		32	
-t2gov	char	remove	菴	菴	no	附件1：「菴」是异体字，只对应「庵」	standard		32	
 t2gov	char	remove	菸	菸	no	附件1：「菸」是异体字，只对应「烟」	standard		32	
 t2gov	char	remove	薙	薙	no	附件1：「薙」是异体字，只对应「剃」	standard		32	
 t2gov	char	remove	藷	藷	no	附件1：「藷」是异体字，只对应「薯」	standard		32	
@@ -827,21 +806,16 @@ t2gov	char	remove	裡	里	no	附件1：「裡」只对应「裏」	standard		32
 t2gov	char	remove	褭	褭	no	附件1：「褭」是异体字，只对应「裊」	standard		32	
 t2gov	char	remove	襢	襢	no	附件1：「襢」是异体字，只对应「袒」	standard		32	
 t2gov	char	remove	覜	覜	no	附件1：「覜」是异体字，只对应「眺」	standard		32	
-t2gov	char	remove	觔	筋	no	附件1：「觔」只对应「斤」	standard		32	
 t2gov	char	remove	諠	諠	no	附件1：「諠」是异体字，只对应「喧」	standard		32	
 t2gov	char	remove	譔	譔	no	附件1：「譔」是异体字，只对应「撰」	standard		32	
 t2gov	char	remove	讌	讌	no	附件1：「讌」是异体字，只对应「宴」	standard		32	
 t2gov	char	remove	讙	譁	no	附件1：「讙」只对应「歡」	standard		32	
-t2gov	char	remove	貍	霾	no	附件1：「貍」只对应「狸」	standard		32	
 t2gov	char	remove	賸	賸	no	附件1：「賸」是异体字，只对应「剩」	standard		32	
 t2gov	char	remove	踰	踰	no	附件1：「踰」是异体字，只对应「逾」	standard		32	
 t2gov	char	remove	蹻	屩	no	附件1：「蹻」只对应「蹺」	standard		32	
 t2gov	char	remove	蹻	蹻	no	附件1：「蹻」是异体字，只对应「蹺」	standard		32	
-t2gov	char	remove	輓	輓	no	附件1：「輓」是异体字，只对应「挽」	standard		32	
 t2gov	char	remove	遯	遯	no	附件1：「遯」是异体字，只对应「遁」	standard		32	
 t2gov	char	remove	酖	酖	no	附件1：「酖」是异体字，只对应「鴆」	standard		32	
-t2gov	char	remove	釐	禧	no	附件1：「釐」只对应「厘」「釐」	standard		32	
-t2gov	char	remove	釦	釦	no	附件1：「釦」是异体字，只对应「扣」	standard		32	
 t2gov	char	remove	釬	釬	no	附件1：「釬」是异体字，只对应「焊」	standard		32	
 t2gov	char	remove	鉏	鉏	no	附件1：「鉏」是异体字，只对应「鋤」	standard		32	
 t2gov	char	remove	鍊	鏈	no	附件1：「鍊」只对应「煉」	standard		32	
@@ -852,11 +826,8 @@ t2gov	char	remove	鑑	鑑	no	附件1：「鑑」是异体字，只对应「鑒�
 t2gov	char	remove	鑛	壙	no	附件1：「鑛」只对应「礦」	standard		32	
 t2gov	char	remove	閒	間	no	附件1：「閒」只对应「閑」	standard		32	
 t2gov	char	remove	閤	闔	no	附件1：「閤」只对应「閣」「閤」	standard		32	
-t2gov	char	remove	闇	諳	no	附件1：「闇」只对应「暗」	standard		32	
-t2gov	char	remove	闇	闇	no	附件1：「闇」是异体字，只对应「暗」	standard		32	
 t2gov	char	remove	阯	阯	no	附件1：「阯」是异体字，只对应「址」	standard		32	
 t2gov	char	remove	陿	峽	no	附件1：「陿」只对应「狹」	standard		32	
-t2gov	char	remove	霑	霑	no	附件1：「霑」是异体字，只对应「沾」	standard		32	
 t2gov	char	remove	餧	餒	no	附件1：「餧」只对应「喂」	standard		32	
 t2gov	char	remove	驩	驩	no	附件1：「驩」是异体字，只对应「歡」	standard		32	
 t2gov	char	remove	髴	髴	no	附件1：「髴」是异体字，只对应「佛」	standard		32	
@@ -920,7 +891,6 @@ t2gov	char	map	虖	呼 虖	yes	附件1：「虖」是「呼」的异体字	stand
 t2s	char	map	虖	呼 虖	yes	附件1：「虖」是「呼」的异体字	standard	虖：古籍用字，原字保留请选	32	
 t2gov	char	map	罣	掛 罣	yes	附件1：「罣」是「挂」的异体字	standard	罣：古籍用字，原字保留请选	32	
 t2s	char	map	罣	挂 罣	yes	附件1：「罣」是「挂」的异体字	standard	罣：古籍用字，原字保留请选	32	
-t2gov	char	map	鬨	哄 鬨	yes	附件1：「鬨」是「哄」的异体字	standard	鬨：古籍用字，原字保留请选	32	
 t2s	char	map	鬨	哄 鬨	yes	附件1：「鬨」是「哄」的异体字	standard	鬨：古籍用字，原字保留请选	32	
 t2gov	char	map	閧	哄 閧	yes	附件1：「閧」是「哄」的异体字	standard	閧：古籍用字，原字保留请选	32	
 t2s	char	map	閧	哄 閧	yes	附件1：「閧」是「哄」的异体字	standard	閧：古籍用字，原字保留请选	32	
@@ -942,11 +912,9 @@ t2gov	char	map	衖	弄 衖	yes	附件1：「衖」是「弄」的异体字	stand
 t2s	char	map	衖	弄 衖	yes	附件1：「衖」是「弄」的异体字	standard	衖：古籍用字，原字保留请选	32	
 t2gov	char	map	壄	野 壄	yes	附件1：「壄」是「野」的异体字	standard	壄：古籍用字，原字保留请选	32	
 t2s	char	map	壄	野 壄	yes	附件1：「壄」是「野」的异体字	standard	壄：古籍用字，原字保留请选	32	
-t2gov	char	map	並	并 並	no	附件1：「並」是「并」的异体字；辨析字典「并」 4页	standard		32	
-t2gov	char	fold	並	並	no	「並」只在音韵学的声母名里保留	standard	並：音韵学声母名（並母）	32	
 t2s	char	map	並	并 並	no	附件1：「並」是「并」的异体字；辨析字典「并」 4页	standard		32	
 t2s	char	fold	並	並	no	「並」只在音韵学的声母名里保留	standard	並：音韵学声母名（並母）	32	
-t2gov	char	map	竝	并 竝	no	附件1：「竝」是「并」的异体字；辨析字典「并」 4页	standard		32	
+t2gov	char	map	竝	並 竝	no	台港作「並」（第 45 条，原第 32 条默认「并」）	standard		32	
 t2gov	char	fold	竝	竝	no	「並」只在音韵学的声母名里保留	standard	並：音韵学声母名（並母）	32	
 t2s	char	map	竝	并 竝	no	附件1：「竝」是「并」的异体字；辨析字典「并」 4页	standard		32	
 t2s	char	fold	竝	竝	no	「並」只在音韵学的声母名里保留	standard	並：音韵学声母名（並母）	32	
@@ -1229,7 +1197,7 @@ t2tw	char	map	兎	兔	no	日本写法；台湾标准字表作「兔」，教育�
 t2tw	char	map	内	內	no	日本写法；台湾标准字表作「內」，教育部辞典标为「內」的異體字	standard		39
 t2tw	char	map	凛	凜	no	日本写法；台湾标准字表作「凜」	standard		39
 t2tw	char	map	刹	剎	no	日本写法；台湾标准字表作「剎」，教育部辞典标为「剎」的異體字	standard		39
-t2tw	char	map	勳	勛	no	日本写法；台湾标准字表作「勛」，教育部辞典标为「勛」的異體字	standard		39
+t2tw	char	map	勳	勛	no	台湾《常用國字標準字體表》收「勛」不收「勳」，香港《常用字字形表》也作「勛」	standard		39
 t2tw	char	map	匀	勻	no	日本文本写法；台湾标准字表作「勻」，教育部辞典标为「勻」的異體字	standard		39
 t2tw	char	map	却	卻	no	日本写法；台湾标准字表作「卻」，教育部辞典标为「卻」的異體字	standard		39
 t2tw	char	map	卽	即	no	日本写法；台湾标准字表作「即」	standard		39
@@ -2277,3 +2245,606 @@ t2hk	char	map	亘	亙	no	日本文本写法（第 39 条（5））；《常用�
 t2hk	char	map	証	證	no	日本文本写法（第 39 条（5））；《常用字字形表》作「證」，没有「証」（台湾字表有）	standard		39	
 t2tw	char	map	証	證	no	日本文本写法（第 39 条（5））；台湾标准字表收「証」，但教育部重编国语辞典注为「證」的異體字，本义「諫正」只见于古籍	dictionary		39	
 s2jp	char	map	戯	戯	no	常用汉字作「戯」；OpenCC 简繁字表把「戯」当作「戱」的简化字，转日文不该先变成「戱」	standard		39	
+# Decision 43 (2026-12-21): characters the Taiwan common table (4,808) or the Hong Kong table lacks whose common reading the table has, and
+# for the general standard characters neither table has (rare as Traditional characters), read the common way in Traditional and Japanese
+# text unless a word keeps them; the jp2t keep rows are the ones Japanese words write.
+t2tw	char	common	万	萬	no	台湾常用国字标准字体表不收「万」，常用写法「萬」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	丰	豐	no	台湾常用国字标准字体表不收「丰」，常用写法「豐」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	价	價	no	台湾常用国字标准字体表不收「价」，常用写法「價」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	党	黨	no	台湾常用国字标准字体表不收「党」，常用写法「黨」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	厂	廠	no	台湾常用国字标准字体表不收「厂」，常用写法「廠」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	厘	釐	no	台湾常用国字标准字体表不收「厘」，常用写法「釐」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	叶	葉	no	台湾常用国字标准字体表不收「叶」，常用写法「葉」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	广	廣	no	台湾常用国字标准字体表不收「广」，常用写法「廣」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	挂	掛	no	台湾常用国字标准字体表不收「挂」，常用写法「掛」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	据	據	no	台湾常用国字标准字体表不收「据」，常用写法「據」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	杠	槓	no	台湾常用国字标准字体表不收「杠」，常用写法「槓」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	极	極	no	台湾常用国字标准字体表不收「极」，常用写法「極」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	柜	櫃	no	台湾常用国字标准字体表不收「柜」，常用写法「櫃」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	栖	棲	no	台湾常用国字标准字体表不收「栖」，常用写法「棲」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	洒	灑	no	台湾常用国字标准字体表不收「洒」，常用写法「灑」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	涂	塗	no	台湾常用国字标准字体表不收「涂」，常用写法「塗」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	涌	湧	no	台湾常用国字标准字体表不收「涌」，常用写法「湧」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	淀	澱	no	台湾常用国字标准字体表不收「淀」，常用写法「澱」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	熏	燻	no	台湾常用国字标准字体表不收「熏」，常用写法「燻」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	疱	皰	no	台湾常用国字标准字体表不收「疱」，常用写法「皰」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	确	確	no	台湾常用国字标准字体表不收「确」，常用写法「確」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	种	種	no	台湾常用国字标准字体表不收「种」，常用写法「種」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	筑	築	no	台湾常用国字标准字体表不收「筑」，常用写法「築」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	胜	勝	no	台湾常用国字标准字体表不收「胜」，常用写法「勝」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	腊	臘	no	台湾常用国字标准字体表不收「腊」，常用写法「臘」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	腌	醃	no	台湾常用国字标准字体表不收「腌」，常用写法「醃」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	膻	羶	no	台湾常用国字标准字体表不收「膻」，常用写法「羶」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	苹	蘋	no	台湾常用国字标准字体表不收「苹」，常用写法「蘋」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	蚝	蠔	no	台湾常用国字标准字体表不收「蚝」，常用写法「蠔」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	蜡	蠟	no	台湾常用国字标准字体表不收「蜡」，常用写法「蠟」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	蝎	蠍	no	台湾常用国字标准字体表不收「蝎」，常用写法「蠍」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2tw	char	common	适	適	no	台湾常用国字标准字体表不收「适」，常用写法「適」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	万	萬	no	《常用字字形表》不收「万」，常用写法「萬」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	丰	豐	no	《常用字字形表》不收「丰」，常用写法「豐」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	么	麼	no	《常用字字形表》不收「么」，常用写法「麼」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	价	價	no	《常用字字形表》不收「价」，常用写法「價」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	党	黨	no	《常用字字形表》不收「党」，常用写法「黨」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	厂	廠	no	《常用字字形表》不收「厂」，常用写法「廠」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	厘	釐	no	《常用字字形表》不收「厘」，常用写法「釐」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	叶	葉	no	《常用字字形表》不收「叶」，常用写法「葉」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	广	廣	no	《常用字字形表》不收「广」，常用写法「廣」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	挂	掛	no	《常用字字形表》不收「挂」，常用写法「掛」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	据	據	no	《常用字字形表》不收「据」，常用写法「據」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	杠	槓	no	《常用字字形表》不收「杠」，常用写法「槓」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	极	極	no	《常用字字形表》不收「极」，常用写法「極」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	柜	櫃	no	《常用字字形表》不收「柜」，常用写法「櫃」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	涂	塗	no	《常用字字形表》不收「涂」，常用写法「塗」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	淀	澱	no	《常用字字形表》不收「淀」，常用写法「澱」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	熏	燻	no	《常用字字形表》不收「熏」，常用写法「燻」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	确	確	no	《常用字字形表》不收「确」，常用写法「確」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	种	種	no	《常用字字形表》不收「种」，常用写法「種」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	筑	築	no	《常用字字形表》不收「筑」，常用写法「築」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	胜	勝	no	《常用字字形表》不收「胜」，常用写法「勝」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	腊	臘	no	《常用字字形表》不收「腊」，常用写法「臘」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	腌	醃	no	《常用字字形表》不收「腌」，常用写法「醃」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	膻	羶	no	《常用字字形表》不收「膻」，常用写法「羶」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	苹	蘋	no	《常用字字形表》不收「苹」，常用写法「蘋」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	荐	薦	no	《常用字字形表》不收「荐」，常用写法「薦」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	蚝	蠔	no	《常用字字形表》不收「蚝」，常用写法「蠔」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	蜡	蠟	no	《常用字字形表》不收「蜡」，常用写法「蠟」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	蝎	蠍	no	《常用字字形表》不收「蝎」，常用写法「蠍」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2hk	char	common	适	適	no	《常用字字形表》不收「适」，常用写法「適」在表里；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	㨫	㩜	no	台湾常用字表、香港字表都不收「㨫」（繁体里生僻），常用写法作「㩜」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	㱮	殨	no	台湾常用字表、香港字表都不收「㱮」（繁体里生僻），常用写法作「殨」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	䌶	䊷	no	台湾常用字表、香港字表都不收「䌶」（繁体里生僻），常用写法作「䊷」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	䲣	䱷	no	台湾常用字表、香港字表都不收「䲣」（繁体里生僻），常用写法作「䱷」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	万	萬	no	台湾常用字表、香港字表都不收「万」（繁体里生僻），常用写法作「萬」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	丰	豐	no	台湾常用字表、香港字表都不收「丰」（繁体里生僻），常用写法作「豐」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	亏	虧	no	台湾常用字表、香港字表都不收「亏」（繁体里生僻），常用写法作「虧」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	价	價	no	台湾常用字表、香港字表都不收「价」（繁体里生僻），常用写法作「價」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	儿	兒	no	台湾常用字表、香港字表都不收「儿」（繁体里生僻），常用写法作「兒」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	党	黨	no	台湾常用字表、香港字表都不收「党」（繁体里生僻），常用写法作「黨」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	凭	憑	no	台湾常用字表、香港字表都不收「凭」（繁体里生僻），常用写法作「憑」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	厂	廠	no	台湾常用字表、香港字表都不收「厂」（繁体里生僻），常用写法作「廠」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	叶	葉	no	台湾常用字表、香港字表都不收「叶」（繁体里生僻），常用写法作「葉」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	听	聽	no	台湾常用字表、香港字表都不收「听」（繁体里生僻），常用写法作「聽」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	园	園	no	台湾常用字表、香港字表都不收「园」（繁体里生僻），常用写法作「園」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	宁	寧	no	台湾常用字表、香港字表都不收「宁」（繁体里生僻），常用写法作「寧」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	岭	嶺	no	台湾常用字表、香港字表都不收「岭」（繁体里生僻），常用写法作「嶺」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	广	廣	no	台湾常用字表、香港字表都不收「广」（繁体里生僻），常用写法作「廣」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	怜	憐	no	台湾常用字表、香港字表都不收「怜」（繁体里生僻），常用写法作「憐」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	扑	撲	no	台湾常用字表、香港字表都不收「扑」（繁体里生僻），常用写法作「撲」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	据	據	no	台湾常用字表、香港字表都不收「据」（繁体里生僻），常用写法作「據」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	机	機	no	台湾常用字表、香港字表都不收「机」（繁体里生僻），常用写法作「機」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	极	極	no	台湾常用字表、香港字表都不收「极」（繁体里生僻），常用写法作「極」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	柜	櫃	no	台湾常用字表、香港字表都不收「柜」（繁体里生僻），常用写法作「櫃」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	气	氣	no	台湾常用字表、香港字表都不收「气」（繁体里生僻），常用写法作「氣」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	沄	澐	no	台湾常用字表、香港字表都不收「沄」（繁体里生僻），常用写法作「澐」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	泞	濘	no	台湾常用字表、香港字表都不收「泞」（繁体里生僻），常用写法作「濘」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	洒	灑	no	台湾常用字表、香港字表都不收「洒」（繁体里生僻），常用写法作「灑」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	洼	窪	no	台湾常用字表、香港字表都不收「洼」（繁体里生僻），常用写法作「窪」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	淀	澱	no	台湾常用字表、香港字表都不收「淀」（繁体里生僻），常用写法作「澱」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	灵	靈	no	台湾常用字表、香港字表都不收「灵」（繁体里生僻），常用写法作「靈」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	痒	癢	no	台湾常用字表、香港字表都不收「痒」（繁体里生僻），常用写法作「癢」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	确	確	no	台湾常用字表、香港字表都不收「确」（繁体里生僻），常用写法作「確」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	离	離	no	台湾常用字表、香港字表都不收「离」（繁体里生僻），常用写法作「離」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	种	種	no	台湾常用字表、香港字表都不收「种」（繁体里生僻），常用写法作「種」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	穞	穭	no	台湾常用字表、香港字表都不收「穞」（繁体里生僻），常用写法作「穭」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	筑	築	no	台湾常用字表、香港字表都不收「筑」（繁体里生僻），常用写法作「築」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	籴	糴	no	台湾常用字表、香港字表都不收「籴」（繁体里生僻），常用写法作「糴」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	肮	骯	no	台湾常用字表、香港字表都不收「肮」（繁体里生僻），常用写法作「骯」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	胜	勝	no	台湾常用字表、香港字表都不收「胜」（繁体里生僻），常用写法作「勝」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	腊	臘	no	台湾常用字表、香港字表都不收「腊」（繁体里生僻），常用写法作「臘」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	苹	蘋	no	台湾常用字表、香港字表都不收「苹」（繁体里生僻），常用写法作「蘋」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	袜	襪	no	台湾常用字表、香港字表都不收「袜」（繁体里生僻），常用写法作「襪」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	赶	趕	no	台湾常用字表、香港字表都不收「赶」（繁体里生僻），常用写法作「趕」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	达	達	no	台湾常用字表、香港字表都不收「达」（繁体里生僻），常用写法作「達」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	隶	隸	no	台湾常用字表、香港字表都不收「隶」（繁体里生僻），常用写法作「隸」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	鼌	鼂	no	台湾常用字表、香港字表都不收「鼌」（繁体里生僻），常用写法作「鼂」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	𡸃	𡽗	no	台湾常用字表、香港字表都不收「𡸃」（繁体里生僻），常用写法作「𡽗」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	𣗊	樠	no	台湾常用字表、香港字表都不收「𣗊」（繁体里生僻），常用写法作「樠」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	𩏿	䪘	no	台湾常用字表、香港字表都不收「𩏿」（繁体里生僻），常用写法作「䪘」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	𪢕	嚽	no	台湾常用字表、香港字表都不收「𪢕」（繁体里生僻），常用写法作「嚽」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	𪧘	寠	no	台湾常用字表、香港字表都不收「𪧘」（繁体里生僻），常用写法作「寠」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	𪩇	㟺	no	台湾常用字表、香港字表都不收「𪩇」（繁体里生僻），常用写法作「㟺」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	𫍿	譾	no	台湾常用字表、香港字表都不收「𫍿」（繁体里生僻），常用写法作「譾」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	𫎳	䟆	no	台湾常用字表、香港字表都不收「𫎳」（繁体里生僻），常用写法作「䟆」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	𫗞	飦	no	台湾常用字表、香港字表都不收「𫗞」（繁体里生僻），常用写法作「飦」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	𫚦	鰫	no	台湾常用字表、香港字表都不收「𫚦」（繁体里生僻），常用写法作「鰫」；词表照写的词不转（第 43 条）	standard		43	
+t2gov	char	common	𫟃	絍	no	台湾常用字表、香港字表都不收「𫟃」（繁体里生僻），常用写法作「絍」；词表照写的词不转（第 43 条）	standard		43	
+jp2t	char	keep	厘	厘	no	日本常用汉字收「厘」，日文的词照写，不按常用写法转（第 43 条）	standard		43	
+jp2t	char	keep	叶	叶	no	日本人名用汉字收「叶」，日文的词照写，不按常用写法转（第 43 条）	standard		43	
+jp2t	char	keep	据	据	no	日本常用汉字收「据」，日文的词照写，不按常用写法转（第 43 条）	standard		43	
+jp2t	char	keep	栖	栖	no	日本人名用汉字收「栖」，日文的词照写，不按常用写法转（第 43 条）	standard		43	
+jp2t	char	keep	洒	洒	no	日本表外汉字字体表收「洒」，日文的词照写，不按常用写法转（第 43 条）	standard		43	
+jp2t	char	keep	涌	涌	no	日本表外汉字字体表收「涌」，日文的词照写，不按常用写法转（第 43 条）	standard		43	
+jp2t	char	keep	淀	淀	no	日本人名用汉字收「淀」，日文的词照写，不按常用写法转（第 43 条）	standard		43	
+jp2t	char	keep	疱	疱	no	日本表外汉字字体表收「疱」，日文的词照写，不按常用写法转（第 43 条）	standard		43	
+jp2t	char	keep	筑	筑	no	日本人名用汉字收「筑」，日文的词照写，不按常用写法转（第 43 条）	standard		43	
+jp2t	char	keep	怜	怜	no	日本人名用汉字收「怜」，日文的词照写，不按常用写法转（第 43 条）	standard		43	
+jp2t	char	keep	机	机	no	日本常用汉字收「机」，日文的词照写，不按常用写法转（第 43 条）	standard		43	
+jp2t	char	keep	痒	痒	no	日本表外汉字字体表收「痒」，日文的词照写，不按常用写法转（第 43 条）	standard		43	
+# Japanese characters in Japanese text (decision 42 (5), 2026-12-21): unification read some as stray Simplified characters (机 → 機).
+# The jp2t keep rows mark them as Japanese; the regional rows give the regional form where the meaning is the same (decision 39 (5)).
+jp2t	char	keep	剥	剥	no	日本常用、人名用或表外汉字；日文里的「剥」是日文字，不当简体字改（第 42 条（5））	standard		42	
+jp2t	char	keep	俣	俣	no	日本常用、人名用或表外汉字；日文里的「俣」是日文字，不当简体字改（第 42 条（5））	standard		42	
+jp2t	char	keep	凉	凉	no	日本常用、人名用或表外汉字；日文里的「凉」是日文字，不当简体字改（第 42 条（5））	standard		42	
+jp2t	char	keep	厨	厨	no	日本常用、人名用或表外汉字；日文里的「厨」是日文字，不当简体字改（第 42 条（5））	standard		42	
+jp2t	char	keep	厩	厩	no	日本常用、人名用或表外汉字；日文里的「厩」是日文字，不当简体字改（第 42 条（5））	standard		42	
+jp2t	char	keep	猪	猪	no	日本常用、人名用或表外汉字；日文里的「猪」是日文字，不当简体字改（第 42 条（5））	standard		42	
+jp2t	char	keep	瑶	瑶	no	日本常用、人名用或表外汉字；日文里的「瑶」是日文字，不当简体字改（第 42 条（5））	standard		42	
+jp2t	char	keep	肴	肴	no	日本常用、人名用或表外汉字；日文里的「肴」是日文字，不当简体字改（第 42 条（5））	standard		42	
+jp2t	char	keep	咤	咤	no	日本常用、人名用或表外汉字；日文里的「咤」是日文字，不当简体字改（第 42 条（5））	standard		42	
+jp2t	char	keep	晒	晒	no	日本常用、人名用或表外汉字；日文里的「晒」是日文字，不当简体字改（第 42 条（5））	standard		42	
+jp2t	char	keep	凛	凛	no	日本常用、人名用或表外汉字；日文里的「凛」是日文字，不当简体字改（第 42 条（5））	standard		42	
+jp2t	char	keep	并	并	no	日本常用、人名用或表外汉字；日文里的「并」是日文字，不当简体字改（第 42 条（5））	standard		42	
+jp2t	char	keep	凄	凄	no	日本常用、人名用或表外汉字；日文里的「凄」是日文字，不当简体字改（第 42 条（5））	standard		42	
+jp2t	char	keep	惧	惧	no	日本常用、人名用或表外汉字；日文里的「惧」是日文字，不当简体字改（第 42 条（5））	standard		42	
+jp2t	char	keep	携	携	no	日本常用、人名用或表外汉字；日文里的「携」是日文字，不当简体字改（第 42 条（5））	standard		42	
+jp2t	char	keep	踪	踪	no	日本常用、人名用或表外汉字；日文里的「踪」是日文字，不当简体字改（第 42 条（5））	standard		42	
+jp2t	char	keep	峰	峰	no	日本常用、人名用或表外汉字；日文里的「峰」是日文字，不当简体字改（第 42 条（5））	standard		42	
+jp2t	char	keep	床	床	no	日本常用、人名用或表外汉字；日文里的「床」是日文字，不当简体字改（第 42 条（5））	standard		42	
+jp2t	char	keep	群	群	no	日本常用、人名用或表外汉字；日文里的「群」是日文字，不当简体字改（第 42 条（5））	standard		42	
+jp2t	char	keep	皐	皐	no	日本常用、人名用或表外汉字；日文里的「皐」是日文字，不当简体字改（第 42 条（5））	standard		42	
+t2tw	char	map	惧	懼	no	日文写法（第 39 条（5））；日文「惧」与「懼」同义，台湾标准字表作「懼」	standard		39	
+t2tw	char	map	剥	剝	no	日文写法（第 39 条（5））；日文「剥」与「剝」同义，台湾标准字表作「剝」	standard		39	
+t2tw	char	map	携	攜	no	日文写法（第 39 条（5））；日文「携」与「攜」同义，台湾标准字表作「攜」	standard		39	
+t2tw	char	map	踪	蹤	no	日文写法（第 39 条（5））；日文「踪」与「蹤」同义，台湾标准字表作「蹤」	standard		39	
+t2tw	char	map	凉	涼	no	日文写法（第 39 条（5））；日文「凉」与「涼」同义，台湾标准字表作「涼」	standard		39	
+t2tw	char	map	厨	廚	no	日文写法（第 39 条（5））；日文「厨」与「廚」同义，台湾标准字表作「廚」	standard		39	
+t2tw	char	map	厩	廄	no	日文写法（第 39 条（5））；日文「厩」与「廄」同义，台湾标准字表作「廄」	standard		39	
+t2tw	char	map	猪	豬	no	日文写法（第 39 条（5））；日文「猪」与「豬」同义，台湾标准字表作「豬」	standard		39	
+t2tw	char	map	瑶	瑤	no	日文写法（第 39 条（5））；日文「瑶」与「瑤」同义，台湾标准字表作「瑤」	standard		39	
+t2tw	char	map	咤	吒	no	日文写法（第 39 条（5））；日文「咤」与「吒」同义，台湾标准字表作「吒」	standard		39	
+t2tw	char	map	疱	皰	no	日文写法（第 39 条（5））；日文「疱」与「皰」同义，台湾标准字表作「皰」	standard		39	
+t2hk	char	map	惧	懼	no	日文写法（第 39 条（5））；日文「惧」与「懼」同义，《常用字字形表》作「懼」	standard		39	
+t2hk	char	map	晒	曬	no	日文写法（第 39 条（5））；日文「晒」与「曬」同义，《常用字字形表》作「曬」	standard		39	
+t2hk	char	map	痒	癢	no	日文写法（第 39 条（5））；日文「痒」与「癢」同义，《常用字字形表》作「癢」	standard		39	
+t2hk	char	map	剥	剝	no	日文写法（第 39 条（5））；日文「剥」与「剝」同义，《常用字字形表》作「剝」	standard		39	
+t2hk	char	map	携	攜	no	日文写法（第 39 条（5））；日文「携」与「攜」同义，《常用字字形表》作「攜」	standard		39	
+t2hk	char	map	踪	蹤	no	日文写法（第 39 条（5））；日文「踪」与「蹤」同义，《常用字字形表》作「蹤」	standard		39	
+t2hk	char	map	凉	涼	no	日文写法（第 39 条（5））；日文「凉」与「涼」同义，《常用字字形表》作「涼」	standard		39	
+t2hk	char	map	厨	廚	no	日文写法（第 39 条（5））；日文「厨」与「廚」同义，《常用字字形表》作「廚」	standard		39	
+t2hk	char	map	猪	豬	no	日文写法（第 39 条（5））；日文「猪」与「豬」同义，《常用字字形表》作「豬」	standard		39	
+t2hk	char	map	瑶	瑤	no	日文写法（第 39 条（5））；日文「瑶」与「瑤」同义，《常用字字形表》作「瑤」	standard		39	
+t2hk	char	map	咤	吒	no	日文写法（第 39 条（5））；日文「咤」与「吒」同义，《常用字字形表》作「吒」	standard		39	
+t2hk	char	map	栖	棲	no	日文写法（第 39 条（5））；日文「栖」与「棲」同义，《常用字字形表》作「棲」	standard		39	
+t2hk	char	map	疱	皰	no	日文写法（第 39 条（5））；日文「疱」与「皰」同义，《常用字字形表》作「皰」	standard		39	
+# Decision 44 (2026-12-21): surnames. Where the character itself is a Traditional surname (the revised MOE dictionary marks it), a surname
+# context (姓X, X先生, X老師; see SURNAME_TITLES in convert.ts) writes it as it is; the usual form stays a choice. Generated, then checked by hand.
+s2gov	char	surname	丑	丑 醜	yes	重編國語辭典修訂本：「醜」「丑」都是姓，作姓时默认用原字「丑」（第 44 条）	standard	丑：作姓时；醜：一般用法	44	
+s2gov	char	surname	么	么 麽	yes	重編國語辭典修訂本：「么」是姓，「麽」不是，作姓时默认用原字「么」（第 44 条）	standard	么：作姓时；麽：一般用法	44	
+s2gov	char	surname	云	云 雲	yes	重編國語辭典修訂本：「雲」「云」都是姓，作姓时默认用原字「云」；辨析字典【提示】：「云」「雲」是不同的姓（第 44 条）	standard	云：作姓时；雲：一般用法	44	
+s2gov	char	surname	余	余 餘	yes	重編國語辭典修訂本：「餘」「余」都是姓，作姓时默认用原字「余」；辨析字典【特例】：传承字「余」用作姓（第 44 条）	standard	余：作姓时；餘：一般用法	44	
+s2gov	char	surname	党	党 黨	yes	重編國語辭典修訂本：「黨」「党」都是姓，作姓时默认用原字「党」；辨析字典【特例】【提示】：「党」「黨」都可以用作姓，转换时要注意区分（第 44 条）	standard	党：作姓时；黨：一般用法	44	
+s2gov	char	surname	只	只 衹	yes	重編國語辭典修訂本：「只」是姓，「衹」不是，作姓时默认用原字「只」；辨析字典【特例】：传承字「只」用作姓（第 44 条）	standard	只：作姓时；衹：一般用法	44	
+s2gov	char	surname	台	台 臺	yes	重編國語辭典修訂本：「臺」「台」都是姓，作姓时默认用原字「台」（第 44 条）	standard	台：作姓时；臺：一般用法	44	
+s2gov	char	surname	后	后 後	yes	重編國語辭典修訂本：「後」「后」都是姓，作姓时默认用原字「后」；辨析字典【特例】：传承字「后」用作姓（第 44 条）	standard	后：作姓时；後：一般用法	44	
+s2gov	char	surname	咸	咸 鹹	yes	重編國語辭典修訂本：「咸」是姓，「鹹」不是，作姓时默认用原字「咸」（第 44 条）	standard	咸：作姓时；鹹：一般用法	44	
+s2gov	char	surname	夸	夸 誇	yes	重編國語辭典修訂本：「夸」是姓，「誇」不是，作姓时默认用原字「夸」（第 44 条）	standard	夸：作姓时；誇：一般用法	44	
+s2gov	char	surname	干	干 幹 乾	yes	重編國語辭典修訂本：「幹」「乾」「干」都是姓，作姓时默认用原字「干」（第 44 条）	standard	干：作姓时；幹：一般用法	44	
+s2gov	char	surname	征	征 徵	yes	重編國語辭典修訂本：「徵」「征」都是姓，作姓时默认用原字「征」（第 44 条）	standard	征：作姓时；徵：一般用法	44	
+s2gov	char	surname	斗	斗 鬥	yes	重編國語辭典修訂本：「鬥」「斗」都是姓，作姓时默认用原字「斗」（第 44 条）	standard	斗：作姓时；鬥：一般用法	44	
+s2gov	char	surname	朴	朴 樸	yes	重編國語辭典修訂本：「朴」是姓，「樸」不是，作姓时默认用原字「朴」（第 44 条）	standard	朴：作姓时；樸：一般用法	44	
+s2gov	char	surname	洼	洼 窪	yes	重編國語辭典修訂本：「洼」是姓，「窪」不是，作姓时默认用原字「洼」（第 44 条）	standard	洼：作姓时；窪：一般用法	44	
+s2gov	char	surname	涂	涂 塗	yes	重編國語辭典修訂本：「塗」「涂」都是姓，作姓时默认用原字「涂」；辨析字典【特例】：传承字「涂」只用作姓（第 44 条）	standard	涂：作姓时；塗：一般用法	44	
+s2gov	char	surname	种	种 種	yes	重編國語辭典修訂本：「种」是姓，「種」不是，作姓时默认用原字「种」；辨析字典【特例】【提示】：传承字「种」用作读 Chóng 的姓（第 44 条）	standard	种：作姓时；種：一般用法	44	
+s2gov	char	surname	范	范 範	yes	重編國語辭典修訂本：「範」「范」都是姓，作姓时默认用原字「范」；辨析字典【提示】：姓「范」较多，姓「範」极少（第 44 条）	standard	范：作姓时；範：一般用法	44	
+s2gov	char	surname	郁	郁 鬱	yes	重編國語辭典修訂本：「郁」是姓，「鬱」不是，作姓时默认用原字「郁」（第 44 条）	standard	郁：作姓时；鬱：一般用法	44	
+s2gov	char	surname	于	于 於	yes	重編國語辭典修訂本：「於」「于」都是姓，作姓时默认用原字「于」（第 44 条）	standard	于：作姓时；於：一般用法	44 45	
+s2gov	char	surname	尸	尸 屍	yes	重編國語辭典修訂本：「尸」是姓，「屍」不是，作姓时默认用原字「尸」（第 44 条）	standard	尸：作姓时；屍：一般用法	44 45	
+s2gov	char	surname	岳	岳 嶽	yes	重編國語辭典修訂本：「嶽」「岳」都是姓，作姓时默认用原字「岳」（第 44 条）	standard	岳：作姓时；嶽：一般用法	44 45	
+s2gov	char	surname	游	游 遊	yes	重編國語辭典修訂本：「游」是姓，「遊」不是，作姓时默认用原字「游」（第 44 条）	standard	游：作姓时；遊：一般用法	44 45	
+s2tw	char	surname	丑	丑 醜	yes	重編國語辭典修訂本：「醜」「丑」都是姓，作姓时默认用原字「丑」（第 44 条）	standard	丑：作姓时；醜：一般用法	44	
+s2tw	char	surname	于	于 於	yes	重編國語辭典修訂本：「於」「于」都是姓，作姓时默认用原字「于」（第 44 条）	standard	于：作姓时；於：一般用法	44	
+s2tw	char	surname	云	云 雲	yes	重編國語辭典修訂本：「雲」「云」都是姓，作姓时默认用原字「云」；辨析字典【提示】：「云」「雲」是不同的姓（第 44 条）	standard	云：作姓时；雲：一般用法	44	
+s2tw	char	surname	余	余 餘	yes	重編國語辭典修訂本：「餘」「余」都是姓，作姓时默认用原字「余」；辨析字典【特例】：传承字「余」用作姓（第 44 条）	standard	余：作姓时；餘：一般用法	44	
+s2tw	char	surname	党	党 黨	yes	重編國語辭典修訂本：「黨」「党」都是姓，作姓时默认用原字「党」；辨析字典【特例】【提示】：「党」「黨」都可以用作姓，转换时要注意区分（第 44 条）	standard	党：作姓时；黨：一般用法	44	
+s2tw	char	surname	台	台 臺	yes	重編國語辭典修訂本：「臺」「台」都是姓，作姓时默认用原字「台」（第 44 条）	standard	台：作姓时；臺：一般用法	44	
+s2tw	char	surname	后	后 後	yes	重編國語辭典修訂本：「後」「后」都是姓，作姓时默认用原字「后」；辨析字典【特例】：传承字「后」用作姓（第 44 条）	standard	后：作姓时；後：一般用法	44	
+s2tw	char	surname	咸	咸 鹹	yes	重編國語辭典修訂本：「咸」是姓，「鹹」不是，作姓时默认用原字「咸」（第 44 条）	standard	咸：作姓时；鹹：一般用法	44	
+s2tw	char	surname	夸	夸 誇	yes	重編國語辭典修訂本：「夸」是姓，「誇」不是，作姓时默认用原字「夸」（第 44 条）	standard	夸：作姓时；誇：一般用法	44	
+s2tw	char	surname	尸	尸 屍	yes	重編國語辭典修訂本：「尸」是姓，「屍」不是，作姓时默认用原字「尸」（第 44 条）	standard	尸：作姓时；屍：一般用法	44	
+s2tw	char	surname	岳	岳 嶽	yes	重編國語辭典修訂本：「嶽」「岳」都是姓，作姓时默认用原字「岳」（第 44 条）	standard	岳：作姓时；嶽：一般用法	44	
+s2tw	char	surname	干	干 幹 乾	yes	重編國語辭典修訂本：「幹」「乾」「干」都是姓，作姓时默认用原字「干」（第 44 条）	standard	干：作姓时；幹：一般用法	44	
+s2tw	char	surname	征	征 徵	yes	重編國語辭典修訂本：「徵」「征」都是姓，作姓时默认用原字「征」（第 44 条）	standard	征：作姓时；徵：一般用法	44	
+s2tw	char	surname	斗	斗 鬥	yes	重編國語辭典修訂本：「鬥」「斗」都是姓，作姓时默认用原字「斗」（第 44 条）	standard	斗：作姓时；鬥：一般用法	44	
+s2tw	char	surname	朴	朴 樸	yes	重編國語辭典修訂本：「朴」是姓，「樸」不是，作姓时默认用原字「朴」（第 44 条）	standard	朴：作姓时；樸：一般用法	44	
+s2tw	char	surname	涂	涂 塗	yes	重編國語辭典修訂本：「塗」「涂」都是姓，作姓时默认用原字「涂」；辨析字典【特例】：传承字「涂」只用作姓（第 44 条）	standard	涂：作姓时；塗：一般用法	44	
+s2tw	char	surname	游	游 遊	yes	重編國語辭典修訂本：「游」是姓，「遊」不是，作姓时默认用原字「游」（第 44 条）	standard	游：作姓时；遊：一般用法	44	
+s2tw	char	surname	种	种 種	yes	重編國語辭典修訂本：「种」是姓，「種」不是，作姓时默认用原字「种」；辨析字典【特例】【提示】：传承字「种」用作读 Chóng 的姓（第 44 条）	standard	种：作姓时；種：一般用法	44	
+s2tw	char	surname	范	范 範	yes	重編國語辭典修訂本：「範」「范」都是姓，作姓时默认用原字「范」；辨析字典【提示】：姓「范」较多，姓「範」极少（第 44 条）	standard	范：作姓时；範：一般用法	44	
+s2tw	char	surname	郁	郁 鬱	yes	重編國語辭典修訂本：「郁」是姓，「鬱」不是，作姓时默认用原字「郁」（第 44 条）	standard	郁：作姓时；鬱：一般用法	44	
+s2hk	char	surname	丑	丑 醜	yes	重編國語辭典修訂本：「醜」「丑」都是姓，作姓时默认用原字「丑」（第 44 条）	standard	丑：作姓时；醜：一般用法	44	
+s2hk	char	surname	于	于 於	yes	重編國語辭典修訂本：「於」「于」都是姓，作姓时默认用原字「于」（第 44 条）	standard	于：作姓时；於：一般用法	44	
+s2hk	char	surname	云	云 雲	yes	重編國語辭典修訂本：「雲」「云」都是姓，作姓时默认用原字「云」；辨析字典【提示】：「云」「雲」是不同的姓（第 44 条）	standard	云：作姓时；雲：一般用法	44	
+s2hk	char	surname	余	余 餘	yes	重編國語辭典修訂本：「餘」「余」都是姓，作姓时默认用原字「余」；辨析字典【特例】：传承字「余」用作姓（第 44 条）	standard	余：作姓时；餘：一般用法	44	
+s2hk	char	surname	党	党 黨	yes	重編國語辭典修訂本：「黨」「党」都是姓，作姓时默认用原字「党」；辨析字典【特例】【提示】：「党」「黨」都可以用作姓，转换时要注意区分（第 44 条）	standard	党：作姓时；黨：一般用法	44	
+s2hk	char	surname	后	后 後	yes	重編國語辭典修訂本：「後」「后」都是姓，作姓时默认用原字「后」；辨析字典【特例】：传承字「后」用作姓（第 44 条）	standard	后：作姓时；後：一般用法	44	
+s2hk	char	surname	咸	咸 鹹	yes	重編國語辭典修訂本：「咸」是姓，「鹹」不是，作姓时默认用原字「咸」（第 44 条）	standard	咸：作姓时；鹹：一般用法	44	
+s2hk	char	surname	夸	夸 誇	yes	重編國語辭典修訂本：「夸」是姓，「誇」不是，作姓时默认用原字「夸」（第 44 条）	standard	夸：作姓时；誇：一般用法	44	
+s2hk	char	surname	尸	尸 屍	yes	重編國語辭典修訂本：「尸」是姓，「屍」不是，作姓时默认用原字「尸」（第 44 条）	standard	尸：作姓时；屍：一般用法	44	
+s2hk	char	surname	岳	岳 嶽	yes	重編國語辭典修訂本：「嶽」「岳」都是姓，作姓时默认用原字「岳」（第 44 条）	standard	岳：作姓时；嶽：一般用法	44	
+s2hk	char	surname	干	干 幹 乾	yes	重編國語辭典修訂本：「幹」「乾」「干」都是姓，作姓时默认用原字「干」（第 44 条）	standard	干：作姓时；幹：一般用法	44	
+s2hk	char	surname	征	征 徵	yes	重編國語辭典修訂本：「徵」「征」都是姓，作姓时默认用原字「征」（第 44 条）	standard	征：作姓时；徵：一般用法	44	
+s2hk	char	surname	斗	斗 鬥	yes	重編國語辭典修訂本：「鬥」「斗」都是姓，作姓时默认用原字「斗」（第 44 条）	standard	斗：作姓时；鬥：一般用法	44	
+s2hk	char	surname	朴	朴 樸	yes	重編國語辭典修訂本：「朴」是姓，「樸」不是，作姓时默认用原字「朴」（第 44 条）	standard	朴：作姓时；樸：一般用法	44	
+s2hk	char	surname	涂	涂 塗	yes	重編國語辭典修訂本：「塗」「涂」都是姓，作姓时默认用原字「涂」；辨析字典【特例】：传承字「涂」只用作姓（第 44 条）	standard	涂：作姓时；塗：一般用法	44	
+s2hk	char	surname	游	游 遊	yes	重編國語辭典修訂本：「游」是姓，「遊」不是，作姓时默认用原字「游」（第 44 条）	standard	游：作姓时；遊：一般用法	44	
+s2hk	char	surname	种	种 種	yes	重編國語辭典修訂本：「种」是姓，「種」不是，作姓时默认用原字「种」；辨析字典【特例】【提示】：传承字「种」用作读 Chóng 的姓（第 44 条）	standard	种：作姓时；種：一般用法	44	
+s2hk	char	surname	范	范 範	yes	重編國語辭典修訂本：「範」「范」都是姓，作姓时默认用原字「范」；辨析字典【提示】：姓「范」较多，姓「範」极少（第 44 条）	standard	范：作姓时；範：一般用法	44	
+s2hk	char	surname	郁	郁 鬱	yes	重編國語辭典修訂本：「郁」是姓，「鬱」不是，作姓时默认用原字「郁」（第 44 条）	standard	郁：作姓时；鬱：一般用法	44	
+s2jp	char	surname	丑	丑 醜	yes	重編國語辭典修訂本：「醜」「丑」都是姓，作姓时默认用原字「丑」；日文写中国人名用原字（第 44 条）	standard	丑：作姓时；醜：一般用法	44	
+s2jp	char	surname	于	于 於	yes	重編國語辭典修訂本：「於」「于」都是姓，作姓时默认用原字「于」；日文写中国人名用原字（第 44 条）	standard	于：作姓时；於：一般用法	44	
+s2jp	char	surname	云	云 雲	yes	重編國語辭典修訂本：「雲」「云」都是姓，作姓时默认用原字「云」；辨析字典【提示】：「云」「雲」是不同的姓；日文写中国人名用原字（第 44 条）	standard	云：作姓时；雲：一般用法	44	
+s2jp	char	surname	后	后 後	yes	重編國語辭典修訂本：「後」「后」都是姓，作姓时默认用原字「后」；辨析字典【特例】：传承字「后」用作姓；日文写中国人名用原字（第 44 条）	standard	后：作姓时；後：一般用法	44	
+s2jp	char	surname	咸	咸 鹹	yes	重編國語辭典修訂本：「咸」是姓，「鹹」不是，作姓时默认用原字「咸」；日文写中国人名用原字（第 44 条）	standard	咸：作姓时；鹹：一般用法	44	
+s2jp	char	surname	夸	夸 誇	yes	重編國語辭典修訂本：「夸」是姓，「誇」不是，作姓时默认用原字「夸」；日文写中国人名用原字（第 44 条）	standard	夸：作姓时；誇：一般用法	44	
+s2jp	char	surname	尸	尸 屍	yes	重編國語辭典修訂本：「尸」是姓，「屍」不是，作姓时默认用原字「尸」；日文写中国人名用原字（第 44 条）	standard	尸：作姓时；屍：一般用法	44	
+s2jp	char	surname	干	干 幹 乾	yes	重編國語辭典修訂本：「幹」「乾」「干」都是姓，作姓时默认用原字「干」；日文写中国人名用原字（第 44 条）	standard	干：作姓时；幹：一般用法	44	
+s2jp	char	surname	征	征 徴	yes	重編國語辭典修訂本：「徵」「征」都是姓，作姓时默认用原字「征」；日文写中国人名用原字（第 44 条）	standard	征：作姓时；徵：一般用法	44	
+s2jp	char	surname	斗	斗 闘	yes	重編國語辭典修訂本：「鬥」「斗」都是姓，作姓时默认用原字「斗」；日文写中国人名用原字（第 44 条）	standard	斗：作姓时；鬥：一般用法	44	
+s2jp	char	surname	涂	涂 塗	yes	重編國語辭典修訂本：「塗」「涂」都是姓，作姓时默认用原字「涂」；辨析字典【特例】：传承字「涂」只用作姓；日文写中国人名用原字（第 44 条）	standard	涂：作姓时；塗：一般用法	44	
+s2jp	char	surname	游	游 遊	yes	重編國語辭典修訂本：「游」是姓，「遊」不是，作姓时默认用原字「游」；日文写中国人名用原字（第 44 条）	standard	游：作姓时；遊：一般用法	44	
+s2jp	char	surname	种	种 種	yes	重編國語辭典修訂本：「种」是姓，「種」不是，作姓时默认用原字「种」；辨析字典【特例】【提示】：传承字「种」用作读 Chóng 的姓；日文写中国人名用原字（第 44 条）	standard	种：作姓时；種：一般用法	44	
+s2jp	char	surname	范	范 範	yes	重編國語辭典修訂本：「範」「范」都是姓，作姓时默认用原字「范」；辨析字典【提示】：姓「范」较多，姓「範」极少；日文写中国人名用原字（第 44 条）	standard	范：作姓时；範：一般用法	44	
+s2jp	char	surname	郁	郁 鬱	yes	重編國語辭典修訂本：「郁」是姓，「鬱」不是，作姓时默认用原字「郁」；日文写中国人名用原字（第 44 条）	standard	郁：作姓时；鬱：一般用法	44	
+# Decision 45 (2026-12-21): Annex 1 gives these characters no Traditional form, only variants (于 not even a row). The general standard
+# writes what Taiwan and Hong Kong agree on there (決定, 關於, 合併), the standard character where they differ (峰 峯). Traditional and
+# Japanese text keep the forms both regions keep (t2gov pins). Generated (gen-d45.ts, gen-d45-rows.ts).
+s2gov	char	general	于	於 于	no	「於」是《通用规范汉字表》第 6716 号规范字；台港介词都作「於」，姓、古义作「于」（第 45 条）	standard		45	
+s2gov	char	general	亘	亙 亘	no	附件 1 列「亙」为「亘」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	仇	讎 仇	no	附件 1 列「讎」为「仇」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	伫	佇 伫	no	附件 1 列「佇」为「伫」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	佛	彿 佛	no	附件 1 列「彿」为「佛」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	俊	儁 俊	no	附件 1 列「儁」为「俊」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	修	脩 修	no	附件 1 列「脩」为「修」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	偬	傯 偬	no	附件 1 列「傯」为「偬」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	僵	殭 僵	no	附件 1 列「殭」为「僵」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	册	冊 册	no	附件 1 列「冊」为「册」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	冢	塚 冢	no	附件 1 列「塚」为「冢」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	决	決 决	no	附件 1 列「決」为「决」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	况	況 况	no	附件 1 列「況」为「况」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	净	淨 净	no	附件 1 列「淨」为「净」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	凄	悽 淒 凄	no	附件 1 列「悽」「淒」为「凄」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	凉	涼 凉	no	附件 1 列「涼」为「凉」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	减	減 减	no	附件 1 列「減」为「减」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	凑	湊 凑	no	附件 1 列「湊」为「凑」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	凶	兇 凶	no	附件 1 列「兇」为「凶」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	删	刪 删	no	附件 1 列「刪」为「删」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	升	昇 升	no	附件 1 列「昇」为「升」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	占	佔 占	no	附件 1 列「佔」为「占」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	却	卻 却	no	附件 1 列「卻」为「却」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	厘	釐 厘	no	附件 1 列「釐」为「厘」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	厢	廂 厢	no	附件 1 列「廂」为「厢」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	厦	廈 厦	no	附件 1 列「廈」为「厦」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	厨	廚 厨	no	附件 1 列「廚」为「厨」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	厩	廄 厩	no	附件 1 列「廄」为「厩」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	厮	廝 厮	no	附件 1 列「廝」为「厮」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	叠	疊 叠	no	附件 1 列「疊」为「叠」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	吊	弔 吊	no	附件 1 列「弔」为「吊」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	周	週 周	no	附件 1 列「週」为「周」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	咏	詠 咏	no	附件 1 列「詠」为「咏」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	咤	吒 咤	no	附件 1 列「吒」为「咤」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	咽	嚥 咽	no	附件 1 列「嚥」为「咽」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	哄	鬨 哄	no	附件 1 列「鬨」为「哄」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	唇	脣 唇	no	附件 1 列「脣」为「唇」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	喂	餵 喂	no	附件 1 列「餵」为「喂」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	噪	譟 噪	no	附件 1 列「譟」为「噪」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	堤	隄 堤	no	附件 1 列「隄」为「堤」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	够	夠 够	no	附件 1 列「夠」为「够」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	奸	姦 奸	no	附件 1 列「姦」为「奸」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	姗	姍 姗	no	附件 1 列「姍」为「姗」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	娘	孃 娘	no	附件 1 列「孃」为「娘」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	尸	屍 尸	no	附件 1 列「屍」为「尸」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	局	侷 局	no	附件 1 列「侷」为「局」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	届	屆 届	no	附件 1 列「屆」为「届」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	岩	巖 岩	no	附件 1 列「巖」为「岩」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	岳	嶽 岳	no	附件 1 列「嶽」为「岳」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	巨	鉅 巨	no	附件 1 列「鉅」为「巨」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	布	佈 布	no	附件 1 列「佈」为「布」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	席	蓆 席	no	附件 1 列「蓆」为「席」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	幂	冪 幂	no	附件 1 列「冪」为「幂」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	并	並 併 并	no	附件 1 列「並」「併」为「并」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	幸	倖 幸	no	附件 1 列「倖」为「幸」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	庵	菴 庵	no	附件 1 列「菴」为「庵」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	异	異 异	no	附件 1 列「異」为「异」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	弃	棄 弃	no	附件 1 列「棄」为「弃」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	弦	絃 弦	no	附件 1 列「絃」为「弦」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	强	強 强	no	附件 1 列「強」为「强」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	彩	綵 彩	no	附件 1 列「綵」为「彩」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	志	誌 志	no	附件 1 列「誌」为「志」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	念	唸 念	no	附件 1 列「唸」为「念」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	恒	恆 恒	no	附件 1 列「恆」为「恒」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	恤	卹 恤	no	附件 1 列「卹」为「恤」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	愈	癒 愈	no	附件 1 列「癒」为「愈」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	戚	慼 戚	no	附件 1 列「慼」为「戚」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	扎	紮 扎	no	附件 1 列「紮」为「扎」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	托	託 托	no	附件 1 列「託」为「托」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	扣	釦 扣	no	附件 1 列「釦」为「扣」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	抵	牴 抵	no	附件 1 列「牴」为「抵」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	拿	拏 拿	no	附件 1 列「拏」为「拿」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	挂	掛 挂	no	附件 1 列「掛」为「挂」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	挽	輓 挽	no	附件 1 列「輓」为「挽」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	捆	綑 捆	no	附件 1 列「綑」为「捆」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	搜	蒐 搜	no	附件 1 列「蒐」为「搜」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	携	攜 携	no	附件 1 列「攜」为「携」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	撑	撐 撑	no	附件 1 列「撐」为「撑」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	斤	觔 斤	no	附件 1 列「觔」为「斤」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	斫	斲 斫	no	附件 1 列「斲」为「斫」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	昆	崑 昆	no	附件 1 列「崑」为「昆」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	昵	暱 昵	no	附件 1 列「暱」为「昵」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	晋	晉 晋	no	附件 1 列「晉」为「晋」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	暗	闇 暗	no	附件 1 列「闇」为「暗」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	札	劄 札	no	附件 1 列「劄」为「札」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	杆	桿 杆	no	附件 1 列「桿」为「杆」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	杠	槓 杠	no	附件 1 列「槓」为「杠」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	杯	盃 杯	no	附件 1 列「盃」为「杯」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	杰	傑 杰	no	附件 1 列「傑」为「杰」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	果	菓 果	no	附件 1 列「菓」为「果」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	栀	梔 栀	no	附件 1 列「梔」为「栀」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	栅	柵 栅	no	附件 1 列「柵」为「栅」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	栖	棲 栖	no	附件 1 列「棲」为「栖」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	栗	慄 栗	no	附件 1 列「慄」为「栗」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	棱	稜 棱	no	附件 1 列「稜」为「棱」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	椁	槨 椁	no	附件 1 列「槨」为「椁」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	橱	櫥 橱	no	附件 1 列「櫥」为「橱」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	欲	慾 欲	no	附件 1 列「慾」为「欲」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	毁	燬 譭 毁	no	附件 1 列「燬」「譭」为「毁」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	汹	洶 汹	no	附件 1 列「洶」为「汹」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	沾	霑 沾	no	附件 1 列「霑」为「沾」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	泛	氾 汎 泛	no	附件 1 列「氾」「汎」为「泛」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	注	註 注	no	附件 1 列「註」为「注」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	泪	淚 泪	no	附件 1 列「淚」为「泪」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	浚	濬 浚	no	附件 1 列「濬」为「浚」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	涌	湧 涌	no	附件 1 列「湧」为「涌」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	游	遊 游	no	附件 1 列「遊」为「游」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	溪	谿 溪	no	附件 1 列「谿」为「溪」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	潜	潛 潜	no	附件 1 列「潛」为「潜」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	澄	澂 澄	no	附件 1 列「澂」为「澄」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	灾	災 灾	no	附件 1 列「災」为「灾」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	烟	煙 烟	no	附件 1 列「煙」为「烟」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	焰	燄 焰	no	附件 1 列「燄」为「焰」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	熏	燻 熏	no	附件 1 列「燻」为「熏」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	牦	犛 牦	no	附件 1 列「犛」为「牦」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	狸	貍 狸	no	附件 1 列「貍」为「狸」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	猪	豬 猪	no	附件 1 列「豬」为「猪」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	猫	貓 猫	no	附件 1 列「貓」为「猫」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	猬	蝟 猬	no	附件 1 列「蝟」为「猬」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	玩	翫 玩	no	附件 1 列「翫」为「玩」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	珐	琺 珐	no	附件 1 列「琺」为「珐」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	琅	瑯 琅	no	附件 1 列「瑯」为「琅」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	瓮	甕 瓮	no	附件 1 列「甕」为「瓮」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	疱	皰 疱	no	附件 1 列「皰」为「疱」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	疴	痾 疴	no	附件 1 列「痾」为「疴」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	眦	眥 眦	no	附件 1 列「眥」为「眦」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	矩	榘 矩	no	附件 1 列「榘」为「矩」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	碱	鹼 碱	no	附件 1 列「鹼」为「碱」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	禀	稟 禀	no	附件 1 列「稟」为「禀」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	秆	稈 秆	no	附件 1 列「稈」为「秆」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	秘	祕 秘	no	附件 1 列「祕」为「秘」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	窑	窯 窑	no	附件 1 列「窯」为「窑」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	笋	筍 笋	no	附件 1 列「筍」为「笋」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	籼	秈 籼	no	附件 1 列「秈」为「籼」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	糇	餱 糇	no	附件 1 列「餱」为「糇」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	糊	餬 糊	no	附件 1 列「餬」为「糊」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	糍	餈 糍	no	附件 1 列「餈」为「糍」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	耻	恥 耻	no	附件 1 列「恥」为「耻」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	背	揹 背	no	附件 1 列「揹」为「背」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	脉	脈 脉	no	附件 1 列「脈」为「脉」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	脚	腳 脚	no	附件 1 列「腳」为「脚」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	腌	醃 腌	no	附件 1 列「醃」为「腌」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	膻	羶 膻	no	附件 1 列「羶」为「膻」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	莅	蒞 莅	no	附件 1 列「蒞」为「莅」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	藤	籐 藤	no	附件 1 列「籐」为「藤」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	虬	虯 虬	no	附件 1 列「虯」为「虬」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	虱	蝨 虱	no	附件 1 列「蝨」为「虱」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	蚝	蠔 蚝	no	附件 1 列「蠔」为「蚝」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	蝎	蠍 蝎	no	附件 1 列「蠍」为「蝎」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	豆	荳 豆	no	附件 1 列「荳」为「豆」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	跖	蹠 跖	no	附件 1 列「蹠」为「跖」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	踪	蹤 踪	no	附件 1 列「蹤」为「踪」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	蹰	躕 蹰	no	附件 1 列「躕」为「蹰」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	迹	跡 蹟 迹	no	附件 1 列「跡」「蹟」为「迹」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	采	採 寀 采	no	附件 1 列「採」「寀」为「采」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	隽	雋 隽	no	附件 1 列「雋」为「隽」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	雇	僱 雇	no	附件 1 列「僱」为「雇」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	雕	鵰 雕	no	附件 1 列「鵰」为「雕」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	韵	韻 韵	no	附件 1 列「韻」为「韵」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	鼹	鼴 鼹	no	附件 1 列「鼴」为「鼹」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+t2gov	char	map	亙	亙	no	台港繁体原文都保留「亙」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	讎	讎	no	台港繁体原文都保留「讎」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	佇	佇	no	台港繁体原文都保留「佇」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	彿	彿	no	台港繁体原文都保留「彿」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	儁	儁	no	台港繁体原文都保留「儁」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	脩	脩	no	台港繁体原文都保留「脩」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	傯	傯	no	台港繁体原文都保留「傯」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	殭	殭	no	台港繁体原文都保留「殭」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	冊	冊	no	台港繁体原文都保留「冊」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	塚	塚	no	台港繁体原文都保留「塚」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	決	決	no	台港繁体原文都保留「決」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	況	況	no	台港繁体原文都保留「況」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	淨	淨	no	台港繁体原文都保留「淨」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	悽	悽	no	台港繁体原文都保留「悽」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	淒	淒	no	台港繁体原文都保留「淒」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	涼	涼	no	台港繁体原文都保留「涼」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	減	減	no	台港繁体原文都保留「減」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	湊	湊	no	台港繁体原文都保留「湊」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	兇	兇	no	台港繁体原文都保留「兇」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	刪	刪	no	台港繁体原文都保留「刪」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	昇	昇	no	台港繁体原文都保留「昇」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	佔	佔	no	台港繁体原文都保留「佔」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	卻	卻	no	台港繁体原文都保留「卻」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	釐	釐	no	台港繁体原文都保留「釐」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	廂	廂	no	台港繁体原文都保留「廂」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	廈	廈	no	台港繁体原文都保留「廈」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	廚	廚	no	台港繁体原文都保留「廚」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	廄	廄	no	台港繁体原文都保留「廄」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	廝	廝	no	台港繁体原文都保留「廝」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	疊	疊	no	台港繁体原文都保留「疊」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	弔	弔	no	台港繁体原文都保留「弔」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	週	週	no	台港繁体原文都保留「週」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	詠	詠	no	台港繁体原文都保留「詠」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	嚥	嚥	no	台港繁体原文都保留「嚥」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	鬨	鬨	no	台港繁体原文都保留「鬨」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	脣	脣	no	台港繁体原文都保留「脣」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	餵	餵	no	台港繁体原文都保留「餵」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	譟	譟	no	台港繁体原文都保留「譟」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	隄	隄	no	台港繁体原文都保留「隄」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	夠	夠	no	台港繁体原文都保留「夠」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	姦	姦	no	台港繁体原文都保留「姦」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	姍	姍	no	台港繁体原文都保留「姍」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	孃	孃	no	台港繁体原文都保留「孃」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	屍	屍	no	台港繁体原文都保留「屍」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	侷	侷	no	台港繁体原文都保留「侷」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	屆	屆	no	台港繁体原文都保留「屆」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	巖	巖	no	台港繁体原文都保留「巖」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	嶽	嶽	no	台港繁体原文都保留「嶽」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	鉅	鉅	no	台港繁体原文都保留「鉅」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	佈	佈	no	台港繁体原文都保留「佈」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	蓆	蓆	no	台港繁体原文都保留「蓆」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	冪	冪	no	台港繁体原文都保留「冪」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	並	並	no	台港繁体原文都保留「並」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	併	併	no	台港繁体原文都保留「併」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	倖	倖	no	台港繁体原文都保留「倖」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	菴	菴	no	台港繁体原文都保留「菴」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	異	異	no	台港繁体原文都保留「異」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	棄	棄	no	台港繁体原文都保留「棄」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	絃	絃	no	台港繁体原文都保留「絃」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	強	強	no	台港繁体原文都保留「強」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	綵	綵	no	台港繁体原文都保留「綵」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	誌	誌	no	台港繁体原文都保留「誌」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	唸	唸	no	台港繁体原文都保留「唸」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	恆	恆	no	台港繁体原文都保留「恆」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	卹	卹	no	台港繁体原文都保留「卹」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	癒	癒	no	台港繁体原文都保留「癒」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	慼	慼	no	台港繁体原文都保留「慼」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	紮	紮	no	台港繁体原文都保留「紮」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	託	託	no	台港繁体原文都保留「託」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	釦	釦	no	台港繁体原文都保留「釦」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	牴	牴	no	台港繁体原文都保留「牴」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	拏	拏	no	台港繁体原文都保留「拏」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	掛	掛	no	台港繁体原文都保留「掛」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	輓	輓	no	台港繁体原文都保留「輓」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	綑	綑	no	台港繁体原文都保留「綑」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	蒐	蒐	no	台港繁体原文都保留「蒐」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	攜	攜	no	台港繁体原文都保留「攜」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	撐	撐	no	台港繁体原文都保留「撐」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	觔	觔	no	台港繁体原文都保留「觔」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	斲	斲	no	台港繁体原文都保留「斲」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	崑	崑	no	台港繁体原文都保留「崑」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	暱	暱	no	台港繁体原文都保留「暱」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	晉	晉	no	台港繁体原文都保留「晉」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	闇	闇	no	台港繁体原文都保留「闇」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	劄	劄	no	台港繁体原文都保留「劄」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	桿	桿	no	台港繁体原文都保留「桿」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	槓	槓	no	台港繁体原文都保留「槓」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	盃	盃	no	台港繁体原文都保留「盃」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	傑	傑	no	台港繁体原文都保留「傑」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	菓	菓	no	台港繁体原文都保留「菓」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	梔	梔	no	台港繁体原文都保留「梔」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	柵	柵	no	台港繁体原文都保留「柵」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	棲	棲	no	台港繁体原文都保留「棲」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	慄	慄	no	台港繁体原文都保留「慄」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	稜	稜	no	台港繁体原文都保留「稜」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	槨	槨	no	台港繁体原文都保留「槨」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	櫥	櫥	no	台港繁体原文都保留「櫥」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	慾	慾	no	台港繁体原文都保留「慾」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	燬	燬	no	台港繁体原文都保留「燬」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	譭	譭	no	台港繁体原文都保留「譭」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	洶	洶	no	台港繁体原文都保留「洶」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	霑	霑	no	台港繁体原文都保留「霑」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	氾	氾	no	台港繁体原文都保留「氾」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	汎	汎	no	台港繁体原文都保留「汎」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	註	註	no	台港繁体原文都保留「註」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	淚	淚	no	台港繁体原文都保留「淚」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	濬	濬	no	台港繁体原文都保留「濬」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	湧	湧	no	台港繁体原文都保留「湧」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	遊	遊	no	台港繁体原文都保留「遊」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	谿	谿	no	台港繁体原文都保留「谿」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	潛	潛	no	台港繁体原文都保留「潛」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	澂	澂	no	台港繁体原文都保留「澂」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	災	災	no	台港繁体原文都保留「災」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	煙	煙	no	台港繁体原文都保留「煙」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	燄	燄	no	台港繁体原文都保留「燄」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	燻	燻	no	台港繁体原文都保留「燻」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	犛	犛	no	台港繁体原文都保留「犛」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	貍	貍	no	台港繁体原文都保留「貍」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	豬	豬	no	台港繁体原文都保留「豬」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	貓	貓	no	台港繁体原文都保留「貓」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	蝟	蝟	no	台港繁体原文都保留「蝟」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	翫	翫	no	台港繁体原文都保留「翫」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	琺	琺	no	台港繁体原文都保留「琺」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	瑯	瑯	no	台港繁体原文都保留「瑯」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	甕	甕	no	台港繁体原文都保留「甕」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	皰	皰	no	台港繁体原文都保留「皰」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	痾	痾	no	台港繁体原文都保留「痾」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	眥	眥	no	台港繁体原文都保留「眥」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	榘	榘	no	台港繁体原文都保留「榘」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	鹼	鹼	no	台港繁体原文都保留「鹼」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	稟	稟	no	台港繁体原文都保留「稟」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	稈	稈	no	台港繁体原文都保留「稈」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	祕	祕	no	台港繁体原文都保留「祕」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	窯	窯	no	台港繁体原文都保留「窯」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	筍	筍	no	台港繁体原文都保留「筍」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	秈	秈	no	台港繁体原文都保留「秈」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	餱	餱	no	台港繁体原文都保留「餱」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	餬	餬	no	台港繁体原文都保留「餬」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	餈	餈	no	台港繁体原文都保留「餈」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	恥	恥	no	台港繁体原文都保留「恥」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	揹	揹	no	台港繁体原文都保留「揹」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	脈	脈	no	台港繁体原文都保留「脈」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	腳	腳	no	台港繁体原文都保留「腳」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	醃	醃	no	台港繁体原文都保留「醃」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	羶	羶	no	台港繁体原文都保留「羶」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	蒞	蒞	no	台港繁体原文都保留「蒞」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	籐	籐	no	台港繁体原文都保留「籐」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	虯	虯	no	台港繁体原文都保留「虯」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	蝨	蝨	no	台港繁体原文都保留「蝨」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	蠔	蠔	no	台港繁体原文都保留「蠔」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	蠍	蠍	no	台港繁体原文都保留「蠍」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	荳	荳	no	台港繁体原文都保留「荳」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	蹠	蹠	no	台港繁体原文都保留「蹠」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	蹤	蹤	no	台港繁体原文都保留「蹤」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	躕	躕	no	台港繁体原文都保留「躕」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	跡	跡	no	台港繁体原文都保留「跡」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	蹟	蹟	no	台港繁体原文都保留「蹟」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	採	採	no	台港繁体原文都保留「採」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	寀	寀	no	台港繁体原文都保留「寀」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	雋	雋	no	台港繁体原文都保留「雋」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	僱	僱	no	台港繁体原文都保留「僱」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	鵰	鵰	no	台港繁体原文都保留「鵰」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	韻	韻	no	台港繁体原文都保留「韻」，一般繁体写法（第 45 条）	standard		45	
+t2gov	char	map	鼴	鼴	no	台港繁体原文都保留「鼴」，一般繁体写法（第 45 条）	standard		45	
+# Decision 45, words: the 简繁汉字辨析字典 splits these by meaning where the regions write one form (并处 併處, 孤凄 孤淒);
+# two forms where the meaning decides (凄凉: 淒涼 of a scene, 悽涼 of a life). Generated (gen-d45-dict.ts).
+s2gov	word	general	并包	併包	no	简繁汉字辨析字典【正异词语举要】：并包—併包（第 45 条）	standard		45	
+s2gov	word	general	并处	併處	no	简繁汉字辨析字典【正异词语举要】：并处—併處（第 45 条）	standard		45	
+s2gov	word	general	并轨	併軌	no	简繁汉字辨析字典【正异词语举要】：并轨—併軌（第 45 条）	standard		45	
+s2gov	word	general	并校	併校	no	简繁汉字辨析字典【正异词语举要】：并校—併校（第 45 条）	standard		45	
+s2gov	word	general	并在一起	併在一起	no	简繁汉字辨析字典【正异词语举要】：并在一起—併在一起（第 45 条）	standard		45	
+s2gov	word	general	并力	並力	no	简繁汉字辨析字典【正异词语举要】：并力—並力（第 45 条）	standard		45	
+s2gov	word	general	孤凄	孤淒	no	简繁汉字辨析字典【正异词语举要】：孤凄—孤淒（第 45 条）	standard		45	
+s2gov	word	general	凄冷	淒冷 悽冷	yes	简繁汉字辨析字典【正异词语举要】：凄冷—淒冷、凄冷—悽冷（按意思分）（第 45 条）	standard		45	
+s2gov	word	general	凄寂	淒寂	no	简繁汉字辨析字典【正异词语举要】：凄寂—淒寂（第 45 条）	standard		45	
+s2gov	word	general	凄静	淒静	no	简繁汉字辨析字典【正异词语举要】：凄静—淒静（第 45 条）	standard		45	
+s2gov	word	general	凄凉	淒涼 悽涼	yes	简繁汉字辨析字典【正异词语举要】：凄凉—淒涼、凄凉—悽涼（按意思分）（第 45 条）	standard		45	
+s2gov	word	general	凄凄	淒淒 悽悽	yes	简繁汉字辨析字典【正异词语举要】：凄凄—淒淒、凄凄—悽悽（按意思分）（第 45 条）	standard		45	
+s2gov	word	general	凄清	淒清 悽清	yes	简繁汉字辨析字典【正异词语举要】：凄清—淒清、凄清—悽清（按意思分）（第 45 条）	standard		45	
+s2gov	word	general	凄厉	悽厲	no	简繁汉字辨析字典【正异词语举要】：凄厉—悽厲（第 45 条）	standard		45	

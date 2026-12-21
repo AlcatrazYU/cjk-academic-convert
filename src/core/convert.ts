@@ -33,6 +33,30 @@ const FALLBACK: Record<Target, Script> = { s: 't', gov: 's', tw: 's', hk: 's', j
 export const routeOf = (target: Target, script: Script): SchemeId | null => ROUTES[target][script];
 
 const SCRIPTS: readonly Script[] = ['s', 't', 'j'];
+// The general standard writes what these targets agree on where Annex 1 gives only variants (decision 45).
+const GENERAL_FROM: readonly Target[] = ['tw', 'hk'];
+const unique = <T>(xs: readonly T[]): T[] => [...new Set(xs)];
+
+// Decision 44: what shows that a character is a surname. A title after it (both scripts), or 姓 before
+// it; and before the character, the start of the text, a non-Han character or one of these, so that
+// 这种老师, 对于老师, 之后老师 are not read as surnames. 主席, 委员 and 书记 often follow 党 (党主席),
+// so they are left out.
+const SURNAME_TITLES = (
+	'先生 女士 小姐 太太 夫人 老师 老師 教授 博士 同学 同學 师傅 師傅 师父 師父 医生 醫生 医师 醫師 大夫 律师 律師 ' +
+	'经理 經理 总经理 總經理 老板 老闆 董事长 董事長 总裁 總裁 主任 局长 局長 部长 部長 处长 處長 科长 科長 厅长 廳長 ' +
+	'院长 院長 校长 校長 所长 所長 社长 社長 会长 會長 市长 市長 县长 縣長 省长 省長 镇长 鎮長 村长 村長 队长 隊長 ' +
+	'班长 班長 将军 將軍 教练 教練 编辑 編輯 记者 記者 导演 導演 护士 護士 工程师 工程師 秘书 秘書 祕書 助理 同志 ' +
+	'阿姨 叔叔 伯伯 爷爷 爺爺 奶奶 大哥 大姐 大爷 大爺 大妈 大媽 大叔 大娘 氏 某 姓'
+).split(' ');
+const SURNAME_BEFORE = new Set('的和与與跟及请請问問叫找是给給让讓被把');
+
+export function surnameContext(src: readonly string[], i: number): boolean {
+	const before = src[i - 1];
+	if (before === '姓') return src[i - 2] !== '百';
+	if (before !== undefined && isHan(before) && !SURNAME_BEFORE.has(before)) return false;
+	const after = src.slice(i + 1, i + 4).join('');
+	return SURNAME_TITLES.some(t => after.startsWith(t) && !(t === '姓' && /^姓[名氏]/.test(after)));
+}
 
 // The dictionaries whose output is written in each target, and our correction schemes for it: a
 // character they write is never foreign to that target (the general standard writes 冲, Japanese 芦).
@@ -99,6 +123,14 @@ export class Converter {
 	readonly unit: DetectUnit;
 	private sets: ScriptSets | null = null;
 	private readonly foreign = new Map<Target, Set<string>>();
+	private readonly common = new Map<Target, Map<string, string>>();
+	private keeps: Set<string> | null = null;
+	private readonly traditionalWords = new Map<Target, Map<string, string[]>>();
+	private readonly surnameForms = new Map<Target, Map<string, { forms: string[]; gloss: string }>>();
+	private readonly generalForms = new Map<Target, Map<string, string[]>>();
+	private readonly generalWordList = new Map<Target, Array<{ word: string[]; forms: string[][] }>>();
+	private ownForm: Set<string> | null = null;
+	private readonly variantKept = new Map<string, boolean>();
 
 	constructor(library: SchemeLibrary, unit: DetectUnit = 'clause') {
 		this.library = library;
@@ -127,12 +159,216 @@ export class Converter {
 				pieces.push({ ...base, output: source, places: [] });
 				continue;
 			}
-			const run = scheme ? convertRun(this.library.get(scheme), source) : { output: source, places: [] };
+			const converted = scheme ? convertRun(this.library.get(scheme), source) : { output: source, places: [] };
+			const general = scheme ? this.general(target, span.script, source, converted) : converted;
+			const run = span.script === 's' ? this.surnames(target, source, general) : general;
 			const { output, places } = this.unify(target, span.script, source, run.output, run.places);
 			checkInvariant(source, output);
 			pieces.push({ ...base, output, places });
 		}
 		return pieces;
+	}
+
+	// Decision 45: per Simplified character Annex 1 gives only variants for, the forms the general
+	// standard may write (the regions' forms first, the standard character last).
+	private generalRows(target: Target): Map<string, string[]> {
+		let map = this.generalForms.get(target);
+		if (!map) {
+			map = new Map();
+			const id = routeOf(target, 's');
+			if (id) for (const r of this.library.correctionsFor(id)) if (r.action === 'general' && r.layer === 'char') map.set(r.source, r.result);
+			this.generalForms.set(target, map);
+		}
+		return map;
+	}
+
+	// Decision 45: words the dictionary decides (并处 併處), longest first; two forms where the meaning
+	// decides (凄凉: 淒涼 悽涼).
+	private generalWords(target: Target): Array<{ word: string[]; forms: string[][] }> {
+		let list = this.generalWordList.get(target);
+		if (!list) {
+			const id = routeOf(target, 's');
+			list = (id ? this.library.correctionsFor(id) : []).filter(r => r.action === 'general' && r.layer === 'word').map(r => ({ word: [...r.source], forms: r.result.map(w => [...w]) }));
+			list.sort((a, b) => b.word.length - a.word.length);
+			this.generalWordList.set(target, list);
+		}
+		return list;
+	}
+
+	// Decision 45: where the general standard's route leaves such a character, it is written the way
+	// Taiwan and Hong Kong both write it here (決定, 關於, 合併, 并州); where they differ, the standard
+	// character stays if one of them writes it (峰 峯), else the form the character usually takes
+	// (捲煙 for 卷烟, 捲菸 and 捲煙). The regions' choices come along.
+	private general(target: Target, script: Script, source: string, run: { output: string; places: Place[] }): { output: string; places: Place[] } {
+		const rows = this.generalRows(target);
+		const src = [...source];
+		const out = [...run.output];
+		const at = (i: number): string => (script === 's' ? src[i]! : out[i]!);
+		if (!rows.size || !out.some((_, i) => rows.has(at(i)))) return run;
+		const regions = GENERAL_FROM.map(t => convertRun(this.library.get(routeOf(t, script)!), source));
+		// The dictionary's words first (Simplified text only: its words are Simplified).
+		const decided = new Map<number, string[]>();
+		if (script === 's') {
+			for (const { word, forms } of this.generalWords(target)) {
+				for (let s = 0; s + word.length <= src.length; s++) {
+					if (!word.every((c, j) => src[s + j] === c)) continue;
+					word.forEach((c, j) => { if (rows.has(c) && !decided.has(s + j)) decided.set(s + j, unique(forms.map(f => f[j]!))); });
+				}
+			}
+		}
+		const [tw, hk] = regions.map(r => [...r.output]);
+		// In Traditional or Japanese text a character the regions never write is a Simplified form there:
+		// ask the regions' routes from Simplified (强 → 強).
+		let fromS: string[][] | null = null;
+		const regional = (i: number, x: string): [string, string] => {
+			if (script === 's' || src[i] !== x || this.regionsKeep(x)) return [tw![i]!, hk![i]!];
+			fromS ??= GENERAL_FROM.map(t => [...convertRun(this.library.get(routeOf(t, 's')!), source).output]);
+			return [fromS[0]![i]!, fromS[1]![i]!];
+		};
+		let places = run.places;
+		for (let i = 0; i < src.length; i++) {
+			const x = at(i);
+			const forms = rows.get(x);
+			// Traditional or Japanese text keeps the character only where the regions write it too (于 并 游);
+			// one they never write (强 晋 却) is a mainland or Japanese form there as well.
+			if (!forms || (script !== 's' && src[i] === x && this.regionsKeep(x))) continue;
+			const [a, b] = regional(i, x);
+			const dict = decided.get(i);
+			// Traditional or Japanese text: what both regions write as the source has it stays (古书的彊), decision 45 (4).
+			const asSource = script !== 's' && src[i] !== x && a === src[i] && b === src[i];
+			const form = dict ? dict[0]! : asSource ? src[i]! : a === b ? a : a !== x && b !== x && [a, b].includes(forms[0]!) ? forms[0]! : x;
+			if (form === out[i] || (!dict && !asSource && a === b && !forms.includes(form))) continue;
+			const was = out[i]!;
+			out[i] = form;
+			// The regions' own choices at this character, where both list the same ones; else what they write.
+			const listed = regions.map(r => r.places.find(q => q.start === i && q.end === i + 1));
+			const choices = dict ? [...dict, a] : a !== b ? [a, b, x] : listed[0] && listed[1] && listed[0].choices.join() === listed[1].choices.join() ? listed[0].choices.filter(c => forms.includes(c)) : [];
+			places = places.flatMap(q => {
+				if (q.end <= i || q.start > i) return [q];
+				if (q.end - q.start > 1) return [{ ...q, choices: unique(q.choices.map((c, k) => (k === 0 ? [...c].map((y, j) => (q.start + j === i ? form : y)).join('') : c))) }];
+				return [];
+			});
+			const old = run.places.find(q => q.start === i && q.end === i + 1);
+			// A character the regions also write in Traditional text (于 姓、古义；并州) stays a choice.
+			const own = unique([form, ...choices, ...(old ? old.choices.filter(c => c !== was || forms.includes(c)) : []), ...(form !== x && this.regionsKeep(x) ? [x] : [])]);
+			if (own.length > 1 && !places.some(q => q.start <= i && i < q.end)) {
+				const like = listed[0] ?? old;
+				places = [...places, { start: i, end: i + 1, source: src[i]!, choices: own, kind: like?.kind ?? 'multiple', folded: like?.folded ?? true, gloss: like?.gloss ?? '' }];
+			}
+		}
+		return { output: out.join(''), places: places.sort((a, b) => a.start - b.start) };
+	}
+
+	// Decision 45: whether the character is a Traditional character in its own right: OpenCC's
+	// Simplified-to-Traditional table, which Taiwan and Hong Kong share, lists it among its own
+	// forms (于: 於 于), not only others (决: 決).
+	private regionsKeep(x: string): boolean {
+		if (!this.ownForm) {
+			this.ownForm = new Set();
+			for (const [key, values] of this.library.entries('opencc', 'STCharacters')) if (values.includes(key)) this.ownForm.add(key);
+		}
+		return this.ownForm.has(x);
+	}
+
+	// Decision 45 (4): a Traditional character the target's own route turns into one of the standard
+	// characters decision 45 covers, which Taiwan and Hong Kong both leave as it is (彊 for 强).
+	private regionalVariant(target: Target, c: string): boolean {
+		const rows = this.generalRows(target);
+		if (!rows.size) return false;
+		const key = target + c;
+		let kept = this.variantKept.get(key);
+		if (kept === undefined) {
+			const x = convertRun(this.library.get(routeOf(target, 't')!), c).output;
+			kept = x !== c && rows.has(x) && GENERAL_FROM.every(t => convertRun(this.library.get(routeOf(t, 't')!), c).output === c);
+			this.variantKept.set(key, kept);
+		}
+		return kept;
+	}
+
+	// Decision 44: per Simplified character that is itself a Traditional surname, the forms to write
+	// where it is one (surname forms first, the usual form last).
+	private surnameRows(target: Target): Map<string, { forms: string[]; gloss: string }> {
+		let map = this.surnameForms.get(target);
+		if (!map) {
+			map = new Map();
+			const id = routeOf(target, 's');
+			if (id) for (const r of this.library.correctionsFor(id)) if (r.action === 'surname' && r.layer === 'char') map.set(r.source, { forms: r.result, gloss: r.gloss });
+			this.surnameForms.set(target, map);
+		}
+		return map;
+	}
+
+	// Decision 44: in a Simplified stretch, a surname in a surname context (姓涂, 涂先生) is written as
+	// the surname, the usual form a choice; not where a longer word decided the character.
+	private surnames(target: Target, source: string, { output, places }: { output: string; places: Place[] }): { output: string; places: Place[] } {
+		const rows = this.surnameRows(target);
+		if (!rows.size) return { output, places };
+		const src = [...source];
+		const out = [...output];
+		let next = places;
+		for (let i = 0; i < src.length; i++) {
+			const row = rows.get(src[i]!);
+			if (!row || out[i] === row.forms[0] || !row.forms.includes(out[i]!) || !surnameContext(src, i)) continue;
+			if (next.some(q => q.start <= i && i < q.end && q.end - q.start > 1)) continue;
+			out[i] = row.forms[0]!;
+			next = [...next.filter(q => q.start !== i), { start: i, end: i + 1, source: src[i]!, choices: row.forms, kind: 'multiple', folded: true, gloss: row.gloss }];
+		}
+		if (next === places) return { output, places };
+		return { output: out.join(''), places: next.sort((a, b) => a.start - b.start) };
+	}
+
+	// Decision 43: common readings for the target (its table lacks the character, the reading it has).
+	private commonReadings(target: Target): Map<string, string> {
+		let map = this.common.get(target);
+		if (!map) {
+			map = new Map();
+			const stage = STANDARD_STAGE[target];
+			if (stage) for (const r of this.library.correctionsFor(stage.scheme)) if (r.action === 'common' && r.layer === 'char') map.set(r.source, r.result[0]!);
+			this.common.set(target, map);
+		}
+		return map;
+	}
+
+	// Decision 43: whether a Traditional word that writes c covers position i of the stretch, as it
+	// came (source) or as the target's route wrote it (叶韻, 党項, 張三丰, 涂爾幹).
+	private inTraditionalWord(target: Target, c: string, i: number, src: readonly string[], out: readonly string[]): boolean {
+		let words = this.traditionalWords.get(target);
+		if (!words) this.traditionalWords.set(target, (words = this.wordsWith(target)));
+		for (const w of words.get(c) ?? []) {
+			const cs = [...w];
+			for (let k = 0; k < cs.length; k++) {
+				if (cs[k] !== c) continue;
+				const at = i - k;
+				if (at < 0) continue;
+				if ([src, out].some(t => cs.every((x, n) => t[at + n] === x))) return true;
+			}
+		}
+		return false;
+	}
+
+	// The Traditional words holding each character with a common reading for the target: OpenCC's
+	// Traditional phrases, the target's own (regional, or TerryTian's for the general standard), and
+	// the words our corrections write.
+	private wordsWith(target: Target): Map<string, string[]> {
+		const common = this.commonReadings(target);
+		const map = new Map<string, string[]>();
+		const take = (w: string): void => {
+			if ([...w].length < 2) return;
+			for (const c of new Set(w)) if (common.has(c)) map.set(c, [...(map.get(c) ?? []), w]);
+		};
+		for (const [, values] of this.library.entries('opencc', 'STPhrases')) values.forEach(take);
+		for (const [k] of this.library.entries('opencc', 'TSPhrases')) take(k);
+		const regional: Array<[Project, string]> = target === 'tw' ? [['opencc', 'TWVariantsPhrases'], ['opencc', 'TWPhrases']] : target === 'hk' ? [['opencc', 'HKVariantsPhrases'], ['opencc', 'HKPhrases']] : target === 'gov' ? [['terrytian', 'STPhrases'], ['terrytian', 'TGPhrases']] : [];
+		for (const [project, file] of regional) for (const [, values] of this.library.entries(project, file)) values.forEach(take);
+		for (const id of TARGET_FORMS[target].corrections) for (const r of this.library.correctionsFor(id)) if (r.layer === 'word' && r.action === 'map') r.result.forEach(take);
+		for (const [c, ws] of map) map.set(c, [...new Set(ws)]);
+		return map;
+	}
+
+	// Characters Japanese writes, kept in Japanese text: never foreign there (decision 42 (5)) and never
+	// read the common way (decision 43); the Japanese route alone converts them.
+	private japaneseKeeps(): Set<string> {
+		return (this.keeps ??= new Set(this.library.correctionsFor('jp2t').filter(r => r.action === 'keep' && r.layer === 'char').map(r => r.source)));
 	}
 
 	// Characters that cannot stand in the target's text: Traditional-only and Japanese-only forms in
@@ -174,7 +410,8 @@ export class Converter {
 		if (!foreign) this.foreign.set(target, (foreign = this.foreignTo(target)));
 		const out = [...output];
 		const bad = out.flatMap((c, i) => (foreign.has(c) ? [i] : []));
-		if (!bad.length) return { output, places };
+		const common = script === 's' ? new Map<string, string>() : this.commonReadings(target);
+		if (!bad.length && ![...output].some(c => common.has(c))) return { output, places };
 		const sets = this.scriptSets();
 		const src = [...source];
 		// What the stretch's own route pins stays (Japanese 咲 is not Chinese 笑).
@@ -192,9 +429,25 @@ export class Converter {
 			return r;
 		};
 		const fixedBy = new Map<number, Script>();
+		let rewritten = false;
 		for (const i of bad) {
 			const c = out[i]!;
 			if (c === src[i] && pinned.has(c)) continue;
+			// A character Japanese writes is Japanese in Japanese text, not a stray Simplified one
+			// (机 is a desk, 剥 is written by the Japanese route's own rows).
+			// Decision 45 (4): a variant both regions write as the source has it stays (古书的彊).
+			if (c === src[i] && this.regionalVariant(target, c)) continue;
+			// The Japanese route's own choice the target writes still wins (群: 羣 for Hong Kong); 机 has none.
+			if (script === 'j' && c === src[i] && this.japaneseKeeps().has(c)) {
+				const q = places.find(p => p.start === i && p.end === i + 1);
+				const alt = q?.choices.find(ch => ch !== c && !foreign.has(ch));
+				if (q && alt) {
+					out[i] = alt;
+					rewritten = true;
+					places = places.map(p => (p === q ? { ...p, choices: unique([alt, ...p.choices]) } : p));
+				}
+				continue;
+			}
 			// The script the character belongs to first, then the others.
 			const own: Script = sets.japanese.has(c) ? 'j' : sets.simplified.has(c) ? 's' : 't';
 			for (const other of [own, ...SCRIPTS.filter(x => x !== own)]) {
@@ -207,8 +460,27 @@ export class Converter {
 				}
 			}
 		}
-		if (!fixedBy.size) return { output, places };
-		const added: Place[] = [];
+		// Decision 43: a character the target's table lacks, which the stretch's route leaves as it is
+		// although its common reading is in the table (广 in Traditional text for Taiwan). Words decide
+		// first: the route from Simplified carries the Traditional word lists (拮据 and 白洋淀 keep their
+		// characters), and Japanese text keeps a character Japanese writes (淀川, 叶う). Folded either way.
+		const soft: Place[] = [];
+		for (let i = 0; i < out.length; i++) {
+			const c = out[i]!;
+			const reading = common.get(c);
+			if (!reading || c !== src[i] || pinned.has(c) || places.some(q => q.start <= i && i < q.end)) continue;
+			let written = c;
+			// A surname in a surname context stays (涂先生, decision 44).
+			const kept = script === 'j' ? this.japaneseKeeps().has(c) : this.inTraditionalWord(target, c, i, src, out) || (this.surnameRows(target).get(c)?.forms[0] === c && surnameContext(src, i));
+			if (!kept) {
+				const fix = runOf('s')?.output[i];
+				if (fix && fix !== c && !foreign.has(fix)) written = fix;
+			}
+			out[i] = written;
+			soft.push({ start: i, end: i + 1, source: c, choices: written === c ? [c, reading] : [written, c], kind: 'multiple', folded: true, gloss: '' });
+		}
+		if (!fixedBy.size && !soft.length && !rewritten) return { output, places };
+		const added: Place[] = [...soft];
 		for (const [other, run] of runs) {
 			const alt = run.output;
 			for (const p of run.places) {

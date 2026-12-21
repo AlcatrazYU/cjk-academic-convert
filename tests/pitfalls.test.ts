@@ -8,8 +8,8 @@ import { scorePitfalls, tallyByDirection } from './support/pitfalls.ts';
 
 const BAR: Record<string, { right: number; silent: number }> = {
 	s2gov: { right: 1615, silent: 8 },
-	s2tw: { right: 845, silent: 15 },
-	s2hk: { right: 840, silent: 16 },
+	s2tw: { right: 848, silent: 14 },
+	s2hk: { right: 843, silent: 15 },
 	s2jp: { right: 48, silent: 0 },
 	t2s: { right: 138, silent: 1 },
 	t2gov: { right: 10, silent: 0 },
@@ -23,11 +23,11 @@ const BAR: Record<string, { right: number; silent: number }> = {
 	jp2tw: { right: 109, silent: 0 },
 	jp2hk: { right: 103, silent: 0 },
 	// Through the whole pipeline, script detection included.
-	'to-s': { right: 57, silent: 0 },
-	'to-gov': { right: 57, silent: 0 },
-	'to-tw': { right: 57, silent: 0 },
-	'to-hk': { right: 57, silent: 0 },
-	'to-jp': { right: 38, silent: 0 },
+	'to-s': { right: 94, silent: 0 },
+	'to-gov': { right: 97, silent: 0 },
+	'to-tw': { right: 94, silent: 0 },
+	'to-hk': { right: 94, silent: 0 },
+	'to-jp': { right: 64, silent: 0 },
 };
 
 test('pitfall corpus: no direction falls below its bar', () => {

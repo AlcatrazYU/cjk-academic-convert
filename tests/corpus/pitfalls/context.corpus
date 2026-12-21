@@ -1,0 +1,41 @@
+# Characters decided by the sentence, through the whole pipeline (decisions 42 to 45). Sentences invented.
+# to-t stands for to-gov+to-tw+to-hk. An answer with a slash accepts either form.
+#
+# Decision 45: where Annex 1 gives only variants, the general standard writes what Taiwan and Hong Kong agree on
+我们〔决〕定〔并〕且公开此事	to-s=决,并 | to-t=決,並 | to-jp=決,並	附件1 只列異體字；台港都作決、並（第 45 条）
+两家公司终〔于〕〔合〕〔并〕了	to-s=于,合,并 | to-t=於,合,併 | to-jp=於,合,併	於是规范字；合并的并台港都作併（第 45 条）
+他是〔并〕州人	to-s=并 | to-t=并 | to-jp=幷/并	并州是本来的并；表外漢字字体表 幷（并）（第 45 条）
+法院对他罚金〔并〕处	to-s=并 | to-gov=併	辨析字典：并处，併處（第 45 条）
+〔于〕小姐是我们的老师	to-s=于 | to-t=于 | to-jp=于	作姓时用于（第 44、45 条）
+窗外景物〔凄〕凉	to-s=凄 | to-gov=淒/悽 | to-tw=淒 | to-hk=淒	辨析字典：凄凉两义，淒涼、悽涼（第 45 条）
+夜里传来〔凄〕厉的叫声	to-s=凄 | to-gov=悽 | to-tw=淒 | to-hk=淒	辨析字典：凄厉，悽厲（第 45 条）
+山路〔峰〕回路转	to-s=峰 | to-gov=峰 | to-tw=峰 | to-hk=峯 | to-jp=峰	台峰港峯，两地不一，规范繁体保留规范字（第 45 条）
+他递来一支卷〔烟〕	to-s=烟 | to-gov=煙 | to-tw=菸 | to-hk=煙	两地都不写烟，规范繁体写最常见的煙（第 45 条）
+他點了一枝香〔菸〕	to-s=烟 | to-gov=煙 | to-tw=菸 | to-hk=煙	繁体原文同上（第 45 条）
+北京的〔胡〕〔同〕很窄	to-s=胡,同 | to-gov=胡,同	附件1 给了胡的繁体，胡同照附件1（第 45 条）
+他已经〔注〕〔册〕了账号	to-s=注,册 | to-t=註,冊	台港都作註冊（第 45 条）
+這是〔決〕定，〔並〕非偶然	to-s=决,并 | to-t=決,並 | to-jp=決,並	繁体原文的決、並不改回（第 45 条）
+〔決〕定を〔涙〕ながらに伝えた	to-s=决,泪 | to-t=決,淚 | to-jp=決,涙	日文原文同上（第 45 条）
+#
+王狩〔于〕北山之陽	to-t=于 | to-s=于	繁体原文里的于台港也写（姓、古义），照留（第 45 条（4）补记）
+國勢日〔强〕，鄰邦畏之。	to-t=強 | to-s=强 | to-jp=強	台港不写强，繁体句子里的强也写一般繁体（第 45 条（4）补记）
+東〔晋〕の時代を調べる	to-t=晉 | to-jp=晋	日文的晋是晉的新字体，台港都作晉（第 45 条（4）补记）
+
+# Decision 44: a surname in a surname context
+〔涂〕先生是我们的老师	to-s=涂 | to-t=涂 | to-jp=涂	作姓时用原字涂（第 44 条）
+这面墙要〔涂〕漆	to-s=涂 | to-t=塗 | to-jp=塗	一般用法作塗
+请〔范〕经理签字	to-s=范 | to-t=范 | to-jp=范	作姓时用原字范（第 44 条）
+这种〔范〕本不能用	to-s=范 | to-t=範 | to-jp=範	这种不是姓氏情境
+他姓〔游〕，喜欢〔游〕泳	to-s=游,游 | to-t=游,游 | to-jp=游,游	姓游；游泳是本来的游（第 44、45 条）
+〔岳〕老师来了	to-s=岳 | to-t=岳 | to-jp=岳	作姓时用原字岳（第 44 条）
+泰山是五〔岳〕之首	to-s=岳 | to-t=嶽 | to-jp=岳	五嶽；常用漢字表 岳〔嶽〕（第 45 条）
+#
+# Decision 43: in Traditional text, a character the target's table lacks takes its common reading
+這間藥〔厂〕的規模很大	to-s=厂 | to-t=廠	厂在繁体里是生僻字，按常见的廠（第 43 条）
+他手頭一向〔拮〕〔据〕	to-s=拮,据 | to-t=拮,据	拮据是本来的据（第 43 条）
+這是〔淀〕粉做的	to-s=淀 | to-t=澱	淀粉，澱粉（第 43 条）
+#
+# Japanese text keeps the characters Japanese writes (decisions 42, 43)
+鳥の〔群〕れが〔峰〕を越える	to-gov=群,峰 | to-tw=群,峰 | to-hk=羣,峯 | to-jp=群,峰	香港字形表作羣、峯；日文路线自己列出的目标写法照写（第 42 条（5））
+〔机〕の上に本がある	to-s=机 | to-t=机 | to-jp=机	日文的机是书桌，不是機的简体
+壁の紙が〔剥〕がれた	to-s=剥 | to-gov=剥 | to-tw=剝 | to-hk=剝 | to-jp=剥	常用漢字表 剥；台港作剝
