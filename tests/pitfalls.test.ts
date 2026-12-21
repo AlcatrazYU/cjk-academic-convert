@@ -1,10 +1,16 @@
 // The pitfall corpus as a ratchet (decision 34): for each direction, the traps right by default may
 // only grow and the silently wrong ones may only shrink. When a change moves these numbers the
-// right way, raise the bar here in the same commit.
+// right way, raise the bar here in the same commit. Item by item (decision 50 (2)), every trap not
+// right by default and every line listed for nothing must match tests/fixtures/pitfall-results.tsv;
+// `node scripts/pitfall-results.ts` shows the rows that differ and `save` records them.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { scorePitfalls, tallyByDirection } from './support/pitfalls.ts';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { resultRows, scoreCorpus, tallyByDirection } from './support/pitfalls.ts';
+
+const score = scoreCorpus();
 
 const BAR: Record<string, { right: number; silent: number }> = {
 	s2gov: { right: 1615, silent: 8 },
@@ -31,7 +37,7 @@ const BAR: Record<string, { right: number; silent: number }> = {
 };
 
 test('pitfall corpus: no direction falls below its bar', () => {
-	const traps = scorePitfalls();
+	const { traps } = score;
 	const tally = tallyByDirection(traps);
 	assert.deepEqual(Object.keys(tally).sort(), Object.keys(BAR).sort());
 	for (const [direction, bar] of Object.entries(BAR)) {
@@ -43,6 +49,14 @@ test('pitfall corpus: no direction falls below its bar', () => {
 });
 
 test('pitfall corpus: a listed trap offers the right answer among its choices', () => {
-	const missing = scorePitfalls().filter(x => x.outcome === 'doubt' && !x.offered && (['s2gov', 't2s', 't2gov', 'jp2s', 'jp2gov', 'to-s', 'to-gov'].includes(x.direction) || x.file.startsWith('glyph-')));
+	const missing = score.traps.filter(x => (x.outcome === 'listed' || x.outcome === 'folded') && !x.offered && (['s2gov', 't2s', 't2gov', 'jp2s', 'jp2gov', 'to-s', 'to-gov'].includes(x.direction) || x.file.startsWith('glyph-')));
 	assert.deepEqual(missing.map(x => `${x.file}:${x.line}`), []);
+});
+
+test('pitfall corpus: every item is as recorded', () => {
+	const recorded = readFileSync(join(import.meta.dirname, 'fixtures', 'pitfall-results.tsv'), 'utf8').split('\n').filter(l => l && !l.startsWith('#'));
+	const now = resultRows(score);
+	const gone = recorded.filter(r => !now.includes(r));
+	const added = now.filter(r => !recorded.includes(r));
+	assert.deepEqual({ gone, added }, { gone: [], added: [] }, 'run node scripts/pitfall-results.ts, explain each row, then save');
 });

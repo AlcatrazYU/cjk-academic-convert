@@ -1,7 +1,9 @@
 // Decision 53 (4): where a phrase inherited from OpenCC or TerryTian overrides one of our character
 // rows. A map row is meant to hold in every word, so an override is a fault: decide the word with a
 // word row of ours. A default row holds only outside the words that decide otherwise, so its
-// overrides are listed for review (--all), not counted as faults. tests/data-rules.test.ts runs this.
+// overrides are listed for review (--all), not counted as faults. Decision 58: a remove row takes a
+// form away in every word too, so a phrase writing it is a fault (scripts/gen/inherited-words.ts writes
+// the word rows for the general standard). tests/data-rules.test.ts runs this.
 //
 //   node scripts/check/phrase-overrides.ts [--all]
 import { SCHEMES, SchemeLibrary } from '../../src/core/schemes.ts';
@@ -16,7 +18,7 @@ const PHRASES: Record<string, Array<[string, string]>> = {
 
 export interface Override {
 	scheme: SchemeId;
-	action: 'map' | 'default';
+	action: 'map' | 'default' | 'remove';
 	source: string;
 	want: string;
 	// 'word→output' for each inherited word that writes the character otherwise.
@@ -33,7 +35,8 @@ export function phraseOverrides(lib: SchemeLibrary): Override[] {
 		if (!name) continue;
 		const all = lib.correctionsFor(name);
 		const rows = all.filter(r => r.layer === 'char' && (r.action === 'map' || r.action === 'default'));
-		if (!rows.length) continue;
+		const removes = all.filter(r => r.layer === 'char' && r.action === 'remove' && r.result[0] !== r.source);
+		if (!rows.length && !removes.length) continue;
 		const ours = new Set(all.filter(r => r.layer === 'word').map(r => r.source));
 		const words = new Set<string>();
 		for (const [project, file] of PHRASES[stage.project] ?? []) {
@@ -53,6 +56,16 @@ export function phraseOverrides(lib: SchemeLibrary): Override[] {
 			}
 			if (over.length) found.push({ scheme: id, action: r.action as 'map' | 'default', source: r.source, want, words: over, basis: r.basis });
 		}
+		for (const r of removes) {
+			const gone = r.result[0]!;
+			const over: string[] = [];
+			for (const w of words) {
+				if (!w.includes(r.source)) continue;
+				const out = [...convertRun(lib.get(id), w).output];
+				if ([...w].some((x, j) => x === r.source && out[j] === gone)) over.push(`${w}→${out.join('')}`);
+			}
+			if (over.length) found.push({ scheme: id, action: 'remove', source: r.source, want: `not ${gone}`, words: over, basis: r.basis });
+		}
 	}
 	return found;
 }
@@ -62,10 +75,10 @@ if (import.meta.main) {
 	const found = phraseOverrides(new SchemeLibrary(readData));
 	let faults = 0;
 	for (const o of found) {
-		const fault = o.action === 'map';
+		const fault = o.action !== 'default';
 		if (fault) faults += o.words.length;
 		if (fault || all) console.log(`${fault ? 'FAULT' : 'review'}\t${o.scheme}\t${o.action}\t${o.source}→${o.want}\t${o.words.length}\t${o.words.slice(0, 8).join(' ')}\t${o.basis.slice(0, 40)}`);
 	}
-	console.log(`map rows overridden by inherited phrases: ${faults}`);
+	console.log(`map and remove rows overridden by inherited phrases: ${faults}`);
 	process.exit(faults ? 1 : 0);
 }

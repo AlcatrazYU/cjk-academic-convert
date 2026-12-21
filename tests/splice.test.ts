@@ -1,0 +1,101 @@
+// Invariants on the pitfall sentences put together at random (decision 50 (2)): the sentences are
+// invented (tests/corpus/pitfalls), joined with different brackets, quotes and separators by a
+// fixed seed, and converted through the whole pipeline for every target. The output has as many
+// code points as the input, every character that is not Han is unchanged, and a second conversion
+// to the same target changes nothing silently: a change on the second pass is covered by a
+// confirmation line, or it is listed below with the reason, and the list must stay exact.
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { Converter, edits } from '../src/core/convert.ts';
+import type { Target } from '../src/core/convert.ts';
+import { SchemeLibrary } from '../src/core/schemes.ts';
+import { segment } from '../src/core/segment.ts';
+import { readData } from './support/data.ts';
+import { random } from './support/random-notes.ts';
+
+const DIR = join(import.meta.dirname, 'corpus', 'pitfalls');
+const TARGETS: Target[] = ['s', 'gov', 'tw', 'hk', 'jp'];
+const SEED = 20261221;
+const COUNT = 3000;
+const WRAP: Array<[string, string]> = [['', ''], ['「', '」'], ['『', '』'], ['“', '”'], ['（', '）'], ['(', ')'], ['《', '》'], ['【', '】'], ['"', '"'], ['〈', '〉']];
+const JOIN = ['', '，', '。', ' ', '\n', '\n\n', '：', '、', '；', '…'];
+
+// Changes on the second pass that no confirmation line covers. Each is a short clause with no
+// character of its own that shows its script (仆人, 台風, 沈重, 豆干): it follows its neighbours,
+// and after the first pass the neighbours read the other way (P3 category 2, step 2 item 5).
+// Decision 55 (藴 麽 no longer read as Simplified) and 58 (沈 stays 沈) took five of them away.
+const KNOWN = [
+	'gov #1399 舍→捨',
+	'gov #2403 里→裏',
+	'gov #2719 甦→蘇',
+	'hk #966 台→颱',
+	'hk #1551 台→颱',
+	'hk #2093 台→颱',
+	'hk #2120 台→颱',
+	'hk #2558 台→颱',
+	'jp #1 谷→穀',
+	'jp #636 沈→瀋',
+	'jp #636 干→乾',
+	'jp #770 涂→塗',
+	'jp #913 划→劃',
+	'jp #913 干→乾',
+	'jp #2879 辟→闢',
+	'jp #2879 折→摺',
+];
+
+function combos(): string[] {
+	const pool: string[] = [];
+	for (const file of readdirSync(DIR).filter(f => f.endsWith('.corpus')).sort()) {
+		for (const line of readFileSync(join(DIR, file), 'utf8').split('\n')) if (line && !line.startsWith('#')) pool.push(line.split('\t')[0]!.replace(/[〔〕]/g, ''));
+	}
+	const rand = random(SEED);
+	const pick = <T>(a: readonly T[]): T => a[Math.floor(rand() * a.length)]!;
+	return Array.from({ length: COUNT }, () => {
+		const n = 2 + Math.floor(rand() * 3);
+		let text = '';
+		for (let j = 0; j < n; j++) {
+			const [open, close] = pick(WRAP);
+			text += (j ? pick(JOIN) : '') + open + pick(pool) + close;
+		}
+		return text;
+	});
+}
+
+const isHan = (c: string): boolean => /\p{Script=Han}/u.test(c);
+
+test('random concatenations keep their length and every other character, and convert again to themselves', () => {
+	const converter = new Converter(new SchemeLibrary(readData));
+	// The written text, and the code points a confirmation line covers.
+	const once = (target: Target, text: string): { out: string; covered: Set<number> } => {
+		const conversion = converter.convert(target, text, segment(text, [], [{ from: 0, to: text.length }]));
+		let out = text;
+		for (const e of [...edits(conversion.pieces)].reverse()) out = out.slice(0, e.from) + e.insert + out.slice(e.to);
+		const covered = new Set<number>();
+		for (const p of conversion.pieces) {
+			const offset = [...text.slice(0, p.from)].length;
+			for (const q of p.places) for (let i = q.start; i < q.end; i++) covered.add(offset + i);
+		}
+		return { out, covered };
+	};
+	const broken: string[] = [];
+	const silent: string[] = [];
+	const all = combos();
+	for (const target of TARGETS) {
+		all.forEach((text, k) => {
+			const source = [...text];
+			const first = once(target, text);
+			const out = [...first.out];
+			if (out.length !== source.length) return void broken.push(`${target} #${k}: length`);
+			if (source.some((c, i) => c !== out[i] && !(isHan(c) && isHan(out[i]!)))) broken.push(`${target} #${k}: not Han`);
+			const second = once(target, first.out);
+			[...second.out].forEach((c, i) => {
+				if (c !== out[i] && !second.covered.has(i)) silent.push(`${target} #${k} ${out[i]}→${c}`);
+			});
+		});
+	}
+	assert.deepEqual(broken, []);
+	assert.deepEqual(silent, KNOWN);
+});

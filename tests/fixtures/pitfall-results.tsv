@@ -1,0 +1,197 @@
+# line	direction	trap or position	outcome	got want answer, or the choices
+context.corpus:6	to-hk	at 1	noise	家/傢
+context.corpus:6	to-hk	at 8	noise	了/瞭
+context.corpus:6	to-jp	at 1	noise	家/傢
+context.corpus:6	to-jp	at 8	noise	了/瞭
+context.corpus:6	to-tw	at 1	noise	家/傢
+context.corpus:6	to-tw	at 8	noise	了/瞭
+context.corpus:73	to-jp	at 6	noise	果/菓
+context.corpus:74	to-jp	at 1	noise	果/菓
+context.corpus:74	to-jp	at 5	noise	了/瞭
+context.corpus:81	to-hk	trap 0	listed	鐘 want 鍾
+context.corpus:81	to-tw	trap 0	listed	鐘 want 鍾
+glyph-hk.corpus:3	s2hk	at 5	noise	了/瞭
+glyph-hk.corpus:4	s2hk	at 4	noise	了/瞭
+glyph-hk.corpus:6	s2hk	at 3	noise	掛/挂
+glyph-hk.corpus:8	s2hk	at 1	noise	坐/座
+glyph-jp.corpus:12	s2jp	at 1	noise	酸/痠
+glyph-tw.corpus:12	s2tw	at 5	noise	了/瞭
+glyph-tw.corpus:13	s2tw	at 6	noise	了/瞭
+glyph-tw.corpus:5	s2tw	at 1	noise	家/傢
+glyph-tw.corpus:5	s2tw	at 6	noise	了/瞭
+glyph-tw.corpus:7	s2tw	at 6	noise	了/瞭
+glyph-tw.corpus:9	s2tw	at 3	noise	掛/挂
+jp-source.corpus:26	jp2gov	trap 0	listed	辨 want 辦
+jp-source.corpus:26	jp2hk	trap 0	listed	辨 want 辦
+jp-source.corpus:26	jp2s	trap 0	listed	辨 want 办
+jp-source.corpus:26	jp2tw	trap 0	listed	辨 want 辦
+jp-source.corpus:27	jp2gov	trap 0	listed	辨 want 辮
+jp-source.corpus:27	jp2hk	trap 0	listed	辨 want 辮
+jp-source.corpus:27	jp2s	trap 0	listed	辨 want 辫
+jp-source.corpus:27	jp2tw	trap 0	listed	辨 want 辮
+jp-source.corpus:85	s2jp	at 2	noise	席/蓆
+jp-source.corpus:85	s2jp	at 3	noise	了/瞭
+jp-source.corpus:93	s2jp	at 1	noise	家/傢
+jp-source.corpus:94	s2jp	at 4	noise	個/箇
+jp-words.corpus:25	s2jp	at 3	noise	個/箇
+public-s2t.corpus:12	s2gov	trap 1	listed	衹 want 隻
+public-s2t.corpus:437	s2gov	trap 0	listed	才 want 纔
+public-s2t.corpus:656	s2gov	trap 0	silent unoffered	鬍 want 胡
+public-s2t.corpus:657	s2gov	trap 0	silent unoffered	鬍 want 胡
+public-s2t.corpus:658	s2gov	trap 0	silent unoffered	鬍 want 胡
+public-s2t.corpus:659	s2gov	trap 0	silent unoffered	繫 want 係
+public-s2t.corpus:661	s2gov	trap 0	silent unoffered	曆 want 歷
+public-s2t.corpus:663	s2gov	trap 0	listed	劃 want 划
+s2t-annex.corpus:103	s2hk	trap 0	silent unoffered	朮 want 术
+s2t-annex.corpus:103	s2tw	trap 0	silent unoffered	朮 want 术
+s2t-annex.corpus:104	s2hk	trap 0	silent unoffered	朮 want 术
+s2t-annex.corpus:104	s2tw	trap 0	silent unoffered	朮 want 术
+s2t-annex.corpus:114	s2hk	at 2	noise	了/瞭
+s2t-annex.corpus:114	s2tw	at 2	noise	了/瞭
+s2t-annex.corpus:121	s2hk	trap 0	listed	只 want 隻
+s2t-annex.corpus:121	s2tw	trap 0	listed	只 want 隻
+s2t-annex.corpus:13	s2hk	at 3	noise	坐/座
+s2t-annex.corpus:13	s2tw	at 3	noise	坐/座
+s2t-annex.corpus:142	s2gov	trap 0	silent unoffered	出 want 齣
+s2t-annex.corpus:142	s2hk	trap 0	silent unoffered	出 want 齣
+s2t-annex.corpus:142	s2tw	trap 0	silent unoffered	出 want 齣
+s2t-annex.corpus:161	s2hk	trap 0	silent unoffered	發 want 髮
+s2t-annex.corpus:161	s2tw	trap 0	silent unoffered	發 want 髮
+s2t-annex.corpus:179	s2hk	trap 0	listed	台 want 颱
+s2t-annex.corpus:179	s2tw	trap 0	listed	臺 want 颱
+s2t-annex.corpus:183	s2gov	trap 0	listed	颱 want 臺
+s2t-annex.corpus:183	s2hk	trap 0	silent unoffered	颱 want 臺
+s2t-annex.corpus:183	s2tw	trap 0	silent unoffered	颱 want 臺
+s2t-annex.corpus:203	s2tw	trap 0	listed	畫 want 劃
+s2t-annex.corpus:225	s2hk	trap 0	silent unoffered	曲 want 麯/麴
+s2t-annex.corpus:225	s2tw	trap 0	silent unoffered	曲 want 麯/麴
+s2t-annex.corpus:243	s2hk	trap 0	listed	回 want 迴
+s2t-annex.corpus:243	s2tw	trap 0	listed	回 want 迴
+s2t-annex.corpus:25	s2gov	at 3	noise	後/后
+s2t-annex.corpus:25	s2hk	at 3	noise	後/后
+s2t-annex.corpus:25	s2tw	at 3	noise	後/后
+s2t-annex.corpus:252	s2hk	trap 0	silent unoffered	伙 want 夥
+s2t-annex.corpus:252	s2tw	trap 0	silent unoffered	伙 want 夥
+s2t-annex.corpus:28	s2hk	at 4	noise	了/瞭
+s2t-annex.corpus:28	s2tw	at 4	noise	了/瞭
+s2t-annex.corpus:317	s2hk	at 0	noise	堤/隄
+s2t-annex.corpus:317	s2tw	at 0	noise	堤/隄
+s2t-annex.corpus:34	s2hk	at 1	noise	脣/唇
+s2t-annex.corpus:349	s2hk	trap 0	silent unoffered	滷 want 鹵
+s2t-annex.corpus:349	s2tw	trap 0	silent unoffered	滷 want 鹵
+s2t-annex.corpus:352	s2gov	trap 0	folded	鹵 want 滷
+s2t-annex.corpus:360	s2hk	trap 0	silent unoffered	矇 want 蒙
+s2t-annex.corpus:372	s2gov	trap 0	silent unoffered	困 want 睏
+s2t-annex.corpus:372	s2hk	trap 0	silent unoffered	困 want 睏
+s2t-annex.corpus:372	s2tw	trap 0	silent unoffered	困 want 睏
+s2t-annex.corpus:373	s2hk	trap 0	silent unoffered	困 want 睏
+s2t-annex.corpus:373	s2tw	trap 0	silent unoffered	困 want 睏
+s2t-annex.corpus:374	s2hk	trap 0	listed	困 want 睏
+s2t-annex.corpus:374	s2tw	trap 0	listed	困 want 睏
+s2t-annex.corpus:386	s2gov	trap 0	listed	餘 want 余
+s2t-annex.corpus:386	s2hk	trap 0	listed	餘 want 余
+s2t-annex.corpus:386	s2tw	trap 0	listed	餘 want 余
+s2t-annex.corpus:387	s2gov	trap 0	listed	餘 want 余
+s2t-annex.corpus:387	s2hk	trap 0	listed	餘 want 余
+s2t-annex.corpus:387	s2tw	trap 0	listed	餘 want 余
+s2t-annex.corpus:388	s2gov	trap 0	listed	餘 want 余
+s2t-annex.corpus:388	s2hk	trap 0	listed	餘 want 余
+s2t-annex.corpus:388	s2tw	trap 0	listed	餘 want 余
+s2t-annex.corpus:410	s2hk	trap 0	listed	系 want 係
+s2t-annex.corpus:410	s2tw	trap 0	listed	系 want 係
+s2t-annex.corpus:415	s2hk	trap 0	listed unoffered	係 want 繫
+s2t-annex.corpus:415	s2tw	trap 0	listed unoffered	係 want 繫
+s2t-annex.corpus:416	s2hk	trap 0	listed	系 want 繫
+s2t-annex.corpus:416	s2tw	trap 0	listed	系 want 繫
+s2t-annex.corpus:42	s2gov	trap 1	listed	幹 want 乾
+s2t-annex.corpus:42	s2hk	trap 0	listed	髮 want 發
+s2t-annex.corpus:42	s2hk	trap 1	listed	幹 want 乾
+s2t-annex.corpus:42	s2tw	trap 0	listed	髮 want 發
+s2t-annex.corpus:42	s2tw	trap 1	listed	幹 want 乾
+s2t-annex.corpus:446	s2gov	trap 0	listed	範 want 范
+s2t-annex.corpus:446	s2hk	trap 0	listed	範 want 范
+s2t-annex.corpus:446	s2tw	trap 0	listed	範 want 范
+s2t-annex.corpus:46	s2gov	trap 0	listed	才 want 纔
+s2t-annex.corpus:46	s2hk	at 5	noise	了/瞭
+s2t-annex.corpus:46	s2tw	at 5	noise	了/瞭
+s2t-annex.corpus:468	s2gov	trap 0	listed	鬱 want 郁
+s2t-annex.corpus:468	s2gov	trap 1	listed	鬱 want 郁
+s2t-annex.corpus:468	s2hk	trap 0	silent unoffered	鬱 want 郁
+s2t-annex.corpus:468	s2tw	trap 0	silent unoffered	鬱 want 郁
+s2t-annex.corpus:496	s2hk	at 4	noise	了/瞭
+s2t-annex.corpus:496	s2tw	at 4	noise	了/瞭
+s2t-annex.corpus:529	s2gov	trap 0	silent unoffered	舍 want 捨
+s2t-annex.corpus:529	s2hk	trap 0	silent unoffered	舍 want 捨
+s2t-annex.corpus:529	s2tw	trap 0	silent unoffered	舍 want 捨
+s2t-annex.corpus:543	s2hk	trap 0	listed	卷 want 捲
+s2t-annex.corpus:543	s2tw	trap 0	listed	卷 want 捲
+s2t-annex.corpus:55	s2hk	at 2	noise	俊/儁
+s2t-annex.corpus:55	s2tw	at 2	noise	俊/儁
+s2t-annex.corpus:560	s2hk	trap 0	silent unoffered	衚 want 胡
+s2t-annex.corpus:560	s2tw	trap 0	silent unoffered	衚 want 胡
+s2t-annex.corpus:567	s2hk	at 4	noise	了/瞭
+s2t-annex.corpus:567	s2tw	at 4	noise	了/瞭
+s2t-annex.corpus:620	s2gov	trap 0	folded	種 want 种
+s2t-annex.corpus:65	s2gov	trap 0	listed	雲 want 云
+s2t-annex.corpus:65	s2hk	trap 0	listed	雲 want 云
+s2t-annex.corpus:65	s2tw	trap 0	listed	雲 want 云
+s2t-annex.corpus:654	s2gov	trap 0	listed	須 want 鬚
+s2t-annex.corpus:654	s2hk	trap 0	listed	須 want 鬚
+s2t-annex.corpus:654	s2tw	trap 0	listed	須 want 鬚
+s2t-annex.corpus:669	s2gov	trap 0	listed	獲 want 穫
+s2t-annex.corpus:669	s2hk	at 0	noise	秋/鞦
+s2t-annex.corpus:669	s2hk	trap 0	listed	獲 want 穫
+s2t-annex.corpus:669	s2tw	at 0	noise	秋/鞦
+s2t-annex.corpus:669	s2tw	trap 0	listed	獲 want 穫
+s2t-annex.corpus:670	s2hk	trap 0	listed	獲 want 穫
+s2t-annex.corpus:670	s2tw	trap 0	listed	獲 want 穫
+s2t-annex.corpus:685	s2tw	trap 0	silent unoffered	致 want 緻
+s2t-annex.corpus:7	s2hk	at 2	noise	醃/腌
+s2t-annex.corpus:7	s2tw	at 2	noise	醃/腌
+s2t-annex.corpus:713	s2hk	at 2	noise	吸煙/吸菸
+s2t-annex.corpus:713	s2hk	trap 0	listed	準 want 准
+s2t-annex.corpus:713	s2tw	trap 0	listed	準 want 准
+s2t-annex.corpus:733	s2gov	trap 0	listed	塗 want 涂
+s2t-annex.corpus:744	s2hk	at 0	noise	果/菓
+s2t-annex.corpus:744	s2tw	at 0	noise	果/菓
+s2t-annex.corpus:745	s2hk	at 1	noise	果/菓
+s2t-annex.corpus:745	s2tw	at 1	noise	果/菓
+s2t-annex.corpus:75	s2hk	trap 0	listed	歷 want 曆
+s2t-annex.corpus:75	s2tw	trap 0	listed	歷 want 曆
+s2t-annex.corpus:754	s2hk	at 2	noise	家/傢
+s2t-annex.corpus:754	s2tw	at 2	noise	家/傢
+s2t-annex.corpus:76	s2hk	trap 0	listed	歷 want 曆
+s2t-annex.corpus:76	s2tw	trap 0	listed	歷 want 曆
+s2t-annex.corpus:762	s2hk	trap 0	listed	旋 want 鏇
+s2t-annex.corpus:762	s2tw	trap 0	listed	旋 want 鏇
+s2t-annex.corpus:763	s2hk	trap 0	listed	旋 want 鏇
+s2t-annex.corpus:763	s2tw	trap 0	listed	旋 want 鏇
+s2t-annex.corpus:794	s2hk	trap 0	silent unoffered	矇 want 蒙
+s2t-annex.corpus:800	s2hk	trap 0	listed	蒙 want 矇
+s2t-annex.corpus:800	s2tw	trap 0	listed	蒙 want 矇
+s2t-annex.corpus:801	s2hk	trap 0	listed	蒙 want 矇
+s2t-annex.corpus:801	s2tw	trap 0	listed	蒙 want 矇
+s2t-annex.corpus:810	s2hk	trap 0	listed	籤 want 簽
+s2t-annex.corpus:810	s2tw	trap 0	listed	籤 want 簽
+s2t-annex.corpus:811	s2hk	trap 0	listed	籤 want 簽
+s2t-annex.corpus:811	s2tw	trap 0	listed	籤 want 簽
+s2t-annex.corpus:88	s2gov	trap 0	listed	鬥 want 斗
+s2t-annex.corpus:88	s2hk	trap 0	listed	鬥 want 斗
+s2t-annex.corpus:88	s2tw	trap 0	listed	鬥 want 斗
+t2s-annex.corpus:103	t2s	trap 0	listed	雕 want 凋
+t2s-annex.corpus:109	t2s	trap 0	listed	像 want 象
+t2s-annex.corpus:125	t2s	trap 0	silent unoffered	著 want 着
+t2s-annex.corpus:135	t2s	trap 0	listed	着 want 著
+t2s-annex.corpus:19	t2s	trap 0	folded	专 want 耑
+t2s-annex.corpus:27	t2s	trap 0	folded	宁 want 甯
+t2s-annex.corpus:30	t2s	trap 0	folded	同 want 仝
+t2s-annex.corpus:35	t2s	trap 0	listed	克 want 剋
+t2s-annex.corpus:39	t2s	trap 0	folded	坤 want 堃
+t2s-annex.corpus:41	t2s	trap 0	listed	苹 want 𬞟
+t2s-annex.corpus:42	t2s	trap 0	folded	和 want 龢
+t2s-annex.corpus:43	t2s	trap 0	folded	和 want 龢
+t2s-annex.corpus:55	t2s	trap 0	listed	脩 want 修
+t2s-annex.corpus:58	t2s	trap 0	folded	哲 want 喆
+t2s-annex.corpus:80	t2s	trap 0	listed	沈 want 沉
+t2s-annex.corpus:95	t2s	trap 0	listed	覆 want 复
+t2s-annex.corpus:99	t2s	trap 0	listed	闲 want 间

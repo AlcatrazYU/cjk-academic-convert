@@ -5,8 +5,12 @@
 // in order); dirs joined by "+", "s2t" stands for s2gov+s2tw+s2hk and "jp2t" for jp2gov+jp2tw+jp2hk.
 // A direction "to-" and a target (to-s, to-gov, to-tw, to-hk, to-jp) converts through the whole
 // pipeline, the script of each stretch detected as in the plugin. An answer may list
-// alternatives with "/". Every trap is right by default, wrong but listed for confirmation, or
-// silently wrong.
+// alternatives with "/".
+//
+// Four outcomes per trap (decision 50 (2)): right by default; listed (a confirmation line shown
+// unfolded covers it); folded (wrong by default, covered only by folded lines); silently wrong. For
+// listed and folded, `offered` says whether a choice gives the answer. Besides the traps, every
+// unfolded line of a corpus sentence that covers no trap is counted as noise (listed for nothing).
 
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -48,18 +52,29 @@ const STRICT = new Set(['s2gov', 't2gov', 't2s', 'jp2s', 'jp2gov', 'to-s', 'to-g
 // The glyph files test the regional glyph standards themselves, so every direction there is exact (decision 39).
 const exactFile = (file: string): boolean => file.startsWith('glyph-');
 
-export type Outcome = 'right' | 'doubt' | 'silent';
+export type Outcome = 'right' | 'listed' | 'folded' | 'silent';
 
 export interface Trap {
 	file: string;
 	line: number;
 	direction: string;
+	// Which 〔〕 span of the line, from 0.
+	trap: number;
 	source: string;
 	got: string;
 	want: string;
 	outcome: Outcome;
-	// Whether a listed choice gives the answer (only for doubt).
+	// Whether a choice of the covering lines gives the answer (listed and folded only).
 	offered: boolean;
+}
+
+// An unfolded confirmation line in a corpus sentence that covers no trap.
+export interface Noise {
+	file: string;
+	line: number;
+	direction: string;
+	start: number;
+	choices: string[];
 }
 
 const cps = (s: string): string[] => [...s];
@@ -107,6 +122,10 @@ export function runDirection(lib: SchemeLibrary, converter: Converter, direction
 }
 
 export function scorePitfalls(lib = new SchemeLibrary(readData)): Trap[] {
+	return scoreCorpus(lib).traps;
+}
+
+export function scoreCorpus(lib = new SchemeLibrary(readData)): { traps: Trap[]; noise: Noise[] } {
 	const converter = new Converter(lib);
 	const tables = new Map<string | null, Map<string, Set<string>>>();
 	const same = (got: string, alts: string[], direction: string, exact: boolean): boolean => {
@@ -117,6 +136,8 @@ export function scorePitfalls(lib = new SchemeLibrary(readData)): Trap[] {
 		return alts.some(a => a === got || (cps(a).length === cps(got).length && cps(a).every((c, i) => c === cps(got)[i] || eq.get(c)?.has(cps(got)[i]!))));
 	};
 	const traps: Trap[] = [];
+	const noise: Noise[] = [];
+	const seen = new Set<string>();
 	for (const file of readdirSync(DIR).filter(f => f.endsWith('.corpus')).sort()) {
 		readFileSync(join(DIR, file), 'utf8').split('\n').forEach((text, i) => {
 			if (!text.trim() || text.startsWith('#')) return;
@@ -139,37 +160,63 @@ export function scorePitfalls(lib = new SchemeLibrary(readData)): Trap[] {
 						if (!DIRECTIONS[direction] && !TARGETS[direction]) throw new Error(`${file}:${i + 1}: unknown direction ${direction}`);
 						const { output, places } = runDirection(lib, converter, direction, plain);
 						const out = cps(output);
+						const key = `${file}:${i + 1}:${direction}`;
+						if (!seen.has(key)) {
+							seen.add(key);
+							for (const p of places) if (!p.folded && !spans.some(([a, n]) => p.start < a + n && p.end > a)) noise.push({ file, line: i + 1, direction, start: p.start, choices: p.choices });
+						}
 						spans.forEach(([a, n], k) => {
 							const got = out.slice(a, a + n).join('');
 							const alts = wants[k]!.split('/');
-							const base = { file, line: i + 1, direction, source: raw, got, want: wants[k]! };
+							const base = { file, line: i + 1, direction, trap: k, source: raw, got, want: wants[k]! };
 							if (same(got, alts, direction, exactFile(file))) {
 								traps.push({ ...base, outcome: 'right', offered: false });
 								return;
 							}
 							const over = places.filter(p => p.start < a + n && p.end > a);
-							const offered = over.some(p => p.start <= a && p.end >= a + n && p.choices.some(c => alts.includes(cps(c).slice(a - p.start, a + n - p.start).join(''))));
-							traps.push({ ...base, outcome: over.length ? 'doubt' : 'silent', offered });
+							const gives = (p: Place): boolean => p.start <= a && p.end >= a + n && p.choices.some(c => alts.includes(cps(c).slice(a - p.start, a + n - p.start).join('')));
+							const shown = over.filter(p => !p.folded);
+							if (shown.length) traps.push({ ...base, outcome: 'listed', offered: shown.some(gives) });
+							else if (over.length) traps.push({ ...base, outcome: 'folded', offered: over.some(gives) });
+							else traps.push({ ...base, outcome: 'silent', offered: false });
 						});
 					}
 				}
 			}
 		});
 	}
-	return traps;
+	return { traps, noise };
 }
 
 export interface Tally {
 	right: number;
-	doubt: number;
+	listed: number;
+	folded: number;
 	silent: number;
+	// Listed or folded, but no choice gives the answer.
+	unoffered: number;
+	// Unfolded lines covering no trap.
+	noise: number;
 }
 
-export function tallyByDirection(traps: readonly Trap[]): Record<string, Tally> {
+export function tallyByDirection(traps: readonly Trap[], noise: readonly Noise[] = []): Record<string, Tally> {
 	const out: Record<string, Tally> = {};
+	const at = (d: string): Tally => (out[d] ??= { right: 0, listed: 0, folded: 0, silent: 0, unoffered: 0, noise: 0 });
 	for (const t of traps) {
-		const x = (out[t.direction] ??= { right: 0, doubt: 0, silent: 0 });
+		const x = at(t.direction);
 		x[t.outcome]++;
+		if ((t.outcome === 'listed' || t.outcome === 'folded') && !t.offered) x.unoffered++;
 	}
+	for (const n of noise) at(n.direction).noise++;
 	return out;
+}
+
+// The per-item record (tests/fixtures/pitfall-results.tsv): every trap not right by default and every
+// noise line, one per row, sorted; the traps right by default are the rest.
+export function resultRows(score: { traps: readonly Trap[]; noise: readonly Noise[] }): string[] {
+	const rows = [
+		...score.traps.filter(t => t.outcome !== 'right').map(t => [`${t.file}:${t.line}`, t.direction, `trap ${t.trap}`, t.outcome + (t.offered ? '' : ' unoffered'), `${t.got} want ${t.want}`].join('\t')),
+		...score.noise.map(n => [`${n.file}:${n.line}`, n.direction, `at ${n.start}`, 'noise', n.choices.join('/')].join('\t')),
+	];
+	return rows.sort();
 }

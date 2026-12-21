@@ -230,3 +230,103 @@ test('variant forms become the common form for the Japanese target, folded, list
 	assert.deepEqual(brief(c!.places).filter(b => b.startsWith('綫')), ['綫:線/綫:multiple:folded']);
 	assert.equal(converter.convertText('jp', '你好嗎')[0]?.output, '你好嗎');
 });
+
+// One stretch's written text and places, the pieces joined.
+const both = (target: 's' | 'gov' | 'tw' | 'hk' | 'jp', text: string): { output: string; places: string[] } => {
+	const pieces = converter.convertText(target, text);
+	return { output: pieces.map(p => p.output).join(''), places: pieces.flatMap(p => brief(p.places)) };
+};
+
+test('the general standard\'s own forms Simplified writes otherwise are no evidence of Simplified (decision 55)', () => {
+	// 藴 is the general standard's form of 蘊; alone it made 彼云 read as Simplified (彼雲).
+	assert.equal(both('tw', '彼云藴真').output, '彼云蘊真');
+	assert.equal(both('s', '那麽好').output, '那么好');
+	// The Simplified set itself is unchanged: Taiwan still writes 蘊 and 麼 for them.
+	assert.equal(both('tw', '藴藏著甚麽').output, '蘊藏著甚麼');
+});
+
+test('沈 and 彷 stay as written in the general standard; the inherited word is folded (decision 58 (1))', () => {
+	assert.deepEqual(both('gov', '他沈思良久，說不出話'), { output: '他沈思良久，説不出話', places: ['沈思:沈思/沉思:multiple:folded'] });
+	assert.deepEqual(both('gov', '這個說法彷彿有理'), { output: '這個説法彷彿有理', places: ['彷彿:彷彿/仿佛:multiple:folded'] });
+	// A word ours replaces is converted character by character (璿 is only 璇).
+	assert.equal(both('gov', '他吹璿簫').output, '他吹璇簫');
+});
+
+test('a character with a second meaning written with another character lists both (decision 58 (2))', () => {
+	const cases: Array<[string, string, string]> = [
+		['這條鍊很長', '這條煉很長', '鍊:煉/鏈:multiple'],
+		['桌椅之閒', '桌椅之閑', '閒:閑/間:multiple'],
+		['這塊坏還沒燒過', '這塊坯還没燒過', '坏:坯/壞:multiple'],
+		['百花彫零', '百花彫零', '彫:彫/雕/凋:multiple'],
+		['秦晉戰於殽', '秦晉戰於淆', '殽:淆/崤/肴:multiple'],
+		['他俛焉不倦', '他俯焉不倦', '俛:俯/勉:multiple'],
+		['曾晳言志', '曾晰言志', '晳:晰/皙:multiple'],
+		['險阨之地', '險厄之地', '阨:厄/隘:multiple'],
+	];
+	for (const [text, output, place] of cases) {
+		const got = both('gov', text);
+		assert.equal(got.output, output, text);
+		assert.ok(got.places.includes(place), `${text}: ${got.places.join(' ')}`);
+	}
+	// Simplified too: the second meaning is offered. 坏 stays 坏 first there: Simplified writes 坏 for
+	// 壞, and a short clause with nothing to show its script is read as Traditional (破坏 is no 破坯).
+	assert.ok(both('s', '秦晉戰於殽').places.includes('殽:淆/崤/肴:multiple'));
+	assert.deepEqual(both('s', '這塊坏還沒燒過'), { output: '这块坏还没烧过', places: ['坏:坏/坯:multiple'] });
+	for (const text of ['破坏', '好坏', '不好不坏']) assert.equal(both('s', text).output, text);
+	// A word the inherited dictionary knows stays as it writes it, not listed.
+	assert.deepEqual(both('gov', '閒來無事'), { output: '閑來無事', places: [] });
+});
+
+test('坏 in a word only 壞 makes is 壞, not listed; alone in Traditional text it is 坯 first (decision 58, 坏)', () => {
+	// Simplified words inside Traditional text, and 坏 written for 壞 among Traditional characters.
+	const huai: Array<[string, string, string]> = [
+		['大水破坏了房屋', '大水破壞了房屋', '大水破坏了房屋'],
+		['他敗坏了名聲', '他敗壞了名聲', '他败坏了名声'],
+		['這件事败坏了風氣', '這件事敗壞了風氣', '这件事败坏了风气'],
+	];
+	for (const [text, traditional, simplified] of huai) {
+		for (const target of ['gov', 'tw', 'hk'] as const) assert.deepEqual(both(target, text), { output: traditional, places: [] }, `${target} ${text}`);
+		assert.deepEqual(both('s', text), { output: simplified, places: [] }, `s ${text}`);
+	}
+	// Short clauses that could be read either way.
+	for (const [text, traditional] of [['破坏', '破壞'], ['好坏', '好壞']]) {
+		assert.deepEqual(both('gov', text!), { output: traditional, places: [] });
+		assert.deepEqual(both('s', text!), { output: text, places: [] });
+	}
+	// 坏 that is 坯: the word writes it; alone it is listed. Taiwan and Hong Kong write 坏 for it.
+	assert.deepEqual(both('gov', '他們用土坏蓋房子'), { output: '他們用土坯蓋房子', places: [] });
+	assert.equal(both('tw', '他們用土坏蓋房子').output, '他們用土坏蓋房子');
+	assert.deepEqual(both('gov', '這塊坏還沒燒過').places, ['坏:坯/壞:multiple']);
+});
+
+test('a variant written only in some words appears in no other word, written or offered (decision 58 (3))', () => {
+	assert.deepEqual(both('gov', '这个说法仿佛有理'), { output: '這個説法仿佛有理', places: ['仿佛:仿佛/彷彿:multiple:folded'] });
+	assert.deepEqual(both('gov', '昆仑山'), { output: '昆侖山', places: ['昆仑:昆侖/崑崙:multiple:folded'] });
+	assert.equal(both('gov', '互相抵触').output, '互相牴觸');
+	assert.deepEqual(both('gov', '崑曲'), { output: '昆曲', places: [] });
+	assert.deepEqual(both('gov', '崑崙山'), { output: '崑崙山', places: ['崑崙山:崑崙山/昆侖山:multiple:folded'] });
+	assert.equal(both('gov', '彿').output, '佛');
+	const only = lib.correctionsFor('s2gov').filter(r => r.action === 'only');
+	const words = new Map(only.map(r => [r.source, r.result]));
+	const outside = (text: string): string[] =>
+		[...text].flatMap((c, i) => {
+			const ws = words.get(c);
+			if (!ws) return [];
+			const chars = [...text];
+			return ws.some(w => [...w].some((x, j) => x === c && [...w].every((y, k) => chars[i - j + k] === y))) ? [] : [`${c}@${i}`];
+		});
+	const texts = ['这个说法仿佛有理', '仿佛', '昆仑山上', '昆曲', '互相抵触', '大抵相同', '佛教', '這個說法彷彿有理', '崑崙山脈', '崑曲', '這是崐山', '髣髴', '牴觸', '觝觸', '抵牾'];
+	for (const text of texts) {
+		for (const p of converter.convertText('gov', text)) {
+			assert.deepEqual(outside(p.output), [], `${text} → ${p.output}`);
+			// Each choice in the written text, as the user would get it.
+			const chars = [...p.output];
+			for (const place of p.places) {
+				for (const choice of place.choices) {
+					const chosen = [...chars.slice(0, place.start), ...choice, ...chars.slice(place.end)].join('');
+					assert.deepEqual(outside(chosen), [], `${text}: ${chosen}`);
+				}
+			}
+		}
+	}
+});

@@ -1,5 +1,6 @@
-// Checks over our corrections as a whole: that a later rule does not overturn an earlier one
-// (decisions 52 and 53). The data is the real corrections table; nothing here is a sample sentence.
+// Checks over our corrections as a whole: that every row takes effect and a later rule does not
+// overturn an earlier one (decisions 50 (2), 52 and 53). The data is the real corrections table; the
+// only sentences are carriers that show which script the character stands in.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -30,8 +31,8 @@ test('no route to the general standard writes a restricted variant for its stand
 	for (const text of ['便秘になった。', '他便秘了，這很難受。']) assert.equal(converter.convertText('gov', text).map(p => p.output).join('').includes('祕'), false, text);
 });
 
-test('our map rows hold in the words inherited from OpenCC and TerryTian (decision 53 (4))', () => {
-	const faults = phraseOverrides(lib).filter(o => o.action === 'map');
+test('our map and remove rows hold in the words inherited from OpenCC and TerryTian (decisions 53 (4), 58)', () => {
+	const faults = phraseOverrides(lib).filter(o => o.action !== 'default');
 	assert.deepEqual(faults.map(o => `${o.scheme} ${o.source}: ${o.words.join(' ')}`), []);
 });
 
@@ -49,8 +50,9 @@ test('every word row of ours is what the whole pipeline writes for that word (de
 		t2s: { target: 's' },
 		jp2s: { target: 's', next: 't2s' },
 	};
-	// Words script detection reads the other way when they stand alone (P3 category 2).
-	const DETECTION = ['s2gov 彷彿', 't2gov 叱吒'];
+	// Words script detection reads the other way when they stand alone (P3 category 2); the 坏 rows of
+	// decision 58 are for Traditional text, where these spellings read as Traditional.
+	const DETECTION = ['t2gov 叱吒', 't2gov 折戟沈河', 't2gov 破坏欲', 't2tw 破坏欲', 't2hk 梁木其坏', 't2hk 破坏欲'];
 	const wrong: string[] = [];
 	let checked = 0;
 	for (const r of lib.correctionsFor(Object.keys(ROUTE).join('+'))) {
@@ -66,4 +68,113 @@ test('every word row of ours is what the whole pipeline writes for that word (de
 	}
 	assert.ok(checked > 1000, `${checked} word rows`);
 	assert.deepEqual(wrong, DETECTION);
+});
+
+// The scheme whose first stage carries each set of character rows, and the stage after it.
+const STAGE: Record<string, { id: SchemeId; next?: SchemeId }> = {
+	s2gov: { id: 's2gov' },
+	t2gov: { id: 't2gov' },
+	t2tw: { id: 't2tw' },
+	t2hk: { id: 't2hk' },
+	t2jp: { id: 't2jp' },
+	t2s: { id: 't2s' },
+	s2jp: { id: 's2jp', next: 't2jp' },
+	jp2t: { id: 'jp2tw', next: 't2tw' },
+	jp2gov: { id: 'jp2gov', next: 't2gov' },
+};
+const after = (next: SchemeId | undefined, x: string): string => (next ? convertRun(lib.get(next), x).output : x);
+
+test('every character row takes effect in its stage (decision 50 (2))', () => {
+	const wrong: string[] = [];
+	let checked = 0;
+	for (const r of lib.correctionsFor(Object.keys(STAGE).join('+'))) {
+		if (r.layer !== 'char' || !['map', 'default', 'add', 'remove', 'fold'].includes(r.action)) continue;
+		checked++;
+		const st = STAGE[r.scheme]!;
+		const run = convertRun(lib.get(st.id), r.source);
+		const want = r.result.map(x => after(st.next, x));
+		const choices = new Set([run.output, ...run.places.flatMap(p => p.choices)]);
+		const place = run.places[0];
+		const ok =
+			r.action === 'map' || r.action === 'default' ? run.output === want[0]
+			: r.action === 'add' ? want.every(w => choices.has(w))
+			: r.action === 'remove' ? r.result.includes(r.source) || !want.some(w => choices.has(w))
+			: !!place && place.folded && want.every(w => place.choices.includes(w));
+		if (!ok) wrong.push(`${r.scheme} ${r.action} ${r.source}`);
+	}
+	assert.ok(checked > 800, `${checked} character rows`);
+	assert.deepEqual(wrong, []);
+});
+
+test('every character row is written or offered through the whole pipeline (decision 50 (2))', () => {
+	const TARGETS: Record<string, Target[]> = { s2gov: ['gov'], s2tw: ['tw'], s2hk: ['hk'], s2jp: ['jp'], t2gov: ['gov'], t2tw: ['tw'], t2hk: ['hk'], t2jp: ['jp'], t2s: ['s'], jp2t: ['gov', 'tw', 'hk'], jp2gov: ['gov'], jp2jp: ['jp'] };
+	// Carriers: the character first, then a clause that shows the script it stands in.
+	const carrier = (scheme: string, c: string): string => (scheme.startsWith('s') ? `${c}，这个说法。` : scheme.startsWith('t') ? `${c}，這個說法。` : `${c}の話です。`);
+	const at = (target: Target, text: string, i: number): { got: string; offered: string[]; basis: string } => {
+		let output = '';
+		let shift = 0;
+		let basis = '';
+		const offered: string[] = [];
+		for (const p of converter.convertText(target, text)) {
+			output += p.output;
+			for (const q of p.places) if (q.start + shift <= i && q.end + shift > i) offered.push(...q.choices.map(c => [...c][i - q.start - shift]!));
+			const n = [...p.source].length;
+			if (shift <= i && i < shift + n) basis = p.basis[i - shift] ?? '';
+			shift += n;
+		}
+		return { got: [...output][i]!, offered, basis };
+	};
+	const wrong: string[] = [];
+	const offeredOnly: string[] = [];
+	let checked = 0;
+	for (const r of lib.correctionsFor(Object.keys(TARGETS).join('+'))) {
+		if (r.layer !== 'char') continue;
+		for (const target of TARGETS[r.scheme]!) {
+			let want: string[];
+			let text = carrier(r.scheme, r.source);
+			let i = 0;
+			if (r.action === 'surname') [text, i, want] = [`姓${r.source}的人来了。`, 1, [after(STAGE[r.scheme]?.next, r.result[0]!)]];
+			else if (r.action === 'common' || r.action === 'oldform') want = [r.result[0]!];
+			else if (r.action === 'general') want = r.result;
+			// Japanese writes the character (decision 43): the common-reading rule leaves it as it is.
+			else if (r.action === 'keep' && r.scheme === 'jp2t') {
+				checked++;
+				const { got, basis } = at(target, text, 0);
+				if (basis === 'common' && got !== r.source) wrong.push(`${r.scheme} ${r.action} ${r.source} ${target}: ${got}`);
+				continue;
+			}
+			else if ((r.action === 'map' || r.action === 'default') && STAGE[r.scheme]) want = [after(STAGE[r.scheme]!.next, r.result[0]!)];
+			else continue;
+			checked++;
+			const { got, offered } = at(target, text, i);
+			const key = `${r.scheme} ${r.action} ${r.source} ${target}`;
+			if (want.includes(got)) continue;
+			if (want.some(w => offered.includes(w))) offeredOnly.push(key);
+			else wrong.push(`${key}: ${got}`);
+		}
+	}
+	assert.ok(checked > 1400, `${checked} checks`);
+	assert.deepEqual(wrong, []);
+	// Written otherwise but offered, each for a reason. 干: the dictionary's word 干的 (乾的 幹的)
+	// decides the character, the surname a choice (decision 44: a longer word decides). 閧: both
+	// regions write it as Traditional text has it, so it stays, the row's 哄 a choice (decision 45 (4)).
+	assert.deepEqual(offeredOnly.sort(), ['s2gov surname 干 gov', 't2gov map 閧 gov']);
+});
+
+test('every variant form of Japanese text is written in its common form for the Japanese target (decision 49)', () => {
+	const wrong: string[] = [];
+	let checked = 0;
+	for (const line of readData('src/data/jp-variants.tsv').split('\n')) {
+		if (!line || line.startsWith('#') || line.startsWith('variant\t')) continue;
+		const [variant = '', forms = ''] = line.split('\t');
+		const want = forms.split(' ');
+		checked++;
+		const text = `${variant}の話です。`;
+		const pieces = converter.convertText('jp', text);
+		const got = [...pieces.map(p => p.output).join('')][0]!;
+		const listed = pieces.flatMap(p => p.places).filter(q => q.start === 0).flatMap(q => q.choices.map(c => [...c][0]!));
+		if (got !== want[0] || !listed.includes(variant)) wrong.push(`${variant}: ${got} ${listed.join('/')}`);
+	}
+	assert.ok(checked > 400, `${checked} variants`);
+	assert.deepEqual(wrong, []);
 });

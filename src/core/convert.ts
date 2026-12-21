@@ -40,6 +40,16 @@ const SCRIPTS: readonly Script[] = ['s', 't', 'j'];
 const GENERAL_FROM: readonly Target[] = ['tw', 'hk'];
 const unique = <T>(xs: readonly T[]): T[] => [...new Set(xs)];
 
+// The first of words that chars spell over code point i, with its span.
+const wordOver = (chars: readonly string[], i: number, words: readonly (readonly string[])[]): { word: readonly string[]; start: number; end: number } | null => {
+	for (const word of words) {
+		for (let start = Math.max(0, i - word.length + 1); start <= i; start++) {
+			if (word.every((c, j) => chars[start + j] === c)) return { word, start, end: start + word.length };
+		}
+	}
+	return null;
+};
+
 // Decision 44: what shows that a character is a surname. A title after it (both scripts), or 姓 before
 // it; and before the character, the start of the text, a non-Han character or one of these, so that
 // 这种老师, 对于老师, 之后老师 are not read as surnames. 主席, 委员 and 书记 often follow 党 (党主席),
@@ -53,11 +63,18 @@ const SURNAME_TITLES = (
 ).split(' ');
 const SURNAME_BEFORE = new Set('的和与與跟及请請问問叫找是给給让讓被把');
 
+// Kept text between (a link's brackets and address, decision 51) is passed over, as a reader passes
+// over it: 姓[涂](…)的人 reads 姓涂的人.
 export function surnameContext(src: readonly string[], i: number): boolean {
-	const before = src[i - 1];
-	if (before === '姓') return src[i - 2] !== '百';
+	const back = (k: number): number => {
+		while (src[k] === KEPT) k--;
+		return k;
+	};
+	const b = back(i - 1);
+	const before = src[b];
+	if (before === '姓') return src[back(b - 1)] !== '百';
 	if (before !== undefined && isHan(before) && !SURNAME_BEFORE.has(before)) return false;
-	const after = src.slice(i + 1, i + 4).join('');
+	const after = src.slice(i + 1, i + 8).filter(c => c !== KEPT).slice(0, 3).join('');
 	return SURNAME_TITLES.some(t => after.startsWith(t) && !(t === '姓' && /^姓[名氏]/.test(after)));
 }
 
@@ -154,6 +171,7 @@ export class Converter {
 	readonly library: SchemeLibrary;
 	readonly unit: DetectUnit;
 	private sets: ScriptSets | null = null;
+	private evidence: ScriptSets | null = null;
 	private readonly foreign = new Map<Target, Set<string>>();
 	private readonly common = new Map<Target, Map<string, string>>();
 	private keeps: Set<string> | null = null;
@@ -161,6 +179,7 @@ export class Converter {
 	private readonly surnameForms = new Map<Target, Map<string, { forms: string[]; gloss: string }>>();
 	private readonly generalForms = new Map<Target, Map<string, string[]>>();
 	private readonly generalWordList = new Map<Target, Array<{ word: string[]; forms: string[][] }>>();
+	private readonly generalOnlyWords = new Map<Target, Map<string, string[][]>>();
 	private ownForm: Set<string> | null = null;
 	private readonly variantKept = new Map<string, boolean>();
 	private readonly oldFormRow = new Map<Target, Map<string, { forms: string[]; doubt: boolean; gloss: string; basis: Basis }>>();
@@ -184,11 +203,25 @@ export class Converter {
 		return this.sets;
 	}
 
+	// Decision 55: the sets that decide a stretch's script. The general standard's own forms that
+	// Simplified writes otherwise (麽: 么, 藴: 蕴) are no evidence of Simplified; for every other use
+	// (the target's foreign forms, the target's own script) they stay in the Simplified set.
+	private evidenceSets(): ScriptSets {
+		if (!this.evidence) {
+			const sets = this.scriptSets();
+			const own = new Set(this.library.entries('terrytian', 'TGCharacters').flatMap(([, v]) => v.flatMap(w => [...w])));
+			const t2s = this.library.get('t2s');
+			const twoWay = new Set([...sets.simplified].filter(c => own.has(c) && convertRun(t2s, c).output !== c));
+			this.evidence = { ...sets, simplified: new Set([...sets.simplified].filter(c => !twoWay.has(c))) };
+		}
+		return this.evidence;
+	}
+
 	// Convert one stretch of plain text: pieces by script. `fallback` is the script assumed where
 	// nothing in the stretch decides it.
 	convertText(target: Target, text: string, offset = 0, fallback: Script = FALLBACK[target]): Piece[] {
 		const pieces: Piece[] = [];
-		for (const span of detectScripts(this.scriptSets(), text, fallback, this.unit)) {
+		for (const span of detectScripts(this.evidenceSets(), text, fallback, this.unit)) {
 			const source = text.slice(span.from, span.to);
 			const scheme = routeOf(target, span.script);
 			const base = { from: offset + span.from, to: offset + span.to, source, script: span.script, scheme, wikilink: null };
@@ -222,6 +255,18 @@ export class Converter {
 			const id = routeOf(target, 's');
 			if (id) for (const r of this.library.correctionsFor(id)) if (r.action === 'general' && r.layer === 'char') map.set(r.source, r.result);
 			this.generalForms.set(target, map);
+		}
+		return map;
+	}
+
+	// Decision 58 (3): the only words the general standard writes a variant in (彿: 彷彿 髣髴).
+	private generalOnly(target: Target): Map<string, string[][]> {
+		let map = this.generalOnlyWords.get(target);
+		if (!map) {
+			map = new Map();
+			const id = routeOf(target, 's');
+			if (id) for (const r of this.library.correctionsFor(id)) if (r.action === 'only' && r.layer === 'char') map.set(r.source, r.result.map(w => [...w]));
+			this.generalOnlyWords.set(target, map);
 		}
 		return map;
 	}
@@ -286,6 +331,18 @@ export class Converter {
 			const asSource = script !== 's' && src[i] !== x && a === src[i] && b === src[i];
 			const form = dict ? dict[0]! : asSource ? src[i]! : a === b ? a : a !== x && b !== x && [a, b].includes(forms[0]!) ? forms[0]! : x;
 			if (form === out[i] || (!dict && !asSource && a === b && !forms.includes(form))) continue;
+			// Decision 58 (3): a variant written only in some words (彿 only in 彷彿) is written only where
+			// the text then forms one of them; elsewhere the standard character stays, and the word both
+			// regions write over it, if it is one of those words, is offered folded (仿佛: 彷彿).
+			const only = this.generalOnly(target).get(form);
+			if (only && !wordOver(out.map((c, k) => (k === i ? form : c)), i, only)) {
+				const w = wordOver(tw!, i, only);
+				if (w && wordOver(hk!, i, [w.word]) && !st.places.some(q => q.start < w.end && w.start < q.end)) {
+					const written = out.slice(w.start, w.end).join('');
+					st.places = [...st.places, { start: w.start, end: w.end, source: src.slice(w.start, w.end).join(''), choices: [written, w.word.join('')], kind: 'multiple', folded: true, gloss: '' }];
+				}
+				continue;
+			}
 			const was = out[i]!;
 			st.write(i, form, 'general');
 			// The regions' own choices at this character, where both list the same ones; else what they write.
@@ -481,10 +538,23 @@ export class Converter {
 			changed = true;
 		}
 		// Decision 53 (4): in a surname context, a character the route lists on its own, which an inherited
-		// word decided without listing it (钟的 鐘的 in 姓钟的人), is listed as it would be on its own.
+		// word decided without listing it (钟的 鐘的 in 姓钟的人), is listed as it would be on its own;
+		// where the word lists it without the surname's forms (干的: 乾的 幹的 in 姓干的人), they are added.
 		const id = routeOf(target, st.script);
 		for (let i = 0; id && i < src.length; i++) {
-			if (!isHan(src[i]!) || st.covered(i) || !surnameContext(src, i)) continue;
+			if (!isHan(src[i]!) || !surnameContext(src, i)) continue;
+			if (st.covered(i)) {
+				const forms = this.surnameRows(target).get(src[i]!)?.forms ?? this.alone(id, src[i]!)?.choices ?? [];
+				st.places = st.places.map(q => {
+					if (q.end <= i || q.start > i) return q;
+					const k = i - q.start;
+					const extra = forms.filter(f => !q.choices.some(c => [...c][k] === f)).map(f => [...q.choices[0]!].map((y, j) => (j === k ? f : y)).join(''));
+					if (!extra.length) return q;
+					changed = true;
+					return { ...q, choices: [...q.choices, ...extra], folded: false };
+				});
+				continue;
+			}
 			const alone = this.alone(id, src[i]!);
 			if (!alone || !alone.choices.includes(out[i]!)) continue;
 			st.places = [...st.places, { ...alone, start: i, end: i + 1, choices: unique([out[i]!, ...alone.choices]) }];
@@ -711,6 +781,9 @@ export class Converter {
 				} else st.hold(i, 'foreign', 'japanese-keep');
 				continue;
 			}
+			// A variant form Japanese text writes (decision 49: 卧 for 臥) is the old-form rule's to write in
+			// Japanese, the variant folded.
+			if (script === 'j' && target === 'jp' && c === src[i] && this.library.jpVariants().has(c)) continue;
 			// The script the character belongs to first, then the others.
 			const own: Script = sets.japanese.has(c) ? 'j' : sets.simplified.has(c) ? 's' : 't';
 			for (const other of [own, ...SCRIPTS.filter(x => x !== own)]) {
@@ -764,7 +837,7 @@ export class Converter {
 	convert(target: Target, text: string, segmentation: Segmentation): Conversion {
 		const segments = segmentation.ranges.flatMap(r => r.segments).filter(s => s.kind !== 'keep');
 		const all = segments.map(s => text.slice(s.from, s.to)).join('\n');
-		const fallback = overallScript(this.scriptSets(), all) ?? FALLBACK[target];
+		const fallback = overallScript(this.evidenceSets(), all) ?? FALLBACK[target];
 		const pieces: Piece[] = [];
 		for (const range of segmentation.ranges) {
 			pieces.push(...this.convertJoined(target, text, range.segments, fallback));
