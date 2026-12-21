@@ -4,7 +4,8 @@
 # table lacks, left as it is by a Traditional or Japanese stretch, is read the common way, result, unless a word keeps it; folded either way;
 # a jp2t keep row marks a character Japanese words write), general (decision 45: an s2gov row marks a character Annex 1 gives only variants for;
 # where Taiwan and Hong Kong agree on one of result, the general standard writes it), surname (decision 44: where the sentence shows the character is a surname, it is
-# written as result, the surname forms first and the usual form last; folded). Word rows: map, or remove (drop the dictionary's
+# written as result, the surname forms first and the usual form last; folded), oldform (decision 48: in Japanese text converted to the Japanese
+# target, the old form is written as result, the old form folded, or listed where doubt is yes). Word rows: map, or remove (drop the dictionary's
 # phrase, so the word is converted character by character; result records the dropped value). result: candidates separated by spaces, first is the default.
 # doubt: yes if the place is still listed for confirmation. level: standard, dictionary, usage, either. gloss: our own short meanings for the confirmation dialog.
 # basis cites the official table (附件1 = Table of General Standard Chinese Characters, Annex 1) or the dictionary page; decision is the project decision number.
@@ -147,7 +148,7 @@ s2gov	word	keep	广部	广部	no	康熙字典部首名	usage		32
 s2gov	word	keep	厂部	厂部	no	康熙字典部首名	usage		32	
 s2gov	word	keep	虫部	虫部	no	康熙字典部首名	usage		32	
 s2gov	word	keep	么凤士多	么鳳士多	no	专名的实际写法	usage		32	
-s2gov	word	keep	手冢治虫	手冢治虫	no	专名的实际写法	usage		32	
+s2gov	word	map	手冢治虫	手塚治虫	no	专名的实际写法：日文原名作「手塚治虫」，台港也作「塚」，按第 45 条写（第 52 条核对）	usage		52	
 s2gov	word	keep	修脯	脩脯	no	附件1 注释33	standard		32	
 s2gov	word	keep	修金	脩金	no	附件1 注释33	standard		32	
 s2gov	word	keep	束修	束脩	no	附件1 注释33	standard		32	
@@ -240,7 +241,7 @@ s2gov	word	map	仆夫	僕夫	no	附件1 无「夫」行；TerryTian 用了附件
 s2gov	word	map	伙夫	伙夫	no	附件1 无「夫」行；TerryTian 用了附件1 以外的写法（夫→伕）	standard		32	
 s2gov	word	map	夫力	夫力	no	附件1 无「夫」行；TerryTian 用了附件1 以外的写法（夫→伕）	standard		32	
 s2gov	word	map	夫役	夫役	no	附件1 无「夫」行；TerryTian 用了附件1 以外的写法（夫→伕）	standard		32	
-s2gov	word	map	脚夫	脚夫	no	附件1 无「夫」行；TerryTian 用了附件1 以外的写法（夫→伕）	standard		32	
+s2gov	word	map	脚夫	腳夫	no	附件1 无「夫」行；TerryTian 用了附件1 以外的写法（夫→伕）；这一行定的不是「脚」，按第 45 条写脚→腳（第 52 条核对）	standard		32	
 s2gov	word	map	船夫	船夫	no	附件1 无「夫」行；TerryTian 用了附件1 以外的写法（夫→伕）	standard		32	
 s2gov	word	map	车夫	車夫	no	附件1 无「夫」行；TerryTian 用了附件1 以外的写法（夫→伕）	standard		32	
 s2gov	word	map	车马夫	車馬夫	no	附件1 无「夫」行；TerryTian 用了附件1 以外的写法（夫→伕）	standard		32	
@@ -264,10 +265,10 @@ s2gov	word	map	荫庇	蔭庇	no	附件1 序号1420；TerryTian 用了附件1 以
 s2gov	word	map	萨列里	薩列裏	no	附件1 序号721；TerryTian 用了附件1 以外的写法（里→裡）	standard		32	
 s2gov	word	map	范公偁	范公偁	no	附件1 无「偁」行；TerryTian 用了附件1 以外的写法（偁→稱）	standard		32	
 s2gov	word	map	柏辽兹	柏遼兹	no	附件1 无「兹」行；TerryTian 用了附件1 以外的写法（兹→茲）	standard		32	
-s2gov	word	map	潜丘札记	潜丘札記	no	附件1 序号3290；TerryTian 用了附件1 以外的写法（潜→潛）	standard		32	
+s2gov	word	map	潜丘札记	潛丘札記	no	附件1 序号3290；TerryTian 用了附件1 以外的写法（潜→潛）；这一行定的不是「潜」，按第 45 条写潜→潛（第 52 条核对）	standard		32	
 s2gov	word	map	爱丽舍宫	愛麗舍宫	no	附件1 无「宫」行；TerryTian 用了附件1 以外的写法（宫→宮）	standard		32	
-s2gov	word	map	利欲熏心	利欲熏心	no	附件1 序号3119；TerryTian 用了附件1 以外的写法（熏→薰）	standard		32	
-s2gov	word	map	权欲熏心	權欲熏心	no	附件1 序号3119；TerryTian 用了附件1 以外的写法（熏→薰）	standard		32	
+s2gov	word	map	利欲熏心	利慾熏心	no	附件1 序号3119；TerryTian 用了附件1 以外的写法（熏→薰）；这一行定的不是「欲」，按第 45 条写欲→慾（第 52 条核对）	standard		32	
+s2gov	word	map	权欲熏心	權慾熏心	no	附件1 序号3119；TerryTian 用了附件1 以外的写法（熏→薰）；这一行定的不是「欲」，按第 45 条写欲→慾（第 52 条核对）	standard		32	
 s2gov	word	map	熏染	熏染	no	附件1 序号3119；TerryTian 用了附件1 以外的写法（熏→薰）	standard		32	
 s2gov	word	map	熏沐	熏沐	no	附件1 序号3119；TerryTian 用了附件1 以外的写法（熏→薰）	standard		32	
 s2gov	word	map	熏衣	熏衣	no	附件1 序号3119；TerryTian 用了附件1 以外的写法（熏→薰）	standard		32	
@@ -282,12 +283,12 @@ s2gov	word	map	合儿	合兒	no	附件1 序号488；TerryTian 用了附件1 以�
 s2gov	word	map	滴里嘟噜	滴裏嘟嚕	no	附件1 序号721；TerryTian 用了附件1 以外的写法（里→哩）	standard		32	
 s2gov	word	map	滴里搭拉	滴裏搭拉	no	附件1 序号721；TerryTian 用了附件1 以外的写法（里→哩）	standard		32	
 s2gov	word	map	滴里耷拉	滴裏耷拉	no	附件1 序号721；TerryTian 用了附件1 以外的写法（里→哩）	standard		32	
-s2gov	word	map	富于想象	富于想象	no	附件1 无「象」行；TerryTian 用了附件1 以外的写法（象→像）	standard		32	
+s2gov	word	map	富于想象	富於想象	no	附件1 无「象」行；TerryTian 用了附件1 以外的写法（象→像）；这一行定的不是「于」，按第 45 条写于→於（第 52 条核对）	standard		32	
 s2gov	word	map	想象	想象	no	附件1 无「象」行；TerryTian 用了附件1 以外的写法（象→像）	standard		32	
 s2gov	word	map	神魂荡飏	神魂蕩颺	no	附件1 序号6607；TerryTian 用了附件1 以外的写法（飏→揚）	standard		32	
 s2gov	word	map	饥附饱飏	飢附飽颺	no	附件1 序号6607；TerryTian 用了附件1 以外的写法（飏→揚）	standard		32	
 s2gov	word	map	细炼	細煉	no	附件1 序号1655；TerryTian 用了附件1 以外的写法（炼→鏈）	standard		32	
-s2gov	word	map	脚炼	脚煉	no	附件1 序号1655；TerryTian 用了附件1 以外的写法（炼→鏈）	standard		32	
+s2gov	word	map	脚炼	腳煉	no	附件1 序号1655；TerryTian 用了附件1 以外的写法（炼→鏈）；这一行定的不是「脚」，按第 45 条写脚→腳（第 52 条核对）	standard		32	
 s2gov	word	map	肘手链足	肘手鏈足	no	附件1 序号2658；TerryTian 用了附件1 以外的写法（链→煉）	standard		32	
 s2gov	word	map	呆着	呆着	no	附件1 序号722；TerryTian 用了附件1 以外的写法（呆→待）	standard		32	
 s2gov	word	map	彷彿	彷彿	no	附件1 无「彷」行；TerryTian 用了附件1 以外的写法（彷→仿）	standard		32	
@@ -330,7 +331,7 @@ s2gov	word	map	泐复	泐復	no	附件1 序号1553；辨析字典「复」 85页
 s2gov	word	map	申复	申復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
 s2gov	word	map	电复	電復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
 s2gov	word	map	示复	示復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
-s2gov	word	map	禀复	禀復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
+s2gov	word	map	禀复	稟復	no	附件1 序号1553；辨析字典「复」 85页；这一行定的不是「禀」，按第 45 条写禀→稟（第 52 条核对）	dictionary		32	
 s2gov	word	map	答复	答復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
 s2gov	word	map	见复	見復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
 s2gov	word	map	钧复	鈞復	no	附件1 序号1553；辨析字典「复」 85页	dictionary		32	
@@ -349,7 +350,6 @@ s2gov	word	map	别过来	别過來 彆過來	yes	辨析字典「别」 16页「�
 s2gov	word	map	才干	才幹 纔幹	yes	辨析字典「才」 22页「应区别」	dictionary	才：才能、人才；纔：刚刚、仅仅	32	
 s2gov	word	map	发白	發白 髮白	yes	辨析字典「发」 74页「应区别」	dictionary	發：发出、发生；髮：头发	32	
 s2gov	word	map	干将	干將 幹將	yes	辨析字典「干」 90页「应区别」	dictionary	干：干涉、天干；幹：主干、做事	32	
-s2gov	word	map	干枝	乾枝 幹枝	yes	辨析字典「干」 90页「应区别」	dictionary	乾：干燥、空；幹：主干、做事	32	
 s2gov	word	map	刮掉	刮掉 颳掉	yes	辨析字典「刮」 99页「应区别」	dictionary	刮：刮削、刮掉；颳：风吹	32	
 s2gov	word	map	刮走	颳走 刮走	yes	辨析字典「刮」 99页「应区别」	dictionary	颳：风吹；刮：刮削、刮掉	32	
 s2gov	word	map	太后	太后 太後	yes	辨析字典「后」 116页「应区别」	dictionary	后：君主之妻、皇后；後：前后的后	32	
@@ -440,7 +440,7 @@ s2gov	word	map	借花献佛	藉花獻佛 借花獻佛	yes	辨析字典「借」 
 s2gov	word	map	借鸡生蛋	藉鷄生蛋 借鷄生蛋	yes	辨析字典「借」 148页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
 s2gov	word	map	借鉴	藉鑒 借鑒	yes	辨析字典「借」 149页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
 s2gov	word	map	借酒浇愁	藉酒澆愁 借酒澆愁	yes	辨析字典「借」 148页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
-s2gov	word	map	借尸还魂	藉尸還魂 借尸還魂	yes	辨析字典「借」 148页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
+s2gov	word	map	借尸还魂	藉屍還魂 借屍還魂	yes	辨析字典「借」 148页词语举要；这一行定的不是「尸」，按第 45 条写尸→屍（第 52 条核对）	dictionary	藉：凭借、假托、借口；借：借入借出	31	
 s2gov	word	map	借势	藉勢 借勢	yes	辨析字典「借」 148页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
 s2gov	word	map	借事生端	藉事生端 借事生端	yes	辨析字典「借」 148页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
 s2gov	word	map	借水行舟	藉水行舟 借水行舟	yes	辨析字典「借」 148页词语举要	dictionary	藉：凭借、假托、借口；借：借入借出	31	
@@ -469,7 +469,7 @@ s2gov	word	map	铜表	銅錶 銅表	yes	辨析字典「表」 15页词语举要	
 s2gov	word	map	复查	復查 複查	yes	辨析字典「复」 84页词语举要	dictionary	復：返回、再次、答复；複：重叠、繁复	31	
 s2gov	word	map	复核	復核 複核	yes	辨析字典「复」 85页词语举要	dictionary	復：返回、再次、答复；複：重叠、繁复	31	
 s2gov	word	map	复检	復檢 複檢	yes	辨析字典「复」 85页词语举要	dictionary	復：返回、再次、答复；複：重叠、繁复	31	
-s2gov	word	map	复决	復决 複决	yes	辨析字典「复」 85页词语举要	dictionary	復：返回、再次、答复；複：重叠、繁复	31	
+s2gov	word	map	复决	復決 複決	yes	辨析字典「复」 85页词语举要；这一行定的不是「决」，按第 45 条写决→決（第 52 条核对）	dictionary	復：返回、再次、答复；複：重叠、繁复	31	
 s2gov	word	map	复评	復評 複評	yes	辨析字典「复」 85页词语举要	dictionary	復：返回、再次、答复；複：重叠、繁复	31	
 s2gov	word	map	复赛	復賽 複賽	yes	辨析字典「复」 85页词语举要	dictionary	復：返回、再次、答复；複：重叠、繁复	31	
 s2gov	word	map	复审	復審 複審	yes	辨析字典「复」 85页词语举要	dictionary	復：返回、再次、答复；複：重叠、繁复	31	
@@ -494,7 +494,6 @@ s2gov	word	map	鸡松	鷄鬆 鷄松	yes	辨析字典「松」 289页词语举要
 s2gov	word	map	宽衣松带	寬衣鬆帶 寬衣松帶	yes	辨析字典「松」 289页词语举要	dictionary	鬆：不紧、放松；松：松树、姓	31	
 s2gov	word	map	摆松	擺鬆 擺松	yes	辨析字典「松」 290页词语举要	dictionary	鬆：不紧、放松；松：松树、姓	31	
 s2gov	word	map	松活	鬆活 松活	yes	辨析字典「松」 290页词语举要	dictionary	鬆：不紧、放松；松：松树、姓	31	
-s2gov	word	map	松嫩	松嫩 鬆嫩	yes	辨析字典「松」 290页词语举要；字典列的是另一义，常用义排前	dictionary	鬆：不紧、放松；松：松树、姓	31	
 s2gov	word	map	松爽	鬆爽 松爽	yes	辨析字典「松」 290页词语举要	dictionary	鬆：不紧、放松；松：松树、姓	31	
 s2gov	word	map	又松又脆	又鬆又脆 又松又脆	yes	辨析字典「松」 290页词语举要	dictionary	鬆：不紧、放松；松：松树、姓	31	
 s2gov	word	map	俱舍	俱舍 俱捨	yes	辨析字典「舍」 275页词语举要；字典列的是另一义，常用义排前	dictionary	捨：舍弃、施舍；舍：房舍、宿舍	31	
@@ -502,7 +501,7 @@ s2gov	word	map	抛舍	抛捨 抛舍	yes	辨析字典「舍」 275页词语举要
 s2gov	word	map	舍赐	捨賜 舍賜	yes	辨析字典「舍」 276页词语举要	dictionary	捨：舍弃、施舍；舍：房舍、宿舍	31	
 s2gov	word	map	舍饭	捨飯 舍飯	yes	辨析字典「舍」 276页词语举要	dictionary	捨：舍弃、施舍；舍：房舍、宿舍	31	
 s2gov	word	map	舍脸	捨臉 舍臉	yes	辨析字典「舍」 276页词语举要	dictionary	捨：舍弃、施舍；舍：房舍、宿舍	31	
-s2gov	word	map	舍却	捨却 舍却	yes	辨析字典「舍」 276页词语举要	dictionary	捨：舍弃、施舍；舍：房舍、宿舍	31	
+s2gov	word	map	舍却	捨卻 舍卻	yes	辨析字典「舍」 276页词语举要；这一行定的不是「却」，按第 45 条写却→卻（第 52 条核对）	dictionary	捨：舍弃、施舍；舍：房舍、宿舍	31	
 s2gov	word	map	舍施	捨施 舍施	yes	辨析字典「舍」 276页词语举要	dictionary	捨：舍弃、施舍；舍：房舍、宿舍	31	
 s2gov	word	map	舍药	捨藥 舍藥	yes	辨析字典「舍」 276页词语举要	dictionary	捨：舍弃、施舍；舍：房舍、宿舍	31	
 s2gov	word	map	舍粥	捨粥 舍粥	yes	辨析字典「舍」 276页词语举要	dictionary	捨：舍弃、施舍；舍：房舍、宿舍	31	
@@ -526,7 +525,6 @@ s2gov	word	map	瘪谷	癟穀 癟谷	yes	辨析字典「谷」 98页词语举要	
 s2gov	word	map	谷囤	穀囤 谷囤	yes	辨析字典「谷」 98页词语举要	dictionary	穀：庄稼、粮食；谷：山谷、姓	31	
 s2gov	word	map	谷秸	穀秸 谷秸	yes	辨析字典「谷」 98页词语举要	dictionary	穀：庄稼、粮食；谷：山谷、姓	31	
 s2gov	word	map	谷胚	穀胚 谷胚	yes	辨析字典「谷」 98页词语举要	dictionary	穀：庄稼、粮食；谷：山谷、姓	31	
-s2gov	word	map	谷神	谷神 穀神	yes	辨析字典「谷」 98页词语举要；字典列的是另一义，常用义排前	dictionary	穀：庄稼、粮食；谷：山谷、姓	31	
 s2gov	word	map	谷芽	穀芽 谷芽	yes	辨析字典「谷」 98页词语举要	dictionary	穀：庄稼、粮食；谷：山谷、姓	31	
 s2gov	word	map	谷种	穀種 谷種	yes	辨析字典「谷」 98页词语举要	dictionary	穀：庄稼、粮食；谷：山谷、姓	31	
 s2gov	word	map	杂谷	雜穀 雜谷	yes	辨析字典「谷」 98页词语举要	dictionary	穀：庄稼、粮食；谷：山谷、姓	31	
@@ -563,7 +561,7 @@ s2gov	word	map	系之	係之 繫之	yes	辨析字典「系」 324页词语举要
 s2gov	word	map	系子	係子 繫子	yes	辨析字典「系」 324页词语举要	dictionary	係：是、关联；系：系统、院系	31	
 s2gov	word	map	复层	複層 復層	yes	辨析字典「复」 85页词语举要	dictionary	複：重叠、繁复；復：返回、再次、答复	31	
 s2gov	word	map	复调	複調 復調	yes	辨析字典「复」 85页词语举要	dictionary	複：重叠、繁复；復：返回、再次、答复	31	
-s2gov	word	map	复叠	複叠 復叠	yes	辨析字典「复」 85页词语举要	dictionary	複：重叠、繁复；復：返回、再次、答复	31	
+s2gov	word	map	复叠	複疊 復疊	yes	辨析字典「复」 85页词语举要；这一行定的不是「叠」，按第 45 条写叠→疊（第 52 条核对）	dictionary	複：重叠、繁复；復：返回、再次、答复	31	
 s2gov	word	map	复胃	複胃 復胃	yes	辨析字典「复」 85页词语举要	dictionary	複：重叠、繁复；復：返回、再次、答复	31	
 s2gov	word	map	复衣	複衣 復衣	yes	辨析字典「复」 85页词语举要	dictionary	複：重叠、繁复；復：返回、再次、答复	31	
 s2gov	word	map	大饥	大饑 大飢	yes	辨析字典「饥」 130页词语举要	dictionary	饑：年成不好；飢：肚子饿	31	
@@ -598,7 +596,7 @@ s2gov	word	map	了若	瞭若 了若	yes	辨析字典「了」 192页词语举要
 s2gov	word	map	了悟	瞭悟 了悟	yes	辨析字典「了」 192页词语举要	dictionary	瞭：明白、看清；了：完结、助词	31	
 s2gov	word	map	晓了	曉瞭 曉了	yes	辨析字典「了」 192页词语举要	dictionary	瞭：明白、看清；了：完结、助词	31	
 s2gov	word	map	刮跑	颳跑 刮跑	yes	辨析字典「刮」 99页词语举要	dictionary	颳：风吹；刮：刮削、刮掉	31	
-s2gov	word	map	刮强风	颳强風 刮强風	yes	辨析字典「刮」 99页词语举要	dictionary	颳：风吹；刮：刮削、刮掉	31	
+s2gov	word	map	刮强风	颳強風 刮強風	yes	辨析字典「刮」 99页词语举要；这一行定的不是「强」，按第 45 条写强→強（第 52 条核对）	dictionary	颳：风吹；刮：刮削、刮掉	31	
 s2gov	word	map	刮台风	颳颱風 刮颱風	yes	辨析字典「刮」 99页词语举要	dictionary	颳：风吹；刮：刮削、刮掉	31	
 s2gov	word	map	垂胡	垂鬍 垂胡	yes	辨析字典「胡」 117页词语举要	dictionary	鬍：胡须；胡：胡乱、姓	31	
 s2gov	word	map	胡荏	鬍荏 胡荏	yes	辨析字典「胡」 117页词语举要	dictionary	鬍：胡须；胡：胡乱、姓	31	
@@ -632,7 +630,6 @@ s2gov	word	map	合村	閤村 合村	yes	辨析字典「合」 110页词语举要
 s2gov	word	map	团伙	團夥 團伙	yes	辨析字典「伙」 128页词语举要	dictionary	夥：同伙、很多；伙：伙食、伙伴	31	
 s2gov	word	map	几几乎	幾幾乎	no	辨析字典「几」 132页词语举要；TerryTian 得「几几乎」，义项不合	dictionary		31	
 s2gov	word	map	尽性	盡性 儘性	yes	辨析字典「尽」 150页词语举要	dictionary	盡：完、全部；儘：尽量、尽管	31	
-s2gov	word	map	弥蒙	彌濛 彌矇	yes	辨析字典「蒙」 215页词语举要	dictionary	濛：细雨、迷茫；矇：欺瞒、瞎猜	31	
 s2gov	word	map	蒙厚	懞厚 蒙厚	yes	辨析字典「蒙」 215页词语举要	dictionary	懞：朴实厚道；蒙：蒙受、蒙古	31	
 s2gov	word	map	敦蒙	敦懞 敦蒙	yes	辨析字典「蒙」 215页词语举要	dictionary	懞：朴实厚道；蒙：蒙受、蒙古	31	
 s2gov	word	map	辟邪说	闢邪説 辟邪説	yes	辨析字典「辟」 239页词语举要	dictionary	闢：开辟、驳斥；辟：复辟、辟邪	31	
@@ -649,7 +646,6 @@ s2gov	word	map	夸诞	誇誕 夸誕	yes	辨析字典「夸」 169页词语举要
 s2gov	word	map	台制	臺制 臺製	yes	辨析字典「制」 399页词语举要	dictionary	制：制度、限制；製：制造	31	
 s2gov	word	map	系扣子	繫扣子	no	辨析字典「系」 323页词语举要；TerryTian 得「係扣子」，义项不合	dictionary		31	
 s2gov	word	map	向日	嚮日 向日	yes	辨析字典「向」 332页词语举要	dictionary	嚮：方向、向往；向：朝着、向来	31	
-s2gov	word	map	脏象	臟象	no	辨析字典「脏」 381页词语举要；TerryTian 得「髒象」，义项不合	dictionary		31	
 s2gov	word	map	秋征	秋徵 秋征	yes	辨析字典「征」 394页词语举要	dictionary	徵：征召、征收；征：出征、征途	31	
 s2gov	word	map	详致	詳緻 詳致	yes	辨析字典「致」 399页词语举要	dictionary	緻：细密；致：给予、导致	31	
 s2gov	word	map	沄沄	沄沄	no	辨析字典「沄」 377页【特例】	dictionary		32	
@@ -890,6 +886,7 @@ t2s	char	map	菑	灾 菑	yes	附件1：「菑」是「灾」的异体字	standar
 t2gov	char	map	虖	呼 虖	yes	附件1：「虖」是「呼」的异体字	standard	虖：古籍用字，原字保留请选	32	
 t2s	char	map	虖	呼 虖	yes	附件1：「虖」是「呼」的异体字	standard	虖：古籍用字，原字保留请选	32	
 t2gov	char	map	罣	掛 罣	yes	附件1：「罣」是「挂」的异体字	standard	罣：古籍用字，原字保留请选	32	
+t2gov	word	map	了無罣礙	了無罣礙	no	佛教用语，古籍用字原样保留；继承的词条，单字「罣→掛」不管这个词（第 53 条核对）	usage		53	
 t2s	char	map	罣	挂 罣	yes	附件1：「罣」是「挂」的异体字	standard	罣：古籍用字，原字保留请选	32	
 t2s	char	map	鬨	哄 鬨	yes	附件1：「鬨」是「哄」的异体字	standard	鬨：古籍用字，原字保留请选	32	
 t2gov	char	map	閧	哄 閧	yes	附件1：「閧」是「哄」的异体字	standard	閧：古籍用字，原字保留请选	32	
@@ -939,6 +936,7 @@ t2s	word	map	李勣	李𪟝	no	附件1 注释42；TerryTian 现得「李绩」	s
 t2s	char	map	叅	参	no	附件1：「叅」是「参」的异体字	standard		32	
 t2s	char	map	劔	剑	no	附件1：「劔」是「剑」的异体字	standard		32	
 t2s	char	map	燉	炖	no	规范字表收「炖」，「燉」不在附件1	usage		32	
+t2s	word	map	燉煌	敦煌	no	「燉煌」是敦煌的旧称，简体作「敦煌」；继承的词条，单字「燉→炖」不管这个词（第 53 条核对）	dictionary		53	
 t2s	char	remove	閤	𬮤	no	附件1：「閤」只对应「合」「阁」	standard		32	
 t2s	char	remove	閤	阖	no	附件1：「閤」只对应「合」「阁」	standard		32	
 t2jp	char	map	懼	惧	no	常用漢字表（2010）只收「惧」	standard		32	
@@ -983,7 +981,7 @@ s2gov	word	map	绣制	綉製	no	辨析字典「制」词语举要	dictionary	製
 s2gov	word	map	织制	織製	no	辨析字典「制」词语举要	dictionary	製：制造	35	
 s2gov	word	map	制笔	製筆	no	辨析字典「制」词语举要	dictionary	製：制造	35	
 s2gov	word	map	制黄	製黄	no	辨析字典「制」词语举要	dictionary	製：制造	35	
-s2gov	word	map	制碱	製碱	no	辨析字典「制」词语举要	dictionary	製：制造	35	
+s2gov	word	map	制碱	製鹼	no	辨析字典「制」词语举要；这一行定的不是「碱」，按第 45 条写碱→鹼（第 52 条核对）	dictionary	製：制造	35	
 s2gov	word	map	制酒	製酒	no	辨析字典「制」词语举要	dictionary	製：制造	35	
 s2gov	word	map	制麻	製麻	no	辨析字典「制」词语举要	dictionary	製：制造	35	
 s2gov	word	map	制帽	製帽	no	辨析字典「制」词语举要	dictionary	製：制造	35	
@@ -1002,7 +1000,7 @@ s2gov	word	map	累犯	纍犯	no	辨析字典「累」词语举要	dictionary	纍
 s2gov	word	map	累积	纍積	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
 s2gov	word	map	累计	纍計	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
 s2gov	word	map	累加	纍加	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
-s2gov	word	map	累减	纍减	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
+s2gov	word	map	累减	纍減	no	辨析字典「累」词语举要；这一行定的不是「减」，按第 45 条写减→減（第 52 条核对）	dictionary	纍：积聚、多次	35	
 s2gov	word	map	累建功勋	纍建功勛	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
 s2gov	word	map	累进	纍進	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
 s2gov	word	map	累累	纍纍	no	辨析字典「累」词语举要	dictionary	纍：积聚、多次	35	
@@ -1035,7 +1033,7 @@ s2gov	word	map	卷叶蛾	捲葉蛾 卷葉蛾	yes	TerryTian 长词跟修正表短
 s2gov	word	map	诸葛亮借东风	諸葛亮藉東風 諸葛亮借東風	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
 s2gov	word	map	复习考	復習考 複習考	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
 s2gov	word	map	课后复习	課後復習 課後複習	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
-s2gov	word	map	复决权	復决權 複决權	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
+s2gov	word	map	复决权	復決權 複決權	yes	TerryTian 长词跟修正表短词统一；这一行定的不是「决」，按第 45 条写决→決（第 52 条核对）	dictionary		35	
 s2gov	word	map	折刀儿	摺刀兒 折刀兒	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
 s2gov	word	map	春困秋乏	春睏秋乏 春困秋乏	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
 s2gov	word	map	坐台子	坐臺子 坐檯子	yes	TerryTian 长词跟修正表短词统一	dictionary		35	
@@ -1086,7 +1084,7 @@ s2gov	word	map	维护发展	維護發展	no	公开错例的抢字：前一个词
 s2gov	word	map	皮肤发	皮膚發 皮膚髮	yes	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
 s2gov	word	map	伟大历程	偉大歷程	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
 s2gov	word	map	年历史	年歷史	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
-s2gov	word	map	年历届	年歷届	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
+s2gov	word	map	年历届	年歷屆	no	公开错例的抢字：前一个词抢走后一个词的字；这一行定的不是「届」，按第 45 条写届→屆（第 52 条核对）	usage		35	
 s2gov	word	map	录制度	録制度	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
 s2gov	word	map	调制度	調制度	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
 s2gov	word	map	订制度	訂制度	no	公开错例的抢字：前一个词抢走后一个词的字	usage		35	
@@ -1159,7 +1157,7 @@ s2gov	word	map	汇演	彙演	no	辨析字典词语举要	dictionary	彙：聚集
 s2gov	word	map	汇印	彙印	no	辨析字典词语举要	dictionary	彙：聚集、汇编	35	
 s2gov	word	map	汇展	彙展	no	辨析字典词语举要	dictionary	彙：聚集、汇编	35	
 s2gov	word	map	菜团	菜糰	no	辨析字典词语举要	dictionary	糰：米面团子	35	
-s2gov	word	map	糍团	糍糰	no	辨析字典词语举要	dictionary	糰：米面团子	35	
+s2gov	word	map	糍团	餈糰	no	辨析字典词语举要；这一行定的不是「糍」，按第 45 条写糍→餈（第 52 条核对）	dictionary	糰：米面团子	35	
 s2gov	word	map	粉团	粉糰	no	辨析字典词语举要	dictionary	糰：米面团子	35	
 s2gov	word	map	麻团	麻糰	no	辨析字典词语举要	dictionary	糰：米面团子	35	
 s2gov	word	map	米粉团	米粉糰	no	辨析字典词语举要	dictionary	糰：米面团子	35	
@@ -1173,7 +1171,7 @@ s2gov	word	map	弥望	瀰望	no	辨析字典词语举要	dictionary	瀰：水满
 s2gov	word	map	弥月	瀰月	no	辨析字典词语举要	dictionary	瀰：水满、弥漫	35	
 s2gov	word	map	价签	價籤	no	辨析字典词语举要	dictionary		35	
 s2gov	word	map	签儿	籤兒	no	辨析字典词语举要	dictionary		35	
-s2gov	word	map	凶签	凶籤	no	辨析字典词语举要	dictionary		35	
+s2gov	word	map	凶签	兇籤	no	辨析字典词语举要；这一行定的不是「凶」，按第 45 条写凶→兇（第 52 条核对）	dictionary		35	
 s2gov	word	map	松骨	鬆骨	no	辨析字典词语举要	dictionary		35	
 s2gov	word	map	纤绳	縴繩	no	辨析字典词语举要	dictionary		35	
 s2gov	word	map	家伙	傢夥 傢伙	yes	辨析字典前后不一：「伙」词语举要作傢夥，「家」词语举要作傢伙；默认取「伙」字头	dictionary		35	
@@ -1740,7 +1738,7 @@ t2tw	char	remove	麼	么	no	OpenCC 台湾词典给「麼」的候选「么」：
 jp2t	word	map	台風	颱風	no	第 5 条：台湾标准作「颱風」；「台風」是同音の漢字による書きかえ（1956）颱風→台風	standard		5	
 t2jp	char	map	颱	台	no	第 19 条做法（方案问题 7）；同音の漢字による書きかえ（1956）颱風→台風	standard		19	
 t2jp	char	map	檯	台	no	第 19 条做法（方案问题 7）；常用漢字表 台〔臺〕，日本写「台」	standard		19	
-s2jp	char	default	吃	吃	no	第 19 条做法（方案 R16）：日本字形下「吃」不改成「喫」	standard		19	
+s2jp	char	map	吃	吃	no	第 19 条做法（方案 R16）：日本字形下「吃」不改成「喫」；钉住，继承词条也不写「喫」（第 53 条）	standard		53	
 s2gov	word	map	冲洗	冲洗	no	辨析字典「冲」 36页【特例】（第 32 条注释「冲：冲洗、地名」）	dictionary		32	
 # Japanese direction (decision 42): (1) 書きかえ words keep the word and change only the glyphs, both ways; (2) the merged characters
 # 台 予 余 欠 弁 芸 岳 are listed when alone, common words decided; (3) Japanese 著 stays; (4) kokuji stay.
@@ -2148,6 +2146,7 @@ jp2s	word	map	予見	預見	no	第 42 条（1）：「豫」只在转繁体时�
 jp2s	word	map	予後	預後	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
 jp2s	word	map	予審	預審	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
 jp2s	word	map	予科	預科	no	第 42 条（1）：「豫」只在转繁体时列出；简体只有「预」	standard		42	
+jp2gov	char	map	秘	秘	no	第 52 条（2）：规范繁体的规范字是「秘」，「祕」是附件 1 限定用途的异体字，只有词行和姓氏规则能写；OpenCC 日文表把「秘」一律还原成「祕」	standard		52	
 jp2t	word	map	猶予期間	猶豫期間	no	第 42 条（2）：常用词按词给默认；免得和「予期」争「予」（第 36 条）	standard		42	
 jp2t	word	map	猶予期限	猶豫期限	no	第 42 条（2）：常用词按词给默认；免得和「予期」争「予」（第 36 条）	standard		42	
 jp2t	char	map	著	著	no	第 42 条（3）：日文的「著」不作助词「着」	standard		42	
@@ -2245,6 +2244,18 @@ t2hk	char	map	亘	亙	no	日本文本写法（第 39 条（5））；《常用�
 t2hk	char	map	証	證	no	日本文本写法（第 39 条（5））；《常用字字形表》作「證」，没有「証」（台湾字表有）	standard		39	
 t2tw	char	map	証	證	no	日本文本写法（第 39 条（5））；台湾标准字表收「証」，但教育部重编国语辞典注为「證」的異體字，本义「諫正」只见于古籍	dictionary		39	
 s2jp	char	map	戯	戯	no	常用汉字作「戯」；OpenCC 简繁字表把「戯」当作「戱」的简化字，转日文不该先变成「戱」	standard		39	
+s2jp	char	keep	松	鬆	no	日文「鬆」表示疏松（骨粗鬆症），和「松」（松树）不是一个字；路线按词写的「鬆」照留，不写回「松」（第 53 条）	usage		53	
+s2jp	char	keep	沈	瀋	no	日文写地名「瀋陽」；路线按词写的「瀋」照留，不写回「沈」（第 53 条）	usage		53	
+s2jp	char	keep	昆	崑	no	日文写「崑崙」「崑曲」；路线按词写的「崑」照留，不写回「昆」（第 53 条）	usage		53	
+s2jp	char	keep	淀	澱	no	日文「澱」表示沉淀物（澱粉），「淀」多用于地名（淀川）；路线按词写的「澱」照留，不写回「淀」（第 53 条）	usage		53	
+s2jp	char	keep	怜	憐	no	日文「怜」是聪明（怜悧），可怜写「憐」（可憐、憐憫）；路线写的「憐」照留，不写回「怜」（第 54 条）	usage		54	
+s2jp	word	map	沉淀	沈殿	no	1956 年国語審議会《同音の漢字による書きかえ》：沈澱→沈殿（第 53 条）	standard		53	
+s2jp	word	map	沉淀出来	沈殿出來	no	1956 年国語審議会《同音の漢字による書きかえ》：沈澱→沈殿；OpenCC 的长词条也要管住（第 53 条）	standard		53	
+s2jp	word	map	沉淀剂	沈殿劑	no	1956 年国語審議会《同音の漢字による書きかえ》：沈澱→沈殿；OpenCC 的长词条也要管住（第 53 条）	standard		53	
+s2jp	word	map	沉淀法	沈殿法	no	1956 年国語審議会《同音の漢字による書きかえ》：沈澱→沈殿；OpenCC 的长词条也要管住（第 53 条）	standard		53	
+s2jp	word	map	沉淀物	沈殿物	no	1956 年国語審議会《同音の漢字による書きかえ》：沈澱→沈殿；OpenCC 的长词条也要管住（第 53 条）	standard		53	
+s2jp	word	map	奏折	奏摺	no	清代档案的通称，日本学界写「奏摺」；路线写的「摺」照留，不写回「折」（第 54 条）	usage		54	
+s2jp	word	map	侥幸	僥倖	no	日文通行写「僥倖」（国語辞典词头）；路线写的「倖」照留，不写回「幸」（第 54 条）	usage		54	
 # Decision 43 (2026-12-21): characters the Taiwan common table (4,808) or the Hong Kong table lacks whose common reading the table has, and
 # for the general standard characters neither table has (rare as Traditional characters), read the common way in Traditional and Japanese
 # text unless a word keeps them; the jp2t keep rows are the ones Japanese words write.
@@ -2411,8 +2422,7 @@ t2tw	char	map	厨	廚	no	日文写法（第 39 条（5））；日文「厨」�
 t2tw	char	map	厩	廄	no	日文写法（第 39 条（5））；日文「厩」与「廄」同义，台湾标准字表作「廄」	standard		39	
 t2tw	char	map	猪	豬	no	日文写法（第 39 条（5））；日文「猪」与「豬」同义，台湾标准字表作「豬」	standard		39	
 t2tw	char	map	瑶	瑤	no	日文写法（第 39 条（5））；日文「瑶」与「瑤」同义，台湾标准字表作「瑤」	standard		39	
-t2tw	char	map	咤	吒	no	日文写法（第 39 条（5））；日文「咤」与「吒」同义，台湾标准字表作「吒」	standard		39	
-t2tw	char	map	疱	皰	no	日文写法（第 39 条（5））；日文「疱」与「皰」同义，台湾标准字表作「皰」	standard		39	
+t2tw	char	map	咤	吒	no	台湾标准字表只收「吒」；教育部重編國語辭典修訂本词条作「叱吒」「風雲叱吒」（第 52 条核对）	standard		52	
 t2hk	char	map	惧	懼	no	日文写法（第 39 条（5））；日文「惧」与「懼」同义，《常用字字形表》作「懼」	standard		39	
 t2hk	char	map	晒	曬	no	日文写法（第 39 条（5））；日文「晒」与「曬」同义，《常用字字形表》作「曬」	standard		39	
 t2hk	char	map	痒	癢	no	日文写法（第 39 条（5））；日文「痒」与「癢」同义，《常用字字形表》作「癢」	standard		39	
@@ -2510,11 +2520,11 @@ s2jp	char	surname	郁	郁 鬱	yes	重編國語辭典修訂本：「郁」是姓�
 # Japanese text keep the forms both regions keep (t2gov pins). Generated (gen-d45.ts, gen-d45-rows.ts).
 s2gov	char	general	于	於 于	no	「於」是《通用规范汉字表》第 6716 号规范字；台港介词都作「於」，姓、古义作「于」（第 45 条）	standard		45	
 s2gov	char	general	亘	亙 亘	no	附件 1 列「亙」为「亘」的异体字；台港写法一致处照写（第 45 条）	standard		45	
-s2gov	char	general	仇	讎 仇	no	附件 1 列「讎」为「仇」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+# Decision 52 (2): Annex 1 notes restrict these variants (names, one reading or one sense), so decision 45 writes none of them and there is
+# no general row for: 仇 (讎) 修 (脩) 升 (昇) 厘 (釐) 咤 (吒) 巨 (鉅) 搜 (蒐) 札 (劄) 溪 (谿) 澄 (澂) 秘 (祕); 泛 keeps only 汎. Word rows and surnames may still write them.
 s2gov	char	general	伫	佇 伫	no	附件 1 列「佇」为「伫」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	佛	彿 佛	no	附件 1 列「彿」为「佛」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	俊	儁 俊	no	附件 1 列「儁」为「俊」的异体字；台港写法一致处照写（第 45 条）	standard		45	
-s2gov	char	general	修	脩 修	no	附件 1 列「脩」为「修」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	偬	傯 偬	no	附件 1 列「傯」为「偬」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	僵	殭 僵	no	附件 1 列「殭」为「僵」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	册	冊 册	no	附件 1 列「冊」为「册」的异体字；台港写法一致处照写（第 45 条）	standard		45	
@@ -2528,10 +2538,8 @@ s2gov	char	general	减	減 减	no	附件 1 列「減」为「减」的异体字�
 s2gov	char	general	凑	湊 凑	no	附件 1 列「湊」为「凑」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	凶	兇 凶	no	附件 1 列「兇」为「凶」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	删	刪 删	no	附件 1 列「刪」为「删」的异体字；台港写法一致处照写（第 45 条）	standard		45	
-s2gov	char	general	升	昇 升	no	附件 1 列「昇」为「升」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	占	佔 占	no	附件 1 列「佔」为「占」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	却	卻 却	no	附件 1 列「卻」为「却」的异体字；台港写法一致处照写（第 45 条）	standard		45	
-s2gov	char	general	厘	釐 厘	no	附件 1 列「釐」为「厘」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	厢	廂 厢	no	附件 1 列「廂」为「厢」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	厦	廈 厦	no	附件 1 列「廈」为「厦」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	厨	廚 厨	no	附件 1 列「廚」为「厨」的异体字；台港写法一致处照写（第 45 条）	standard		45	
@@ -2541,7 +2549,6 @@ s2gov	char	general	叠	疊 叠	no	附件 1 列「疊」为「叠」的异体字�
 s2gov	char	general	吊	弔 吊	no	附件 1 列「弔」为「吊」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	周	週 周	no	附件 1 列「週」为「周」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	咏	詠 咏	no	附件 1 列「詠」为「咏」的异体字；台港写法一致处照写（第 45 条）	standard		45	
-s2gov	char	general	咤	吒 咤	no	附件 1 列「吒」为「咤」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	咽	嚥 咽	no	附件 1 列「嚥」为「咽」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	哄	鬨 哄	no	附件 1 列「鬨」为「哄」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	唇	脣 唇	no	附件 1 列「脣」为「唇」的异体字；台港写法一致处照写（第 45 条）	standard		45	
@@ -2557,7 +2564,6 @@ s2gov	char	general	局	侷 局	no	附件 1 列「侷」为「局」的异体字�
 s2gov	char	general	届	屆 届	no	附件 1 列「屆」为「届」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	岩	巖 岩	no	附件 1 列「巖」为「岩」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	岳	嶽 岳	no	附件 1 列「嶽」为「岳」的异体字；台港写法一致处照写（第 45 条）	standard		45	
-s2gov	char	general	巨	鉅 巨	no	附件 1 列「鉅」为「巨」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	布	佈 布	no	附件 1 列「佈」为「布」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	席	蓆 席	no	附件 1 列「蓆」为「席」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	幂	冪 幂	no	附件 1 列「冪」为「幂」的异体字；台港写法一致处照写（第 45 条）	standard		45	
@@ -2583,7 +2589,6 @@ s2gov	char	general	拿	拏 拿	no	附件 1 列「拏」为「拿」的异体字�
 s2gov	char	general	挂	掛 挂	no	附件 1 列「掛」为「挂」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	挽	輓 挽	no	附件 1 列「輓」为「挽」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	捆	綑 捆	no	附件 1 列「綑」为「捆」的异体字；台港写法一致处照写（第 45 条）	standard		45	
-s2gov	char	general	搜	蒐 搜	no	附件 1 列「蒐」为「搜」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	携	攜 携	no	附件 1 列「攜」为「携」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	撑	撐 撑	no	附件 1 列「撐」为「撑」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	斤	觔 斤	no	附件 1 列「觔」为「斤」的异体字；台港写法一致处照写（第 45 条）	standard		45	
@@ -2592,7 +2597,6 @@ s2gov	char	general	昆	崑 昆	no	附件 1 列「崑」为「昆」的异体字�
 s2gov	char	general	昵	暱 昵	no	附件 1 列「暱」为「昵」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	晋	晉 晋	no	附件 1 列「晉」为「晋」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	暗	闇 暗	no	附件 1 列「闇」为「暗」的异体字；台港写法一致处照写（第 45 条）	standard		45	
-s2gov	char	general	札	劄 札	no	附件 1 列「劄」为「札」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	杆	桿 杆	no	附件 1 列「桿」为「杆」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	杠	槓 杠	no	附件 1 列「槓」为「杠」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	杯	盃 杯	no	附件 1 列「盃」为「杯」的异体字；台港写法一致处照写（第 45 条）	standard		45	
@@ -2609,15 +2613,13 @@ s2gov	char	general	欲	慾 欲	no	附件 1 列「慾」为「欲」的异体字�
 s2gov	char	general	毁	燬 譭 毁	no	附件 1 列「燬」「譭」为「毁」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	汹	洶 汹	no	附件 1 列「洶」为「汹」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	沾	霑 沾	no	附件 1 列「霑」为「沾」的异体字；台港写法一致处照写（第 45 条）	standard		45	
-s2gov	char	general	泛	氾 汎 泛	no	附件 1 列「氾」「汎」为「泛」的异体字；台港写法一致处照写（第 45 条）	standard		45	
+s2gov	char	general	泛	汎 泛	no	附件 1 列「氾」「汎」为「泛」的异体字；「氾」附件 1 注释 21 限定用途，不写（第 52 条）；台港写法一致处照写（第 45 条）	standard		52	
 s2gov	char	general	注	註 注	no	附件 1 列「註」为「注」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	泪	淚 泪	no	附件 1 列「淚」为「泪」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	浚	濬 浚	no	附件 1 列「濬」为「浚」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	涌	湧 涌	no	附件 1 列「湧」为「涌」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	游	遊 游	no	附件 1 列「遊」为「游」的异体字；台港写法一致处照写（第 45 条）	standard		45	
-s2gov	char	general	溪	谿 溪	no	附件 1 列「谿」为「溪」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	潜	潛 潜	no	附件 1 列「潛」为「潜」的异体字；台港写法一致处照写（第 45 条）	standard		45	
-s2gov	char	general	澄	澂 澄	no	附件 1 列「澂」为「澄」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	灾	災 灾	no	附件 1 列「災」为「灾」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	烟	煙 烟	no	附件 1 列「煙」为「烟」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	焰	燄 焰	no	附件 1 列「燄」为「焰」的异体字；台港写法一致处照写（第 45 条）	standard		45	
@@ -2638,7 +2640,6 @@ s2gov	char	general	矩	榘 矩	no	附件 1 列「榘」为「矩」的异体字�
 s2gov	char	general	碱	鹼 碱	no	附件 1 列「鹼」为「碱」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	禀	稟 禀	no	附件 1 列「稟」为「禀」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	秆	稈 秆	no	附件 1 列「稈」为「秆」的异体字；台港写法一致处照写（第 45 条）	standard		45	
-s2gov	char	general	秘	祕 秘	no	附件 1 列「祕」为「秘」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	窑	窯 窑	no	附件 1 列「窯」为「窑」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	笋	筍 笋	no	附件 1 列「筍」为「笋」的异体字；台港写法一致处照写（第 45 条）	standard		45	
 s2gov	char	general	籼	秈 籼	no	附件 1 列「秈」为「籼」的异体字；台港写法一致处照写（第 45 条）	standard		45	
@@ -2834,17 +2835,479 @@ t2gov	char	map	韻	韻	no	台港繁体原文都保留「韻」，一般繁体写
 t2gov	char	map	鼴	鼴	no	台港繁体原文都保留「鼴」，一般繁体写法（第 45 条）	standard		45	
 # Decision 45, words: the 简繁汉字辨析字典 splits these by meaning where the regions write one form (并处 併處, 孤凄 孤淒);
 # two forms where the meaning decides (凄凉: 淒涼 of a scene, 悽涼 of a life). Generated (gen-d45-dict.ts).
-s2gov	word	general	并包	併包	no	简繁汉字辨析字典【正异词语举要】：并包—併包（第 45 条）	standard		45	
-s2gov	word	general	并处	併處	no	简繁汉字辨析字典【正异词语举要】：并处—併處（第 45 条）	standard		45	
-s2gov	word	general	并轨	併軌	no	简繁汉字辨析字典【正异词语举要】：并轨—併軌（第 45 条）	standard		45	
-s2gov	word	general	并校	併校	no	简繁汉字辨析字典【正异词语举要】：并校—併校（第 45 条）	standard		45	
-s2gov	word	general	并在一起	併在一起	no	简繁汉字辨析字典【正异词语举要】：并在一起—併在一起（第 45 条）	standard		45	
-s2gov	word	general	并力	並力	no	简繁汉字辨析字典【正异词语举要】：并力—並力（第 45 条）	standard		45	
-s2gov	word	general	孤凄	孤淒	no	简繁汉字辨析字典【正异词语举要】：孤凄—孤淒（第 45 条）	standard		45	
-s2gov	word	general	凄冷	淒冷 悽冷	yes	简繁汉字辨析字典【正异词语举要】：凄冷—淒冷、凄冷—悽冷（按意思分）（第 45 条）	standard		45	
-s2gov	word	general	凄寂	淒寂	no	简繁汉字辨析字典【正异词语举要】：凄寂—淒寂（第 45 条）	standard		45	
-s2gov	word	general	凄静	淒静	no	简繁汉字辨析字典【正异词语举要】：凄静—淒静（第 45 条）	standard		45	
-s2gov	word	general	凄凉	淒涼 悽涼	yes	简繁汉字辨析字典【正异词语举要】：凄凉—淒涼、凄凉—悽涼（按意思分）（第 45 条）	standard		45	
-s2gov	word	general	凄凄	淒淒 悽悽	yes	简繁汉字辨析字典【正异词语举要】：凄凄—淒淒、凄凄—悽悽（按意思分）（第 45 条）	standard		45	
-s2gov	word	general	凄清	淒清 悽清	yes	简繁汉字辨析字典【正异词语举要】：凄清—淒清、凄清—悽清（按意思分）（第 45 条）	standard		45	
-s2gov	word	general	凄厉	悽厲	no	简繁汉字辨析字典【正异词语举要】：凄厉—悽厲（第 45 条）	standard		45	
+s2gov	word	general	并包	併包	no	简繁汉字辨析字典【正异词语举要】：并包→併包（第 45 条）	standard		45	
+s2gov	word	general	并处	併處	no	简繁汉字辨析字典【正异词语举要】：并处→併處（第 45 条）	standard		45	
+s2gov	word	general	并轨	併軌	no	简繁汉字辨析字典【正异词语举要】：并轨→併軌（第 45 条）	standard		45	
+s2gov	word	general	并校	併校	no	简繁汉字辨析字典【正异词语举要】：并校→併校（第 45 条）	standard		45	
+s2gov	word	general	并在一起	併在一起	no	简繁汉字辨析字典【正异词语举要】：并在一起→併在一起（第 45 条）	standard		45	
+s2gov	word	general	并力	並力	no	简繁汉字辨析字典【正异词语举要】：并力→並力（第 45 条）	standard		45	
+s2gov	word	general	孤凄	孤淒	no	简繁汉字辨析字典【正异词语举要】：孤凄→孤淒（第 45 条）	standard		45	
+s2gov	word	general	凄冷	淒冷 悽冷	yes	简繁汉字辨析字典【正异词语举要】：凄冷→淒冷、凄冷→悽冷（按意思分）（第 45 条）	standard		45	
+s2gov	word	general	凄寂	淒寂	no	简繁汉字辨析字典【正异词语举要】：凄寂→淒寂（第 45 条）	standard		45	
+s2gov	word	general	凄静	淒静	no	简繁汉字辨析字典【正异词语举要】：凄静→淒静（第 45 条）	standard		45	
+s2gov	word	general	凄凉	淒涼 悽涼	yes	简繁汉字辨析字典【正异词语举要】：凄凉→淒涼、凄凉→悽涼（按意思分）（第 45 条）	standard		45	
+s2gov	word	general	凄凄	淒淒 悽悽	yes	简繁汉字辨析字典【正异词语举要】：凄凄→淒淒、凄凄→悽悽（按意思分）（第 45 条）	standard		45	
+s2gov	word	general	凄清	淒清 悽清	yes	简繁汉字辨析字典【正异词语举要】：凄清→淒清、凄清→悽清（按意思分）（第 45 条）	standard		45	
+s2gov	word	general	凄厉	悽厲	no	简繁汉字辨析字典【正异词语举要】：凄厉→悽厲（第 45 条）	standard		45	
+# Decision 48 (2026-12-21): old forms in Japanese text, written in shinjitai for the Japanese target; generated by scripts/gen/jp-old-forms.ts
+# (Joyo brackets, Jinmeiyo brackets, the other characters the Japanese route changes where a standard gives the form and the two are one character;
+# listed otherwise; none for a character Japanese writes as it is: in its tables, a form they allow, a 1956 rewriting, a JIS X 0208 form).
+jp2jp	char	oldform	乘	乗	no	常用漢字表（2010）：「乗」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	亂	乱	no	常用漢字表（2010）：「乱」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	亙	亘	no	人名用漢字表（戸籍法施行規則別表第二）：「亘」の括弧内の異体字	standard		48	
+jp2jp	char	oldform	亞	亜	no	常用漢字表（2010）：「亜」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	佔	占	no	常用漢字表（2010）只收「占」	standard		48	
+jp2jp	char	oldform	佛	仏	no	常用漢字表（2010）：「仏」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	侄	姪	no	日文作「姪」（《表外漢字字体表》印刷标准字体）；「侄」是中文写法	standard		48	
+jp2jp	char	oldform	來	来	no	常用漢字表（2010）：「来」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	倂	併	no	常用漢字表（2010）：「併」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	值	値	no	常用漢字表（2010）は「値」だけを載せる（「值」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	假	仮	no	常用漢字表（2010）：「仮」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	傳	伝	no	常用漢字表（2010）：「伝」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	僞	偽	no	常用漢字表（2010）：「偽」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	僱	雇	no	常用漢字表（2010）只收「雇」	standard		48	
+jp2jp	char	oldform	價	価	no	常用漢字表（2010）：「価」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	儉	倹	no	常用漢字表（2010）：「倹」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	兒	児	no	常用漢字表（2010）：「児」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	兔	兎	no	表外漢字字体表（2000）：印刷標準字体は「兎」	standard		48	
+jp2jp	char	oldform	內	内	no	常用漢字表（2010）は「内」だけを載せる（「內」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	兩	両	no	常用漢字表（2010）：「両」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	冢	塚	yes	常用漢字表（2010）只收「塚」；同じ字とする根拠がないので確認	either		48	
+jp2jp	char	oldform	冰	氷	no	常用漢字表（2010）は「氷」だけを載せる（「冰」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	凛	凜	no	人名用漢字表（戸籍法施行規則別表第二）：「凜」の括弧内の異体字	standard		48	
+jp2jp	char	oldform	剎	刹	no	表外漢字字体表（2000）：印刷標準字体は「刹」	standard		48	
+jp2jp	char	oldform	剩	剰	no	常用漢字表（2010）：「剰」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	劍	剣	no	常用漢字表（2010）：「剣」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	劑	剤	no	常用漢字表（2010）：「剤」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	勞	労	no	常用漢字表（2010）：「労」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	勳	勲	no	常用漢字表（2010）：「勲」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	勵	励	no	常用漢字表（2010）：「励」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	勸	勧	no	常用漢字表（2010）：「勧」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	勻	匀	yes	OpenCC の日本語ルートが「匀」と書く；標準に根拠が見当たらないので確認	either		48	
+jp2jp	char	oldform	區	区	no	常用漢字表（2010）：「区」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	卷	巻	no	常用漢字表（2010）：「巻」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	卻	却	no	常用漢字表（2010）は「却」だけを載せる（「卻」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	卽	即	no	常用漢字表（2010）：「即」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	參	参	no	常用漢字表（2010）：「参」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	吳	呉	no	常用漢字表（2010）は「呉」だけを載せる（「吳」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	咒	呪	no	表外漢字字体表（2000）：印刷標準字体は「呪」	standard		48	
+jp2jp	char	oldform	單	単	no	常用漢字表（2010）：「単」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	嚴	厳	no	常用漢字表（2010）：「厳」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	囑	嘱	no	常用漢字表（2010）：「嘱」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	圈	圏	no	常用漢字表（2010）：「圏」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	國	国	no	常用漢字表（2010）：「国」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	圍	囲	no	常用漢字表（2010）：「囲」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	圓	円	no	常用漢字表（2010）：「円」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	圖	図	no	常用漢字表（2010）：「図」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	團	団	no	常用漢字表（2010）：「団」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	堯	尭	no	人名用漢字表（戸籍法施行規則別表第二）：「尭」の括弧内の異体字	standard		48	
+jp2jp	char	oldform	增	増	no	常用漢字表（2010）：「増」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	墮	堕	no	常用漢字表（2010）：「堕」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	壓	圧	no	常用漢字表（2010）：「圧」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	壘	塁	no	常用漢字表（2010）：「塁」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	壞	壊	no	常用漢字表（2010）：「壊」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	壤	壌	no	常用漢字表（2010）：「壌」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	壯	壮	no	常用漢字表（2010）：「壮」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	壹	壱	no	常用漢字表（2010）：「壱」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	壽	寿	no	常用漢字表（2010）：「寿」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	奧	奥	no	常用漢字表（2010）：「奥」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	奬	奨	no	常用漢字表（2010）：「奨」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	妝	粧	no	常用漢字表（2010）は「粧」だけを載せる（「妝」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	姊	姉	no	常用漢字表（2010）は「姉」だけを載せる（「姊」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	姬	姫	no	常用漢字表（2010）は「姫」だけを載せる（「姬」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	孃	嬢	no	常用漢字表（2010）：「嬢」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	學	学	no	常用漢字表（2010）：「学」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	寢	寝	no	常用漢字表（2010）：「寝」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	實	実	no	常用漢字表（2010）：「実」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	寫	写	no	常用漢字表（2010）：「写」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	寬	寛	no	常用漢字表（2010）：「寛」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	寶	宝	no	常用漢字表（2010）：「宝」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	將	将	no	常用漢字表（2010）：「将」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	專	専	no	常用漢字表（2010）：「専」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	對	対	no	常用漢字表（2010）：「対」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	屆	届	no	常用漢字表（2010）：「届」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	屬	属	no	常用漢字表（2010）：「属」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	峽	峡	no	常用漢字表（2010）：「峡」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	嶽	岳	no	常用漢字表（2010）：「岳」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	巖	巌	no	人名用漢字表（戸籍法施行規則別表第二）：「巌」の括弧内の異体字	standard		48	
+jp2jp	char	oldform	巢	巣	no	常用漢字表（2010）：「巣」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	帶	帯	no	常用漢字表（2010）：「帯」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	廢	廃	no	常用漢字表（2010）：「廃」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	廣	広	no	常用漢字表（2010）：「広」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	廳	庁	no	常用漢字表（2010）：「庁」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	彈	弾	no	常用漢字表（2010）：「弾」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	彌	弥	no	常用漢字表（2010）：「弥」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	彥	彦	no	人名用漢字表は「彦」だけを載せる（「彥」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	徑	径	no	常用漢字表（2010）：「径」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	從	従	no	常用漢字表（2010）：「従」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	徵	徴	no	常用漢字表（2010）：「徴」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	德	徳	no	常用漢字表（2010）：「徳」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	恆	恒	no	常用漢字表（2010）：「恒」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	悅	悦	no	常用漢字表（2010）は「悦」だけを載せる（「悅」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	悽	凄	yes	常用漢字表（2010）只收「凄」；同じ字とする根拠がないので確認	either		48	
+jp2jp	char	oldform	惠	恵	no	常用漢字表（2010）：「恵」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	惡	悪	no	常用漢字表（2010）：「悪」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	惱	悩	no	常用漢字表（2010）：「悩」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	愼	慎	no	常用漢字表（2010）：「慎」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	慘	惨	no	常用漢字表（2010）：「惨」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	應	応	no	常用漢字表（2010）：「応」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	懷	懐	no	常用漢字表（2010）：「懐」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	戀	恋	no	常用漢字表（2010）：「恋」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	戰	戦	no	常用漢字表（2010）：「戦」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	戲	戯	no	常用漢字表（2010）：「戯」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	戶	戸	no	常用漢字表（2010）は「戸」だけを載せる（「戶」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	戾	戻	no	常用漢字表（2010）：「戻」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	拂	払	no	常用漢字表（2010）：「払」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	拔	抜	no	常用漢字表（2010）：「抜」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	拜	拝	no	常用漢字表（2010）：「拝」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	挾	挟	no	常用漢字表（2010）：「挟」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	插	挿	no	常用漢字表（2010）：「挿」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	揭	掲	no	常用漢字表（2010）：「掲」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	搖	揺	no	常用漢字表（2010）：「揺」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	搜	捜	no	常用漢字表（2010）：「捜」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	擇	択	no	常用漢字表（2010）：「択」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	擊	撃	no	常用漢字表（2010）：「撃」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	擔	担	no	常用漢字表（2010）：「担」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	據	拠	no	常用漢字表（2010）：「拠」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	擧	挙	no	常用漢字表（2010）：「挙」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	擴	拡	no	常用漢字表（2010）：「拡」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	攜	携	no	常用漢字表（2010）只收「携」	standard		48	
+jp2jp	char	oldform	攝	摂	no	常用漢字表（2010）：「摂」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	收	収	no	常用漢字表（2010）：「収」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	效	効	no	常用漢字表（2010）：「効」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	敍	叙	no	常用漢字表（2010）：「叙」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	敕	勅	no	常用漢字表（2010）：「勅」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	敘	叙	no	常用漢字表（2010）は「叙」だけを載せる（「敘」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	數	数	no	常用漢字表（2010）：「数」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	斷	断	no	常用漢字表（2010）：「断」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	晄	晃	no	人名用漢字表（戸籍法施行規則別表第二）：「晃」の括弧内の異体字	standard		48	
+jp2jp	char	oldform	晉	晋	no	人名用漢字表は「晋」だけを載せる（「晉」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	晚	晩	no	常用漢字表（2010）：「晩」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	晝	昼	no	常用漢字表（2010）：「昼」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	暨	曁	no	JIS X 0208 の字形は「曁」（「暨」は JIS X 0208 にない）	standard		48	
+jp2jp	char	oldform	曆	暦	no	常用漢字表（2010）：「暦」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	曉	暁	no	常用漢字表（2010）：「暁」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	曾	曽	no	常用漢字表（2010）：「曽」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	會	会	no	常用漢字表（2010）：「会」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	查	査	no	常用漢字表（2010）は「査」だけを載せる（「查」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	條	条	no	常用漢字表（2010）：「条」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	棧	桟	no	常用漢字表（2010）：「桟」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	棱	稜	no	人名用漢字表は「稜」だけを載せる（「棱」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	榆	楡	no	表外漢字字体表（2000）：印刷標準字体は「楡」	standard		48	
+jp2jp	char	oldform	榮	栄	no	常用漢字表（2010）：「栄」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	槇	槙	no	人名用漢字表（戸籍法施行規則別表第二）：「槙」の括弧内の異体字	standard		48	
+jp2jp	char	oldform	槪	概	no	常用漢字表（2010）：「概」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	樂	楽	no	常用漢字表（2010）：「楽」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	樓	楼	no	常用漢字表（2010）：「楼」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	樞	枢	no	常用漢字表（2010）：「枢」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	樣	様	no	常用漢字表（2010）：「様」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	樸	朴	no	常用漢字表（2010）只收「朴」	standard		48	
+jp2jp	char	oldform	橫	横	no	常用漢字表（2010）：「横」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	檢	検	no	常用漢字表（2010）：「検」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	檯	台	yes	第 19 条做法（方案问题 7）；常用漢字表 台〔臺〕，日本写「台」；同じ字とする根拠がないので確認	either		48	
+jp2jp	char	oldform	櫸	欅	yes	日文作「欅」（《表外漢字字体表》印刷标准字体）；「櫸」是中文写法；同じ字とする根拠がないので確認	either		48	
+jp2jp	char	oldform	櫻	桜	no	常用漢字表（2010）：「桜」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	權	権	no	常用漢字表（2010）：「権」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	歐	欧	no	常用漢字表（2010）：「欧」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	歡	歓	no	常用漢字表（2010）：「歓」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	步	歩	no	常用漢字表（2010）：「歩」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	歲	歳	no	常用漢字表（2010）は「歳」だけを載せる（「歲」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	歷	歴	no	常用漢字表（2010）：「歴」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	歸	帰	no	常用漢字表（2010）：「帰」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	殘	残	no	常用漢字表（2010）：「残」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	殼	殻	no	常用漢字表（2010）：「殻」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	毆	殴	no	常用漢字表（2010）：「殴」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	每	毎	no	常用漢字表（2010）：「毎」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	毗	毘	no	日文作「毘」（《表外漢字字体表》印刷标准字体）；「毗」是中文写法	standard		48	
+jp2jp	char	oldform	氣	気	no	常用漢字表（2010）：「気」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	污	汚	yes	OpenCC の日本語ルートが「汚」と書く；同じ字とする根拠がないので確認	either		48	
+jp2jp	char	oldform	沒	没	no	常用漢字表（2010）は「没」だけを載せる（「沒」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	涉	渉	no	常用漢字表（2010）：「渉」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	淒	凄	no	常用漢字表（2010）只收「凄」	standard		48	
+jp2jp	char	oldform	淚	涙	no	常用漢字表（2010）：「涙」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	淨	浄	no	常用漢字表（2010）：「浄」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	淺	浅	no	常用漢字表（2010）：「浅」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	渴	渇	no	常用漢字表（2010）：「渇」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	溉	漑	no	日文作「漑」（《表外漢字字体表》印刷标准字体）；「溉」是中文写法	standard		48	
+jp2jp	char	oldform	溪	渓	no	常用漢字表（2010）：「渓」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	溫	温	no	常用漢字表（2010）：「温」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	溯	遡	no	常用漢字表（2010）只收「遡」	standard		48	
+jp2jp	char	oldform	溼	湿	yes	OpenCC の日本語ルートが「湿」と書く；同じ字とする根拠がないので確認	either		48	
+jp2jp	char	oldform	滯	滞	no	常用漢字表（2010）：「滞」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	滿	満	no	常用漢字表（2010）：「満」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	潛	潜	no	常用漢字表（2010）：「潜」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	澀	渋	no	常用漢字表（2010）は「渋」だけを載せる（「澀」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	澁	渋	no	常用漢字表（2010）：「渋」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	澤	沢	no	常用漢字表（2010）：「沢」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	濕	湿	no	常用漢字表（2010）：「湿」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	濟	済	no	常用漢字表（2010）：「済」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	濱	浜	no	常用漢字表（2010）：「浜」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	瀧	滝	no	常用漢字表（2010）：「滝」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	瀨	瀬	no	常用漢字表（2010）：「瀬」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	灣	湾	no	常用漢字表（2010）：「湾」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	燈	灯	no	常用漢字表（2010）：「灯」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	燒	焼	no	常用漢字表（2010）：「焼」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	營	営	no	常用漢字表（2010）：「営」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	爐	炉	no	常用漢字表（2010）：「炉」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	爭	争	no	常用漢字表（2010）：「争」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	爲	為	no	常用漢字表（2010）：「為」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	牀	床	no	常用漢字表（2010）は「床」だけを載せる（「牀」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	犧	犠	no	常用漢字表（2010）：「犠」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	狀	状	no	常用漢字表（2010）：「状」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	狹	狭	no	常用漢字表（2010）：「狭」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	獎	奨	no	常用漢字表（2010）は「奨」だけを載せる（「獎」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	獨	独	no	常用漢字表（2010）：「独」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	獵	猟	no	常用漢字表（2010）：「猟」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	獸	獣	no	常用漢字表（2010）：「獣」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	獻	献	no	常用漢字表（2010）：「献」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	瓣	弁	no	常用漢字表（2010）：「弁」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	甁	瓶	no	常用漢字表（2010）：「瓶」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	產	産	no	常用漢字表（2010）は「産」だけを載せる（「產」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	畫	画	no	常用漢字表（2010）：「画」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	當	当	no	常用漢字表（2010）：「当」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	疊	畳	no	常用漢字表（2010）：「畳」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	痹	痺	no	表外漢字字体表（2000）：印刷標準字体は「痺」	standard		48	
+jp2jp	char	oldform	瘦	痩	no	常用漢字表（2010）：「痩」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	癡	痴	no	常用漢字表（2010）：「痴」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	發	発	no	常用漢字表（2010）：「発」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	皋	皐	yes	OpenCC の日本語ルートが「皐」と書く；同じ字とする根拠がないので確認	either		48	
+jp2jp	char	oldform	盜	盗	no	常用漢字表（2010）：「盗」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	盡	尽	no	常用漢字表（2010）：「尽」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	眞	真	no	常用漢字表（2010）：「真」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	硏	研	no	常用漢字表（2010）：「研」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	碎	砕	no	常用漢字表（2010）：「砕」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	磷	燐	no	日文作「燐」（《表外漢字字体表》印刷标准字体）；「磷」是中文写法	standard		48	
+jp2jp	char	oldform	祕	秘	no	常用漢字表（2010）：「秘」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	祿	禄	no	人名用漢字表（戸籍法施行規則別表第二）：「禄」の括弧内の異体字	standard		48	
+jp2jp	char	oldform	禪	禅	no	常用漢字表（2010）：「禅」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	禮	礼	no	常用漢字表（2010）：「礼」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	稅	税	no	常用漢字表（2010）は「税」だけを載せる（「稅」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	稱	称	no	常用漢字表（2010）：「称」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	稻	稲	no	常用漢字表（2010）：「稲」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	穗	穂	no	常用漢字表（2010）：「穂」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	穩	穏	no	常用漢字表（2010）：「穏」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	穰	穣	no	人名用漢字表（戸籍法施行規則別表第二）：「穣」の括弧内の異体字	standard		48	
+jp2jp	char	oldform	竊	窃	no	常用漢字表（2010）：「窃」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	竝	並	no	常用漢字表（2010）：「並」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	粹	粋	no	常用漢字表（2010）：「粋」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	糉	粽	no	JIS X 0208 の字形は「粽」（「糉」は JIS X 0208 にない）	standard		48	
+jp2jp	char	oldform	絕	絶	no	常用漢字表（2010）は「絶」だけを載せる（「絕」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	絲	糸	no	常用漢字表（2010）：「糸」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	經	経	no	常用漢字表（2010）：「経」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	綠	緑	no	常用漢字表（2010）：「緑」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	緖	緒	no	常用漢字表（2010）：「緒」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	緣	縁	no	常用漢字表（2010）：「縁」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	縣	県	no	常用漢字表（2010）：「県」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	縱	縦	no	常用漢字表（2010）：「縦」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	總	総	no	常用漢字表（2010）：「総」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	繩	縄	no	常用漢字表（2010）：「縄」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	繪	絵	no	常用漢字表（2010）：「絵」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	繼	継	no	常用漢字表（2010）：「継」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	續	続	no	常用漢字表（2010）：「続」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	纔	才	yes	OpenCC の日本語ルートが「才」と書く；同じ字とする根拠がないので確認	either		48	
+jp2jp	char	oldform	纖	繊	no	常用漢字表（2010）：「繊」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	缺	欠	no	常用漢字表（2010）：「欠」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	罐	缶	no	常用漢字表（2010）：「缶」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	羣	群	no	常用漢字表（2010）は「群」だけを載せる（「羣」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	聰	聡	no	人名用漢字表は「聡」だけを載せる（「聰」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	聲	声	no	常用漢字表（2010）：「声」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	聽	聴	no	常用漢字表（2010）：「聴」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	肅	粛	no	常用漢字表（2010）：「粛」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	脣	唇	no	常用漢字表（2010）は「唇」だけを載せる（「脣」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	脫	脱	no	常用漢字表（2010）は「脱」だけを載せる（「脫」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	腦	脳	no	常用漢字表（2010）：「脳」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	腳	脚	no	常用漢字表（2010）は「脚」だけを載せる（「腳」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	膽	胆	no	常用漢字表（2010）：「胆」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	臟	臓	no	常用漢字表（2010）：「臓」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	臺	台	no	常用漢字表（2010）：「台」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	與	与	no	常用漢字表（2010）：「与」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	舉	挙	no	常用漢字表（2010）は「挙」だけを載せる（「舉」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	舊	旧	no	常用漢字表（2010）：「旧」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	舍	舎	yes	OpenCC の日本語ルートが「舎」と書く；同じ字とする根拠がないので確認	either		48	
+jp2jp	char	oldform	艷	艶	no	常用漢字表（2010）：「艶」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	荔	茘	no	JIS X 0208 の字形は「茘」（「荔」は JIS X 0208 にない）	standard		48	
+jp2jp	char	oldform	莊	荘	no	常用漢字表（2010）：「荘」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	莖	茎	no	常用漢字表（2010）：「茎」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	菸	煙	no	常用漢字表（2010）は「煙」だけを載せる（「菸」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	萠	萌	no	人名用漢字表（戸籍法施行規則別表第二）：「萌」の括弧内の異体字	standard		48	
+jp2jp	char	oldform	萬	万	no	常用漢字表（2010）：「万」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	蔥	葱	no	表外漢字字体表（2000）：印刷標準字体は「葱」	standard		48	
+jp2jp	char	oldform	薰	薫	no	常用漢字表（2010）：「薫」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	藏	蔵	no	常用漢字表（2010）：「蔵」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	藝	芸	no	常用漢字表（2010）：「芸」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	藥	薬	no	常用漢字表（2010）：「薬」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	處	処	no	常用漢字表（2010）：「処」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	虛	虚	no	常用漢字表（2010）：「虚」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	號	号	no	常用漢字表（2010）：「号」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	螢	蛍	no	常用漢字表（2010）：「蛍」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	蟲	虫	no	常用漢字表（2010）：「虫」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	蠶	蚕	no	常用漢字表（2010）：「蚕」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	蠻	蛮	no	常用漢字表（2010）：「蛮」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	衞	衛	no	常用漢字表（2010）：「衛」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	裝	装	no	常用漢字表（2010）：「装」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	襃	褒	no	常用漢字表（2010）：「褒」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	覺	覚	no	常用漢字表（2010）：「覚」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	覽	覧	no	常用漢字表（2010）：「覧」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	觀	観	no	常用漢字表（2010）：「観」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	觸	触	no	常用漢字表（2010）：「触」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	說	説	no	常用漢字表（2010）は「説」だけを載せる（「說」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	謠	謡	no	常用漢字表（2010）：「謡」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	證	証	no	常用漢字表（2010）：「証」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	譯	訳	no	常用漢字表（2010）：「訳」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	譽	誉	no	常用漢字表（2010）：「誉」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	讀	読	no	常用漢字表（2010）：「読」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	變	変	no	常用漢字表（2010）：「変」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	讓	譲	no	常用漢字表（2010）：「譲」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	豎	竪	no	日文作「竪」（《表外漢字字体表》印刷标准字体）；「豎」是中文写法	standard		48	
+jp2jp	char	oldform	豐	豊	no	常用漢字表（2010）：「豊」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	豔	艶	no	常用漢字表（2010）只收「艶」	standard		48	
+jp2jp	char	oldform	豫	予	no	常用漢字表（2010）：「予」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	貓	猫	no	常用漢字表（2010）は「猫」だけを載せる（「貓」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	貳	弐	no	常用漢字表（2010）：「弐」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	賣	売	no	常用漢字表（2010）：「売」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	賴	頼	no	常用漢字表（2010）：「頼」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	贊	賛	no	常用漢字表（2010）：「賛」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	贗	贋	no	表外漢字字体表（2000）：印刷標準字体は「贋」	standard		48	
+jp2jp	char	oldform	踐	践	no	常用漢字表（2010）：「践」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	蹤	踪	no	常用漢字表（2010）只收「踪」	standard		48	
+jp2jp	char	oldform	輕	軽	no	常用漢字表（2010）：「軽」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	轉	転	no	常用漢字表（2010）：「転」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	辨	弁	no	常用漢字表（2010）：「弁」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	辭	辞	no	常用漢字表（2010）：「辞」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	辯	弁	no	常用漢字表（2010）：「弁」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	遙	遥	no	人名用漢字表（戸籍法施行規則別表第二）：「遥」の括弧内の異体字	standard		48	
+jp2jp	char	oldform	遞	逓	no	常用漢字表（2010）：「逓」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	遲	遅	no	常用漢字表（2010）：「遅」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	邊	辺	no	常用漢字表（2010）：「辺」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	郞	郎	no	常用漢字表（2010）：「郎」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	鄉	郷	no	常用漢字表（2010）は「郷」だけを載せる（「鄉」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	鄕	郷	no	常用漢字表（2010）：「郷」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	鄰	隣	no	常用漢字表（2010）は「隣」だけを載せる（「鄰」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	醉	酔	no	常用漢字表（2010）：「酔」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	醫	医	no	常用漢字表（2010）：「医」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	釀	醸	no	常用漢字表（2010）：「醸」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	釋	釈	no	常用漢字表（2010）：「釈」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	釐	厘	no	常用漢字表（2010）只收「厘」	standard		48	
+jp2jp	char	oldform	銳	鋭	no	常用漢字表（2010）は「鋭」だけを載せる（「銳」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	錄	録	no	常用漢字表（2010）：「録」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	錢	銭	no	常用漢字表（2010）：「銭」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	鍊	錬	no	常用漢字表（2010）：「錬」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	鎭	鎮	no	常用漢字表（2010）：「鎮」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	鐮	鎌	no	常用漢字表（2010）只收「鎌」	standard		48	
+jp2jp	char	oldform	鐵	鉄	no	常用漢字表（2010）：「鉄」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	鑄	鋳	no	常用漢字表（2010）：「鋳」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	鑛	鉱	no	常用漢字表（2010）：「鉱」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	閱	閲	no	常用漢字表（2010）は「閲」だけを載せる（「閱」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	關	関	no	常用漢字表（2010）：「関」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	陷	陥	no	常用漢字表（2010）：「陥」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	隨	随	no	常用漢字表（2010）：「随」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	險	険	no	常用漢字表（2010）：「険」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	隱	隠	no	常用漢字表（2010）：「隠」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	雙	双	no	常用漢字表（2010）：「双」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	雜	雑	no	常用漢字表（2010）：「雑」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	雞	鶏	no	常用漢字表（2010）は「鶏」だけを載せる（「雞」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	霸	覇	no	常用漢字表（2010）：「覇」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	靈	霊	no	常用漢字表（2010）：「霊」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	靜	静	no	常用漢字表（2010）：「静」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	韌	靱	no	日文作「靱」（《表外漢字字体表》印刷标准字体）；「韌」是中文写法	standard		48	
+jp2jp	char	oldform	頹	頽	no	日文作「頽」（《表外漢字字体表》印刷标准字体）；「頹」是中文写法	standard		48	
+jp2jp	char	oldform	顏	顔	no	常用漢字表（2010）は「顔」だけを載せる（「顏」は常用・人名用のどちらの表にもない）	standard		48	
+jp2jp	char	oldform	顛	顚	yes	日文作「顚」（《表外漢字字体表》印刷标准字体）；「顛」是中文写法；同じ字とする根拠がないので確認	either		48	
+jp2jp	char	oldform	顯	顕	no	常用漢字表（2010）：「顕」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	飜	翻	no	常用漢字表（2010）：「翻」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	餘	余	no	常用漢字表（2010）：「余」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	餠	餅	no	表外漢字字体表（2000）：印刷標準字体は「餅」	standard		48	
+jp2jp	char	oldform	騷	騒	no	常用漢字表（2010）：「騒」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	驅	駆	no	常用漢字表（2010）：「駆」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	驗	験	no	常用漢字表（2010）：「験」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	驛	駅	no	常用漢字表（2010）：「駅」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	髓	髄	no	常用漢字表（2010）：「髄」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	體	体	no	常用漢字表（2010）：「体」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	髮	髪	no	常用漢字表（2010）：「髪」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	鬥	闘	yes	OpenCC の日本語ルートが「闘」と書く；同じ字とする根拠がないので確認	either		48	
+jp2jp	char	oldform	鬭	闘	no	常用漢字表（2010）：「闘」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	鱉	鼈	no	JIS X 0208 の字形は「鼈」（「鱉」は JIS X 0208 にない）	standard		48	
+jp2jp	char	oldform	鱷	鰐	no	日文作「鰐」（《表外漢字字体表》印刷标准字体）；「鱷」是中文写法	standard		48	
+jp2jp	char	oldform	鷄	鶏	no	常用漢字表（2010）：「鶏」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	鹽	塩	no	常用漢字表（2010）：「塩」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	麥	麦	no	常用漢字表（2010）：「麦」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	麪	麺	yes	OpenCC の日本語ルートが「麺」と書く；同じ字とする根拠がないので確認	either		48	
+jp2jp	char	oldform	麵	麺	no	常用漢字表（2010）：「麺」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	黃	黄	no	常用漢字表（2010）：「黄」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	黑	黒	no	常用漢字表（2010）：「黒」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	默	黙	no	常用漢字表（2010）：「黙」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	點	点	no	常用漢字表（2010）：「点」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	黨	党	no	常用漢字表（2010）：「党」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	齊	斉	no	常用漢字表（2010）：「斉」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	齋	斎	no	常用漢字表（2010）：「斎」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	齒	歯	no	常用漢字表（2010）：「歯」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	齡	齢	no	常用漢字表（2010）：「齢」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	龍	竜	no	常用漢字表（2010）：「竜」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	龜	亀	no	常用漢字表（2010）：「亀」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	欄	欄	no	常用漢字表（2010）：「欄」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	廊	廊	no	常用漢字表（2010）：「廊」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	朗	朗	no	常用漢字表（2010）：「朗」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	虜	虜	no	常用漢字表（2010）：「虜」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	殺	殺	no	常用漢字表（2010）：「殺」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	類	類	no	常用漢字表（2010）：「類」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	隆	隆	no	常用漢字表（2010）：「隆」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	塚	塚	no	常用漢字表（2010）：「塚」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	猪	猪	no	人名用漢字表（戸籍法施行規則別表第二）：「猪」の括弧内の異体字	standard		48	
+jp2jp	char	oldform	神	神	no	常用漢字表（2010）：「神」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	祥	祥	no	常用漢字表（2010）：「祥」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	福	福	no	常用漢字表（2010）：「福」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	諸	諸	no	常用漢字表（2010）：「諸」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	都	都	no	常用漢字表（2010）：「都」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	侮	侮	no	常用漢字表（2010）：「侮」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	僧	僧	no	常用漢字表（2010）：「僧」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	免	免	no	常用漢字表（2010）：「免」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	勉	勉	no	常用漢字表（2010）：「勉」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	勤	勤	no	常用漢字表（2010）：「勤」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	卑	卑	no	常用漢字表（2010）：「卑」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	喝	喝	no	常用漢字表（2010）：「喝」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	嘆	嘆	no	常用漢字表（2010）：「嘆」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	器	器	no	常用漢字表（2010）：「器」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	塀	塀	no	常用漢字表（2010）：「塀」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	墨	墨	no	常用漢字表（2010）：「墨」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	層	層	no	常用漢字表（2010）：「層」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	悔	悔	no	常用漢字表（2010）：「悔」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	慨	慨	no	常用漢字表（2010）：「慨」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	憎	憎	no	常用漢字表（2010）：「憎」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	懲	懲	no	常用漢字表（2010）：「懲」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	敏	敏	no	常用漢字表（2010）：「敏」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	既	既	no	常用漢字表（2010）：「既」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	暑	暑	no	常用漢字表（2010）：「暑」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	梅	梅	no	常用漢字表（2010）：「梅」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	海	海	no	常用漢字表（2010）：「海」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	渚	渚	no	人名用漢字表（戸籍法施行規則別表第二）：「渚」の括弧内の異体字	standard		48	
+jp2jp	char	oldform	漢	漢	no	常用漢字表（2010）：「漢」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	煮	煮	no	常用漢字表（2010）：「煮」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	琢	琢	no	人名用漢字表（戸籍法施行規則別表第二）：「琢」の括弧内の異体字	standard		48	
+jp2jp	char	oldform	碑	碑	no	常用漢字表（2010）：「碑」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	社	社	no	常用漢字表（2010）：「社」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	祉	祉	no	常用漢字表（2010）：「祉」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	祈	祈	no	常用漢字表（2010）：「祈」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	祐	祐	no	人名用漢字表（戸籍法施行規則別表第二）：「祐」の括弧内の異体字	standard		48	
+jp2jp	char	oldform	祖	祖	no	常用漢字表（2010）：「祖」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	祝	祝	no	常用漢字表（2010）：「祝」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	禍	禍	no	常用漢字表（2010）：「禍」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	禎	禎	no	人名用漢字表（戸籍法施行規則別表第二）：「禎」の括弧内の異体字	standard		48	
+jp2jp	char	oldform	穀	穀	no	常用漢字表（2010）：「穀」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	突	突	no	常用漢字表（2010）：「突」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	節	節	no	常用漢字表（2010）：「節」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	練	練	no	常用漢字表（2010）：「練」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	繁	繁	no	常用漢字表（2010）：「繁」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	署	署	no	常用漢字表（2010）：「署」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	者	者	no	常用漢字表（2010）：「者」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	臭	臭	no	常用漢字表（2010）：「臭」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	著	著	no	常用漢字表（2010）：「著」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	褐	褐	no	常用漢字表（2010）：「褐」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	視	視	no	常用漢字表（2010）：「視」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	謁	謁	no	常用漢字表（2010）：「謁」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	謹	謹	no	常用漢字表（2010）：「謹」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	賓	賓	no	常用漢字表（2010）：「賓」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	贈	贈	no	常用漢字表（2010）：「贈」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	逸	逸	no	常用漢字表（2010）：「逸」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	難	難	no	常用漢字表（2010）：「難」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	響	響	no	常用漢字表（2010）：「響」の旧字体（括弧内）	standard		48	
+jp2jp	char	oldform	頻	頻	no	常用漢字表（2010）：「頻」の旧字体（括弧内）	standard		48	

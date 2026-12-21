@@ -4,7 +4,7 @@
 
 import type { Entry } from './dictionary.ts';
 
-export type CorrectionAction = 'default' | 'add' | 'remove' | 'fold' | 'map' | 'keep' | 'common' | 'surname' | 'general';
+export type CorrectionAction = 'default' | 'add' | 'remove' | 'fold' | 'map' | 'keep' | 'common' | 'surname' | 'general' | 'oldform';
 
 export interface Correction {
 	scheme: string;
@@ -21,7 +21,7 @@ export interface Correction {
 	decision: string;
 }
 
-const ACTIONS = new Set<string>(['default', 'add', 'remove', 'fold', 'map', 'keep', 'common', 'surname', 'general']);
+const ACTIONS = new Set<string>(['default', 'add', 'remove', 'fold', 'map', 'keep', 'common', 'surname', 'general', 'oldform']);
 
 export function parseCorrections(text: string): Correction[] {
 	const rows = text.split('\n').filter(line => line.trim() && !line.startsWith('#'));
@@ -40,9 +40,10 @@ export function parseCorrections(text: string): Correction[] {
 // they belong to (both given as maps, changed in place).
 export function applyCorrections(rows: readonly Correction[], phrases: Map<string, readonly string[]> | null, chars: Map<string, readonly string[]> | null): void {
 	for (const r of rows) {
-		// Common readings (decision 43), surname forms (decision 44) and the regions' general forms
-		// (decision 45) depend on the sentence, so the converter applies them, not the dictionaries.
-		if (r.action === 'keep' || r.action === 'fold' || r.action === 'common' || r.action === 'surname' || r.action === 'general') continue;
+		// Common readings (decision 43), surname forms (decision 44), the regions' general forms
+		// (decision 45) and old forms in Japanese text (decision 48) depend on the sentence, so the
+		// converter applies them, not the dictionaries.
+		if (r.action === 'keep' || r.action === 'fold' || r.action === 'common' || r.action === 'surname' || r.action === 'general' || r.action === 'oldform') continue;
 		if (r.layer === 'word') {
 			if (r.action !== 'map' && r.action !== 'remove') throw new Error(`word correction ${r.scheme} ${r.source}: only map and remove are allowed`);
 			if (!phrases) throw new Error(`word correction ${r.scheme} ${r.source}: the stage has no phrase dictionary`);

@@ -6,11 +6,12 @@
 import { isHan } from './han.ts';
 import { convertRun, groupPlaces, InvariantError } from './doubt.ts';
 import type { DoubtRow, Place } from './doubt.ts';
-import { detectScripts, overallScript, scriptSets } from './detect.ts';
+import { detectScripts, KEPT, overallScript, scriptSets } from './detect.ts';
 import type { DetectUnit, Script, ScriptSets } from './detect.ts';
 import { tally } from './segment.ts';
-import type { Segmentation, Tally } from './segment.ts';
-import { SchemeLibrary } from './schemes.ts';
+import type { Segment, Segmentation, Tally } from './segment.ts';
+import type { Correction } from './corrections.ts';
+import { SCHEMES, SchemeLibrary } from './schemes.ts';
 import { Stretch } from './stretch.ts';
 import type { Basis, Conflict, Hold } from './stretch.ts';
 import type { Project, SchemeId } from './schemes.ts';
@@ -86,12 +87,17 @@ const STANDARD_STAGE: Partial<Record<Target, { scheme: SchemeId; files: Array<[P
 
 // The rules after the route, in order, and the scripts of the stretches each reads (decision 46).
 // 'unify' is decision 42 (with the Japanese route's own choices, 42 (5)) and decision 43.
-type Rule = 'general' | 'surname' | 'foreign' | 'common';
-const RULES: ReadonlyArray<{ rule: 'general' | 'surname' | 'unify'; scripts: readonly Script[]; route: boolean }> = [
+type Rule = 'general' | 'surname' | 'foreign' | 'common' | 'oldform' | 'jp-common';
+const RULES: ReadonlyArray<{ rule: 'general' | 'surname' | 'jp-common' | 'unify' | 'oldform'; scripts: readonly Script[]; route: boolean }> = [
 	{ rule: 'general', scripts: ['s', 't', 'j'], route: true },
 	{ rule: 'surname', scripts: ['s'], route: false },
+	{ rule: 'jp-common', scripts: ['s'], route: true },
 	{ rule: 'unify', scripts: ['s', 't', 'j'], route: false },
+	{ rule: 'oldform', scripts: ['s', 't', 'j'], route: false },
 ];
+
+// Decision 48: the rows of old forms in Japanese text, by target.
+const OLD_FORMS: Partial<Record<Target, string>> = { jp: 'jp2jp' };
 
 // What holds each rule back (decision 46): it writes no character one of these holds for. Measured
 // on the copy of the notes, 2026-12-21: the regions' variant held decision 42 back 6,413 times (毀),
@@ -101,6 +107,8 @@ const HELD_BY: Record<Rule, readonly Hold[]> = {
 	surname: ['word'],
 	foreign: ['pinned', 'regional-variant'],
 	common: ['pinned', 'listed', 'japanese-keep', 'word-list', 'surname-context'],
+	oldform: ['listed'],
+	'jp-common': ['word-row'],
 };
 
 export interface Piece {
@@ -155,6 +163,11 @@ export class Converter {
 	private readonly generalWordList = new Map<Target, Array<{ word: string[]; forms: string[][] }>>();
 	private ownForm: Set<string> | null = null;
 	private readonly variantKept = new Map<string, boolean>();
+	private readonly oldFormRow = new Map<Target, Map<string, { forms: string[]; doubt: boolean; gloss: string; basis: Basis }>>();
+	private readonly keptPairs = new Map<SchemeId, Set<string>>();
+	private readonly wordRows = new Map<SchemeId, Map<string, string[][]>>();
+	private readonly covers = new WeakMap<Stretch, Set<number>>();
+	private readonly aloneCache = new Map<string, Place | null>();
 
 	constructor(library: SchemeLibrary, unit: DetectUnit = 'clause') {
 		this.library = library;
@@ -189,7 +202,9 @@ export class Converter {
 				if (!scripts.includes(span.script) || (route && !scheme)) continue;
 				if (rule === 'general') this.general(target, st);
 				else if (rule === 'surname') this.surnames(target, st);
-				else this.unify(target, st);
+				else if (rule === 'jp-common') this.japaneseCommon(target, st);
+				else if (rule === 'unify') this.unify(target, st);
+				else this.oldForms(target, st);
 			}
 			const output = st.output;
 			checkInvariant(source, output);
@@ -276,10 +291,15 @@ export class Converter {
 			// The regions' own choices at this character, where both list the same ones; else what they write.
 			const listed = regions.map(r => r.places.find(q => q.start === i && q.end === i + 1));
 			const choices = dict ? [...dict, a] : a !== b ? [a, b, x] : listed[0] && listed[1] && listed[0].choices.join() === listed[1].choices.join() ? listed[0].choices.filter(c => forms.includes(c)) : [];
+			// Decision 52 (3): a word's place has every choice written so at i (復決 複決, not 複决); where
+			// that leaves one choice, what was written before stays a choice; one choice is not a place.
 			st.places = st.places.flatMap(q => {
 				if (q.end <= i || q.start > i) return [q];
-				if (q.end - q.start > 1) return [{ ...q, choices: unique(q.choices.map((c, k) => (k === 0 ? [...c].map((y, j) => (q.start + j === i ? form : y)).join('') : c))) }];
-				return [];
+				if (q.end - q.start === 1) return [];
+				const k = i - q.start;
+				const mapped = unique(q.choices.map(c => [...c].map((y, j) => (j === k && y === was ? form : y)).join('')));
+				const choices = mapped.length > 1 ? mapped : unique([...mapped, q.choices[0]!]);
+				return choices.length > 1 ? [{ ...q, choices }] : [];
 			});
 			const old = initial.find(q => q.start === i && q.end === i + 1);
 			// A character the regions also write in Traditional text (于 姓、古义；并州) stays a choice.
@@ -315,6 +335,8 @@ export class Converter {
 				return st.covered(i);
 			case 'surname-context':
 				return script !== 'j' && this.surnameRows(target).get(c)?.forms[0] === c && surnameContext(src, i);
+			case 'word-row':
+				return this.wordRowCover(target, st).has(i);
 		}
 	}
 
@@ -346,6 +368,84 @@ export class Converter {
 			this.variantKept.set(key, kept);
 		}
 		return kept;
+	}
+
+	// Decisions 48 and 49: per old form, variant or vulgar form, the forms the target writes (the first
+	// written), and whether it is still listed. An old form's row comes first.
+	private oldFormRows(target: Target): Map<string, { forms: string[]; doubt: boolean; gloss: string; basis: Basis }> {
+		let map = this.oldFormRow.get(target);
+		if (!map) {
+			map = new Map();
+			const id = OLD_FORMS[target];
+			if (id) {
+				for (const r of this.library.correctionsFor(id)) if (r.action === 'oldform' && r.layer === 'char') map.set(r.source, { forms: [r.result[0]!], doubt: r.doubt, gloss: r.gloss, basis: 'oldform' });
+				for (const [v, forms] of this.library.jpVariants()) if (!map.has(v)) map.set(v, { forms, doubt: forms.length > 1, gloss: '', basis: 'variant' });
+			}
+			this.oldFormRow.set(target, map);
+		}
+		return map;
+	}
+
+	// Decision 48: an old form in a Japanese stretch is written in shinjitai for the Japanese target, the
+	// old form folded (listed where no standard gives the form); decision 49: a variant or vulgar form
+	// likewise in its common form (listed where it has more than one). A compatibility ideograph is written as
+	// its unified character, the Unicode canonical equivalent (羽 for U+FA1E), or that character's
+	// shinjitai where it is itself an old form, folded too.
+	private oldForms(target: Target, st: Stretch): void {
+		if (!OLD_FORMS[target]) return;
+		if (st.script !== 'j') return this.commonForms(target, st);
+		const rows = this.oldFormRows(target);
+		const { src, out } = st;
+		let changed = false;
+		for (let i = 0; i < out.length; i++) {
+			const c = out[i]!;
+			if (c !== src[i]) continue;
+			// A compatibility ideograph whose unified character is itself an old form goes on to its shinjitai.
+			const unified = isHan(c) ? c.normalize('NFC') : c;
+			const row = rows.get(c) ?? rows.get(unified);
+			const forms = row ? row.forms : unified !== c ? [unified] : null;
+			if (!forms || forms.some(f => [...f].length !== 1)) continue;
+			const hold = this.held('oldform', target, st, i);
+			if (hold) {
+				st.hold(i, 'oldform', hold);
+				continue;
+			}
+			st.write(i, forms[0]!, row?.basis ?? 'oldform');
+			st.places = [...st.places, { start: i, end: i + 1, source: c, choices: [...forms, c], kind: 'multiple', folded: !row?.doubt, gloss: row?.gloss ?? '' }];
+			changed = true;
+		}
+		if (changed) st.sort();
+	}
+
+	// Decision 49: the Japanese target's text is in the common forms whatever the source, so that
+	// converting it again changes nothing. What the route of a Chinese stretch writes or leaves (曬 for
+	// 晒, 綫, 窗) is written in the common form too, the route's character folded; where the route lists
+	// the place, each choice is written so, the route's choices kept after them. The old forms of
+	// decision 48 are mostly written by the route itself.
+	private commonForms(target: Target, st: Stretch): void {
+		const rows = this.oldFormRows(target);
+		const { src, out } = st;
+		let changed = false;
+		for (let i = 0; i < out.length; i++) {
+			const c = out[i]!;
+			const row = rows.get(c);
+			if (!row || row.forms.some(f => [...f].length !== 1)) continue;
+			st.write(i, row.forms[0]!, row.basis);
+			const covering = st.places.filter(q => q.start <= i && i < q.end);
+			if (covering.length) {
+				const swap = (choice: string, k: number): string => {
+					const cs = [...choice];
+					const r = rows.get(cs[k]!);
+					if (r) cs[k] = r.forms[0]!;
+					return cs.join('');
+				};
+				st.places = st.places.map(q => (covering.includes(q) ? { ...q, choices: unique([...q.choices.map(ch => swap(ch, i - q.start)), ...q.choices]), folded: q.folded && !row.doubt } : q));
+			} else {
+				st.places = [...st.places, { start: i, end: i + 1, source: src[i]!, choices: [...row.forms, c], kind: 'multiple', folded: !row.doubt, gloss: row.gloss }];
+				changed = true;
+			}
+		}
+		if (changed) st.sort();
 	}
 
 	// Decision 44: per Simplified character that is itself a Traditional surname, the forms to write
@@ -380,7 +480,106 @@ export class Converter {
 			st.places = [...st.places.filter(q => q.start !== i), { start: i, end: i + 1, source: src[i]!, choices: row.forms, kind: 'multiple', folded: true, gloss: row.gloss }];
 			changed = true;
 		}
+		// Decision 53 (4): in a surname context, a character the route lists on its own, which an inherited
+		// word decided without listing it (钟的 鐘的 in 姓钟的人), is listed as it would be on its own.
+		const id = routeOf(target, st.script);
+		for (let i = 0; id && i < src.length; i++) {
+			if (!isHan(src[i]!) || st.covered(i) || !surnameContext(src, i)) continue;
+			const alone = this.alone(id, src[i]!);
+			if (!alone || !alone.choices.includes(out[i]!)) continue;
+			st.places = [...st.places, { ...alone, start: i, end: i + 1, choices: unique([out[i]!, ...alone.choices]) }];
+			changed = true;
+		}
 		if (changed) st.sort();
+	}
+
+	// The place a route gives a character on its own, if it lists it.
+	private alone(id: SchemeId, c: string): Place | null {
+		const key = id + c;
+		if (!this.aloneCache.has(key)) {
+			const place = convertRun(this.library.get(id), c).places.find(q => q.start === 0 && q.end === 1 && q.choices.length > 1) ?? null;
+			this.aloneCache.set(key, place);
+		}
+		return this.aloneCache.get(key)!;
+	}
+
+	// Decision 53 (2): Simplified text for the Japanese target. Where the source character is one Japanese
+	// uses in common writing (Joyo, Jinmeiyo) and the route writes one general writing does not use (覈
+	// for 核, 佈 for 布, 迴 for 回; decision 54: one only the Jinmeiyo table has, 註 for 注, 摺 for 折, as
+	// that table is for names), the source character is written, the route's folded; where the route
+	// lists the place, each choice is written so. A word row of the route decides first (沉淀 沈殿, 奏折
+	// 奏摺), and a keep row names a form of the route Japanese writes for that meaning (鬆 for 松: 骨粗鬆症).
+	private japaneseCommon(target: Target, st: Stretch): void {
+		if (target !== 'jp') return;
+		const common = this.library.jpCommon();
+		const joyo = this.library.jpJoyo();
+		const kept = this.routeKeeps(routeOf(target, st.script));
+		const { src, out } = st;
+		let changed = false;
+		for (let i = 0; i < out.length; i++) {
+			const c = src[i]!;
+			const o = out[i]!;
+			if (o === c || !common.has(c) || joyo.has(o) || !isHan(o) || kept.has(c + o)) continue;
+			const hold = this.held('jp-common', target, st, i);
+			if (hold) {
+				st.hold(i, 'jp-common', hold);
+				continue;
+			}
+			st.write(i, c, 'jp-common');
+			const covering = st.places.filter(q => q.start <= i && i < q.end);
+			if (covering.length) {
+				const swap = (choice: string, k: number): string => [...choice].map((y, j) => (j === k && y === o ? c : y)).join('');
+				st.places = st.places.map(q => (covering.includes(q) ? { ...q, choices: unique([...q.choices.map(ch => swap(ch, i - q.start)), ...q.choices]) } : q));
+			} else {
+				st.places = [...st.places, { start: i, end: i + 1, source: c, choices: [c, o], kind: 'multiple', folded: true, gloss: '' }];
+				changed = true;
+			}
+		}
+		if (changed) st.sort();
+	}
+
+	// Decision 53: per route, the source and route characters its keep rows name (松鬆).
+	private routeKeeps(id: SchemeId | null): Set<string> {
+		if (!id) return new Set();
+		let set = this.keptPairs.get(id);
+		if (!set) {
+			set = new Set(this.firstStageRows(id).filter(r => r.layer === 'char' && r.action === 'keep').flatMap(r => r.result.map(x => r.source + x)));
+			this.keptPairs.set(id, set);
+		}
+		return set;
+	}
+
+	// Our correction rows for the first stage of a route: the rows its source text is matched against.
+	private firstStageRows(id: SchemeId): Correction[] {
+		const c = SCHEMES[id][0]?.corrections;
+		const first = Array.isArray(c) ? c[0] : c;
+		return first ? this.library.correctionsFor(first) : [];
+	}
+
+	// The positions of the stretch a word row of the route's first stage covers (map and keep rows).
+	private wordRowCover(target: Target, st: Stretch): Set<number> {
+		let cover = this.covers.get(st);
+		if (cover) return cover;
+		cover = new Set();
+		const id = routeOf(target, st.script);
+		if (id) {
+			let words = this.wordRows.get(id);
+			if (!words) {
+				words = new Map();
+				for (const r of this.firstStageRows(id)) {
+					if (r.layer !== 'word' || (r.action !== 'map' && r.action !== 'keep')) continue;
+					const w = [...r.source];
+					words.set(w[0]!, [...(words.get(w[0]!) ?? []), w]);
+				}
+				this.wordRows.set(id, words);
+			}
+			const { src } = st;
+			for (let s = 0; s < src.length; s++) {
+				for (const w of words.get(src[s]!) ?? []) if (s + w.length <= src.length && w.every((x, j) => src[s + j] === x)) w.forEach((_, j) => cover!.add(s + j));
+			}
+		}
+		this.covers.set(st, cover);
+		return cover;
 	}
 
 	// Decision 43: common readings for the target (its table lacks the character, the reading it has).
@@ -568,13 +767,10 @@ export class Converter {
 		const fallback = overallScript(this.scriptSets(), all) ?? FALLBACK[target];
 		const pieces: Piece[] = [];
 		for (const range of segmentation.ranges) {
+			pieces.push(...this.convertJoined(target, text, range.segments, fallback));
 			for (const seg of range.segments) {
-				if (seg.kind === 'keep') continue;
+				if (seg.kind !== 'wikilink') continue;
 				const converted = this.convertText(target, text.slice(seg.from, seg.to), seg.from, fallback);
-				if (seg.kind === 'text') {
-					pieces.push(...converted);
-					continue;
-				}
 				// One piece for the whole target: the alias is the converted target.
 				const output = converted.map(p => p.output).join('');
 				const places: Place[] = [];
@@ -599,10 +795,105 @@ export class Converter {
 				});
 			}
 		}
+		pieces.sort((x, y) => x.from - y.from);
 		const rows = groupPlaces(pieces.flatMap(p => p.places));
 		return { pieces, rows, report: report(text, segmentation, pieces, rows) };
 	}
+
+	// Decision 51: the text segments of one range are converted as one text, so that a word or a clause
+	// cut by Markdown (これは**芸術**の話です) is read whole. Formatting marks between two segments are left
+	// out, so the word goes on across them; any other kept text (code, a link's address, a wikilink)
+	// stands as one character that ends a word (a line break where it has one). The output goes back to
+	// the segments it came from: one piece per segment and script, or, where a place crosses formatting
+	// marks, one piece over both segments with the marks in it, unchanged, in every choice too.
+	private convertJoined(target: Target, text: string, segments: readonly Segment[], fallback: Script): Piece[] {
+		// Per code point of the joined text: its UTF-16 offset in the note, or -1 for a stand-in.
+		const at: number[] = [];
+		const seg: number[] = [];
+		let joined = '';
+		let end: number | null = null;
+		segments.forEach((sg, n) => {
+			if (sg.kind !== 'text') return;
+			const gap = end === null ? '' : text.slice(end, sg.from);
+			if (gap && !FORMATTING_MARKS.test(gap)) {
+				joined += gap.includes('\n') ? '\n' : KEPT;
+				at.push(-1);
+				seg.push(-1);
+			}
+			let off = sg.from;
+			for (const ch of text.slice(sg.from, sg.to)) {
+				joined += ch;
+				at.push(off);
+				seg.push(n);
+				off += ch.length;
+			}
+			end = sg.to;
+		});
+		if (!joined) return [];
+		const pieces: Piece[] = [];
+		let base = 0;
+		for (const p of this.convertText(target, joined, 0, fallback)) {
+			const src = [...p.source];
+			const out = [...p.output];
+			const span = (k: number): number => seg[base + k]!;
+			// Runs of the piece within one segment, joined where a place crosses from one to the next.
+			const runs: Array<[number, number]> = [];
+			for (let k = 0; k < src.length; k++) {
+				if (span(k) < 0) continue;
+				const last = runs[runs.length - 1];
+				if (last && last[1] === k && span(k - 1) === span(k)) last[1] = k + 1;
+				else runs.push([k, k + 1]);
+			}
+			for (const q of p.places) {
+				const hit = runs.filter(r => r[0] < q.end && q.start < r[1]);
+				if (hit.length < 2) continue;
+				const merged: [number, number] = [hit[0]![0], hit[hit.length - 1]![1]];
+				runs.splice(runs.indexOf(hit[0]!), hit.length, merged);
+			}
+			for (const [a, b] of runs) {
+				const from = at[base + a]!;
+				const last = at[base + b - 1]!;
+				const to = last + src[b - 1]!.length;
+				const source = text.slice(from, to);
+				// Code point m of the piece's source comes from code point k of the converted text, or is a mark.
+				const fromK = new Map<number, number>();
+				let m = 0;
+				for (let u = from, k = a; u < to; m++) {
+					if (k < b && at[base + k] === u) fromK.set(m, k++);
+					u += String.fromCodePoint(text.codePointAt(u)!).length;
+				}
+				const cps = [...source];
+				const write = (chars: readonly string[], k0: number) => cps.map((c, j) => (fromK.has(j) ? chars[fromK.get(j)! - k0]! : c)).join('');
+				const toM = new Map([...fromK].map(([j, k]) => [k, j]));
+				const places: Place[] = p.places
+					.filter(q => q.start >= a && q.end <= b)
+					.map(q => {
+						const start = toM.get(q.start)!;
+						const stop = toM.get(q.end - 1)! + 1;
+						const pick = (choice: string): string => cps.slice(start, stop).map((c, j) => (fromK.has(start + j) ? [...choice][fromK.get(start + j)! - q.start]! : c)).join('');
+						return { ...q, start, end: stop, source: pick(q.source), choices: q.choices.map(pick) };
+					});
+				pieces.push({
+					from,
+					to,
+					source,
+					output: write(out, 0),
+					script: p.script,
+					scheme: p.scheme,
+					places,
+					basis: cps.map((_, j) => (fromK.has(j) ? p.basis[fromK.get(j)!]! : 'source')),
+					conflicts: p.conflicts.filter(c => c.i >= a && c.i < b).map(c => ({ ...c, i: toM.get(c.i)! })),
+					wikilink: null,
+				});
+			}
+			base += src.length;
+		}
+		return pieces;
+	}
 }
+
+// Decision 51: what may stand between two text segments of one word (bold, italic, highlight, strike).
+const FORMATTING_MARKS = /^[*_=~]+$/;
 
 // Before anything is written: the output has as many code points as the source, and every code
 // point that is not Han is unchanged (方案第二稿 §3, step 5).

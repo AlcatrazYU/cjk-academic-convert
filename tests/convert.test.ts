@@ -6,10 +6,11 @@ import assert from 'node:assert/strict';
 import { convertRun, groupPlaces, InvariantError } from '../src/core/doubt.ts';
 import type { Place } from '../src/core/doubt.ts';
 import { checkInvariant, Converter, edits, writtenText } from '../src/core/convert.ts';
-import { detectScripts } from '../src/core/detect.ts';
+import { detectScripts, KEPT } from '../src/core/detect.ts';
 import { SchemeLibrary } from '../src/core/schemes.ts';
 import type { SchemeId } from '../src/core/schemes.ts';
-import type { Segmentation } from '../src/core/segment.ts';
+import { segment } from '../src/core/segment.ts';
+import type { Segmentation, SyntaxNode } from '../src/core/segment.ts';
 import { readData } from './support/data.ts';
 
 const lib = new SchemeLibrary(readData);
@@ -89,6 +90,28 @@ test('detection: kana means Japanese; a clause decides for itself; quotations ju
 	assert.deepEqual(scripts('第一行这样写\n第二行這樣寫'), ['第一行这样写\n=s', '第二行這樣寫=t']);
 });
 
+test('detection over text joined around kept Markdown judges each piece as before (decision 51)', () => {
+	const sets = (converter as unknown as { scriptSets(): Parameters<typeof detectScripts>[0] }).scriptSets();
+	// | stands for kept Markdown (a link's address, code, an HTML tag) between two pieces of text.
+	const scripts = (text: string) => {
+		const t = text.replaceAll('|', KEPT);
+		return detectScripts(sets, t, 's').map(s => `${t.slice(s.from, s.to).replaceAll(KEPT, '|')}=${s.script}`);
+	};
+	// A line nothing decides goes with the nearest line that is decided, Japanese included; not with
+	// the whole text, which Japanese quotations can tip.
+	assert.deepEqual(scripts('茶道\n茶道の作法を学ぶ'), ['茶道\n茶道の作法を学ぶ=j']);
+	assert.deepEqual(scripts('### 目次\n原文：他通过考试\n引文：これは試験の話です'), ['### 目次\n原文：他通过考试\n=s', '引文：これは試験の話です=j']);
+	assert.deepEqual(scripts('写法说明：\n- 「這」「这」都可以\n- 日本語では「です」を文末に置く'), ['写法说明：\n- 「=s', '這」=t', '「这」都可以\n=s', '- 日本語では「です」を文末に置く=j']);
+	// A piece Japanese on its own stays Japanese in a Chinese line; Chinese pieces stay Chinese.
+	assert.deepEqual(scripts('参见|山田先生著、海辺の町の記録|。'), ['参见|=s', '山田先生著、海辺の町の記録|。=j']);
+	assert.deepEqual(scripts('这本カタログ的用法|，请把这一节加进目录'), ['这本カタログ的用法|=j', '，请把这一节加进目录=s']);
+	// A piece nothing decides goes with the nearest piece that is decided.
+	assert.deepEqual(scripts('|貸出／返却|窓口で手続きします'), ['|貸出／返却|窓口で手続きします=j']);
+	assert.deepEqual(scripts('我们的笔记里有|目次番号|，还有检索方法'), ['我们的笔记里有|目次番号|，还有检索方法=s']);
+	// An undecided clause looks within its own piece first.
+	assert.deepEqual(scripts('这是我写的批注|：其人本居於此，而後遷於西鄉。'), ['这是我写的批注|=s', '：其人本居於此，而後遷於西鄉。=t']);
+});
+
 test('a traditional quotation in simplified text is not converted again (方案 R6)', () => {
 	const text = '他说：「這齣戲很長」我们一起去看了。';
 	const out = converter.convertText('gov', text).map(p => p.output).join('');
@@ -115,6 +138,53 @@ test('converting a note: wikilink targets get an alias, kept segments stay, edit
 	assert.equal(writtenText(inTable), '读书笔记\\|讀書筆記');
 });
 
+// Obsidian's nodes for **inner** or ==inner== starting at a (names as in tests/fixtures/markdown-nodes.json).
+const marked = (kind: 'strong' | 'highlight', a: number, n: number): SyntaxNode[] => [
+	[a, a + 2, `formatting_formatting-${kind}_${kind}`],
+	[a + 2, a + 2 + n, kind],
+	[a + 2 + n, a + 4 + n, `formatting_formatting-${kind}_formatting-${kind}-end_${kind}`],
+];
+const code = (a: number, n: number): SyntaxNode[] => [
+	[a, a + 1, 'formatting_formatting-code_inline-code'],
+	[a + 1, a + 1 + n, 'inline-code'],
+	[a + 1 + n, a + 2 + n, 'formatting_formatting-code_formatting-code-end_inline-code'],
+];
+const written = (target: 's' | 'gov' | 'tw' | 'hk' | 'jp', text: string, nodes: SyntaxNode[]) => {
+	const conversion = converter.convert(target, text, segment(text, nodes, [{ from: 0, to: text.length }]));
+	let out = text;
+	for (const e of [...edits(conversion.pieces)].reverse()) out = out.slice(0, e.from) + e.insert + out.slice(e.to);
+	return { out, rows: conversion.rows.map(r => r.choices.map(c => c.replace(/[*=]/g, '')).join('/')), pieces: conversion.pieces };
+};
+
+test('text cut by bold or highlight converts as it would without them (decision 51)', () => {
+	const cases: Array<['s' | 'gov' | 'tw' | 'hk' | 'jp', string, SyntaxNode[], string]> = [
+		['s', 'これは**芸術**の話です。', marked('strong', 3, 2), 'これは**艺术**の话です。'],
+		['tw', '日本の==弁護士==に相談した。', marked('highlight', 3, 3), '日本の==辯護士==に相談した。'],
+		['gov', '日本の==弁護士==に相談した。', marked('highlight', 3, 3), '日本の==辯護士==に相談した。'],
+		['s', '張三著**《山海札記》**', marked('strong', 3, 6), '张三著**《山海札记》**'],
+		['gov', '**涂**先生来了。', marked('strong', 0, 1), '**涂**先生來了。'],
+	];
+	for (const [target, text, nodes, want] of cases) {
+		const plain = text.replace(/\*\*|==/g, '');
+		const a = written(target, text, nodes);
+		const b = written(target, plain, []);
+		assert.equal(a.out, want, text);
+		assert.equal(a.out.replace(/\*\*|==/g, ''), b.out, text);
+		assert.deepEqual(a.rows, b.rows, text);
+	}
+});
+
+test('a place across formatting marks keeps them in every choice; other kept text ends a word (decision 51)', () => {
+	const r = written('gov', '**复**决', marked('strong', 0, 1));
+	assert.equal(r.out, '**復**決');
+	const piece = r.pieces.find(p => p.places.length)!;
+	assert.equal(piece.source, '复**决');
+	assert.deepEqual(piece.places.map(q => q.choices), [['復**決', '複**決']]);
+	assert.equal(writtenText(piece, new Map([[0, '複**決']])), '複**決');
+	// Inline code between two characters: no word across it (头发 would be 頭髮).
+	assert.equal(written('gov', '头`x`发', code(1, 1)).out, '頭`x`發');
+});
+
 test('a chosen candidate replaces the written one', () => {
 	const [piece] = converter.convertText('gov', '保护发展');
 	assert.ok(piece);
@@ -133,4 +203,30 @@ test('every written character says why, and a rule held back is recorded (decisi
 	assert.deepEqual(why('gov', '敵軍日强，我軍日弱。').basis, ['3:general']);
 	assert.deepEqual(why('gov', '涂先生来了').basis, ['0:surname']);
 	assert.deepEqual(why('hk', '鳥の群れ'), { output: '鳥の羣れ', basis: ['2:japanese'], conflicts: [] });
+});
+
+test('old forms in Japanese text become shinjitai for the Japanese target, the old form folded (decision 48)', () => {
+	const [p] = converter.convertText('jp', '國語を學ぶ');
+	assert.ok(p);
+	assert.equal(p.output, '国語を学ぶ');
+	assert.deepEqual(brief(p.places), ['國:国/國:multiple:folded', '學:学/學:multiple:folded']);
+	// A compatibility ideograph is written as its unified character.
+	const [q] = converter.convertText('jp', '\uFA1Eを広げる');
+	assert.equal(q?.output, '羽を広げる');
+	assert.deepEqual(q?.basis.slice(0, 1), ['oldform']);
+});
+
+test('variant forms become the common form for the Japanese target, folded, listed where there are several (decision 49)', () => {
+	const [p] = converter.convertText('jp', '舘の主人と山嵜さん');
+	assert.ok(p);
+	assert.equal(p.output, '館の主人と山崎さん');
+	assert.deepEqual(brief(p.places), ['舘:館/舘:multiple:folded', '嵜:崎/埼/嵜:multiple']);
+	assert.deepEqual([p.basis[0], p.basis[6]], ['variant', 'variant']);
+	// What only JIS X 0208 writes stays; so does a character Chinese keeps apart.
+	assert.equal(converter.convertText('jp', '焔を見て縄を繋ぐ')[0]?.output, '焔を見て縄を繋ぐ');
+	// Chinese text converted to Japanese is in the common forms too, so that a second conversion changes nothing.
+	const [c] = converter.convertText('jp', '這條綫索');
+	assert.equal(c?.output, '這条線索');
+	assert.deepEqual(brief(c!.places).filter(b => b.startsWith('綫')), ['綫:線/綫:multiple:folded']);
+	assert.equal(converter.convertText('jp', '你好嗎')[0]?.output, '你好嗎');
 });

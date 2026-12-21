@@ -43,8 +43,12 @@ export function scriptSets(st: readonly Entry[], ts: readonly Entry[], jp: reado
 // Hiragana and katakana, without the middle dot and the long vowel mark Chinese text also uses.
 const KANA = /[\u3041-\u3096\u309d\u309e\u30a1-\u30fa\u30fd\u30fe\u31f0-\u31ff\uff66-\uff9d]/u;
 const HAN = /\p{Script=Han}/u;
-// Clause boundaries: sentence and clause punctuation, quotation marks and brackets.
-const CLAUSE_END = /[。！？；，、：!?;,:「」『』“”‘’《》〈〉（）()\[\]【】]/u;
+// Where the converter joined text around kept Markdown (a link's address, code, an HTML tag): one
+// character no dictionary word holds (decision 51). The text between two of them was a piece of
+// its own in the note, so it ends a clause, and it is Japanese if it is Japanese on its own.
+export const KEPT = '\uFFFC';
+// Clause boundaries: sentence and clause punctuation, quotation marks and brackets, kept Markdown.
+const CLAUSE_END = /[。！？；，、：!?;,:「」『』“”‘’《》〈〉（）()\[\]【】\uFFFC]/u;
 const OPEN_QUOTE = '「『“‘';
 const CLOSE_QUOTE = '」』”’';
 
@@ -111,6 +115,15 @@ export type DetectUnit = 'clause' | 'paragraph';
 // text decides it. Adjacent spans of the same script are joined.
 export function detectScripts(sets: ScriptSets, text: string, fallback: Script, unit: DetectUnit = 'clause'): ScriptSpan[] {
 	const whole = lean(count(sets, text)) ?? fallback;
+	// What each line decides on its own. A line nothing decides goes with the nearest line that is
+	// decided, before it, else after it (a heading of two characters goes with the text under it,
+	// Japanese included), else with the whole text.
+	const lines = text.split('\n');
+	const own = lines.map((line): Script | null => {
+		const c = count(sets, line);
+		return isJapanese(c) ? 'j' : lean(c);
+	});
+	const nearLine = (i: number): Script | null => own.slice(0, i).reverse().find(x => x !== null) ?? own.slice(i + 1).find(x => x !== null) ?? null;
 	const spans: ScriptSpan[] = [];
 	const push = (from: number, to: number, script: Script): void => {
 		if (to <= from) return;
@@ -119,18 +132,23 @@ export function detectScripts(sets: ScriptSets, text: string, fallback: Script, 
 		else spans.push({ from, to, script });
 	};
 	let at = 0;
-	for (const line of text.split('\n')) {
+	for (const [index, line] of lines.entries()) {
 		const from = at;
 		const to = at + line.length;
 		at = to + 1;
 		const c = count(sets, line);
-		if (isJapanese(c)) {
+		// A line joined around kept Markdown is judged piece by piece (decision 51), as the pieces were
+		// before they were joined: a Japanese piece is Japanese; a piece with characters only Chinese
+		// writes is Chinese, whatever the line; the rest go with the nearest piece that is decided.
+		const lineJapanese = isJapanese(c);
+		const japanese = japanesePieces(sets, text, from, to, lineJapanese);
+		if (japanese === 'all') {
 			push(from, Math.min(at, text.length), 'j');
 			continue;
 		}
-		const paragraph = lean(c) ?? whole;
+		const paragraph = lean(c) ?? nearLine(index) ?? whole;
 		if (unit === 'paragraph') {
-			push(from, Math.min(at, text.length), paragraph);
+			push(from, Math.min(at, text.length), lineJapanese ? 'j' : paragraph);
 			continue;
 		}
 		// Clauses, each ending after its punctuation; a clause inside quotation marks is quoted.
@@ -149,17 +167,56 @@ export function detectScripts(sets: ScriptSets, text: string, fallback: Script, 
 			}
 		}
 		if (start < to) clauses.push({ from: start, to, quoted: startDepth > 0, script: null });
-		for (const cl of clauses) cl.script = lean(count(sets, text.slice(cl.from, cl.to)));
+		// A clause in a Japanese piece is Japanese, and decides no other clause.
+		const forced = clauses.map(cl => japanese.some(([a, b]) => cl.from >= a && cl.to <= b));
+		clauses.forEach((cl, i) => {
+			cl.script = forced[i] ? 'j' : lean(count(sets, text.slice(cl.from, cl.to)));
+		});
 		// An undecided clause goes with the nearest decided clause before it, else after it, on the
-		// same side of the quotation marks; else with the paragraph.
-		const decided = clauses.map(cl => cl.script);
+		// same side of the quotation marks: first within its own piece of a joined line, then across
+		// pieces (decision 51); else with the paragraph.
+		const decided = clauses.map((cl, i) => (forced[i] ? null : cl.script));
+		const piece = clauses.map(cl => [...text.slice(from, cl.from)].filter(ch => ch === KEPT).length);
 		clauses.forEach((cl, i) => {
 			if (cl.script) return;
-			const near = (list: typeof clauses): Script | null => list.find((x, k) => x.quoted === cl.quoted && decided[clauses.indexOf(x)] !== null && k >= 0)?.script ?? null;
-			cl.script = near(clauses.slice(0, i).reverse()) ?? near(clauses.slice(i + 1)) ?? paragraph;
+			const near = (ks: number[]): Script | null => {
+				const k = ks.find(x => clauses[x]!.quoted === cl.quoted && decided[x] !== null);
+				return k === undefined ? null : decided[k]!;
+			};
+			const before = clauses.map((_, k) => k).slice(0, i).reverse();
+			const after = clauses.map((_, k) => k).slice(i + 1);
+			const own = (k: number): boolean => piece[k] === piece[i];
+			cl.script = near(before.filter(own)) ?? near(after.filter(own)) ?? near(before) ?? near(after) ?? paragraph;
 		});
 		for (const cl of clauses) push(cl.from, cl.to, cl.script!);
 		push(to, Math.min(at, text.length), clauses[clauses.length - 1]?.script ?? paragraph);
 	}
 	return spans;
+}
+
+// The pieces of text[from, to) between kept Markdown, each with the KEPT that ends it, that are
+// Japanese. A piece is Japanese on its own, or Chinese if it holds a character only Chinese writes
+// (这 國); a piece that is neither (貸出, 目次) goes with the nearest piece that is, before it, else
+// after it, else with the line. 'all' when the whole line is Japanese: a Japanese line without kept
+// Markdown, or one whose every piece is.
+function japanesePieces(sets: ScriptSets, text: string, from: number, to: number, lineJapanese: boolean): Array<[number, number]> | 'all' {
+	const line = text.slice(from, to);
+	if (!line.includes(KEPT)) return lineJapanese ? 'all' : [];
+	const pieces: Array<{ from: number; to: number; japanese: boolean | null }> = [];
+	let start = from;
+	for (const piece of line.split(KEPT)) {
+		const end = Math.min(start + piece.length + 1, to);
+		const c = count(sets, piece);
+		pieces.push({ from: start, to: end, japanese: isJapanese(c) ? true : c.sx + c.tx > 0 ? false : null });
+		start = end;
+	}
+	const own = pieces.map(p => p.japanese);
+	pieces.forEach((p, i) => {
+		if (p.japanese !== null) return;
+		const before = own.slice(0, i).reverse().find(x => x !== null);
+		const after = own.slice(i + 1).find(x => x !== null);
+		p.japanese = before ?? after ?? lineJapanese;
+	});
+	const found = pieces.filter(p => p.japanese).map((p): [number, number] => [p.from, p.to]);
+	return found.length === pieces.length ? 'all' : found;
 }

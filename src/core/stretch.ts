@@ -13,7 +13,9 @@ import type { Script } from './detect.ts';
 //   foreign    decision 42: a character the target cannot have, written by another script's route
 //   japanese   decision 42 (5): the Japanese route's own choice the target writes
 //   common     decision 43: the common reading of a character the target's table lacks
-export type Basis = 'source' | 'route' | 'general' | 'surname' | 'foreign' | 'japanese' | 'common';
+//   oldform    decision 48: an old form in Japanese text, written in shinjitai for the Japanese target
+//   variant    decision 49: a variant or vulgar form in Japanese text, written in the common form
+export type Basis = 'source' | 'route' | 'general' | 'surname' | 'foreign' | 'japanese' | 'common' | 'oldform' | 'variant' | 'jp-common';
 
 // What stops a rule from writing a character (decision 46):
 //   pinned            the route pins it (Japanese 咲 is not Chinese 笑)
@@ -24,7 +26,8 @@ export type Basis = 'source' | 'route' | 'general' | 'surname' | 'foreign' | 'ja
 //   word-list         a Traditional word from the word lists covers it (叶韻 張三丰)
 //   listed            a place already lists it
 //   surname-context   a surname in a surname context (涂先生)
-export type Hold = 'pinned' | 'regions-write' | 'regional-variant' | 'japanese-keep' | 'word' | 'word-list' | 'listed' | 'surname-context';
+//   word-row          a word row of our corrections for the route covers it (沉淀 沈殿, decision 53)
+export type Hold = 'pinned' | 'regions-write' | 'regional-variant' | 'japanese-keep' | 'word' | 'word-list' | 'listed' | 'surname-context' | 'word-row';
 
 // One rule meeting another (decision 46): it changed what another rule had written (held null), or
 // something else held it back. Counted by the regression, so that rules working against each

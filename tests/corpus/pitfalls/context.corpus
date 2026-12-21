@@ -39,3 +39,50 @@
 鳥の〔群〕れが〔峰〕を越える	to-gov=群,峰 | to-tw=群,峰 | to-hk=羣,峯 | to-jp=群,峰	香港字形表作羣、峯；日文路线自己列出的目标写法照写（第 42 条（5））
 〔机〕の上に本がある	to-s=机 | to-t=机 | to-jp=机	日文的机是书桌，不是機的简体
 壁の紙が〔剥〕がれた	to-s=剥 | to-gov=剥 | to-tw=剝 | to-hk=剝 | to-jp=剥	常用漢字表 剥；台港作剝
+
+# Decision 48: old forms in Japanese text are written in shinjitai for the Japanese target, the old form folded.
+〔國〕語の〔歷〕史を〔學〕ぶ	to-jp=国,歴,学	常用漢字表括号里的旧字体（第 48 条）
+〔內〕容を〔點〕〔檢〕する	to-jp=内,点,検	內不在常用、人名用两表，常用漢字表只收内（第 48 条）
+話は多岐に〔亙〕る	to-jp=亘	人名用漢字表括号里的异体（第 48 条）
+高い〔峯〕を仰ぐ	to-jp=峯	峯本身是人名用漢字，日文照写（第 48 条）
+〔兇〕器を捨てる	to-jp=兇	1956 年書きかえ前的字，日文原文照写（第 48 条，需求 4.4）
+〔颱〕風が近づく	to-jp=颱	1956 年書きかえ前的字，日文原文照写（第 48 条，需求 4.4）
+穴を〔填〕める	to-jp=填	常用漢字表允许的写法，日文照写（第 48 条）
+〔檜〕の舞台に立つ	to-jp=檜	表外漢字字体表的印刷标准字体，日文照写；人名用漢字表括号只是起名可用「桧」（第 48 条）
+
+# Decision 49: variant and vulgar forms in Japanese text are written in the common form for the Japanese target, the variant folded.
+〔舘〕の主人に会う	to-jp=館	俗字，MJ 縮退マップ（法務省の対照表）、KANJIDIC2、Unihan 都作館（第 49 条）
+〔噐〕に水を注ぐ	to-jp=器	俗字（第 49 条）
+山〔嵜〕さんが来た	to-jp=崎	嵜可对应崎、埼两字，列出确认（第 49 条）
+〔焔〕が高く上がる	to-jp=焔	焔是 JIS X 0208 里的写法，焰不在其中，日文照写（第 49 条）
+縄を〔繋〕ぐ	to-jp=繋	繋是 JIS X 0208 里的写法，繫不在其中，日文照写（第 49 条）
+水戸光〔圀〕の話	to-jp=圀	中文里圀和国是两个字，不收（第 49 条）
+這條〔綫〕索很重要	to-jp=線	中文段落转日文同样写通用字形，綫、線在中文里是一个字（第 49 条）
+你好〔嗎〕	to-jp=嗎	中文里嗎（吗）和罵（骂）是两个字，不收（第 49 条）
+〔窗〕外下着雨	to-jp=窓	中文段落转日文写通用字形（第 49 条）
+
+# Decision 52: a later rule does not overturn an earlier one. Annex 1 notes keep the standard character; dictionary words come before the character tables.
+〔秘〕密会议开完了	to-gov=秘	附件 1 注释 37：「祕」可用于姓氏人名，其他意义用「秘」（第 52 条）
+叱〔咤〕风云的人物	to-gov=咤 | to-tw=吒	附件 1 注释 52：「吒」读 zhà 时用「咤」；台湾标准字表只收「吒」，重編本词条作「叱吒」（第 52 条）
+桌子长一百〔厘〕米	to-gov=厘	附件 1 注释 31：「釐」读 lí 时用「厘」（第 52 条）
+到处〔搜〕集资料	to-gov=搜	附件 1 注释 44：「蒐」其他意义用「搜」（第 52 条）
+河水〔泛〕滥成灾	to-gov=泛	附件 1 注释 21：「氾」读 fàn 时用「泛」（第 52 条）
+得了带状〔疱〕疹	to-tw=疱	教育部重編國語辭典修訂本：疱疹、帶狀疱疹、水疱作「疱」，「皰」只在面皰（第 52 条）
+
+# Decision 53: Simplified text into Japanese keeps a character Japanese uses in common writing where the route would write one it does not.
+人参和审〔核〕结果	to-jp=核	「核」是常用漢字，路线给的「覈」不是，写回原字（第 53 条）
+结果都公〔布〕了	to-jp=布	「布」是常用漢字，「佈」不是（第 53 条）
+不要〔回〕避问题	to-jp=回	「回」是常用漢字，「迴」不是（第 53 条）
+〔欲〕望很强	to-jp=欲	「欲」是常用漢字，「慾」不是；1956 年書きかえ 慾→欲（第 53 条）
+他〔吃〕了一碗饭	to-jp=吃	第 19 条，钉住，继承词条也不写「喫」（第 53 条）
+骨质疏〔松〕	to-jp=鬆	日文「鬆」表示疏松（骨粗鬆症），路线按词写的照留（第 53 条）
+〔沈〕阳的冬天	to-jp=瀋	日文写地名「瀋陽」（第 53 条）
+河底有沉〔淀〕	to-jp=殿	1956 年書きかえ 沈澱→沈殿（第 53 条）
+姓〔钟〕的人来了	to-tw+to-hk=鍾	继承词条「钟的→鐘的」在姓氏语境里不能悄悄定，至少列出（第 53 条）
+# Decision 54: the route's character counts as common only if it is Joyo; a Jinmeiyo character is for names.
+这本书的〔注〕释很详细	to-jp=注	「註」只在人名用漢字表里；1956 年書きかえ 註釈→注釈（第 54 条）
+把桌子〔折〕叠起来	to-jp=折	「摺」只在人名用漢字表里，日文写「折畳」（第 54 条）
+新买的家〔具〕	to-jp=具	日文写「家具」，「俱」只在人名用漢字表里（第 54 条）
+清代奏〔折〕	to-jp=摺	日本学界写清代档案「奏摺」，词行照写（第 54 条）
+侥〔幸〕取胜	to-jp=倖	日文通行写「僥倖」，词行照写（第 54 条）
+这只猫很可〔怜〕	to-jp=憐	日文「怜」是聪明（怜悧），可怜写「可憐」（第 54 条）
