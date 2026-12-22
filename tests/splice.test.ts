@@ -26,7 +26,8 @@ const JOIN = ['', '，', '。', ' ', '\n', '\n\n', '：', '、', '；', '…'];
 // Changes on the second pass that no confirmation line covers. Each is a short clause with no
 // character of its own that shows its script (仆人, 台風, 沈重, 豆干): it follows its neighbours,
 // and after the first pass the neighbours read the other way (P3 category 2, step 2 item 5).
-// Decision 55 (藴 麽 no longer read as Simplified) and 58 (沈 stays 沈) took five of them away.
+// Decision 55 (藴 麽 no longer read as Simplified) and 58 (沈 stays 沈) took five of them away; 59 (彫零 is 凋零
+// in Traditional text only) added one.
 const KNOWN = [
 	'gov #1399 舍→捨',
 	'gov #2403 里→裏',

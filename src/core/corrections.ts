@@ -4,7 +4,7 @@
 
 import type { Entry } from './dictionary.ts';
 
-export type CorrectionAction = 'default' | 'add' | 'remove' | 'fold' | 'map' | 'keep' | 'common' | 'surname' | 'general' | 'oldform' | 'only';
+export type CorrectionAction = 'default' | 'add' | 'remove' | 'fold' | 'map' | 'keep' | 'common' | 'surname' | 'general' | 'oldform' | 'only' | 'near';
 
 export interface Correction {
 	scheme: string;
@@ -21,7 +21,7 @@ export interface Correction {
 	decision: string;
 }
 
-const ACTIONS = new Set<string>(['default', 'add', 'remove', 'fold', 'map', 'keep', 'common', 'surname', 'general', 'oldform', 'only']);
+const ACTIONS = new Set<string>(['default', 'add', 'remove', 'fold', 'map', 'keep', 'common', 'surname', 'general', 'oldform', 'only', 'near']);
 
 export function parseCorrections(text: string): Correction[] {
 	const rows = text.split('\n').filter(line => line.trim() && !line.startsWith('#'));
@@ -43,7 +43,7 @@ export function applyCorrections(rows: readonly Correction[], phrases: Map<strin
 		// Common readings (decision 43), surname forms (decision 44), the regions' general forms
 		// (decision 45), old forms in Japanese text (decision 48) and the words a variant is written in
 		// (decision 58) depend on the sentence, so the converter applies them, not the dictionaries.
-		if (r.action === 'keep' || r.action === 'fold' || r.action === 'common' || r.action === 'surname' || r.action === 'general' || r.action === 'oldform' || r.action === 'only') continue;
+		if (r.action === 'keep' || r.action === 'fold' || r.action === 'common' || r.action === 'surname' || r.action === 'general' || r.action === 'oldform' || r.action === 'only' || r.action === 'near') continue;
 		if (r.layer === 'word') {
 			if (r.action !== 'map' && r.action !== 'remove') throw new Error(`word correction ${r.scheme} ${r.source}: only map and remove are allowed`);
 			if (!phrases) throw new Error(`word correction ${r.scheme} ${r.source}: the stage has no phrase dictionary`);
@@ -88,11 +88,11 @@ export interface ListingRule {
 
 // Per key, from one scheme's rows. A key with a fold row is folded. Otherwise the last default, add
 // or map row for the key decides whether it is listed; a remove row's doubt column is about the
-// removed candidate, so it decides nothing. Keys without rows are listed (decision 21).
+// removed candidate, so it decides nothing. Places of keys without rows are folded (decision 59).
 export function listingRules(rows: readonly Correction[]): Map<string, ListingRule> {
 	const rules = new Map<string, ListingRule>();
 	for (const r of rows) {
-		if (r.action === 'keep' || r.action === 'remove' || r.action === 'common' || r.action === 'surname' || r.action === 'general' || r.action === 'only') continue;
+		if (r.action === 'keep' || r.action === 'remove' || r.action === 'common' || r.action === 'surname' || r.action === 'general' || r.action === 'only' || r.action === 'near') continue;
 		const old = rules.get(r.source);
 		const gloss = r.gloss || old?.gloss || '';
 		if (r.action === 'fold') rules.set(r.source, { listed: true, fold: r.result[0]!, gloss });
@@ -100,6 +100,29 @@ export function listingRules(rows: readonly Correction[]): Map<string, ListingRu
 		else rules.set(r.source, { listed: r.doubt, fold: null, gloss });
 	}
 	return rules;
+}
+
+// What stands beside a character or a word often settles its meaning (很乾, 乾了): beside one of
+// these the written form is certain and is not asked about. A near row's result is the characters
+// before, an underscore, the characters after; * stands for anything. A third part, 白话, makes it
+// certain in any stretch of vernacular Chinese (著 there is 着; in a classical text it may be 著); 白话
+// and a form writes that form there (藉 is 借 today, 藉 in older texts).
+export interface Neighbours {
+	before: ReadonlySet<string>;
+	after: ReadonlySet<string>;
+	vernacular: boolean;
+	// What vernacular text writes for it, where that is not the default.
+	today: string | null;
+}
+
+export function neighbourRules(rows: readonly Correction[], into: Map<string, Neighbours>): void {
+	for (const r of rows) {
+		if (r.action !== 'near') continue;
+		const [before, after, extra, ...rest] = r.result[0]!.split('_');
+		if (before === undefined || after === undefined || (extra !== undefined && !/^白话.?$/u.test(extra)) || rest.length || r.result.length > 1 || r.doubt) throw new Error(`near row ${r.scheme} ${r.source}: before_after, not asked`);
+		const own = into.get(r.source);
+		into.set(r.source, { before: new Set([...(own?.before ?? []), ...before]), after: new Set([...(own?.after ?? []), ...after]), vernacular: extra !== undefined || !!own?.vernacular, today: extra?.slice(2) || own?.today || null });
+	}
 }
 
 export const toMap = (entries: Iterable<Entry>): Map<string, readonly string[]> => {

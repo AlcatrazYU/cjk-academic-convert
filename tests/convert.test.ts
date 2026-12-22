@@ -54,17 +54,17 @@ test('岩 stays 岩 in Japanese, phrases included', () => {
 	assert.equal(run('s2jp', '岩石和七星岩').output, '岩石和七星岩');
 });
 
-test('rare characters with an extension-block simplified form stay, and are listed (decision 22)', () => {
+test('rare characters with an extension-block simplified form stay, folded: one standard form each (decisions 22, 59)', () => {
 	const r = run('t2s', '韛');
 	assert.equal(r.output, '韛');
-	assert.deepEqual(brief(r.places), ['韛:韛/𫖔:rare']);
+	assert.deepEqual(brief(r.places), ['韛:韛/𫖔:rare:folded']);
 });
 
-test('extension-block forms are listed: as another candidate, and where the table converts to one (decision 38)', () => {
-	assert.deepEqual(brief(run('t2s', '蘋果').places), ['蘋:苹/𬞟:multiple']);
+test('extension-block forms stay choices: folded, also where the table converts to one (decisions 38, 59)', () => {
+	assert.deepEqual(brief(run('t2s', '蘋果').places), ['蘋:苹/𬞟:multiple:folded']);
 	const r = run('t2s', '趙孟頫的字');
 	assert.equal(r.output, '赵孟𫖯的字');
-	assert.deepEqual(brief(r.places), ['頫:𫖯/頫:rare']);
+	assert.deepEqual(brief(r.places), ['頫:𫖯/頫:rare:folded']);
 });
 
 test('places are grouped by source text, one row per character (decision 21)', () => {
@@ -175,12 +175,12 @@ test('text cut by bold or highlight converts as it would without them (decision 
 });
 
 test('a place across formatting marks keeps them in every choice; other kept text ends a word (decision 51)', () => {
-	const r = written('gov', '**复**决', marked('strong', 0, 1));
-	assert.equal(r.out, '**復**決');
+	const r = written('gov', '**乱**发', marked('strong', 0, 1));
+	assert.equal(r.out, '**亂**髮');
 	const piece = r.pieces.find(p => p.places.length)!;
-	assert.equal(piece.source, '复**决');
-	assert.deepEqual(piece.places.map(q => q.choices), [['復**決', '複**決']]);
-	assert.equal(writtenText(piece, new Map([[0, '複**決']])), '複**決');
+	assert.equal(piece.source, '乱**发');
+	assert.deepEqual(piece.places.map(q => q.choices), [['亂**髮', '亂**發']]);
+	assert.equal(writtenText(piece, new Map([[0, '亂**發']])), '亂**發');
 	// Inline code between two characters: no word across it (头发 would be 頭髮).
 	assert.equal(written('gov', '头`x`发', code(1, 1)).out, '頭`x`發');
 });
@@ -252,16 +252,98 @@ test('沈 and 彷 stay as written in the general standard; the inherited word is
 	assert.equal(both('gov', '他吹璿簫').output, '他吹璇簫');
 });
 
+// Decision 59: asked only where two meanings are both ordinary; one right form is written without asking.
+test('only places with two ordinary meanings are asked about (decision 59)', () => {
+	const asked = (target: 'gov' | 'tw' | 'hk' | 'jp' | 's', text: string) => {
+		const pieces = converter.convertText(target, text);
+		return [pieces.map(p => p.output).join(''), ...pieces.flatMap(p => p.places).filter(q => !q.folded).map(q => q.choices.join('/'))];
+	};
+	const cases: Array<['gov' | 'tw' | 'hk' | 'jp' | 's', string, string[]]> = [
+		// Two meanings: asked, whichever is written.
+		['tw', '余以为不然', ['餘以為不然', '餘/余']],
+		['tw', '这个时间不准', ['這個時間不准', '不准/不準']],
+		['gov', '才', ['纔', '纔/才']],
+		['s', '魯迅著', ['鲁迅着', '着/著']],
+		['tw', '老子云彩', ['老子云彩', '子云/子雲']],
+		['tw', '仓库长300里', ['倉庫長300里', '0里/0裡']],
+		// One right form for what the words leave over: not asked.
+		['tw', '范某占了三成', ['范某占了三成']],
+		['tw', '他签了名，已签收', ['他簽了名，已簽收']],
+		['gov', '他克己复礼', ['他克己復禮']],
+		['tw', '聊天后，他生发出新的想法', ['聊天後，他生發出新的想法']],
+		['hk', '10天后再看这出戏', ['10天後再看這齣戲']],
+		['tw', '桌面的计划', ['桌面的計畫']],
+		['s', '他想像不出覆核的結果', ['他想象不出复核的结果']],
+		// The word or the character beside settles it: not asked (second pass).
+		['tw', '他不准进门', ['他不准進門']],
+		['gov', '他才三岁，你才能懂', ['他纔三歲，你纔能懂']],
+		['gov', '他的才能很高', ['他的才能很高']],
+		['s', '乾燥的倉庫', ['干燥的仓库']],
+		['s', '他笑著說，抱著書包走了', ['他笑着说，抱着书包走了']],
+		['s', '他們配合著音樂跳舞', ['他们配合着音乐跳舞']],
+		['s', '坐著', ['坐着']],
+		['gov', '坐著', ['坐着']],
+		['gov', '著名', ['著名']],
+		['s', '壞掉的拉鍊', ['坏掉的拉链']],
+		['s', '一群人站著', ['一群人站着']],
+		// 著書 and 著述 themselves stay, though a verb may stand before them.
+		['s', '他有著述三種', ['他有著述三种']],
+		['s', '晚年著書自娛', ['晚年著书自娱']],
+		// 藉 is 借 in today's Chinese, and may be itself in an older text.
+		['s', '藉水力的推動', ['借水力的推动']],
+		['s', '敢藉其力', ['敢藉其力', '藉/借']],
+		['tw', '詩云', ['詩云']],
+		['tw', '天上的云彩', ['天上的雲彩']],
+		['tw', '绳子系在树上', ['繩子繫在樹上']],
+		['tw', '历史系在三楼', ['歷史系在三樓']],
+	];
+	for (const [target, text, want] of cases) assert.deepEqual(asked(target, text), want, text);
+});
+
+test('two words claiming one character are asked about by meaning, where a row gives it (decision 59)', () => {
+	const place = converter.convertText('tw', '老子云彩').flatMap(p => p.places).find(q => !q.folded)!;
+	assert.deepEqual([place.kind, place.choices, place.gloss], ['overlap', ['子云', '子雲'], '雲：云彩；云：说（文言）']);
+});
+
+// Asking about a word the question itself explains (干燥 beside 乾燥) is what decision 59 forbids.
+test('no example word of a gloss is asked about, and each is written as its gloss says (decision 59)', () => {
+	const ROUTE: Record<string, ['gov' | 'tw' | 'hk' | 'jp' | 's', 's' | 't' | 'j']> = { s2gov: ['gov', 's'], s2tw: ['tw', 's'], s2hk: ['hk', 's'], s2jp: ['jp', 's'], t2s: ['s', 't'], t2gov: ['gov', 't'], jp2t: ['tw', 'j'] };
+	const writtenIn = (target: 'tw' | 'jp', w: string) => [...converter.convertText(target, w, 0, 's').map(p => p.output).join('')];
+	const bad: string[] = [];
+	let checked = 0;
+	for (const r of lib.correctionsFor(Object.keys(ROUTE).join('+'))) {
+		if (!r.doubt || !r.gloss || r.layer !== 'char') continue;
+		const [target, script] = ROUTE[r.scheme]!;
+		for (const part of r.gloss.split('；')) {
+			const [form, words] = part.split('：');
+			for (const word of (words ?? '').replace(/（[^）]*）/g, '').split('、')) {
+				const chars = [...word];
+				const i = chars.findIndex(c => c === form || c === r.source);
+				if (chars.length < 2 || i < 0) continue;
+				const src = script === 's' ? [...chars] : writtenIn(script === 'j' ? 'jp' : 'tw', word);
+				src[i] = r.source;
+				checked++;
+				const pieces = converter.convertText(target, src.join('') + (script === 'j' ? 'の' : ''), 0, script);
+				const asked = pieces.some(p => p.places.some(q => !q.folded));
+				// Japanese writes the gloss's Traditional form its own way.
+				const written = [...pieces.map(p => p.output).join('')][i];
+				if (asked || (target !== 'jp' && written !== form)) bad.push(`${r.scheme} ${src.join('')}: ${written}, ${form}${asked ? ', asked' : ''}`);
+			}
+		}
+	}
+	assert.ok(checked > 100, `${checked} words`);
+	assert.deepEqual(bad, []);
+});
+
 test('a character with a second meaning written with another character lists both (decision 58 (2))', () => {
 	const cases: Array<[string, string, string]> = [
 		['這條鍊很長', '這條煉很長', '鍊:煉/鏈:multiple'],
-		['桌椅之閒', '桌椅之閑', '閒:閑/間:multiple'],
+		['閒', '閑', '閒:閑/間:multiple'],
 		['這塊坏還沒燒過', '這塊坯還没燒過', '坏:坯/壞:multiple'],
-		['百花彫零', '百花彫零', '彫:彫/雕/凋:multiple'],
+		['這方印彫得很深', '這方印彫得很深', '彫:彫/雕/凋:multiple'],
 		['秦晉戰於殽', '秦晉戰於淆', '殽:淆/崤/肴:multiple'],
-		['他俛焉不倦', '他俯焉不倦', '俛:俯/勉:multiple'],
-		['曾晳言志', '曾晰言志', '晳:晰/皙:multiple'],
-		['險阨之地', '險厄之地', '阨:厄/隘:multiple'],
+		['他俛而不倦', '他俯而不倦', '俛:俯/勉:multiple'],
+		['其地阨', '其地厄', '阨:厄/隘:multiple'],
 	];
 	for (const [text, output, place] of cases) {
 		const got = both('gov', text);

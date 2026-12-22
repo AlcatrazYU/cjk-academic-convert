@@ -5,8 +5,8 @@
 import { DictionaryGroup, parseDictionary, reverseDictionary, tofuRiskEntries, triesOf, Trie } from './dictionary.ts';
 import type { Entry, Matcher } from './dictionary.ts';
 import { Engine } from './engine.ts';
-import { applyCorrections, listingRules, parseCorrections, toMap } from './corrections.ts';
-import type { Correction, ListingRule } from './corrections.ts';
+import { applyCorrections, listingRules, neighbourRules, parseCorrections, toMap } from './corrections.ts';
+import type { Correction, ListingRule, Neighbours } from './corrections.ts';
 
 // Reads a data file by its repository path, such as 'third_party/opencc/dictionary/STPhrases.txt'
 // or 'src/data/corrections.tsv'.
@@ -56,7 +56,7 @@ export type SchemeId = keyof typeof SCHEMES;
 export const ZHU_SCHEMES: ReadonlySet<SchemeId> = new Set<SchemeId>(['t2s', 't2gov']);
 
 // Schemes that turn Traditional text into Simplified: characters whose Simplified form is in an
-// extension block are listed, converted or not (decisions 22, 38).
+// extension block are marked, converted or not (decisions 22, 38, 59).
 export const RARE_SCHEMES: ReadonlySet<SchemeId> = new Set<SchemeId>(['t2s', 'jp2s']);
 
 export interface BuiltScheme {
@@ -64,12 +64,18 @@ export interface BuiltScheme {
 	engine: Engine;
 	// Listing rules from our corrections, by listingKey(dictionary, key).
 	listing: Map<string, ListingRule>;
+	// Beside which characters a listed character or word is certain after all, by source text.
+	near: Map<string, Neighbours>;
 	// Characters written the same way in the target, whatever the dictionaries do with them.
 	pinned: Map<string, string>;
 	// Phrase dictionaries of the first conversion stage, for the overlap check (decision 36).
 	firstPhrases: Trie[];
 	// Whether the 著 rule applies (decision 35).
 	zhu: boolean;
+	// Our words that settle their own 著, whatever the 著 rule says: 着 in 配合著 (合著 is writing
+	// together), 著 in 窮愁著書.
+	zhe: ReadonlySet<string>;
+	zhuWords: ReadonlySet<string>;
 	// Rare characters TerryTian leaves as they are, with their extension-block forms (decision 22).
 	rare: Map<string, readonly string[]>;
 }
@@ -256,7 +262,12 @@ export class SchemeLibrary {
 	private build(id: SchemeId): BuiltScheme {
 		const { engine, listing, pinned } = this.engineFor(SCHEMES[id]);
 		const firstPhrases = triesOf(engine.chain[0]!).filter(t => /Phrases/.test(t.name));
+		const near = new Map<string, Neighbours>();
+		for (const part of SCHEMES[id]) for (const c of [part.corrections ?? []].flat()) if (c) neighbourRules(this.correctionsFor(c), near);
 		const rare = RARE_SCHEMES.has(id) ? this.rareTable() : new Map<string, readonly string[]>();
-		return { id, engine, listing, pinned, firstPhrases, zhu: ZHU_SCHEMES.has(id), rare };
+		const zhe = new Set<string>();
+		const zhuWords = new Set<string>();
+		if (ZHU_SCHEMES.has(id)) for (const r of this.correctionsFor(id)) if (r.layer === 'word' && r.action === 'map' && !r.doubt && r.source.includes('著')) (r.result[0]!.includes('著') ? zhuWords : zhe).add(r.source);
+		return { id, engine, listing, near, pinned, firstPhrases, zhu: ZHU_SCHEMES.has(id), zhe, zhuWords, rare };
 	}
 }

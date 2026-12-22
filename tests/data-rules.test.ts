@@ -50,9 +50,6 @@ test('every word row of ours is what the whole pipeline writes for that word (de
 		t2s: { target: 's' },
 		jp2s: { target: 's', next: 't2s' },
 	};
-	// Words script detection reads the other way when they stand alone (P3 category 2); the 坏 rows of
-	// decision 58 are for Traditional text, where these spellings read as Traditional.
-	const DETECTION = ['t2gov 叱吒', 't2gov 折戟沈河', 't2gov 破坏欲', 't2tw 破坏欲', 't2hk 梁木其坏', 't2hk 破坏欲'];
 	const wrong: string[] = [];
 	let checked = 0;
 	for (const r of lib.correctionsFor(Object.keys(ROUTE).join('+'))) {
@@ -62,12 +59,14 @@ test('every word row of ours is what the whole pipeline writes for that word (de
 		const want = route.next ? convertRun(lib.get(route.next), r.result[0]!).output : r.result[0]!;
 		// A Japanese word alone, without kana, is read as Chinese; a kana after it makes it Japanese.
 		const kana = r.scheme.startsWith('jp') ? 'の' : '';
-		const out = converter.convertText(route.target, r.source + kana).map(p => p.output).join('');
+		// Where nothing decides the script, the row's own: 睡不著 may be all the text there is.
+		const from = r.scheme.startsWith('jp') ? 'j' : r.scheme.startsWith('t') ? 't' : 's';
+		const out = converter.convertText(route.target, r.source + kana, 0, from).map(p => p.output).join('');
 		const got = kana && out.endsWith(kana) ? out.slice(0, -kana.length) : out;
 		if (got !== want) wrong.push(`${r.scheme} ${r.source}`);
 	}
 	assert.ok(checked > 1000, `${checked} word rows`);
-	assert.deepEqual(wrong, DETECTION);
+	assert.deepEqual(wrong, []);
 });
 
 // The scheme whose first stage carries each set of character rows, and the stage after it.
@@ -157,8 +156,9 @@ test('every character row is written or offered through the whole pipeline (deci
 	assert.deepEqual(wrong, []);
 	// Written otherwise but offered, each for a reason. 干: the dictionary's word 干的 (乾的 幹的)
 	// decides the character, the surname a choice (decision 44: a longer word decides). 閧: both
-	// regions write it as Traditional text has it, so it stays, the row's 哄 a choice (decision 45 (4)).
-	assert.deepEqual(offeredOnly.sort(), ['s2gov surname 干 gov', 't2gov map 閧 gov']);
+	// regions write it as Traditional text has it, so it stays, the row's 哄 a choice (decision 45 (4)); 彫 the same. 藉 is 借 in
+	// vernacular text, which the carrier is (decision 59).
+	assert.deepEqual(offeredOnly.sort(), ['s2gov surname 干 gov', 't2gov default 彫 gov', 't2gov map 閧 gov', 't2s default 藉 s']);
 });
 
 test('every variant form of Japanese text is written in its common form for the Japanese target (decision 49)', () => {

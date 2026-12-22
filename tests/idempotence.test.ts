@@ -23,6 +23,8 @@ const KNOWN: Record<string, string> = {
 	'public-s2t.corpus|gov|老板板著脸': 'Traditional 著 between two verbs',
 	// The general standard keeps 术 in 蒼术 (a Simplified-only form beside a Traditional-only one).
 	's2t-annex.corpus|gov|苍术': 'one Simplified-only and one Traditional-only form',
+	// 徵才 is Traditional, but both characters are also Simplified ones, so alone it reads as Simplified.
+	'public-s2t.corpus|gov|征才': 'the output shows no script of its own',
 	// Taiwan writes 么, the same form as Simplified.
 	't2s-annex.corpus|tw|幺麽小丑': 'Taiwan form shared with Simplified',
 };

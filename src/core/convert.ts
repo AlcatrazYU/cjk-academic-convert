@@ -205,21 +205,36 @@ export class Converter {
 
 	// Decision 55: the sets that decide a stretch's script. The general standard's own forms that
 	// Simplified writes otherwise (麽: 么, 藴: 蕴) are no evidence of Simplified; for every other use
-	// (the target's foreign forms, the target's own script) they stay in the Simplified set.
+	// (the target's foreign forms, the target's own script) they stay in the Simplified set. Nor are
+	// the forms the Taiwan or Hong Kong standard writes as Simplified does (群 for 羣, 床, 峰): 山峰下的
+	// 羊群跑著 was read as Simplified. 么 and 秘 stay evidence: 么 is Simplified for 麼, and Taiwan's own
+	// standard writes 祕.
 	private evidenceSets(): ScriptSets {
 		if (!this.evidence) {
 			const sets = this.scriptSets();
 			const own = new Set(this.library.entries('terrytian', 'TGCharacters').flatMap(([, v]) => v.flatMap(w => [...w])));
 			const t2s = this.library.get('t2s');
 			const twoWay = new Set([...sets.simplified].filter(c => own.has(c) && convertRun(t2s, c).output !== c));
-			this.evidence = { ...sets, simplified: new Set([...sets.simplified].filter(c => !twoWay.has(c))) };
+			const regional = new Set(['TWVariants', 'HKVariants'].flatMap(name => this.library.entries('opencc', name).flatMap(([, v]) => v)).filter(c => c !== '么' && c !== '秘'));
+			this.evidence = { ...sets, simplified: new Set([...sets.simplified].filter(c => !twoWay.has(c) && !regional.has(c))) };
 		}
 		return this.evidence;
 	}
 
+	// The script of text no character decides: the target's usual source; but 著 after a verb (坐著,
+	// 睡不著) is Traditional, as Simplified writes 着 there.
+	private fallbackFor(target: Target, text: string): Script {
+		if (FALLBACK[target] === 't' || !text.includes('著')) return FALLBACK[target];
+		const { near, zhe } = this.library.get('t2s');
+		if ([...zhe].some(w => text.includes(w))) return 't';
+		const verbs = near.get('著')?.before;
+		const chars = [...text];
+		return chars.some((c, i) => c === '著' && i > 0 && (verbs?.has(chars[i - 1]!) || '不得'.includes(chars[i - 1]!))) ? 't' : FALLBACK[target];
+	}
+
 	// Convert one stretch of plain text: pieces by script. `fallback` is the script assumed where
 	// nothing in the stretch decides it.
-	convertText(target: Target, text: string, offset = 0, fallback: Script = FALLBACK[target]): Piece[] {
+	convertText(target: Target, text: string, offset = 0, fallback: Script = this.fallbackFor(target, text)): Piece[] {
 		const pieces: Piece[] = [];
 		for (const span of detectScripts(this.evidenceSets(), text, fallback, this.unit)) {
 			const source = text.slice(span.from, span.to);
@@ -527,6 +542,11 @@ export class Converter {
 		let changed = false;
 		for (let i = 0; i < src.length; i++) {
 			const row = rows.get(src[i]!);
+			// Written as the surname already (钟教授 鍾教授): nothing to ask (decision 59).
+			if (row && out[i] === row.forms[0] && surnameContext(src, i)) {
+				st.places = st.places.map(q => (q.start === i && q.end === i + 1 ? { ...q, folded: true } : q));
+				continue;
+			}
 			if (!row || out[i] === row.forms[0] || !row.forms.includes(out[i]!) || !surnameContext(src, i)) continue;
 			const hold = this.held('surname', target, st, i);
 			if (hold) {
@@ -556,6 +576,7 @@ export class Converter {
 				continue;
 			}
 			const alone = this.alone(id, src[i]!);
+			if (this.surnameRows(target).get(src[i]!)?.forms[0] === out[i]) continue;
 			if (!alone || !alone.choices.includes(out[i]!)) continue;
 			st.places = [...st.places, { ...alone, start: i, end: i + 1, choices: unique([out[i]!, ...alone.choices]) }];
 			changed = true;
@@ -722,7 +743,7 @@ export class Converter {
 			const scheme = this.library.get(stage.scheme);
 			const keys = new Set<string>();
 			for (const [project, file] of stage.files) for (const [k] of this.library.entries(project, file)) if ([...k].length === 1) keys.add(k);
-			for (const r of this.library.correctionsFor(stage.scheme)) if (r.layer === 'char') keys.add(r.source);
+			for (const r of this.library.correctionsFor(stage.scheme)) if (r.layer === 'char' && r.action !== 'near') keys.add(r.source);
 			for (const c of keys) {
 				const run = convertRun(scheme, c);
 				// Not where the standard keeps the form as one of the choices (著).
@@ -730,8 +751,8 @@ export class Converter {
 			}
 		}
 		// What our corrections write, the target writes (Hong Kong line names keep 綫); a removed row's
-		// result is what it takes away.
-		for (const id of corrections) for (const r of this.library.correctionsFor(id)) if (r.action !== 'remove') for (const w of r.result) for (const c of w) foreign.delete(c);
+		// result is what it takes away, and a near row's is the characters beside.
+		for (const id of corrections) for (const r of this.library.correctionsFor(id)) if (r.action !== 'remove' && r.action !== 'near') for (const w of r.result) for (const c of w) foreign.delete(c);
 		return foreign;
 	}
 
@@ -837,7 +858,7 @@ export class Converter {
 	convert(target: Target, text: string, segmentation: Segmentation): Conversion {
 		const segments = segmentation.ranges.flatMap(r => r.segments).filter(s => s.kind !== 'keep');
 		const all = segments.map(s => text.slice(s.from, s.to)).join('\n');
-		const fallback = overallScript(this.evidenceSets(), all) ?? FALLBACK[target];
+		const fallback = overallScript(this.evidenceSets(), all) ?? this.fallbackFor(target, segments.map(s => text.slice(s.from, s.to)).join(''));
 		const pieces: Piece[] = [];
 		for (const range of segmentation.ranges) {
 			pieces.push(...this.convertJoined(target, text, range.segments, fallback));
@@ -1008,16 +1029,40 @@ function report(text: string, segmentation: Segmentation, pieces: readonly Piece
 	};
 }
 
-// The text to write for a piece, with the user's choice for each place (by index into
-// piece.places; a missing entry keeps the first choice).
-export function writtenText(piece: Piece, choices: ReadonlyMap<number, string> = new Map()): string {
+// A choice fits a place when it has a Han character wherever the place has one and the place's other
+// characters (formatting marks) unchanged: what is written still lines up with the note.
+function fits(place: Place, choice: string): boolean {
+	const a = [...place.source];
+	const b = [...choice];
+	return a.length === b.length && a.every((c, i) => (isHan(c) ? isHan(b[i]!) : c === b[i]));
+}
+
+// What the user typed for a place in the confirmation window, instead of a choice: as many Han
+// characters as the place has, put where the place has them; null when it does not fit.
+export function typedChoice(place: Place, typed: string): string | null {
+	const han = [...typed.trim()];
+	const src = [...place.source];
+	if (han.length !== src.filter(isHan).length || !han.every(isHan)) return null;
+	let k = 0;
+	return src.map(c => (isHan(c) ? han[k++]! : c)).join('');
+}
+
+// The piece's text with the user's choice for each place (by index into piece.places; a missing
+// entry, or one that does not fit, keeps the first choice). A choice is one of the place's or one
+// the user typed (typedChoice).
+export function chosenText(piece: Piece, choices: ReadonlyMap<number, string> = new Map()): string {
 	const out = [...piece.output];
 	piece.places.forEach((place, i) => {
 		const choice = choices.get(i);
-		if (choice === undefined || !place.choices.includes(choice)) return;
+		if (choice === undefined || !(place.choices.includes(choice) || fits(place, choice))) return;
 		out.splice(place.start, place.end - place.start, ...[...choice]);
 	});
-	const written = out.join('');
+	return out.join('');
+}
+
+// The text to write for a piece: chosenText, and a wikilink target given its alias (decision 23).
+export function writtenText(piece: Piece, choices: ReadonlyMap<number, string> = new Map()): string {
+	const written = chosenText(piece, choices);
 	if (!piece.wikilink || written === piece.source) return written;
 	return `${piece.source}${piece.wikilink.inTable ? '\\|' : '|'}${written}`;
 }
