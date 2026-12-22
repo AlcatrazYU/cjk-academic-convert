@@ -1,0 +1,42 @@
+# Words the plugin asks about, in sentences that settle the meaning.
+# Whole pipeline; every answer is exact. Sentences invented.
+昨晚看了〔一出〕戏	to-s=一出 | to-gov=一齣 | to-tw=一齣 | to-hk=一齣	written in Simplified
+他〔一出〕门就下雨了	to-s=一出 | to-gov=一出 | to-tw=一出 | to-hk=一出 | to-jp=一出	written in Simplified
+这里〔不准〕停车	to-s=不准 | to-gov=不准 | to-tw=不准 | to-hk=不准 | to-jp=不准	written in Simplified
+这块表走得〔不准〕	to-s=不准 | to-gov=不準 | to-tw=不準 | to-hk=不準 | to-jp=不準	written in Simplified
+早上起来一头〔乱发〕	to-s=乱发 | to-gov=亂髮 | to-tw=亂髮 | to-hk=亂髮 | to-jp=乱髪	written in Simplified
+不要〔乱发〕脾气	to-s=乱发 | to-gov=亂發 | to-tw=亂發 | to-hk=亂發 | to-jp=乱発	written in Simplified
+夏天爱吃朝鲜〔冷面〕	to-s=冷面 | to-gov=冷麵 | to-tw=冷麵 | to-hk=冷麪 | to-jp=冷麺	written in Simplified
+他是个〔冷面〕杀手	to-s=冷面 | to-gov=冷面 | to-tw=冷面 | to-hk=冷面 | to-jp=冷面	written in Simplified
+她头上别着一枚〔发卡〕	to-s=发卡 | to-gov=髮卡 | to-tw=髮卡 | to-hk=髮卡 | to-jp=髪卡	written in Simplified
+银行昨天开始〔发卡〕	to-s=发卡 | to-gov=發卡 | to-tw=發卡 | to-hk=發卡 | to-jp=発卡	written in Simplified
+渔民崇拜〔天后〕娘娘	to-s=天后 | to-gov=天后 | to-tw=天后 | to-hk=天后 | to-jp=天后	written in Simplified
+过了三〔天后〕他才回来	to-s=天后 | to-gov=天後 | to-tw=天後 | to-hk=天後 | to-jp=天後	written in Simplified
+衣服已经〔干了〕	to-s=干了 | to-gov=乾了 | to-tw=乾了 | to-hk=乾了 | to-jp=乾了	written in Simplified
+他一口气〔干了〕三天活	to-s=干了 | to-gov=幹了 | to-tw=幹了 | to-hk=幹了 | to-jp=幹了	written in Simplified
+船离岸还有五〔海里〕	to-s=海里 | to-gov=海里 | to-tw=海里 | to-hk=海里 | to-jp=海里	written in Simplified
+鱼在〔海里〕游	to-s=海里 | to-gov=海裏 | to-tw=海裡 | to-hk=海裏 | to-jp=海裏	written in Simplified
+他忙了一天，活都〔白干〕了	to-s=白干 | to-gov=白幹 | to-tw=白幹 | to-hk=白幹 | to-jp=白幹	written in Simplified
+爷爷爱喝〔白干〕酒	to-s=白干 | to-gov=白乾 | to-tw=白乾 | to-hk=白乾 | to-jp=白乾	written in Simplified
+教练拿着〔码表〕计时	to-s=码表 | to-gov=碼錶 | to-tw=碼錶 | to-hk=碼錶 | to-jp=碼錶	written in Simplified
+这是我〔自制〕的果酱	to-s=自制 | to-gov=自製 | to-tw=自製 | to-hk=自製 | to-jp=自製	written in Simplified
+他很能〔自制〕，从不发火	to-s=自制 | to-gov=自制 | to-tw=自制 | to-hk=自制 | to-jp=自制	written in Simplified
+他想回到〔乡里〕养老	to-s=乡里 | to-gov=鄉里 | to-tw=鄉里 | to-hk=鄉里 | to-jp=郷里	written in Simplified
+农民往船上搬东西，船慢慢〔划走〕	to-s=划走 | to-gov=划走 | to-tw=划走 | to-hk=划走 | to-jp=划走	written in Simplified
+银行把钱〔划走〕了	to-s=划走 | to-gov=劃走 | to-tw=劃走 | to-hk=劃走	written in Simplified
+这台机器属于〔美制〕武器	to-s=美制 | to-gov=美製 | to-tw=美製 | to-hk=美製 | to-jp=美製	written in Simplified
+楼顶的〔天台〕上晒着被子	to-s=天台 | to-gov=天臺	written in Simplified
+这张纸〔折成〕了小船	to-s=折成 | to-gov=摺成 | to-tw=摺成 | to-hk=摺成 | to-jp=折成/摺成	written in Simplified
+这个价钱〔折成〕美元是多少	to-s=折成 | to-gov=折成 | to-tw=折成 | to-hk=折成 | to-jp=折成	written in Simplified
+他抽屉里有一块〔旧表〕，早就不走了	to-s=旧表 | to-gov=舊錶 | to-tw=舊錶 | to-hk=舊錶	written in Simplified
+工厂正在〔创制〕新药	to-s=创制 | to-gov=創製 | to-tw=創製 | to-hk=創製 | to-jp=創製	written in Simplified
+国会〔创制〕了新的法律	to-s=创制 | to-gov=創制 | to-tw=創制 | to-hk=創制 | to-jp=創制	written in Simplified
+村干部都有〔编制〕	to-s=编制 | to-gov=編制 | to-tw=編制 | to-hk=編制 | to-jp=編制	written in Simplified
+他是有〔才能〕的人	to-s=才能 | to-gov=才能 | to-tw=才能 | to-hk=才能 | to-jp=才能	written in Simplified
+等你来了我〔才能〕走	to-s=才能 | to-gov=纔能 | to-tw=才能 | to-hk=才能 | to-jp=才能	written in Simplified
+院子里有5〔只〕鸡	to-s=只 | to-gov=隻 | to-tw=隻 | to-hk=隻 | to-jp=隻	written in Simplified
+这条路有8〔里〕长	to-s=里 | to-gov=里 | to-tw=里 | to-hk=里 | to-jp=里	written in Simplified
+蒸馒头要用〔白面〕	to-s=白面 | to-gov=白麵 | to-tw=白麵 | to-hk=白麪 | to-jp=白麺	written in Simplified
+老师出题太难，我全靠〔蒙对〕的	to-s=蒙对 | to-gov=矇對 | to-tw=矇對 | to-hk=矇對	written in Simplified
+草木〔郁郁〕葱葱	to-s=郁郁 | to-gov=鬱鬱 | to-tw=鬱鬱 | to-hk=鬱鬱 | to-jp=鬱鬱	written in Simplified
+山上长满了〔干枝〕，一折就断	to-s=干枝 | to-gov=乾枝 | to-tw=乾枝 | to-hk=乾枝	written in Simplified

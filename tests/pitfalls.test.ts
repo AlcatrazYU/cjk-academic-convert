@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { resultRows, scoreCorpus, tallyByDirection } from './support/pitfalls.ts';
+import { corpusDir, resultRows, scoreCorpus, tallyByDirection } from './support/pitfalls.ts';
 
 const score = scoreCorpus();
 
@@ -61,3 +61,12 @@ test('pitfall corpus: every item is as recorded', () => {
 	const added = now.filter(r => !recorded.includes(r));
 	assert.deepEqual({ gone, added }, { gone: [], added: [] }, 'run node scripts/pitfall-results.ts, explain each row, then save');
 });
+
+// Questions written before the converter could answer them all: mixed scripts, surnames, 著, spoken Chinese,
+// characters described by their parts, the words asked about. The record is where things stand.
+for (const name of ['mixed', 'known']) {
+	test(`${name} corpus: every item is as recorded`, () => {
+		const recorded = readFileSync(join(import.meta.dirname, 'fixtures', `${name}-results.tsv`), 'utf8').split('\n').filter(l => l && !l.startsWith('#'));
+		assert.deepEqual(resultRows(scoreCorpus(undefined, corpusDir(name))), recorded);
+	});
+}

@@ -1,0 +1,21 @@
+# The two readings of the character written 著 in Taiwan.
+# Whole pipeline; every answer is exact. Sentences invented.
+他坐〔著〕寫信	to-s=着 | to-gov=着 | to-tw=著 | to-hk=着 | to-jp=著	written in Traditional
+門開〔著〕，燈亮〔著〕	to-s=着,着 | to-gov=着,着 | to-tw=著,著 | to-hk=着,着 | to-jp=著,著	written in Traditional
+這本書的〔著〕者是誰	to-s=著 | to-gov=著 | to-tw=著 | to-hk=著 | to-jp=著	written in Traditional
+他〔著〕書三卷	to-s=著 | to-gov=著 | to-tw=著 | to-hk=著 | to-jp=著	written in Traditional
+一部名〔著〕放在桌上	to-s=著 | to-gov=著 | to-tw=著 | to-hk=著 | to-jp=著	written in Traditional
+效果很顯〔著〕	to-s=著 | to-gov=著 | to-tw=著 | to-hk=著 | to-jp=著	written in Traditional
+孩子睡〔著〕了	to-s=着 | to-gov=着 | to-tw=著 | to-hk=着 | to-jp=著	written in Traditional
+火〔著〕了，快叫人	to-s=着 | to-gov=着 | to-tw=著 | to-hk=着 | to-jp=著	written in Traditional
+別〔著〕急，慢慢來	to-s=着 | to-gov=着 | to-tw=著 | to-hk=着 | to-jp=著	written in Traditional
+衣〔著〕樸素	to-s=着 | to-gov=着 | to-tw=著 | to-hk=着 | to-jp=著	written in Traditional
+飛機〔著〕陸了	to-s=着 | to-gov=着 | to-tw=著 | to-hk=着 | to-jp=著	written in Traditional
+〔著〕名學者來訪	to-s=著 | to-gov=著 | to-tw=著 | to-hk=著 | to-jp=著	written in Traditional
+土〔著〕居民住在山上	to-s=著 | to-gov=著 | to-tw=著 | to-hk=著 | to-jp=著	written in Traditional
+他拿〔著〕自己的〔著〕作	to-s=着,著 | to-gov=着,著 | to-tw=著,著 | to-hk=着,著 | to-jp=著,著	written in Traditional
+他坐〔着〕写信	to-s=着 | to-gov=着 | to-tw=著 | to-hk=着 | to-jp=着/著	written in Simplified
+拿〔着〕自己的〔著〕作	to-s=着,著 | to-gov=着,著 | to-tw=著,著 | to-hk=着,著 | to-jp=着/著,著	written in Simplified
+土〔著〕居民住在山上	to-s=著 | to-gov=著 | to-tw=著 | to-hk=著 | to-jp=著	written in Simplified
+飞机〔着〕陆了	to-s=着 | to-gov=着 | to-tw=著 | to-hk=着 | to-jp=着	written in Simplified
+孩子睡〔着〕了	to-s=着 | to-gov=着 | to-tw=著 | to-hk=着 | to-jp=着/著	written in Simplified

@@ -1,0 +1,75 @@
+# line	direction	trap or position	outcome	got want answer, or the choices
+asks.corpus:10	to-gov	trap 0	listed	冷麵 want 冷面
+asks.corpus:10	to-hk	trap 0	listed	冷麵 want 冷面
+asks.corpus:10	to-jp	trap 0	listed	冷麺 want 冷面
+asks.corpus:12	to-gov	trap 0	listed	髮卡 want 發卡
+asks.corpus:12	to-hk	trap 0	listed	髮卡 want 發卡
+asks.corpus:12	to-jp	trap 0	listed	髪卡 want 発卡
+asks.corpus:12	to-tw	trap 0	listed	髮卡 want 發卡
+asks.corpus:15	to-gov	trap 0	listed	幹了 want 乾了
+asks.corpus:15	to-hk	trap 0	listed	幹了 want 乾了
+asks.corpus:15	to-jp	trap 0	listed	幹了 want 乾了
+asks.corpus:15	to-tw	trap 0	listed	幹了 want 乾了
+asks.corpus:20	to-gov	trap 0	listed	白幹 want 白乾
+asks.corpus:20	to-hk	trap 0	listed	白幹 want 白乾
+asks.corpus:20	to-jp	trap 0	listed	白幹 want 白乾
+asks.corpus:20	to-tw	trap 0	listed	白幹 want 白乾
+asks.corpus:21	to-gov	trap 0	silent unoffered	碼表 want 碼錶
+asks.corpus:25	to-gov	trap 0	listed	劃走 want 划走
+asks.corpus:26	to-hk	trap 0	silent unoffered	划走 want 劃走
+asks.corpus:26	to-tw	trap 0	silent unoffered	划走 want 劃走
+asks.corpus:28	to-gov	trap 0	listed	天台 want 天臺
+asks.corpus:29	to-gov	trap 0	listed	折成 want 摺成
+asks.corpus:29	to-hk	trap 0	silent unoffered	折成 want 摺成
+asks.corpus:29	to-tw	trap 0	silent unoffered	折成 want 摺成
+asks.corpus:31	to-gov	trap 0	listed	舊表 want 舊錶
+asks.corpus:32	to-gov	trap 0	listed	創制 want 創製
+asks.corpus:32	to-hk	trap 0	listed	創制 want 創製
+asks.corpus:32	to-jp	trap 0	listed	創制 want 創製
+asks.corpus:32	to-tw	trap 0	listed	創制 want 創製
+asks.corpus:34	to-gov	trap 0	listed	編製 want 編制
+asks.corpus:37	to-gov	trap 0	listed	衹 want 隻
+asks.corpus:37	to-hk	trap 0	listed	只 want 隻
+asks.corpus:37	to-jp	trap 0	listed	只 want 隻
+asks.corpus:37	to-tw	trap 0	listed	只 want 隻
+asks.corpus:40	to-hk	trap 0	folded unoffered	蒙對 want 矇對
+asks.corpus:40	to-tw	trap 0	folded unoffered	蒙對 want 矇對
+asks.corpus:42	to-gov	trap 0	listed	幹枝 want 乾枝
+asks.corpus:6	to-gov	trap 0	listed	不准 want 不準
+asks.corpus:6	to-hk	trap 0	listed	不准 want 不準
+asks.corpus:6	to-jp	trap 0	listed	不准 want 不準
+asks.corpus:6	to-tw	trap 0	listed	不准 want 不準
+ids.corpus:7	to-jp	trap 0	folded	会 want 會
+plain.corpus:11	to-gov	trap 0	silent unoffered	才 want 纔
+plain.corpus:13	to-gov	trap 1	silent unoffered	衝 want 沖
+plain.corpus:6	to-gov	trap 0	folded	面 want 麵
+plain.corpus:6	to-hk	trap 0	folded	面 want 麪
+plain.corpus:6	to-jp	trap 0	folded	面 want 麺
+plain.corpus:6	to-tw	trap 0	folded	面 want 麵
+surname.corpus:10	to-gov	trap 1	listed	谷 want 穀
+surname.corpus:10	to-hk	trap 1	listed	谷 want 穀
+surname.corpus:10	to-jp	trap 1	listed	谷 want 穀
+surname.corpus:10	to-tw	trap 1	listed	谷 want 穀
+surname.corpus:17	to-jp	trap 1	folded	卜 want 蔔
+surname.corpus:24	to-jp	trap 0	folded	哲 want 喆
+surname.corpus:25	to-gov	trap 0	folded	坤 want 堃
+surname.corpus:25	to-s	trap 0	folded	坤 want 堃
+surname.corpus:26	to-gov	trap 0	folded	渺 want 淼
+surname.corpus:26	to-s	trap 0	folded	渺 want 淼
+surname.corpus:27	to-gov	trap 0	folded	哲 want 喆
+surname.corpus:27	to-jp	trap 0	folded	哲 want 喆
+surname.corpus:27	to-s	trap 0	folded	哲 want 喆
+surname.corpus:4	to-gov	trap 0	folded	於 want 于
+surname.corpus:4	to-hk	trap 0	folded	於 want 于
+surname.corpus:4	to-jp	trap 0	folded	於 want 于
+surname.corpus:4	to-tw	trap 0	folded	於 want 于
+zhe.corpus:10	to-gov	trap 0	silent unoffered	著 want 着
+zhe.corpus:10	to-hk	trap 0	silent unoffered	著 want 着
+zhe.corpus:11	to-hk	trap 0	silent unoffered	著 want 着
+zhe.corpus:12	to-hk	trap 0	silent unoffered	著 want 着
+zhe.corpus:13	to-hk	trap 0	silent unoffered	著 want 着
+zhe.corpus:16	to-hk	trap 0	silent unoffered	著 want 着
+zhe.corpus:3	to-hk	trap 0	silent unoffered	著 want 着
+zhe.corpus:4	to-hk	trap 0	silent unoffered	著 want 着
+zhe.corpus:4	to-hk	trap 1	silent unoffered	著 want 着
+zhe.corpus:9	to-hk	trap 0	silent unoffered	著 want 着

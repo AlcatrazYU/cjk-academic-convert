@@ -1,0 +1,32 @@
+# Surnames next to the same character used as an ordinary word.
+# Whole pipeline; every answer is exact. Sentences invented.
+〔于〕老师下周来讲课	to-s=于 | to-gov=于 | to-tw=于 | to-hk=于 | to-jp=于	written in Simplified
+作者是〔于〕凤山	to-s=于 | to-gov=于 | to-tw=于 | to-hk=于 | to-jp=于	written in Simplified
+〔范〕教授的规〔范〕很严	to-s=范,范 | to-gov=范,範 | to-tw=范,範 | to-hk=范,範 | to-jp=范,範	written in Simplified
+〔余〕先生吃完〔余〕下的饭	to-s=余,余 | to-gov=余,餘 | to-tw=余,餘 | to-hk=余,餘 | to-jp=余,余	written in Simplified
+〔姜〕太太买了生〔姜〕	to-s=姜,姜 | to-gov=姜,薑 | to-tw=姜,薑 | to-hk=姜,薑 | to-jp=姜,姜/薑	written in Simplified
+〔郁〕小姐心情忧〔郁〕	to-s=郁,郁 | to-gov=郁,鬱 | to-tw=郁,鬱 | to-hk=郁,鬱 | to-jp=郁,鬱	written in Simplified
+〔云〕先生抬头看〔云〕	to-s=云,云 | to-gov=云,雲 | to-tw=云,雲 | to-hk=云,雲 | to-jp=云,雲	written in Simplified
+〔谷〕老师种稻〔谷〕	to-s=谷,谷 | to-gov=谷,穀 | to-tw=谷,穀 | to-hk=谷,穀 | to-jp=谷,穀	written in Simplified
+〔后〕先生最〔后〕到	to-s=后,后 | to-gov=后,後 | to-tw=后,後 | to-hk=后,後 | to-jp=后,後	written in Simplified
+〔沈〕女士和〔沈〕从山是姐弟	to-s=沈,沈 | to-gov=沈,沈 | to-tw=沈,沈 | to-hk=沈,沈 | to-jp=沈,沈	written in Simplified
+〔钟〕老师看了看〔钟〕	to-s=钟,钟 | to-gov=鍾,鐘 | to-tw=鍾,鐘 | to-hk=鍾,鐘 | to-jp=鍾,鐘	written in Simplified
+〔曲〕先生唱了一支〔曲〕子	to-s=曲,曲 | to-gov=曲,曲 | to-tw=曲,曲 | to-hk=曲,曲 | to-jp=曲,曲	written in Simplified
+〔万〕老师有一〔万〕元	to-s=万,万 | to-gov=萬,萬 | to-tw=萬,萬 | to-hk=萬,萬 | to-jp=万,万	written in Simplified
+〔党〕先生不是〔党〕员	to-s=党,党 | to-gov=党,黨 | to-tw=党,黨 | to-hk=党,黨 | to-jp=党,党	written in Simplified
+〔卜〕医生吃萝〔卜〕	to-s=卜,卜 | to-gov=卜,蔔 | to-tw=卜,蔔 | to-hk=卜,蔔 | to-jp=卜,蔔	written in Simplified
+〔叶〕同学捡了一片树〔叶〕	to-s=叶,叶 | to-gov=葉,葉 | to-tw=葉,葉 | to-hk=葉,葉 | to-jp=葉,葉	written in Simplified
+〔朴〕同学生活很〔朴〕素	to-s=朴,朴 | to-gov=朴,樸 | to-tw=朴,樸 | to-hk=朴,樸 | to-jp=朴,朴/樸	written in Simplified
+〔秋〕先生去荡〔秋〕千	to-s=秋,秋 | to-gov=秋,鞦/秋 | to-tw=秋,鞦 | to-hk=秋,鞦/秋 | to-jp=秋,秋/鞦	written in Simplified
+〔向〕经理走〔向〕门口	to-s=向,向 | to-gov=向,向 | to-tw=向,向 | to-hk=向,向 | to-jp=向,向	written in Simplified
+张〔堃〕是我的同学	to-s=堃 | to-gov=堃 | to-tw=堃 | to-hk=堃 | to-jp=堃	written in Simplified
+王〔淼〕昨天回来了	to-s=淼 | to-gov=淼 | to-tw=淼 | to-hk=淼 | to-jp=淼	written in Simplified
+歌手刘〔喆〕来了	to-s=喆 | to-gov=喆 | to-tw=喆 | to-hk=喆 | to-jp=喆	written in Simplified
+張〔堃〕是我的同學	to-s=堃 | to-gov=堃 | to-tw=堃 | to-hk=堃 | to-jp=堃	written in Traditional
+王〔淼〕昨天回來了	to-s=淼 | to-gov=淼 | to-tw=淼 | to-hk=淼 | to-jp=淼	written in Traditional
+歌手劉〔喆〕來了	to-s=喆 | to-gov=喆 | to-tw=喆 | to-hk=喆 | to-jp=喆	written in Traditional
+〔鍾〕老師看了看〔鐘〕	to-s=钟/锺,钟 | to-gov=鍾,鐘 | to-tw=鍾,鐘 | to-hk=鍾,鐘 | to-jp=鍾,鐘	written in Traditional
+〔范〕教授的規〔範〕很嚴	to-s=范,范 | to-gov=范,範 | to-tw=范,範 | to-hk=范,範 | to-jp=范,範	written in Traditional
+〔余〕先生吃完〔餘〕下的飯	to-s=余,余 | to-gov=余,餘 | to-tw=余,餘 | to-hk=余,餘 | to-jp=余,余	written in Traditional
+〔姜〕太太買了生〔薑〕	to-s=姜,姜 | to-gov=姜,薑 | to-tw=姜,薑 | to-hk=姜,薑 | to-jp=姜,姜/薑	written in Traditional
+〔于〕老師坐車到〔於〕家莊	to-s=于,于 | to-gov=于,於 | to-tw=于,於 | to-hk=于,於 | to-jp=于,於	written in Traditional

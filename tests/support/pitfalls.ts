@@ -25,6 +25,7 @@ import type { SchemeId } from '../../src/core/schemes.ts';
 import { readData } from './data.ts';
 
 const DIR = join(import.meta.dirname, '..', 'corpus', 'pitfalls');
+export const corpusDir = (name: string): string => join(import.meta.dirname, '..', 'corpus', name);
 
 // Corpus direction names and the schemes they test.
 export const DIRECTIONS: Record<string, SchemeId> = {
@@ -49,8 +50,9 @@ const FAMILY: Record<string, string[]> = { s2t: ['s2gov', 's2tw', 's2hk'], jp2t:
 export const expandDirection = (name: string): string[] => FAMILY[name] ?? [name];
 // Directions scored on the exact characters; elsewhere a Taiwan or Hong Kong variant of the answer counts.
 const STRICT = new Set(['s2gov', 't2gov', 't2s', 'jp2s', 'jp2gov', 'to-s', 'to-gov']);
-// The glyph files test the regional glyph standards themselves, so every direction there is exact (decision 39).
-const exactFile = (file: string): boolean => file.startsWith('glyph-');
+// The glyph files test the regional glyph standards themselves, so every direction there is exact (decision 39);
+// so is every other corpus folder (tests/corpus/mixed).
+const exactFile = (dir: string, file: string): boolean => dir !== DIR || file.startsWith('glyph-');
 
 export type Outcome = 'right' | 'listed' | 'folded' | 'silent';
 
@@ -106,6 +108,15 @@ function variantTable(regional: string | null): Map<string, Set<string>> {
 	return eq;
 }
 
+// Whether `got` is one of the answers, or a Taiwan or Hong Kong variant of one.
+const tables = new Map<string | null, Map<string, Set<string>>>();
+export function sameWriting(got: string, alts: readonly string[], direction: string): boolean {
+	const regional = REGIONAL[direction] ?? null;
+	if (!tables.has(regional)) tables.set(regional, variantTable(regional));
+	const eq = tables.get(regional)!;
+	return alts.some(a => a === got || (cps(a).length === cps(got).length && cps(a).every((c, i) => c === cps(got)[i] || eq.get(c)?.has(cps(got)[i]!))));
+}
+
 // Output and places (in code points of the text) for one direction.
 export function runDirection(lib: SchemeLibrary, converter: Converter, direction: string, text: string): { output: string; places: Place[] } {
 	const target = TARGETS[direction];
@@ -125,21 +136,14 @@ export function scorePitfalls(lib = new SchemeLibrary(readData)): Trap[] {
 	return scoreCorpus(lib).traps;
 }
 
-export function scoreCorpus(lib = new SchemeLibrary(readData)): { traps: Trap[]; noise: Noise[] } {
+export function scoreCorpus(lib = new SchemeLibrary(readData), dir = DIR): { traps: Trap[]; noise: Noise[] } {
 	const converter = new Converter(lib);
-	const tables = new Map<string | null, Map<string, Set<string>>>();
-	const same = (got: string, alts: string[], direction: string, exact: boolean): boolean => {
-		if (exact || STRICT.has(direction)) return alts.includes(got);
-		const regional = REGIONAL[direction] ?? null;
-		if (!tables.has(regional)) tables.set(regional, variantTable(regional));
-		const eq = tables.get(regional)!;
-		return alts.some(a => a === got || (cps(a).length === cps(got).length && cps(a).every((c, i) => c === cps(got)[i] || eq.get(c)?.has(cps(got)[i]!))));
-	};
+	const same = (got: string, alts: string[], direction: string, exact: boolean): boolean => (exact || STRICT.has(direction) ? alts.includes(got) : sameWriting(got, alts, direction));
 	const traps: Trap[] = [];
 	const noise: Noise[] = [];
 	const seen = new Set<string>();
-	for (const file of readdirSync(DIR).filter(f => f.endsWith('.corpus')).sort()) {
-		readFileSync(join(DIR, file), 'utf8').split('\n').forEach((text, i) => {
+	for (const file of readdirSync(dir).filter(f => f.endsWith('.corpus')).sort()) {
+		readFileSync(join(dir, file), 'utf8').split('\n').forEach((text, i) => {
 			if (!text.trim() || text.startsWith('#')) return;
 			const [raw = '', answers] = text.split('\t');
 			if (!answers) throw new Error(`${file}:${i + 1}: no answers`);
@@ -169,7 +173,7 @@ export function scoreCorpus(lib = new SchemeLibrary(readData)): { traps: Trap[];
 							const got = out.slice(a, a + n).join('');
 							const alts = wants[k]!.split('/');
 							const base = { file, line: i + 1, direction, trap: k, source: raw, got, want: wants[k]! };
-							if (same(got, alts, direction, exactFile(file))) {
+							if (same(got, alts, direction, exactFile(dir, file))) {
 								traps.push({ ...base, outcome: 'right', offered: false });
 								return;
 							}
