@@ -114,11 +114,11 @@ test('a form typed in the window: as many Han characters as the place, marks it 
 	assert.equal(typedChoice(place('复**决'), '複決'), '複**決');
 	assert.equal(typedChoice(place('柜台'), '櫃'), null);
 	assert.equal(typedChoice(place('柜台'), '櫃a'), null);
-	const [piece] = converter.convertText('gov', '保护发展');
+	const [piece] = converter.convertText('gov', '标签名');
 	assert.ok(piece);
-	const typed = typedChoice(piece.places[0]!, '護髮');
+	const typed = typedChoice(piece.places[0]!, '標貼');
 	assert.ok(typed);
-	assert.equal(writtenText(piece, new Map([[0, typed]])), '保護髮展');
+	assert.equal(writtenText(piece, new Map([[0, typed]])), '標貼名');
 });
 
 test('every interface language has every text', () => {

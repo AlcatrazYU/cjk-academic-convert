@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { Converter } from '../src/core/convert.ts';
-import { AFTER_JAPANESE, CUES, RULES, SCRIPTS, Tables, TARGETS, WORDS } from '../src/core/tables.ts';
+import { AFTER_JAPANESE, CUES, ORDINARY, RULES, SCRIPTS, Tables, TARGETS, WORDS } from '../src/core/tables.ts';
 import { dataFiles } from '../scripts/plugin-data.ts';
 import { make } from '../scripts/tables/make.ts';
 import { ACTIONS } from '../scripts/tables/rows.ts';
@@ -34,7 +34,7 @@ test('the kinds of correction row are closed: new knowledge is a row, not a new 
 });
 
 test('the plugin reads the tables and the cues, no dictionary and no correction', () => {
-	assert.deepEqual(dataFiles(readData), [...Object.values(WORDS), RULES, SCRIPTS, CUES].sort());
+	assert.deepEqual(dataFiles(readData), [...Object.values(WORDS), ORDINARY, RULES, SCRIPTS, CUES].sort());
 	assert.deepEqual([...code].filter(([path, text]) => path.startsWith('src/') && /third_party|corrections|scripts\/tables/.test(text)).map(([path]) => path), []);
 	// The paths are named in one place, and read there.
 	assert.deepEqual(core.filter(([, text]) => /src\/data|\bthis\.read\(/.test(text)).map(([path]) => path), ['src/core/tables.ts']);
@@ -56,7 +56,7 @@ test('converting to one target takes nothing from another', () => {
 	const lines = under('tests/corpus', /\.(corpus|txt|md)$/).flatMap(path => readFileSync(join(ROOT, path), 'utf8').split('\n')).filter(line => line && !line.startsWith('#')).map(line => line.split('\t')[0]!.replace(/[〔〕]/g, ''));
 	assert.ok(lines.length > 2000);
 	const whole = new Converter(new Tables(readData));
-	const data = new Map([...Object.values(WORDS), RULES, SCRIPTS, CUES].map(path => [path, readData(path)]));
+	const data = new Map([...Object.values(WORDS), ORDINARY, RULES, SCRIPTS, CUES].map(path => [path, readData(path)]));
 	for (const target of TARGETS) {
 		// Every other target's column writes nonsense, and its rules are gone.
 		const alone = new Map(data);

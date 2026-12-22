@@ -26,6 +26,11 @@ const read: ReadData = path => readFileSync(join(ROOT, path), 'utf8');
 const files = dataFiles(read);
 const packed = packData(read, files);
 
+// Of ICU's licence file, its own licence and the section on the word list we use.
+const icu = readFileSync(join(ROOT, 'third_party/icu/LICENSE'), 'utf8').split(/\n-{60,}\n/);
+const wordList = icu.filter(part => part.includes('(cjdict.txt)'));
+if (wordList.length !== 1) throw new Error("third_party/icu/LICENSE: no section on the word list");
+
 const notice = [
 	'CJK Academic Convert, https://github.com/AlcatrazYU/cjk-academic-convert',
 	readFileSync(join(ROOT, 'LICENSE'), 'utf8').trim(),
@@ -33,8 +38,10 @@ const notice = [
 	readFileSync(join(ROOT, 'third_party/README.md'), 'utf8').trim(),
 	'The Apache License 2.0, under which the OpenCC and TerryTian-tech data are distributed:',
 	readFileSync(join(ROOT, 'third_party/opencc/LICENSE'), 'utf8').trim(),
-].join('\n\n');
-if (notice.includes('*/')) throw new Error('the licence notice would end the comment early');
+	"The licences of ICU's word list:",
+	icu[0]!.trim(),
+	wordList[0]!.trim(),
+].join('\n\n').replaceAll('*/', '* /');
 
 const data: Plugin = {
 	name: 'data',

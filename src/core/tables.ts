@@ -3,6 +3,7 @@
 // dictionaries and our corrections; nothing here reads a table of another target.
 
 import { Cues } from './cues.ts';
+import { Vocabulary } from './cut.ts';
 import { parseScriptTable } from './detect.ts';
 import type { Script, ScriptTable } from './detect.ts';
 import type { Column } from './read.ts';
@@ -19,6 +20,7 @@ export const TARGETS: readonly Target[] = ['s', 'gov', 'tw', 'hk', 'jp'];
 export type ReadData = (path: string) => string;
 
 export const WORDS: Record<Script, string> = { s: 'src/data/tables/simplified.tsv', t: 'src/data/tables/traditional.tsv', j: 'src/data/tables/japanese.tsv' };
+export const ORDINARY = 'src/data/tables/words.tsv';
 export const RULES = 'src/data/tables/rules.tsv';
 export const SCRIPTS = 'src/data/tables/scripts.tsv';
 export const CUES = 'src/data/cues.tsv';
@@ -63,6 +65,7 @@ export class Tables {
 	private readonly read: ReadData;
 	readonly cues: () => Cues;
 	readonly scripts: () => ScriptTable;
+	private readonly vocabulary: () => Vocabulary;
 	private readonly rules: () => ReadonlyMap<string, readonly Rule[]>;
 	private readonly made = new Map<string, unknown>();
 
@@ -70,6 +73,7 @@ export class Tables {
 		this.read = read;
 		this.cues = lazy(() => new Cues(read(CUES)));
 		this.scripts = lazy(() => parseScriptTable(read(SCRIPTS)));
+		this.vocabulary = lazy(() => new Vocabulary(read(ORDINARY), this.cues().set('alone')));
 		this.rules = lazy(() => {
 			const rules = new Map<string, Rule[]>();
 			for (const line of lines(read(RULES)).slice(1)) {
@@ -127,6 +131,7 @@ export class Tables {
 			return {
 				id,
 				tables: script === 'j' && target !== 'jp' ? [this.table('j', target), this.table('t', target, true)] : [this.table(script, target)],
+				vocabulary: script === 's' ? this.vocabulary() : null,
 				pinned: this.chars(`${id} pinned`),
 				near,
 				zhu: zhu ? new ZhuRule(cues, near.get(cues.one('zhu')), { kept: words('zhu'), changed: words('zhe') }, zhu.writesZhu) : null,

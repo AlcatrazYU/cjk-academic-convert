@@ -14681,3 +14681,95 @@ t2jp.direct	word	map	房舍	房舎	no	本来就是这样写的词，防止和后
 t2jp.direct	word	map	舍弟	舎弟	no	本来就是这样写的词，防止和后面的字误拼	usage		65	
 t2jp.direct	word	map	青松	青松	no	本来就是这样写的词，防止和后面的字误拼	usage		65	
 t2jp.direct	word	map	山谷	山谷	no	本来就是这样写的词，防止和后面的字误拼	usage		65	
+s2gov	word	map	可怜白发生	可憐白髮生	no	辛弃疾词；《重編國語辭典修訂本》引诗「白髮生」3 处；防止和「发生」误拼	dictionary		71	
+s2tw	word	map	可怜白发生	可憐白髮生	no	辛弃疾词；《重編國語辭典修訂本》引诗「白髮生」3 处；防止和「发生」误拼	dictionary		71	
+s2hk	word	map	可怜白发生	可憐白髮生	no	辛弃疾词；《重編國語辭典修訂本》引诗「白髮生」3 处；防止和「发生」误拼	dictionary		71	
+s2jp	word	map	可怜白发生	可憐白髪生	no	辛弃疾词；《重編國語辭典修訂本》引诗「白髮生」3 处；防止和「发生」误拼	dictionary		71	
+s2gov	word	map	白发生来	白髮生來	no	辛弃疾词；《重編國語辭典修訂本》引诗「白髮生」3 处；防止和「发生」误拼	dictionary		71	
+s2tw	word	map	白发生来	白髮生來	no	辛弃疾词；《重編國語辭典修訂本》引诗「白髮生」3 处；防止和「发生」误拼	dictionary		71	
+s2hk	word	map	白发生来	白髮生來	no	辛弃疾词；《重編國語辭典修訂本》引诗「白髮生」3 处；防止和「发生」误拼	dictionary		71	
+s2jp	word	map	白发生来	白髪生来	no	辛弃疾词；《重編國語辭典修訂本》引诗「白髮生」3 处；防止和「发生」误拼	dictionary		71	
+s2gov	word	map	纳采用雁	納采用雁	no	《重編國語辭典修訂本》引《儀禮》；防止和「采用」误拼	dictionary		71	
+s2tw	word	map	纳采用雁	納采用雁	no	《重編國語辭典修訂本》引《儀禮》；防止和「采用」误拼	dictionary		71	
+s2hk	word	map	纳采用雁	納采用雁	no	《重編國語辭典修訂本》引《儀禮》；防止和「采用」误拼	dictionary		71	
+s2jp	word	map	纳采用雁	納采用雁	no	《重編國語辭典修訂本》引《儀禮》；防止和「采用」误拼	dictionary		71	
+s2gov	word	map	并合同用	併合同用	no	《重編國語辭典修訂本》「禮部韻略」；防止和「合同」误拼	dictionary		71	
+s2tw	word	map	并合同用	併合同用	no	《重編國語辭典修訂本》「禮部韻略」；防止和「合同」误拼	dictionary		71	
+s2hk	word	map	并合同用	併合同用	no	《重編國語辭典修訂本》「禮部韻略」；防止和「合同」误拼	dictionary		71	
+s2jp	word	map	并合同用	併合同用	no	《重編國語辭典修訂本》「禮部韻略」；防止和「合同」误拼	dictionary		71	
+s2tw	word	map	里程表	里程表	no	台湾教育部辞典例句 2 处、香港法例 2 处都写「里程表」，没有「里程錶」	usage		71	
+s2hk	word	map	里程表	里程表	no	台湾教育部辞典例句 2 处、香港法例 2 处都写「里程表」，没有「里程錶」	usage		71	
+s2tw	word	map	水冲破	水沖破	no	《國語辭典簡編本》「沖」：用水冲击；教育部辞典例句「大水沖破」	dictionary		71	
+s2hk	word	map	水冲破	水沖破	no	《國語辭典簡編本》「沖」：用水冲击；教育部辞典例句「大水沖破」	dictionary		71	
+s2tw	word	map	水冲进	水沖進	no	《國語辭典簡編本》「沖」：用水冲击；香港法例「雨水沖進」2 处	dictionary		71	
+s2hk	word	map	水冲进	水沖進	no	《國語辭典簡編本》「沖」：用水冲击；香港法例「雨水沖進」2 处	dictionary		71	
+s2gov	word	map	人白发生	人白髮生	no	《重編國語辭典修訂本》引《董西廂》「不教人白髮生」；防止和「发生」误拼	dictionary		71	
+s2tw	word	map	人白发生	人白髮生	no	《重編國語辭典修訂本》引《董西廂》「不教人白髮生」；防止和「发生」误拼	dictionary		71	
+s2hk	word	map	人白发生	人白髮生	no	《重編國語辭典修訂本》引《董西廂》「不教人白髮生」；防止和「发生」误拼	dictionary		71	
+s2jp	word	map	人白发生	人白髪生	no	《重編國語辭典修訂本》引《董西廂》「不教人白髮生」；防止和「发生」误拼	dictionary		71	
+s2tw	word	map	回复定罪	回復定罪	no	恢复之义写「復」；香港法例「回復定罪」	usage		71	
+s2hk	word	map	回复定罪	回復定罪	no	恢复之义写「復」；香港法例「回復定罪」	usage		71	
+s2gov	word	map	不明了	不明瞭	no	「明瞭」是一个词；台湾教育部辞典「不明瞭」6 处；防止切成「不明」加「了」	usage		71	
+s2gov	word	map	下落不明了	下落不明了	no	这里是「不明」加「了」，不是「明瞭」；「不明了」词行的例外	usage		71	
+s2gov	word	map	去向不明了	去向不明了	no	这里是「不明」加「了」，不是「明瞭」；「不明了」词行的例外	usage		71	
+s2gov	word	map	生死不明了	生死不明了	no	这里是「不明」加「了」，不是「明瞭」；「不明了」词行的例外	usage		71	
+s2tw	word	map	不明了	不明瞭	no	「明瞭」是一个词；台湾教育部辞典「不明瞭」6 处；防止切成「不明」加「了」	usage		71	
+s2tw	word	map	下落不明了	下落不明了	no	这里是「不明」加「了」，不是「明瞭」；「不明了」词行的例外	usage		71	
+s2tw	word	map	去向不明了	去向不明了	no	这里是「不明」加「了」，不是「明瞭」；「不明了」词行的例外	usage		71	
+s2tw	word	map	生死不明了	生死不明了	no	这里是「不明」加「了」，不是「明瞭」；「不明了」词行的例外	usage		71	
+s2hk	word	map	不明了	不明瞭	no	「明瞭」是一个词；台湾教育部辞典「不明瞭」6 处；防止切成「不明」加「了」	usage		71	
+s2hk	word	map	下落不明了	下落不明了	no	这里是「不明」加「了」，不是「明瞭」；「不明了」词行的例外	usage		71	
+s2hk	word	map	去向不明了	去向不明了	no	这里是「不明」加「了」，不是「明瞭」；「不明了」词行的例外	usage		71	
+s2hk	word	map	生死不明了	生死不明了	no	这里是「不明」加「了」，不是「明瞭」；「不明了」词行的例外	usage		71	
+s2jp	word	map	不明了	不明瞭	no	「明瞭」是一个词；台湾教育部辞典「不明瞭」6 处；防止切成「不明」加「了」	usage		71	
+s2jp	word	map	下落不明了	下落不明了	no	这里是「不明」加「了」，不是「明瞭」；「不明了」词行的例外	usage		71	
+s2jp	word	map	去向不明了	去向不明了	no	这里是「不明」加「了」，不是「明瞭」；「不明了」词行的例外	usage		71	
+s2jp	word	map	生死不明了	生死不明了	no	这里是「不明」加「了」，不是「明瞭」；「不明了」词行的例外	usage		71	
+s2gov	word	map	周回顾	週回顧	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2gov	word	map	周回顾了	周回顧了	no	后面有「了」，「周」是姓周的人；上一行的例外	usage		71	
+s2gov	word	map	周总结	週總結	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2gov	word	map	周总结了	周總結了	no	后面有「了」，「周」是姓周的人；上一行的例外	usage		71	
+s2gov	word	map	周计划	週計劃	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2gov	word	map	周计划了	周計劃了	no	后面有「了」，「周」是姓周的人；上一行的例外	usage		71	
+s2gov	word	map	周安排	週安排	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2gov	word	map	周安排了	周安排了	no	后面有「了」，「周」是姓周的人；上一行的例外	usage		71	
+s2gov	word	map	周目标	週目標	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2gov	word	map	周课表	週課表	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2gov	word	map	周任务	週任務	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2gov	word	map	周复盘	週復盤	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2tw	word	map	周回顾	週回顧	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2tw	word	map	周回顾了	周回顧了	no	后面有「了」，「周」是姓周的人；上一行的例外	usage		71	
+s2tw	word	map	周总结	週總結	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2tw	word	map	周总结了	周總結了	no	后面有「了」，「周」是姓周的人；上一行的例外	usage		71	
+s2tw	word	map	周计划	週計畫	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2tw	word	map	周计划了	周計畫了	no	后面有「了」，「周」是姓周的人；上一行的例外	usage		71	
+s2tw	word	map	周安排	週安排	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2tw	word	map	周安排了	周安排了	no	后面有「了」，「周」是姓周的人；上一行的例外	usage		71	
+s2tw	word	map	周目标	週目標	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2tw	word	map	周课表	週課表	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2tw	word	map	周任务	週任務	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2tw	word	map	周复盘	週復盤	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2hk	word	map	周回顾	週回顧	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2hk	word	map	周回顾了	周回顧了	no	后面有「了」，「周」是姓周的人；上一行的例外	usage		71	
+s2hk	word	map	周总结	週總結	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2hk	word	map	周总结了	周總結了	no	后面有「了」，「周」是姓周的人；上一行的例外	usage		71	
+s2hk	word	map	周计划	週計劃	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2hk	word	map	周计划了	周計劃了	no	后面有「了」，「周」是姓周的人；上一行的例外	usage		71	
+s2hk	word	map	周安排	週安排	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2hk	word	map	周安排了	周安排了	no	后面有「了」，「周」是姓周的人；上一行的例外	usage		71	
+s2hk	word	map	周目标	週目標	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2hk	word	map	周课表	週課表	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2hk	word	map	周任务	週任務	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2hk	word	map	周复盘	週復盤	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2jp	word	map	周回顾	週回顧	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2jp	word	map	周回顾了	周回顧了	no	后面有「了」，「周」是姓周的人；上一行的例外	usage		71	
+s2jp	word	map	周总结	週総結	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2jp	word	map	周总结了	周総結了	no	后面有「了」，「周」是姓周的人；上一行的例外	usage		71	
+s2jp	word	map	周计划	週計劃	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2jp	word	map	周计划了	周計劃了	no	后面有「了」，「周」是姓周的人；上一行的例外	usage		71	
+s2jp	word	map	周安排	週安排	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2jp	word	map	周安排了	周安排了	no	后面有「了」，「周」是姓周的人；上一行的例外	usage		71	
+s2jp	word	map	周目标	週目標	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2jp	word	map	周课表	週課表	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2jp	word	map	周任务	週任務	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2jp	word	map	周复盘	週復盤	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	

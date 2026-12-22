@@ -1,0 +1,146 @@
+// Where the words of Simplified text end. The word tables hold only words with a character to choose, so
+// a longest-match walk by them alone takes 头发 out of 石头|发出. This cuts the text into ordinary words
+// first (src/data/tables/words.tsv): each has a cost, lower the commoner it is, and the cheapest cut of the
+// whole stretch is the likely one. A word of the tables gives way where a word of that cut crosses its edge
+// and the cut that keeps it costs clearly more (decision 71). Where that is not so, nothing changes.
+
+import { isHan } from './han.ts';
+import type { Table, TableRow } from './table.ts';
+
+// What a character costs that the list lacks, on the scale of the list (30 to 135 for the words kept).
+export const UNKNOWN = 200;
+// What a word of the tables costs that the list lacks: two characters, and each one more.
+const TABLE_WORD = 125;
+const LONGER = 20;
+// How much more the cut that keeps a word must cost before the word gives way; and how much more again
+// for a word of our own corrections, put there because the dictionaries had it wrong.
+const MARGIN = 20;
+const OWN = 20;
+
+export const OWN_WORDS = 'own';
+
+export class Vocabulary {
+	private readonly costs = new Map<string, number>();
+	private readonly own: ReadonlySet<string>;
+	private readonly longest: number;
+	private readonly alone: ReadonlySet<string>;
+
+	// `text` is the table: a cost and its words a row, and a row of our own corrections' words. `alone` are
+	// the characters whose usual form can be trusted where they stand alone.
+	constructor(text: string, alone: ReadonlySet<string>) {
+		this.alone = alone;
+		let own: ReadonlySet<string> = new Set();
+		let longest = 1;
+		for (const line of text.split('\n')) {
+			if (!line || line.startsWith('#')) continue;
+			const [cost, words = ''] = line.split('\t') as [string, string?];
+			if (cost === OWN_WORDS) own = new Set(words.split(' '));
+			else for (const word of words.split(' ')) {
+				this.costs.set(word, Number(cost));
+				longest = Math.max(longest, word.length);
+			}
+		}
+		this.own = own;
+		this.longest = longest;
+	}
+
+	// Tells which words of a table give way in a text.
+	yielding(chars: readonly string[], table: Table): (start: number, end: number, row: TableRow) => boolean {
+		let made: Cut | null = null;
+		// Whether a character of a word is written otherwise in it than alone.
+		const otherwise = (row: TableRow, from: number, i: number): boolean => row.out[i - from] !== (table.get(chars[i]!)?.out[0] ?? chars[i]);
+		return (start, end, row) => {
+			const cut = (made ??= new Cut(chars, this.costs, this.longest));
+			const across = cut.across(start, end);
+			if (!across.length) return false;
+			const claimed = [...row.out.keys()].map(i => start + i).filter(i => otherwise(row, start, i));
+			// The characters the word decides must belong to the word across its edge (发 to 发出), or be left
+			// alone and safe so (后 in 国王|后来). Otherwise the word is better evidence than none: 青铜|制 keeps
+			// 铜制. A word that decides nothing (种稻) gives way to one that does (稻谷).
+			const gives = claimed.length
+				? claimed.some(i => across.some(([from, to]) => from <= i && i < to)) || claimed.every(i => this.alone.has(chars[i]!))
+				: across.some(([from, to]) => {
+						const other = table.get(chars.slice(from, to).join(''));
+						return other !== null && [...other.out.keys()].some(i => otherwise(other, from, from + i));
+					});
+			if (!gives) return false;
+			return cut.extra(start, end) >= MARGIN + (this.own.has(chars.slice(start, end).join('')) ? OWN : 0);
+		};
+	}
+}
+
+// The cheapest cut of a text, and what others would cost.
+class Cut {
+	private readonly size: number;
+	private readonly longest: number;
+	// By where a word starts, the cost of the word of each length from there; infinite where there is none.
+	private readonly costs: Float64Array;
+	private readonly before: Float64Array;
+	private readonly after: Float64Array;
+	// By character, the word it is in.
+	private readonly from: Int32Array;
+	private readonly to: Int32Array;
+
+	constructor(chars: readonly string[], costs: ReadonlyMap<string, number>, longest: number) {
+		this.longest = longest;
+		const size = (this.size = chars.length);
+		this.costs = new Float64Array(size * longest).fill(Infinity);
+		for (let i = 0; i < size; i++) {
+			let word = '';
+			for (let k = 0; k < longest && i + k < size; k++) {
+				const cost = costs.get((word += chars[i + k]!));
+				if (cost !== undefined) this.costs[i * longest + k] = cost;
+				else if (k === 0) {
+					const han = isHan(word);
+					this.costs[i * longest] = han ? UNKNOWN : 0;
+					if (!han) break;
+				}
+			}
+		}
+		this.before = new Float64Array(size + 1).fill(Infinity);
+		this.after = new Float64Array(size + 1).fill(Infinity);
+		this.before[0] = this.after[size] = 0;
+		const back = new Int32Array(size + 1);
+		for (let i = 0; i < size; i++) this.words(i, (end, cost) => {
+			if (this.before[i]! + cost < this.before[end]!) {
+				this.before[end] = this.before[i]! + cost;
+				back[end] = i;
+			}
+		});
+		for (let i = size - 1; i >= 0; i--) this.words(i, (end, cost) => {
+			this.after[i] = Math.min(this.after[i]!, cost + this.after[end]!);
+		});
+		this.from = new Int32Array(size);
+		this.to = new Int32Array(size);
+		for (let end = size; end > 0; end = back[end]!) {
+			this.from.fill(back[end]!, back[end]!, end);
+			this.to.fill(end, back[end]!, end);
+		}
+	}
+
+	private words(start: number, each: (end: number, cost: number) => void): void {
+		for (let k = 0; k < this.longest && start + k < this.size; k++) {
+			const cost = this.costs[start * this.longest + k]!;
+			if (cost < Infinity) each(start + k + 1, cost);
+		}
+	}
+
+	// The words of the cut that lie across an edge of the stretch, or hold all of it and more.
+	across(start: number, end: number): Array<readonly [from: number, to: number]> {
+		return [start, end - 1].map(i => [this.from[i]!, this.to[i]!] as const).filter(([from, to]) => from < start || to > end);
+	}
+
+	// How much more the text costs with no word across the edges of the stretch, or with all of it in one.
+	extra(start: number, end: number): number {
+		const within = new Float64Array(end - start + 1).fill(Infinity);
+		within[0] = 0;
+		for (let i = start; i < end; i++) this.words(i, (to, cost) => {
+			if (to <= end) within[to - start] = Math.min(within[to - start]!, within[i - start]! + cost);
+		});
+		let cost = this.before[start]! + Math.min(within[end - start]!, TABLE_WORD + LONGER * (end - start - 2)) + this.after[end]!;
+		for (let i = Math.max(0, end - this.longest); i <= start; i++) this.words(i, (to, one) => {
+			if (to >= end) cost = Math.min(cost, this.before[i]! + one + this.after[to]!);
+		});
+		return cost - this.before[this.size]!;
+	}
+}

@@ -45,10 +45,6 @@ plain.corpus:6	to-gov	trap 0	folded	面 want 麵
 plain.corpus:6	to-hk	trap 0	folded	面 want 麪
 plain.corpus:6	to-jp	trap 0	folded	面 want 麺
 plain.corpus:6	to-tw	trap 0	folded	面 want 麵
-surname.corpus:10	to-gov	trap 1	listed	谷 want 穀
-surname.corpus:10	to-hk	trap 1	listed	谷 want 穀
-surname.corpus:10	to-jp	trap 1	listed	谷 want 穀
-surname.corpus:10	to-tw	trap 1	listed	谷 want 穀
 surname.corpus:17	to-jp	trap 1	folded	卜 want 蔔
 surname.corpus:24	to-jp	trap 0	folded	哲 want 喆
 surname.corpus:27	to-jp	trap 0	folded	哲 want 喆

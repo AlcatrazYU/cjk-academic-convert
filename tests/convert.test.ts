@@ -33,9 +33,9 @@ test('simplified to general standard traditional', () => {
 });
 
 test('two words claiming one character are listed, the written text unchanged (decision 36)', () => {
-	const r = run('s2gov', '保护发展');
-	assert.equal(r.output, '保護髮展');
-	assert.deepEqual(brief(r.places), ['护发:護髮/護發:overlap']);
+	const r = run('s2gov', '标签名');
+	assert.equal(r.output, '標籤名');
+	assert.deepEqual(brief(r.places), ['标签:標籤/標簽:overlap:folded']);
 });
 
 test('a correction marked "no doubt" is not listed', () => {
@@ -187,10 +187,10 @@ test('a place across formatting marks keeps them in every choice; other kept tex
 });
 
 test('a chosen candidate replaces the written one', () => {
-	const [piece] = converter.convertText('gov', '保护发展');
+	const [piece] = converter.convertText('gov', '标签名');
 	assert.ok(piece);
-	assert.equal(writtenText(piece, new Map([[0, '護發']])), '保護發展');
-	assert.equal(writtenText(piece, new Map([[0, '不在候选里']])), '保護髮展');
+	assert.equal(writtenText(piece, new Map([[0, '標簽']])), '標簽名');
+	assert.equal(writtenText(piece, new Map([[0, '不在候选里']])), '標籤名');
 });
 
 test('what a target writes for a word is in its table; what the text around decides says so (decision 46)', () => {
@@ -263,7 +263,6 @@ test('only places with two ordinary meanings are asked about (decision 59)', () 
 		['tw', '这个时间不准', ['這個時間不准', '不准/不準']],
 		['gov', '才', ['纔', '纔/才']],
 		['s', '魯迅著', ['鲁迅着', '着/著']],
-		['tw', '老子云彩', ['老子云彩', '子云/子雲']],
 		['tw', '仓库长300里', ['倉庫長300里', '0里/0裡']],
 		// One right form for what the words leave over: not asked.
 		['tw', '范某占了三成', ['范某占了三成']],
@@ -273,6 +272,9 @@ test('only places with two ordinary meanings are asked about (decision 59)', () 
 		['hk', '10天后再看这出戏', ['10天後再看這齣戲']],
 		['tw', '桌面的计划', ['桌面的計畫']],
 		['s', '他想像不出覆核的結果', ['他想象不出复核的结果']],
+		// The words of the sentence settle it: not asked (decision 71).
+		['tw', '老子云彩', ['老子雲彩']],
+		['gov', '保护发展', ['保護發展']],
 		// The word or the character beside settles it: not asked (second pass).
 		['tw', '他不准进门', ['他不准進門']],
 		['gov', '他才三岁，你才能懂', ['他纔三歲，你纔能懂']],
@@ -300,8 +302,8 @@ test('only places with two ordinary meanings are asked about (decision 59)', () 
 });
 
 test('two words claiming one character are asked about by meaning, where a row gives it (decision 59)', () => {
-	const place = converter.convertText('tw', '老子云彩').flatMap(p => p.places).find(q => !q.folded)!;
-	assert.deepEqual([place.kind, place.choices, place.gloss], ['overlap', ['子云', '子雲'], '雲：云彩；云：说（文言）']);
+	const place = converter.convertText('tw', '有才干的人').flatMap(p => p.places).find(q => !q.folded)!;
+	assert.deepEqual([place.kind, place.choices, place.gloss], ['overlap', ['有才幹', '有才乾'], '幹：做、主干；乾：干燥；干：干支、盾牌、冒犯；榦：井栏、筑墙的柱子（文言）']);
 });
 
 // Asking about a word the question itself explains (干燥 beside 乾燥) is what decision 59 forbids.
@@ -366,8 +368,11 @@ test('坏 in a word only 壞 makes is 壞, not listed; alone in Traditional text
 		['這件事败坏了風氣', '這件事敗壞了風氣', '这件事败坏了风气'],
 	];
 	for (const [text, traditional, simplified] of huai) {
-		for (const target of ['gov', 'tw', 'hk'] as const) assert.deepEqual(both(target, text), { output: traditional, places: [] }, `${target} ${text}`);
-		assert.deepEqual(both('s', text), { output: simplified, places: [] }, `s ${text}`);
+		for (const [target, want] of [['gov', traditional], ['tw', traditional], ['hk', traditional], ['s', simplified]] as const) {
+			const { output, places } = both(target, text);
+			assert.equal(output, want, `${target} ${text}`);
+			assert.deepEqual(places.filter(p => /[坏壞坯]/.test(p)), [], `${target} ${text}`);
+		}
 	}
 	// Short clauses that could be read either way.
 	for (const [text, traditional] of [['破坏', '破壞'], ['好坏', '好壞']]) {

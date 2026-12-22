@@ -3,19 +3,22 @@
 // word from the left is written, and another word that claims its last characters is a place (decision 36).
 
 import type { Cues } from './cues.ts';
+import type { Vocabulary } from './cut.ts';
 import { isHan } from './han.ts';
 import { InvariantError, mergePlaces, unique } from './place.ts';
 import type { Place, PlaceKind } from './place.ts';
 import { settledBy } from './rules/beside.ts';
 import type { Neighbours } from './rules/beside.ts';
 import type { ZhuRule } from './rules/zhu.ts';
-import type { Table, Taken } from './table.ts';
+import type { Table, TableRow, Taken } from './table.ts';
 
 // One column of the tables, with what a table cannot hold.
 export interface Column {
 	id: string;
 	// Japanese text is read as Traditional by its own table, then by the Traditional one.
 	tables: readonly [Table, Table?];
+	// Ordinary words, where the text can be cut by them: Simplified.
+	vocabulary: Vocabulary | null;
 	pinned: ReadonlySet<string>;
 	near: ReadonlyMap<string, Neighbours>;
 	zhu: ZhuRule | null;
@@ -44,14 +47,15 @@ export interface Written {
 }
 
 export function read(column: Column, source: string): Written {
-	const { tables: [first, then], pinned, near, zhu, cues, rare, agreed } = column;
+	const { tables: [first, then], vocabulary, pinned, near, zhu, cues, rare, agreed } = column;
 	const src = [...source];
 	// A compatibility ideograph is read as its unified character, unless the table has it.
 	const text = COMPATIBILITY.test(source) ? src.map(c => (COMPATIBILITY.test(c) && !first.get(c) ? c.normalize('NFC') : c)) : src;
 	const finish = then ? (form: string): string => then.write(form) : (form: string): string => form;
 	const written = (taken: readonly Taken[], from: readonly string[]): string[] => taken.flatMap(t => t.row?.out ?? from.slice(t.start, t.end));
 
-	const taken = first.take(text);
+	const givesWay = vocabulary?.yielding(text, first);
+	const taken = first.take(text, givesWay);
 	const one = written(taken, text);
 	const second = then?.take(one);
 	const out = second ? written(second, one) : [...one];
@@ -110,8 +114,8 @@ export function read(column: Column, source: string): Written {
 	for (const t of taken) {
 		if (t.end - t.start < 2 || !t.row?.claims) continue;
 		for (let i = t.start + 1; i < t.end; i++) {
-			let other: { end: number; out: readonly string[] } | null = null;
-			for (const { end, row } of first.at(text, i)) if (end > t.end && end - i <= REACH && row.claims) other = { end, out: row.out };
+			let other: { end: number; row: TableRow; out: readonly string[] } | null = null;
+			for (const { end, row } of first.at(text, i)) if (end > t.end && end - i <= REACH && row.claims) other = { end, row, out: row.out };
 			// A word that reaches further only by kana (Japanese 余は after 残余) claims no other word.
 			if (!other || !src.slice(t.end, other.end).some(isHan)) continue;
 			const shared = other.out.slice(0, t.end - i).join('');
@@ -123,7 +127,7 @@ export function read(column: Column, source: string): Written {
 			// 标签|名 is not 标|签名: written without asking.
 			const before = text.slice(t.start, i).join('');
 			const claimed = text.slice(i, t.end).join('');
-			const doubtful = cues.set('stands-alone').has(before) || cues.set('begins-words').has(claimed);
+			const doubtful = !givesWay?.(i, other.end, other.row) && (cues.set('stands-alone').has(before) || cues.set('begins-words').has(claimed));
 			add(t.start, t.end, [finish(first.write(before) + shared)], 'overlap', !doubtful, doubtful ? (first.get(claimed)?.gloss ?? '') : '');
 			break;
 		}

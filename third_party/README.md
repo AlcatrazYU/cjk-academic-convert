@@ -1,6 +1,6 @@
 # Third-party data
 
-The conversion dictionaries come from two projects under the Apache License 2.0. The files are copied unchanged; each folder keeps its project's licence. Our own changes are not made here: they are rows in `src/data/corrections.tsv`, applied on top when the plugin's tables are made (`src/data/tables/`, below).
+The conversion dictionaries come from two projects under the Apache License 2.0, and a list of ordinary words from ICU. The files are copied unchanged; each folder keeps its project's licence. Our own changes are not made here: they are rows in `src/data/corrections.tsv`, applied on top when the plugin's tables are made (`src/data/tables/`, below).
 
 ## OpenCC
 
@@ -16,9 +16,16 @@ The conversion dictionaries come from two projects under the Apache License 2.0.
 - Licence: Apache License 2.0, `terrytian/LICENSE`
 - Used: the text dictionaries and configs in `terrytian/t2gov/` for the general standard Traditional Chinese of the Table of General Standard Chinese Characters (2013), and for Traditional to Simplified conversion.
 
+## ICU: ordinary Chinese words
+
+- Project: International Components for Unicode, https://github.com/unicode-org/icu
+- Version: 77.1 (tag `release-77-1`), `icu4c/source/data/brkitr/dictionaries/cjdict.txt`
+- Licence: `icu/LICENSE`: the Unicode License v3, and for this file the BSD licences of Google Inc. and the TaBE Project and the licence of IPADIC, in its section "Chinese/Japanese Word Break Dictionary Data (cjdict.txt)"
+- Used: the words Simplified Chinese writes, with how common each is, to tell where the words of a sentence end (`src/data/tables/words.tsv`).
+
 ## The tables the plugin carries: `src/data/tables/`
 
-`scripts/tables/make.ts` works these out from the dictionaries above, `src/data/corrections.tsv` and the two Japanese files below, and checks them with `--check`: what each target writes for the words and characters of Simplified, Traditional and Japanese text, what goes with each target, and what each character says about the script of a text. They hold content of the dictionaries in changed form and are distributed under the Apache License 2.0, as the dictionaries are; what their `jp` columns take from `src/data/jp-variants.tsv` stays under that file's licence.
+`scripts/tables/make.ts` works these out from the dictionaries above, `src/data/corrections.tsv` and the two Japanese files below, and checks them with `--check`: what each target writes for the words and characters of Simplified, Traditional and Japanese text, what goes with each target, and what each character says about the script of a text. They hold content of the dictionaries in changed form and are distributed under the Apache License 2.0, as the dictionaries are; `words.tsv`, which holds words of ICU's list, stays under that list's licences; what their `jp` columns take from `src/data/jp-variants.tsv` stays under that file's licence.
 
 ## Variant forms in Japanese text: `src/data/jp-variants.tsv`
 

@@ -14,13 +14,14 @@ import { Cues } from '../../src/core/cues.ts';
 import { parseScriptTable } from '../../src/core/detect.ts';
 import { cellText, Table } from '../../src/core/table.ts';
 import type { Taken, TableRow } from '../../src/core/table.ts';
-import { AFTER_JAPANESE as AFTER, CUES, NO_ROW, RULES, SCRIPTS, TARGETS, WORDS } from '../../src/core/tables.ts';
+import { AFTER_JAPANESE as AFTER, CUES, NO_ROW, ORDINARY, RULES, SCRIPTS, TARGETS, WORDS } from '../../src/core/tables.ts';
 import { general, standardOf } from './general.ts';
 import type { Regional } from './general.ts';
 import { AFTER_JAPANESE, Layers, REGIONAL, ROUTES } from './layers.ts';
 import type { From, Read, Route, Source, Target } from './layers.ts';
 import { asCommon, asModern, japaneseForms } from './japanese.ts';
 import type { JapaneseForms } from './japanese.ts';
+import { ordinaryWords } from './ordinary.ts';
 import { CORRECTIONS, parseRows } from './rows.ts';
 import type { Row } from './rows.ts';
 import { regionalPhrases, scriptTable } from './scripts.ts';
@@ -194,8 +195,12 @@ export function make(read: Read): Map<string, string> {
 	const scripts = scriptTable(layers, columnOf(layers.route(ROUTES.t.s!)), corrections, japanese, cues);
 	const made = columns(layers, corrections, japanese, foreignTo('jp', layers, corrections, parseScriptTable(scripts)));
 	const list = rules(layers, corrections, made, parseScriptTable(scripts), japanese, cues.one('zhu'));
+	const simplify = new Table(made.get('ts')!.rows);
+	const chinese = parseScriptTable(scripts);
+	const own = corrections.filter(r => r.layer === 'word' && made.get('stw')!.rows.has(r.source)).map(r => r.source);
 	return new Map([
 		...(['s', 't', 'j'] as const).map(from => [WORDS[from], wordTable(from, made)] as const),
+		[ORDINARY, `# Ordinary words, to cut Simplified text by: a cost, the lower the commoner, and its words (src/core/cut.ts).\n# Made by scripts/tables/make.ts from ICU's word list (third_party/icu), src/data/cues.tsv and src/data/corrections.tsv; do not edit.\n${ordinaryWords(read, cues, w => (w.includes(cues.one('zhu')) || simplify.write(w) === w) && ![...w].some(c => chinese.japanese.has(c)), own)}`],
 		[RULES, `# What the converter goes by beside the word tables (src/core/tables.ts). whose: a target, or a script and a target.\n# ${MADE}\nwhose\tkind\tkey\tvalue\tgloss\n${list.map(r => r.join('\t').trimEnd()).join('\n')}\n`],
 		[SCRIPTS, `# What each character says about the script of a text (src/core/detect.ts, where the sets are explained).\n# ${MADE}\n${scripts}`],
 	]);

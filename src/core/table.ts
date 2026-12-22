@@ -118,12 +118,12 @@ export class Table {
 		return null;
 	}
 
-	// The longest words, from the left.
-	take(chars: readonly string[]): Taken[] {
+	// The longest words, from the left, without those that give way to an ordinary word (src/core/cut.ts).
+	take(chars: readonly string[], givesWay?: (start: number, end: number, row: TableRow) => boolean): Taken[] {
 		const out: Taken[] = [];
 		for (let i = 0; i < chars.length; ) {
 			let hit: { end: number; row: TableRow | null } = { end: 0, row: null };
-			for (const m of this.at(chars, i)) hit = m;
+			for (const m of this.at(chars, i)) if (m.end - i < 2 || !givesWay?.(i, m.end, m.row)) hit = m;
 			if (hit.row?.yields && this.crossed(chars, i, hit.end)) hit = { end: i + 1, row: this.get(chars[i]!) };
 			const end = hit.row ? hit.end : described(chars, i);
 			out.push({ start: i, end, row: hit.row });

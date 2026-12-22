@@ -27,3 +27,9 @@ name-or-classical	有 沉 沈 樂 乐 張 张 燉 頤 颐 亮 朝 藏 蓋 盖 �
 stands-alone	不 是 别 別 这 這 那 被 敢 没 沒 未 也 就 都 还 還 又 再 要 会 會 能 可 把 将 將 在 从 從 到 之 而 上 下			59	a word of its own before a character two words claim (不|复制): the place is asked about
 begins-words	只 干 发 云			59	begin many words (老子云|彩: said, or a cloud): the place is asked about
 simplified-evidence	么 秘			55	show Simplified text though the Taiwan or Hong Kong table writes them: 么 is Simplified for 麼, and Taiwan's own standard writes 祕
+alone	后 并 于 尽 别 个 几 里 须 回 了			71	standing alone these are nearly always written the usual way: a word that claims one may give way for it (国王|后|来, but 青铜|制 keeps 铜制)
+not-a-word	里加 海里 出前			71	in ICU's list of words, but far more often two (在窗口里|加载, 海|里, 演出|前)
+also-a-word	一并 里肌肉 干面粉 制面粉			71	not in ICU's list, or too rare there
+numeral	〇 零 一 二 两 三 四 五 六 七 八 九 十 百 千 万 亿			71	a word that ends in two of these is a number, no evidence of where a word ends (三|十里)
+particle-end	了 着 过 得 的			71	after one character these are words of their own (做|了)
+whole-with-particle	为了 除了 极了 罢了 算了 觉得 值得 懂得 记得 使得 免得 获得 取得 难得 不得 只得 舍得 显得 晓得 认得 省得 赢得 博得 求得 所得 心得 应得 接着 跟着 随着 沿着 本着 向着 朝着 沉着 执着 附着 衣着 经过 通过 超过 不过 难过 度过 渡过 路过 透过 好过 罪过 改过 悔过 记过 越过 目的 别的 它的 他的 她的 我的 你的			71	words all the same
