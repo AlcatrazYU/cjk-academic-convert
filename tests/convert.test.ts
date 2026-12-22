@@ -3,23 +3,23 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { convertRun, groupPlaces, InvariantError } from '../src/core/doubt.ts';
-import type { Place } from '../src/core/doubt.ts';
+import { groupPlaces, InvariantError } from '../src/core/place.ts';
+import type { Place } from '../src/core/place.ts';
 import { checkInvariant, Converter, edits, writtenText } from '../src/core/convert.ts';
 import { detectScripts, KEPT } from '../src/core/detect.ts';
-import { SchemeLibrary } from '../src/core/schemes.ts';
-import type { SchemeId } from '../src/core/schemes.ts';
+import { Tables } from '../src/core/tables.ts';
 import { segment } from '../src/core/segment.ts';
 import type { Segmentation, SyntaxNode } from '../src/core/segment.ts';
-import { readData, rowsFor } from './support/data.ts';
+import { DIRECTIONS, readAs, readData, rowsFor } from './support/data.ts';
+import type { Direction } from './support/data.ts';
 
-const lib = new SchemeLibrary(readData);
-const converter = new Converter(lib);
-const run = (id: SchemeId, s: string) => convertRun(lib.get(id), s);
+const tables = new Tables(readData);
+const converter = new Converter(tables);
+const run = (id: Direction, s: string) => readAs(tables, id, s);
 const brief = (places: Place[]) => places.map(p => `${p.source}:${p.choices.join('/')}:${p.kind}${p.folded ? ':folded' : ''}`);
 
-test('every scheme builds and keeps text that is not Han', () => {
-	for (const id of ['s2gov', 's2tw', 's2hk', 's2jp', 't2s', 't2gov', 't2tw', 't2hk', 't2jp', 'jp2s', 'jp2gov', 'jp2tw', 'jp2hk'] as const) {
+test('every table reads and keeps text that is not Han', () => {
+	for (const id of DIRECTIONS) {
 		const out = run(id, 'Note 1: 汉字 and kana かな, 2026.').output;
 		assert.equal(out.replace(/\p{Script=Han}/gu, ''), 'Note 1:  and kana かな, 2026.', id);
 	}
@@ -193,17 +193,17 @@ test('a chosen candidate replaces the written one', () => {
 	assert.equal(writtenText(piece, new Map([[0, '不在候选里']])), '保護髮展');
 });
 
-test('every written character says why, and a rule held back is recorded (decision 46)', () => {
+test('what a target writes for a word is in its table; what the text around decides says so (decision 46)', () => {
 	const why = (target: 'gov' | 'hk', text: string) => {
 		const [p] = converter.convertText(target, text);
 		assert.ok(p);
-		return { output: p.output, basis: p.basis.flatMap((b, i) => (b === 'route' || b === 'source' ? [] : [`${i}:${b}`])), conflicts: p.conflicts };
+		return { output: p.output, basis: p.basis.flatMap((b, i) => (b === 'table' ? [] : [`${i}:${b}`])) };
 	};
 	// A variant both regions write stays, though the general standard's route changes it.
-	assert.deepEqual(why('gov', '他把舊屋毀了。'), { output: '他把舊屋毀了。', basis: ['4:general'], conflicts: [{ i: 4, rule: 'foreign', over: 'general', held: 'regional-variant' }] });
-	assert.deepEqual(why('gov', '敵軍日强，我軍日弱。').basis, ['3:general']);
+	assert.deepEqual(why('gov', '他把舊屋毀了。'), { output: '他把舊屋毀了。', basis: [] });
+	assert.deepEqual(why('gov', '敵軍日强，我軍日弱。'), { output: '敵軍日強，我軍日弱。', basis: [] });
 	assert.deepEqual(why('gov', '涂先生来了').basis, ['0:surname']);
-	assert.deepEqual(why('hk', '鳥の群れ'), { output: '鳥の羣れ', basis: ['2:japanese'], conflicts: [] });
+	assert.deepEqual(why('hk', '鳥の群れ'), { output: '鳥の羣れ', basis: ['2:foreign'] });
 });
 
 test('old forms in Japanese text become shinjitai for the Japanese target, the old form folded (decision 48)', () => {
@@ -214,7 +214,6 @@ test('old forms in Japanese text become shinjitai for the Japanese target, the o
 	// A compatibility ideograph is written as its unified character.
 	const [q] = converter.convertText('jp', '\uFA1Eを広げる');
 	assert.equal(q?.output, '羽を広げる');
-	assert.deepEqual(q?.basis.slice(0, 1), ['oldform']);
 });
 
 test('variant forms become the common form for the Japanese target, folded, listed where there are several (decision 49)', () => {
@@ -222,7 +221,6 @@ test('variant forms become the common form for the Japanese target, folded, list
 	assert.ok(p);
 	assert.equal(p.output, '館の主人と山崎さん');
 	assert.deepEqual(brief(p.places), ['舘:館/舘:multiple:folded', '嵜:崎/埼/嵜:multiple']);
-	assert.deepEqual([p.basis[0], p.basis[6]], ['variant', 'variant']);
 	// What only JIS X 0208 writes stays; so does a character Chinese keeps apart.
 	assert.equal(converter.convertText('jp', '焔を見て縄を繋ぐ')[0]?.output, '焔を見て縄を繋ぐ');
 	// Chinese text converted to Japanese is in the common forms too, so that a second conversion changes nothing.

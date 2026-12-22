@@ -5,8 +5,8 @@
 //                                                    TARGET one of s gov tw hk jp, FROM one of s t jp
 //
 // How it is kept fair:
-// - OpenCC runs from its own dictionaries (third_party/opencc), untouched, with this project's engine,
-//   which gives OpenCC's output character for character (tests/engine.test.ts).
+// - OpenCC runs from its own dictionaries (third_party/opencc), untouched, by OpenCC's own rules
+//   (scripts/opencc.ts, tests/tables.test.ts).
 // - OpenCC gets several ways to reach each target, one configuration or a chain, and only its best one counts.
 // - Taiwan and Hong Kong variants of the answer count as right, for both.
 // - OpenCC has no configuration for the mainland's Traditional standard (gov); its s2t is listed there for
@@ -18,15 +18,14 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Converter } from '../src/core/convert.ts';
 import type { Target } from '../src/core/convert.ts';
-import { CORRECTIONS_PATH, SchemeLibrary } from '../src/core/schemes.ts';
+import { Tables } from '../src/core/tables.ts';
+import { OpenCC } from './opencc.ts';
 import { readData } from '../tests/support/data.ts';
 import { TARGETS, expandDirection, runDirection, sameWriting } from '../tests/support/pitfalls.ts';
 
 type Script = 's' | 't' | 'jp';
-const empty = (path: string): string => (path === CORRECTIONS_PATH ? readData(path).split('\n').filter(l => l.startsWith('#') || l.startsWith('scheme\t')).join('\n') + '\n' : readData(path));
-const plain = new SchemeLibrary(empty);
-const ours = new SchemeLibrary(readData);
-const converter = new Converter(ours);
+const theirs = new OpenCC(readData);
+const converter = new Converter(new Tables(readData));
 const WAYS: Record<Target, string[]> = {
 	s: ['t2s', 'jp2t t2s'],
 	gov: ['s2t', 'jp2t', 'jp2t s2t', 's2t jp2t'],
@@ -34,12 +33,7 @@ const WAYS: Record<Target, string[]> = {
 	hk: ['s2hk', 't2hk', 'jp2t t2hk', 'jp2t s2hk', 's2t jp2t t2hk'],
 	jp: ['t2jp', 's2t t2jp'],
 };
-const engines = new Map<string, { convert(text: string): string }>();
-const engine = (config: string): { convert(text: string): string } => {
-	if (!engines.has(config)) engines.set(config, plain['engineFor']([{ project: 'opencc', config }]).engine);
-	return engines.get(config)!;
-};
-const opencc = (way: string, text: string): string => way.split(' ').reduce((t, config) => engine(config).convert(t), text);
+const opencc = (way: string, text: string): string => way.split(' ').reduce((t, config) => theirs.convert(config, t), text);
 const targetOf = (direction: string): Target => TARGETS[direction] ?? (direction.split('2')[1] as Target);
 const cps = (s: string): string[] => [...s];
 const pad = (s: string | number, n: number): string => String(s).padStart(n);
@@ -87,7 +81,7 @@ if (args[0] === '--lines') {
 						const target = targetOf(direction);
 						const r = rows.get(target) ?? { n: 0, right: 0, asked: 0, cc: new Map<string, number>(WAYS[target].map(w => [w, 0])) };
 						rows.set(target, r);
-						const { output, places } = runDirection(ours, converter, direction, text);
+						const { output, places } = runDirection(converter, direction, text);
 						const mine = cps(output);
 						const theirs = WAYS[target].map(w => [w, cps(opencc(w, text))] as const);
 						spans.forEach(([a, n], k) => {

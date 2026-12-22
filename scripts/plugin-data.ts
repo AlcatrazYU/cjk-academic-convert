@@ -3,21 +3,19 @@
 // unpacks it). Only what the converter reads is packed (Internal-6 §5).
 
 import { deflateRawSync } from 'node:zlib';
-import { SchemeLibrary } from '../src/core/schemes.ts';
-import type { ReadData } from '../src/core/schemes.ts';
-import { TargetTables } from '../src/core/target.ts';
-import type { Target } from '../src/core/target.ts';
-
-const TARGETS: readonly Target[] = ['s', 'gov', 'tw', 'hk', 'jp'];
+import { Tables, TARGETS } from '../src/core/tables.ts';
+import type { ReadData } from '../src/core/tables.ts';
 
 /** The data files the converter reads, in order. */
 export function dataFiles(read: ReadData): string[] {
 	const used = new Set<string>();
-	const library = new SchemeLibrary(path => {
+	const tables = new Tables(path => {
 		used.add(path);
 		return read(path);
 	});
-	for (const target of TARGETS) new TargetTables(target, library).build();
+	tables.cues();
+	tables.scripts();
+	for (const target of TARGETS) for (const script of ['s', 't', 'j'] as const) tables.column(target, script);
 	return [...used].sort();
 }
 

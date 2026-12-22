@@ -3,7 +3,7 @@
 
 import type { Piece } from './convert.ts';
 import { KEPT } from './detect.ts';
-import type { Place } from './doubt.ts';
+import type { Place } from './place.ts';
 import type { Segment } from './segment.ts';
 
 // What may stand between two text segments of one word (bold, italic, highlight, strike).
@@ -88,10 +88,9 @@ export function convertJoined(text: string, segments: readonly Segment[], conver
 				source,
 				output: write(out, 0),
 				script: p.script,
-				scheme: p.scheme,
+				converts: p.converts,
 				places,
 				basis: cps.map((_, j) => (fromK.has(j) ? p.basis[fromK.get(j)!]! : 'source')),
-				conflicts: p.conflicts.filter(c => c.i >= a && c.i < b).map(c => ({ ...c, i: toM.get(c.i)! })),
 				wikilink: null,
 			});
 		}

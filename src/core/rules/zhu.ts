@@ -8,9 +8,9 @@
 //   D. 有 follows (他著有多部小說), with the same exception.
 // 著 before a full stop, a comma alone or the line end is not kept: 接著，站著。 are far more common.
 
-import type { Neighbours } from '../corrections.ts';
 import type { Cues } from '../cues.ts';
 import { KEPT } from '../detect.ts';
+import type { Neighbours } from './beside.ts';
 
 const NONE: Neighbours = { before: new Set(), after: new Set(), vernacular: false, today: null };
 

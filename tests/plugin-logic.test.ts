@@ -5,15 +5,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Converter, edits, typedChoice, writtenText } from '../src/core/convert.ts';
 import type { Piece } from '../src/core/convert.ts';
-import { groupPlaces } from '../src/core/doubt.ts';
-import type { Place } from '../src/core/doubt.ts';
-import { SchemeLibrary } from '../src/core/schemes.ts';
+import { groupPlaces } from '../src/core/place.ts';
+import type { Place } from '../src/core/place.ts';
+import { Tables } from '../src/core/tables.ts';
 import { LANGUAGES, uiStrings } from '../src/plugin/i18n.ts';
 import { changedCount, choicesByPiece, contextOf, extensionForms, glossMeanings, meaningOf, placeIndex, questionsOf, selectionRanges, shownForm, sourceScripts } from '../src/plugin/logic.ts';
 import { readData, rowsFor } from './support/data.ts';
 
-const library = new SchemeLibrary(readData);
-const converter = new Converter(library);
+const converter = new Converter(new Tables(readData));
 const plain = (text: string) => ({ ranges: [{ from: 0, to: text.length, segments: [{ kind: 'text' as const, from: 0, to: text.length }] }], unknownNames: [] });
 
 test('selections become ordered ranges, empty ones dropped and overlaps joined', () => {

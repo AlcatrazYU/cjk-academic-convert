@@ -7,8 +7,8 @@ import type { Cues } from './cues.ts';
 
 export type Script = 's' | 't' | 'j';
 
-// What each character says about the script it stands in (src/data/scripts.tsv, made by
-// scripts/gen/derived.ts from the dictionaries), worked out before the plugin is built: telling the
+// What each character says about the script it stands in (src/data/tables/scripts.tsv, made by
+// scripts/tables from the dictionaries), worked out before the plugin is built: telling the
 // script of a text reads no target's dictionaries.
 export interface ScriptTable {
 	// Characters only Simplified Chinese uses, only Traditional Chinese uses, only Japanese uses.

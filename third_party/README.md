@@ -1,13 +1,13 @@
 # Third-party data
 
-The conversion dictionaries come from two projects under the Apache License 2.0. The files are copied unchanged; each folder keeps its project's licence. Our own changes are not made here: they are rows in `src/data/corrections.tsv`, applied on top when the plugin builds its lookup tables.
+The conversion dictionaries come from two projects under the Apache License 2.0. The files are copied unchanged; each folder keeps its project's licence. Our own changes are not made here: they are rows in `src/data/corrections.tsv`, applied on top when the plugin's tables are made (`src/data/tables/`, below).
 
 ## OpenCC
 
 - Project: Open Chinese Convert, https://github.com/BYVoid/OpenCC
 - Version: 1.4.2 (npm package `opencc`)
 - Licence: Apache License 2.0, `opencc/LICENSE`
-- Used: the text dictionaries in `opencc/dictionary/` and the conversion configs in `opencc/config/`. Three dictionaries the configs name are derived the way OpenCC's own build scripts derive them: in memory, the reversed variant tables (`*Rev`) and `TSCharactersExt` (the entries marked `@tofu-risk` in `TSCharacters.txt`); beforehand, `STPhrases_GeneratedFromRegionalPhrases` (the keys of `TWPhrases.txt` and `HKPhrases.txt` converted to Simplified Chinese), which is `src/data/regional-phrases.tsv`.
+- Used: the text dictionaries in `opencc/dictionary/`; the conversion configs in `opencc/config/` only to compare the converter with OpenCC (`scripts/compare.ts`). Three dictionaries the configs name are derived the way OpenCC's own build scripts derive them: the reversed variant tables (`*Rev`), `TSCharactersExt` (the entries marked `@tofu-risk` in `TSCharacters.txt`) and `STPhrases_GeneratedFromRegionalPhrases` (the keys of `TWPhrases.txt` and `HKPhrases.txt` converted to Simplified Chinese).
 
 ## TerryTian-tech: Traditional Chinese according to the Chinese government standard
 
@@ -16,9 +16,9 @@ The conversion dictionaries come from two projects under the Apache License 2.0.
 - Licence: Apache License 2.0, `terrytian/LICENSE`
 - Used: the text dictionaries and configs in `terrytian/t2gov/` for the general standard Traditional Chinese of the Table of General Standard Chinese Characters (2013), and for Traditional to Simplified conversion.
 
-## Tables derived from both projects: `src/data/regional-phrases.tsv`, `src/data/scripts.tsv`, `src/data/regions.tsv`
+## The tables the plugin carries: `src/data/tables/`
 
-`scripts/gen/derived.ts` works these out from the dictionaries above and `src/data/corrections.tsv`, and checks them with `--check`: OpenCC's Simplified forms of its regional phrases, what each character says about the script of a text, and what Taiwan and Hong Kong write where the general standard follows them. They hold content of the dictionaries in changed form and are distributed under the Apache License 2.0, as the dictionaries are.
+`scripts/tables/make.ts` works these out from the dictionaries above, `src/data/corrections.tsv` and the two Japanese files below, and checks them with `--check`: what each target writes for the words and characters of Simplified, Traditional and Japanese text, what goes with each target, and what each character says about the script of a text. They hold content of the dictionaries in changed form and are distributed under the Apache License 2.0, as the dictionaries are; what their `jp` columns take from `src/data/jp-variants.tsv` stays under that file's licence.
 
 ## Variant forms in Japanese text: `src/data/jp-variants.tsv`
 

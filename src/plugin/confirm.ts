@@ -10,7 +10,7 @@ import { ButtonComponent, Modal, Notice, Scope, Setting, SettingGroup, setIcon, 
 import type { App, DropdownComponent } from 'obsidian';
 import { chosenText, typedChoice } from '../core/convert.ts';
 import type { Piece } from '../core/convert.ts';
-import type { Place } from '../core/doubt.ts';
+import type { Place } from '../core/place.ts';
 import { isHan } from '../core/han.ts';
 import type { UiStrings } from './i18n.ts';
 import { changedCount, choicesByPiece, contextOf, glossMeanings, meaningOf, placeIndex, shownForm } from './logic.ts';

@@ -29,10 +29,10 @@
 // canonical equivalent.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { SchemeLibrary } from '../../src/core/schemes.ts';
-import { convertRun } from '../../src/core/doubt.ts';
-import { parseCorrections } from '../../src/core/corrections.ts';
-import { readData, rowsFor } from '../../tests/support/data.ts';
+import { readAs, readData, rowsFor, tablesWith } from '../../tests/support/data.ts';
+import { OPENCC } from '../tables/layers.ts';
+import { parseDictionary } from '../tables/opencc.ts';
+import { CORRECTIONS, parseRows } from '../tables/rows.ts';
 import { PATHS, keptAsWritten, kyotoOneToOne, need, rewritings, standards, unihan } from './jp-sources.ts';
 
 const ROOT = join(import.meta.dirname, '..', '..');
@@ -43,9 +43,9 @@ const uni = unihan();
 const kyoto = kyotoOneToOne();
 const rewritten = rewritings();
 const { joyo, jinmei, print } = std;
-const lib = new SchemeLibrary(readData);
-const t2jp = lib.get('t2jp');
-const one = (c: string): string => convertRun(t2jp, c).output;
+// The Japanese table without the rows made here and without the variants laid over it.
+const bare = tablesWith((path, text) => (path === CORRECTIONS ? text.split('\n').filter(l => !/^jp2jp\t\w+\toldform\t/.test(l)).join('\n') : path === 'src/data/jp-variants.tsv' ? '' : text));
+const one = (c: string): string => readAs(bare, 't2jp', c).output;
 // One character: Unihan z-variant or semantic variant, or the Kyoto table one to one.
 const same = (a: string, b: string): boolean => uni.same(a, b) || kyoto.has(a + b);
 
@@ -76,8 +76,8 @@ for (const [main, bracket] of Object.entries(std.jinmeiyo)) {
 
 // Everything the Japanese route changes when a character stands alone.
 const candidates = new Set<string>();
-for (const name of ['JPShinjitaiCharacters']) for (const [k, values] of lib.entries('opencc', name)) for (const w of [k, ...values]) if ([...w].length === 1) candidates.add(w);
-for (const [k] of lib.entries('opencc', 'CJK_Compatibility_Ideographs')) if ([...k].length === 1) candidates.add(k);
+for (const name of ['JPShinjitaiCharacters']) for (const [k, values] of parseDictionary(readData(`${OPENCC}${name}.txt`))) for (const w of [k, ...values]) if ([...w].length === 1) candidates.add(w);
+for (const [k] of parseDictionary(readData(`${OPENCC}CJK_Compatibility_Ideographs.txt`))) if ([...k].length === 1) candidates.add(k);
 const ours = new Map(rowsFor('t2jp').filter(r => r.layer === 'char' && r.action === 'map').map(r => [r.source, r]));
 for (const k of ours.keys()) candidates.add(k);
 
@@ -111,7 +111,7 @@ const sorted = [...rows.values()].sort((a, b) => a.old.codePointAt(0)! - b.old.c
 const lines = sorted.map(r => ['jp2jp', 'char', 'oldform', r.old, r.form, r.doubt ? 'yes' : 'no', r.basis, r.level, '', '48', ''].join('\t'));
 
 if (process.argv.includes('--check')) {
-	const have = parseCorrections(readFileSync(join(ROOT, 'src', 'data', 'corrections.tsv'), 'utf8')).filter(r => r.scheme === 'jp2jp' && r.action === 'oldform');
+	const have = parseRows(readFileSync(join(ROOT, CORRECTIONS), 'utf8')).filter(r => r.scheme === 'jp2jp' && r.action === 'oldform');
 	const key = (r: { source: string; result: string[]; doubt: boolean; basis: string }) => [r.source, r.result.join(' '), r.doubt, r.basis].join('\t');
 	const want = new Set(sorted.map(r => key({ source: r.old, result: [r.form], doubt: r.doubt, basis: r.basis })));
 	const got = new Set(have.map(key));

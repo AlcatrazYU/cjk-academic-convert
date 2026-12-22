@@ -1,6 +1,6 @@
 # What the rules look for around a character: words and characters, one list a row, a list in several rows where the conditions differ.
 # list: the name the rule asks for. words: separated by spaces. not-before, not-after: characters that must not stand before or after the word.
-# decision is the project decision number. The rules are in src/core/rules, src/core/detect.ts and src/core/doubt.ts; none of them names a Chinese
+# decision is the project decision number. The rules are in src/core and scripts/tables; none of them names a Chinese
 # character itself (tests/structure.test.ts).
 list	words	not-before	not-after	decision	note
 zhu	著			35	the character the authorship rule is about, as Traditional text writes it
@@ -26,3 +26,4 @@ writing-word-after	愁 有 關 关			35	after these 著書 and the like are word
 name-or-classical	有 沉 沈 樂 乐 張 张 燉 頤 颐 亮 朝 藏 蓋 盖 因 亂 乱 動 动 教 本 循 長 长 高 光 白 黑 紅 红 綠 绿 反 流 飛 飞 舉 举 美 衣 雕 刻 畫 画 閒 闲 閑 計 计 顧 顾 愁 暖 彎 弯 直 明 暗 平			63	take 着, and also end a name or stand before 著 in classical text (李樂著, 王朝著): they show 着 in vernacular text only
 stands-alone	不 是 别 別 这 這 那 被 敢 没 沒 未 也 就 都 还 還 又 再 要 会 會 能 可 把 将 將 在 从 從 到 之 而 上 下			59	a word of its own before a character two words claim (不|复制): the place is asked about
 begins-words	只 干 发 云			59	begin many words (老子云|彩: said, or a cloud): the place is asked about
+simplified-evidence	么 秘			55	show Simplified text though the Taiwan or Hong Kong table writes them: 么 is Simplified for 麼, and Taiwan's own standard writes 祕

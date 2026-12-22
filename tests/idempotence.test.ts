@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { SchemeLibrary } from '../src/core/schemes.ts';
+import { Tables } from '../src/core/tables.ts';
 import { Converter } from '../src/core/convert.ts';
 import type { Target } from '../src/core/convert.ts';
 import { readData } from './support/data.ts';
@@ -34,7 +34,7 @@ const KNOWN: Record<string, string> = {
 };
 
 test('a second conversion to the same target changes nothing', () => {
-	const converter = new Converter(new SchemeLibrary(readData));
+	const converter = new Converter(new Tables(readData));
 	const run = (target: Target, text: string): string => converter.convertText(target, text).map(p => p.output).join('');
 	const changed: string[] = [];
 	for (const file of readdirSync(DIR).filter(f => f.endsWith('.corpus')).sort()) {

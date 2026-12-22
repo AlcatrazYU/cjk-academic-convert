@@ -6,18 +6,19 @@
 // the word rows for the general standard). tests/data-rules.test.ts runs this.
 //
 //   node scripts/check/phrase-overrides.ts [--all]
-import { SCHEMES, SchemeLibrary } from '../../src/core/schemes.ts';
-import type { SchemeId } from '../../src/core/schemes.ts';
-import { convertRun } from '../../src/core/doubt.ts';
-import { readData, rowsFor } from '../../tests/support/data.ts';
+import { Tables } from '../../src/core/tables.ts';
+import { DIRECTIONS, readAs, readData, rowsFor } from '../../tests/support/data.ts';
+import type { Direction } from '../../tests/support/data.ts';
+import { OPENCC, TERRYTIAN } from '../tables/layers.ts';
+import { parseDictionary } from '../tables/opencc.ts';
 
-const PHRASES: Record<string, Array<[string, string]>> = {
-	opencc: [['opencc', 'STPhrases'], ['opencc', 'TSPhrases'], ['opencc', 'JPShinjitaiPhrases']],
-	terrytian: [['terrytian', 'STPhrases'], ['terrytian', 'TSPhrases'], ['terrytian', 'TGPhrases']],
+const PHRASES = {
+	opencc: ['STPhrases', 'TSPhrases', 'JPShinjitaiPhrases'].map(f => `${OPENCC}${f}.txt`),
+	terrytian: ['STPhrases', 'TSPhrases', 'TGPhrases'].map(f => `${TERRYTIAN}${f}.txt`),
 };
 
 export interface Override {
-	scheme: SchemeId;
+	scheme: Direction;
 	action: 'map' | 'default' | 'remove';
 	source: string;
 	want: string;
@@ -26,32 +27,23 @@ export interface Override {
 	basis: string;
 }
 
-export function phraseOverrides(lib: SchemeLibrary): Override[] {
+export function phraseOverrides(tables: Tables): Override[] {
 	const found: Override[] = [];
-	for (const id of Object.keys(SCHEMES) as SchemeId[]) {
-		const stage = SCHEMES[id][0]!;
-		const c = stage.corrections;
-		const name = (Array.isArray(c) ? c[0] : c) as string | null | undefined;
-		if (!name) continue;
-		const all = rowsFor(name);
+	for (const id of DIRECTIONS) {
+		// The rows of the first stage: Japanese text is read as Traditional first.
+		const all = rowsFor(id.startsWith('jp') ? 'jp2t' : id);
 		const rows = all.filter(r => r.layer === 'char' && (r.action === 'map' || r.action === 'default'));
 		const removes = all.filter(r => r.layer === 'char' && r.action === 'remove' && r.result[0] !== r.source);
 		if (!rows.length && !removes.length) continue;
 		const ours = new Set(all.filter(r => r.layer === 'word').map(r => r.source));
 		const words = new Set<string>();
-		for (const [project, file] of PHRASES[stage.project] ?? []) {
-			try {
-				for (const [k] of lib.entries(project as 'opencc' | 'terrytian', file)) if (!ours.has(k)) words.add(k);
-			} catch {
-				// The project has no such file.
-			}
-		}
+		for (const path of PHRASES[id === 's2gov' || id === 't2gov' || id === 't2s' ? 'terrytian' : 'opencc']) for (const k of parseDictionary(readData(path)).keys()) if (!ours.has(k)) words.add(k);
 		for (const r of rows) {
-			const want = convertRun(lib.get(id), r.source).output;
+			const want = readAs(tables, id, r.source).output;
 			const over: string[] = [];
 			for (const w of words) {
 				if (!w.includes(r.source)) continue;
-				const out = [...convertRun(lib.get(id), w).output];
+				const out = [...readAs(tables, id, w).output];
 				if ([...w].some((x, j) => x === r.source && out[j] !== want)) over.push(`${w}→${out.join('')}`);
 			}
 			if (over.length) found.push({ scheme: id, action: r.action as 'map' | 'default', source: r.source, want, words: over, basis: r.basis });
@@ -61,7 +53,7 @@ export function phraseOverrides(lib: SchemeLibrary): Override[] {
 			const over: string[] = [];
 			for (const w of words) {
 				if (!w.includes(r.source)) continue;
-				const out = [...convertRun(lib.get(id), w).output];
+				const out = [...readAs(tables, id, w).output];
 				if ([...w].some((x, j) => x === r.source && out[j] === gone)) over.push(`${w}→${out.join('')}`);
 			}
 			if (over.length) found.push({ scheme: id, action: 'remove', source: r.source, want: `not ${gone}`, words: over, basis: r.basis });
@@ -72,7 +64,7 @@ export function phraseOverrides(lib: SchemeLibrary): Override[] {
 
 if (import.meta.main) {
 	const all = process.argv.includes('--all');
-	const found = phraseOverrides(new SchemeLibrary(readData));
+	const found = phraseOverrides(new Tables(readData));
 	let faults = 0;
 	for (const o of found) {
 		const fault = o.action !== 'default';

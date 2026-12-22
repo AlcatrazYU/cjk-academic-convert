@@ -5,7 +5,7 @@
 import { chosenText } from '../core/convert.ts';
 import type { Piece, Target } from '../core/convert.ts';
 import type { Script } from '../core/detect.ts';
-import type { DoubtRow, Place } from '../core/doubt.ts';
+import type { DoubtRow, Place } from '../core/place.ts';
 import { isHan } from '../core/han.ts';
 import type { Range } from '../core/segment.ts';
 
@@ -129,9 +129,9 @@ export function extensionForms(pieces: readonly Piece[], choices: ReadonlyMap<Pi
 
 const SCRIPT_ORDER: readonly Script[] = ['s', 't', 'j'];
 
-// The scripts converted from, in a fixed order: pieces a scheme converted, or that rules changed.
+// The scripts converted from, in a fixed order: pieces of another script, or that rules changed.
 export function sourceScripts(pieces: readonly Piece[]): Script[] {
 	const seen = new Set<Script>();
-	for (const p of pieces) if ([...p.source].some(isHan) && (p.scheme || p.output !== p.source)) seen.add(p.script);
+	for (const p of pieces) if ([...p.source].some(isHan) && (p.converts || p.output !== p.source)) seen.add(p.script);
 	return SCRIPT_ORDER.filter(s => seen.has(s));
 }

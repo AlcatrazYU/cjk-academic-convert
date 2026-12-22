@@ -14,35 +14,17 @@
 
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseCorrections } from '../../src/core/corrections.ts';
-import { parseDictionary } from '../../src/core/dictionary.ts';
-import { convertRun } from '../../src/core/doubt.ts';
-import type { Place } from '../../src/core/doubt.ts';
+import type { Place } from '../../src/core/place.ts';
 import { Converter } from '../../src/core/convert.ts';
 import type { Target } from '../../src/core/convert.ts';
-import { CORRECTIONS_PATH, SchemeLibrary } from '../../src/core/schemes.ts';
-import type { SchemeId } from '../../src/core/schemes.ts';
-import { readData } from './data.ts';
+import { Tables } from '../../src/core/tables.ts';
+import { parseDictionary } from '../../scripts/tables/opencc.ts';
+import { DIRECTIONS, readAs, readData, rowsFor } from './data.ts';
+import type { Direction } from './data.ts';
 
 const DIR = join(import.meta.dirname, '..', 'corpus', 'pitfalls');
 export const corpusDir = (name: string): string => join(import.meta.dirname, '..', 'corpus', name);
 
-// Corpus direction names and the schemes they test.
-export const DIRECTIONS: Record<string, SchemeId> = {
-	s2gov: 's2gov',
-	s2tw: 's2tw',
-	s2hk: 's2hk',
-	s2jp: 's2jp',
-	t2s: 't2s',
-	t2gov: 't2gov',
-	t2tw: 't2tw',
-	t2hk: 't2hk',
-	t2jp: 't2jp',
-	jp2s: 'jp2s',
-	jp2gov: 'jp2gov',
-	jp2tw: 'jp2tw',
-	jp2hk: 'jp2hk',
-};
 // Directions through the whole pipeline, script detection included (decision 41).
 export const TARGETS: Record<string, Target> = { 'to-s': 's', 'to-gov': 'gov', 'to-tw': 'tw', 'to-hk': 'hk', 'to-jp': 'jp' };
 const FAMILY: Record<string, string[]> = { s2t: ['s2gov', 's2tw', 's2hk'], jp2t: ['jp2gov', 'jp2tw', 'jp2hk'], 'to-t': ['to-gov', 'to-tw', 'to-hk'] };
@@ -91,15 +73,15 @@ function variantTable(regional: string | null): Map<string, Set<string>> {
 		eq.get(a)!.add(b);
 	};
 	for (const name of ['TWVariants', 'HKVariants']) {
-		for (const [k, values] of parseDictionary(readData(`third_party/opencc/dictionary/${name}.txt`), name).entries) {
+		for (const [k, values] of parseDictionary(readData(`third_party/opencc/dictionary/${name}.txt`))) {
 			for (const v of values) {
 				link(k, v);
 				link(v, k);
 			}
 		}
 	}
-	for (const r of regional ? parseCorrections(readData(CORRECTIONS_PATH)) : []) {
-		if (r.layer !== 'char' || r.scheme !== regional) continue;
+	for (const r of regional ? rowsFor(regional) : []) {
+		if (r.layer !== 'char') continue;
 		for (const v of r.result) {
 			link(r.source, v);
 			link(v, r.source);
@@ -109,18 +91,18 @@ function variantTable(regional: string | null): Map<string, Set<string>> {
 }
 
 // Whether `got` is one of the answers, or a Taiwan or Hong Kong variant of one.
-const tables = new Map<string | null, Map<string, Set<string>>>();
+const variants = new Map<string | null, Map<string, Set<string>>>();
 export function sameWriting(got: string, alts: readonly string[], direction: string): boolean {
 	const regional = REGIONAL[direction] ?? null;
-	if (!tables.has(regional)) tables.set(regional, variantTable(regional));
-	const eq = tables.get(regional)!;
+	if (!variants.has(regional)) variants.set(regional, variantTable(regional));
+	const eq = variants.get(regional)!;
 	return alts.some(a => a === got || (cps(a).length === cps(got).length && cps(a).every((c, i) => c === cps(got)[i] || eq.get(c)?.has(cps(got)[i]!))));
 }
 
 // Output and places (in code points of the text) for one direction.
-export function runDirection(lib: SchemeLibrary, converter: Converter, direction: string, text: string): { output: string; places: Place[] } {
+export function runDirection(converter: Converter, direction: string, text: string): { output: string; places: Place[] } {
 	const target = TARGETS[direction];
-	if (!target) return convertRun(lib.get(DIRECTIONS[direction]!), text);
+	if (!target) return readAs(converter.tables, direction as Direction, text);
 	let output = '';
 	let shift = 0;
 	const places: Place[] = [];
@@ -132,12 +114,12 @@ export function runDirection(lib: SchemeLibrary, converter: Converter, direction
 	return { output, places };
 }
 
-export function scorePitfalls(lib = new SchemeLibrary(readData)): Trap[] {
-	return scoreCorpus(lib).traps;
+export function scorePitfalls(tables = new Tables(readData)): Trap[] {
+	return scoreCorpus(tables).traps;
 }
 
-export function scoreCorpus(lib = new SchemeLibrary(readData), dir = DIR): { traps: Trap[]; noise: Noise[] } {
-	const converter = new Converter(lib);
+export function scoreCorpus(tables = new Tables(readData), dir = DIR): { traps: Trap[]; noise: Noise[] } {
+	const converter = new Converter(tables);
 	const same = (got: string, alts: string[], direction: string, exact: boolean): boolean => (exact || STRICT.has(direction) ? alts.includes(got) : sameWriting(got, alts, direction));
 	const traps: Trap[] = [];
 	const noise: Noise[] = [];
@@ -161,8 +143,8 @@ export function scoreCorpus(lib = new SchemeLibrary(readData), dir = DIR): { tra
 				if (wants.length !== spans.length) throw new Error(`${file}:${i + 1}: ${spans.length} traps, ${wants.length} answers`);
 				for (const d0 of dirs.split('+')) {
 					for (const direction of expandDirection(d0)) {
-						if (!DIRECTIONS[direction] && !TARGETS[direction]) throw new Error(`${file}:${i + 1}: unknown direction ${direction}`);
-						const { output, places } = runDirection(lib, converter, direction, plain);
+						if (!(DIRECTIONS as readonly string[]).includes(direction) && !TARGETS[direction]) throw new Error(`${file}:${i + 1}: unknown direction ${direction}`);
+						const { output, places } = runDirection(converter, direction, plain);
 						const out = cps(output);
 						const key = `${file}:${i + 1}:${direction}`;
 						if (!seen.has(key)) {

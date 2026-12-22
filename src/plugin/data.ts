@@ -3,7 +3,7 @@
 // needs it, not when Obsidian starts.
 
 import packed from 'cjk-academic-convert:data';
-import type { ReadData } from '../core/schemes.ts';
+import type { ReadData } from '../core/tables.ts';
 
 let files: Promise<Map<string, string>> | null = null;
 

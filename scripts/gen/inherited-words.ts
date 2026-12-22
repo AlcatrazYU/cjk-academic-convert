@@ -18,11 +18,13 @@
 // A word one of our other word rows decides is left to that row.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { SchemeLibrary } from '../../src/core/schemes.ts';
 import { Converter } from '../../src/core/convert.ts';
-import { parseCorrections } from '../../src/core/corrections.ts';
-import type { Correction } from '../../src/core/corrections.ts';
+import { Tables } from '../../src/core/tables.ts';
 import { readData } from '../../tests/support/data.ts';
+import { TERRYTIAN } from '../tables/layers.ts';
+import { parseDictionary } from '../tables/opencc.ts';
+import { parseRows } from '../tables/rows.ts';
+import type { Row as Correction } from '../tables/rows.ts';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const SOURCE = new Set(['沈', '彷']);
@@ -32,7 +34,7 @@ const KEPT: Record<string, string> = {
 	靼蹻: '《重編國語辭典》：「蹻」也指草鞋（屩）；附件1只把「蹻」对应「蹺」，这个意思规范字表没有对应字；留继承的写法',
 };
 
-const all = parseCorrections(readFileSync(join(ROOT, 'src', 'data', 'corrections.tsv'), 'utf8'));
+const all = parseRows(readFileSync(join(ROOT, 'src', 'data', 'corrections.tsv'), 'utf8'));
 // The decision 58 word rows with 坏 are scripts/gen/huai-words.ts's.
 const generated = (r: Correction): boolean => r.scheme === 't2gov' && r.layer === 'word' && r.decision === '58' && !r.source.includes('坏');
 const ours = new Set(all.filter(r => r.scheme === 't2gov' && r.layer === 'word' && !generated(r)).map(r => r.source));
@@ -40,8 +42,7 @@ const removed = new Map<string, Set<string>>();
 for (const r of all) if (r.scheme === 't2gov' && r.layer === 'char' && r.action === 'remove' && r.result[0] !== r.source) removed.set(r.source, (removed.get(r.source) ?? new Set()).add(r.result[0]!));
 const only = all.filter(r => r.scheme === 's2gov' && r.layer === 'char' && r.action === 'only').flatMap(r => r.result);
 
-const lib = new SchemeLibrary(readData);
-const converter = new Converter(lib);
+const converter = new Converter(new Tables(readData));
 // What the whole pipeline writes for a word in Traditional text (alone, a word may read as Simplified).
 const FRAME = [...'這個說法：'];
 const written = (w: string): string[] => [...converter.convertText('gov', FRAME.join('') + w + '。').map(p => p.output).join('')].slice(FRAME.length, FRAME.length + [...w].length);
@@ -49,7 +50,7 @@ const written = (w: string): string[] => [...converter.convertText('gov', FRAME.
 interface Row { action: 'map' | 'fold' | 'keep' | 'remove'; word: string; result: string[]; basis: string }
 const rows: Row[] = [];
 const notes: string[] = [];
-for (const [word, values] of lib.entries('terrytian', 'TGPhrases')) {
+for (const [word, values] of parseDictionary(readData(`${TERRYTIAN}TGPhrases.txt`))) {
 	if (ours.has(word)) continue;
 	const value = values[0]!;
 	const k = [...word];

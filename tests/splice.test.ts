@@ -11,7 +11,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Converter, edits } from '../src/core/convert.ts';
 import type { Target } from '../src/core/convert.ts';
-import { SchemeLibrary } from '../src/core/schemes.ts';
+import { Tables } from '../src/core/tables.ts';
 import { segment } from '../src/core/segment.ts';
 import { readData } from './support/data.ts';
 import { random } from './support/random-notes.ts';
@@ -71,7 +71,7 @@ function combos(): string[] {
 const isHan = (c: string): boolean => /\p{Script=Han}/u.test(c);
 
 test('random concatenations keep their length and every other character, and convert again to themselves', () => {
-	const converter = new Converter(new SchemeLibrary(readData));
+	const converter = new Converter(new Tables(readData));
 	// The written text, and the code points a confirmation line covers.
 	const once = (target: Target, text: string): { out: string; covered: Set<number> } => {
 		const conversion = converter.convert(target, text, segment(text, [], [{ from: 0, to: text.length }]));

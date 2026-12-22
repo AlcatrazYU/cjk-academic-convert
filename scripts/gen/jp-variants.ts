@@ -39,11 +39,9 @@
 //   - a compatibility ideograph (the converter writes its canonical equivalent).
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseCorrections } from '../../src/core/corrections.ts';
 import { isHan } from '../../src/core/han.ts';
-import { SchemeLibrary } from '../../src/core/schemes.ts';
-import { convertRun } from '../../src/core/doubt.ts';
-import { readData } from '../../tests/support/data.ts';
+import { readAs, tablesWith } from '../../tests/support/data.ts';
+import { CORRECTIONS, parseRows } from '../tables/rows.ts';
 import { PATHS, kanjidic, keptAsWritten, mjRelations, need, rewritings, standards, unihan } from './jp-sources.ts';
 
 const ROOT = join(import.meta.dirname, '..', '..');
@@ -55,12 +53,12 @@ const uni = unihan();
 const rewritten = rewritings();
 const kd = kanjidic();
 const mj = mjRelations();
-const old = new Map(parseCorrections(readFileSync(join(ROOT, 'src', 'data', 'corrections.tsv'), 'utf8')).filter(r => r.scheme === 'jp2jp' && r.action === 'oldform').map(r => [r.source, r.result[0]!]));
+const old = new Map(parseRows(readFileSync(join(ROOT, CORRECTIONS), 'utf8')).filter(r => r.scheme === 'jp2jp' && r.action === 'oldform').map(r => [r.source, r.result[0]!]));
 const common = (c: string): string => old.get(c) ?? c;
 // One character in Chinese: the Traditional-to-Simplified route writes x as the Japanese-to-Simplified route writes f.
-const lib = new SchemeLibrary(readData);
-const t2s = lib.get('t2s'), jp2s = lib.get('jp2s'), s2jp = lib.get('s2jp'), t2jp = lib.get('t2jp');
-const oneInChinese = (x: string, f: string): boolean => !uni.chinese(x) || convertRun(t2s, x).output === convertRun(jp2s, f).output;
+// The tables without the variants made here.
+const bare = tablesWith((path, text) => (path === 'src/data/jp-variants.tsv' ? '' : text));
+const oneInChinese = (x: string, f: string): boolean => !uni.chinese(x) || readAs(bare, 't2s', x).output === readAs(bare, 'jp2s', f).output;
 const writes = (c: string): boolean => std.written(c) && !old.has(c);
 
 // Evidence: variant -> form -> codes (M + MJ kind, K, U).
@@ -116,8 +114,8 @@ for (const x of [...evidence.keys()].sort((a, b) => a.codePointAt(0)! - b.codePo
 for (let dropped = true; dropped; ) {
 	dropped = false;
 	const form = new Map(rows.map(r => [r.x, r.forms[0]!]));
-	const settled = (f: string): boolean => [s2jp, t2jp].every(id => {
-		const g = convertRun(id, f).output;
+	const settled = (f: string): boolean => (['s2jp', 't2jp'] as const).every(id => {
+		const g = readAs(bare, id, f).output;
 		return (form.get(g) ?? g) === f;
 	});
 	for (let i = rows.length - 1; i >= 0; i--) {

@@ -11,7 +11,7 @@ import { build } from 'esbuild';
 import type { Plugin } from 'esbuild';
 import { copyFileSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import type { ReadData } from '../src/core/schemes.ts';
+import type { ReadData } from '../src/core/tables.ts';
 import { dataFiles, packData } from './plugin-data.ts';
 
 const ROOT = join(import.meta.dirname, '..');

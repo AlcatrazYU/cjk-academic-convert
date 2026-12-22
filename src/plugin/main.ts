@@ -8,9 +8,9 @@ import type { Text } from '@codemirror/state';
 import type { Editor } from 'obsidian';
 import { Converter, edits } from '../core/convert.ts';
 import type { Conversion, Piece, Target } from '../core/convert.ts';
-import { InvariantError } from '../core/doubt.ts';
+import { InvariantError } from '../core/place.ts';
 import { countHan } from '../core/han.ts';
-import { SchemeLibrary } from '../core/schemes.ts';
+import { Tables } from '../core/tables.ts';
 import { segment } from '../core/segment.ts';
 import { ConfirmModal } from './confirm.ts';
 import { bundledData } from './data.ts';
@@ -80,7 +80,7 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 			const notice = new Notice(this.ui.loading, 0);
 			// Let the notice show before the tables are built.
 			await new Promise(resolve => window.setTimeout(resolve, 30));
-			this.converter = bundledData().then(read => new Converter(new SchemeLibrary(read)));
+			this.converter = bundledData().then(read => new Converter(new Tables(read)));
 			this.converter.then(() => notice.hide(), () => {
 				notice.hide();
 				this.converter = null;

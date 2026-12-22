@@ -10,7 +10,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Converter, edits } from '../src/core/convert.ts';
 import type { Target } from '../src/core/convert.ts';
-import { SchemeLibrary } from '../src/core/schemes.ts';
+import { Tables } from '../src/core/tables.ts';
 import { segment } from '../src/core/segment.ts';
 import type { SyntaxNode } from '../src/core/segment.ts';
 import { readData } from './support/data.ts';
@@ -30,7 +30,7 @@ const MARKS: Record<string, [mark: string, open: string, inner: string, close: s
 	em: ['*', 'em_formatting_formatting-em', 'em', 'em_formatting_formatting-em_formatting-em-end'],
 };
 
-const converter = new Converter(new SchemeLibrary(readData));
+const converter = new Converter(new Tables(readData));
 
 // Obsidian's nodes for [inner](URL) with `before` ahead of it.
 function link(before: string, inner: string, after: string): { text: string; nodes: SyntaxNode[] } {

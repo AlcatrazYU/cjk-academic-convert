@@ -12,13 +12,12 @@
 // Simplified. A spelling that overlaps a word where 坏 is 坯 (坏土, 土坏) is left out.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { SchemeLibrary } from '../../src/core/schemes.ts';
 import { Converter } from '../../src/core/convert.ts';
-import { TargetTables } from '../../src/core/target.ts';
-import { convertRun } from '../../src/core/doubt.ts';
-import { parseCorrections } from '../../src/core/corrections.ts';
-import type { Correction } from '../../src/core/corrections.ts';
-import { readData } from '../../tests/support/data.ts';
+import { readAs, readData, tablesWith } from '../../tests/support/data.ts';
+import { OPENCC, TERRYTIAN } from '../tables/layers.ts';
+import { parseDictionary } from '../tables/opencc.ts';
+import { CORRECTIONS, parseRows } from '../tables/rows.ts';
+import type { Row as Correction } from '../tables/rows.ts';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 
@@ -44,21 +43,19 @@ const TARGETS = [
 	['t2hk', 'hk'],
 ] as const;
 
-const all = parseCorrections(readFileSync(join(ROOT, 'src', 'data', 'corrections.tsv'), 'utf8'));
+const all = parseRows(readFileSync(join(ROOT, CORRECTIONS), 'utf8'));
 const generated = (r: Correction): boolean => r.layer === 'word' && r.decision === '58' && r.source.includes('坏');
 // The pipeline without these rows: each spelling is written as it would be, 坏 aside.
 const isOurs = (line: string): boolean => {
 	const f = line.split('\t');
 	return f[1] === 'word' && f[9] === '58' && (f[3] ?? '').includes('坏');
 };
-const readBase: typeof readData = path => (path.endsWith('corrections.tsv') ? readData(path).split('\n').filter(l => !isOurs(l)).join('\n') : readData(path));
-const lib = new SchemeLibrary(readBase);
-const converter = new Converter(lib);
-const t2s = lib.get('t2s');
+const tables = tablesWith((path, text) => (path === CORRECTIONS ? text.split('\n').filter(l => !isOurs(l)).join('\n') : text));
+const converter = new Converter(tables);
 
 const pi = new Set(PI);
-for (const [project, file] of [['terrytian', 'TSPhrases'], ['terrytian', 'TGPhrases'], ['opencc', 'TSPhrases']] as const) {
-	for (const [word, values] of lib.entries(project, file)) {
+for (const path of [`${TERRYTIAN}TSPhrases.txt`, `${TERRYTIAN}TGPhrases.txt`, `${OPENCC}TSPhrases.txt`]) {
+	for (const [word, values] of parseDictionary(readData(path))) {
 		const k = [...word];
 		if (k.some((c, j) => c === '坏' && [...values[0]!][j] === '坯')) pi.add(word);
 	}
@@ -85,13 +82,13 @@ const notes: string[] = [];
 const spells = new Map<string, { words: string[]; script: 't' | 's' }>();
 for (const script of ['t', 's'] as const) {
 	for (const w of [...DICTIONARY, ...TABLES]) {
-		const s = script === 't' ? w.replaceAll('壞', '坏') : convertRun(t2s, w).output;
+		const s = script === 't' ? w.replaceAll('壞', '坏') : readAs(tables, 't2s', w).output;
 		if (!s.includes('坏')) continue;
 		const known = spells.get(s);
 		spells.set(s, { words: [...(known?.words ?? []), w], script: known?.script ?? script });
 	}
 }
-const foreign = new Map(TARGETS.map(([, target]) => [target, new TargetTables(target, lib).foreign()]));
+const foreign = new Map(TARGETS.map(([, target]) => [target, tables.target(target).foreign]));
 for (const [s, { words, script }] of spells) {
 	const clash = [...pi].find(p => s.includes(p) || p.includes(s));
 	if (clash) {

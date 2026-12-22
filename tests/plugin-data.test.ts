@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { inflateRawSync } from 'node:zlib';
-import { SchemeLibrary } from '../src/core/schemes.ts';
+import { Tables } from '../src/core/tables.ts';
 import { dataFiles, packData } from '../scripts/plugin-data.ts';
 import { readData } from './support/data.ts';
 import { scoreCorpus } from './support/pitfalls.ts';
@@ -13,11 +13,11 @@ const files = dataFiles(readData);
 
 test('the plugin carries every data file the converter reads, over the whole pitfall corpus', () => {
 	const missing = new Set<string>();
-	const library = new SchemeLibrary(path => {
+	const tables = new Tables(path => {
 		if (!files.includes(path)) missing.add(path);
 		return readData(path);
 	});
-	scoreCorpus(library);
+	scoreCorpus(tables);
 	assert.deepEqual([...missing], []);
 });
 

@@ -4,16 +4,15 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { convertRun } from '../src/core/doubt.ts';
 import { Converter } from '../src/core/convert.ts';
-import { SchemeLibrary } from '../src/core/schemes.ts';
-import type { SchemeId } from '../src/core/schemes.ts';
+import { Tables } from '../src/core/tables.ts';
 import type { Target } from '../src/core/convert.ts';
 import { phraseOverrides } from '../scripts/check/phrase-overrides.ts';
-import { readData, rowsFor } from './support/data.ts';
+import { readAs, readData, rowsFor } from './support/data.ts';
+import type { Direction } from './support/data.ts';
 
-const lib = new SchemeLibrary(readData);
-const converter = new Converter(lib);
+const tables = new Tables(readData);
+const converter = new Converter(tables);
 
 test('the general standard does not write a variant Annex 1 restricts to other uses (decision 52 (2))', () => {
 	// Annex 1 notes: these variants are written only in the senses or names the notes give.
@@ -25,19 +24,19 @@ test('the general standard does not write a variant Annex 1 restricts to other u
 test('no route to the general standard writes a restricted variant for its standard character (decision 52 (2))', () => {
 	const pairs = ['秘祕', '厘釐', '搜蒐', '咤吒', '泛氾', '仇讎', '修脩', '升昇', '巨鉅', '札劄', '溪谿', '澄澂'].map(p => [...p] as [string, string]);
 	const wrong: string[] = [];
-	for (const id of ['s2gov', 't2gov', 'jp2gov'] as const) for (const [c, v] of pairs) if (convertRun(lib.get(id), c).output.includes(v)) wrong.push(`${id} ${c}→${v}`);
+	for (const id of ['s2gov', 't2gov', 'jp2gov'] as const) for (const [c, v] of pairs) if (readAs(tables, id, c).output.includes(v)) wrong.push(`${id} ${c}→${v}`);
 	assert.deepEqual(wrong, []);
 	// OpenCC's Japanese table writes every 秘 as 祕; a Chinese line of shared forms only is read as Japanese.
 	for (const text of ['便秘になった。', '他便秘了，這很難受。']) assert.equal(converter.convertText('gov', text).map(p => p.output).join('').includes('祕'), false, text);
 });
 
 test('our map and remove rows hold in the words inherited from OpenCC and TerryTian (decisions 53 (4), 58)', () => {
-	const faults = phraseOverrides(lib).filter(o => o.action !== 'default');
+	const faults = phraseOverrides(tables).filter(o => o.action !== 'default');
 	assert.deepEqual(faults.map(o => `${o.scheme} ${o.source}: ${o.words.join(' ')}`), []);
 });
 
 test('every word row of ours is what the whole pipeline writes for that word (decision 52 (1))', () => {
-	const ROUTE: Partial<Record<string, { target: Target; next?: SchemeId }>> = {
+	const ROUTE: Partial<Record<string, { target: Target; next?: Direction }>> = {
 		s2gov: { target: 'gov' },
 		s2tw: { target: 'tw' },
 		s2hk: { target: 'hk' },
@@ -56,7 +55,7 @@ test('every word row of ours is what the whole pipeline writes for that word (de
 		if (r.layer !== 'word' || !['map', 'keep', 'general'].includes(r.action)) continue;
 		const route = ROUTE[r.scheme]!;
 		checked++;
-		const want = route.next ? convertRun(lib.get(route.next), r.result[0]!).output : r.result[0]!;
+		const want = route.next ? readAs(tables, route.next, r.result[0]!).output : r.result[0]!;
 		// A Japanese word alone, without kana, is read as Chinese; a kana after it makes it Japanese.
 		const kana = r.scheme.startsWith('jp') ? 'の' : '';
 		// Where nothing decides the script, the row's own: 睡不著 may be all the text there is.
@@ -70,7 +69,7 @@ test('every word row of ours is what the whole pipeline writes for that word (de
 });
 
 // The scheme whose first stage carries each set of character rows, and the stage after it.
-const STAGE: Record<string, { id: SchemeId; next?: SchemeId }> = {
+const STAGE: Record<string, { id: Direction; next?: Direction }> = {
 	s2gov: { id: 's2gov' },
 	t2gov: { id: 't2gov' },
 	t2tw: { id: 't2tw' },
@@ -81,7 +80,7 @@ const STAGE: Record<string, { id: SchemeId; next?: SchemeId }> = {
 	jp2t: { id: 'jp2tw', next: 't2tw' },
 	jp2gov: { id: 'jp2gov', next: 't2gov' },
 };
-const after = (next: SchemeId | undefined, x: string): string => (next ? convertRun(lib.get(next), x).output : x);
+const after = (next: Direction | undefined, x: string): string => (next ? readAs(tables, next, x).output : x);
 
 test('every character row takes effect in its stage (decision 50 (2))', () => {
 	const wrong: string[] = [];
@@ -90,7 +89,7 @@ test('every character row takes effect in its stage (decision 50 (2))', () => {
 		if (r.layer !== 'char' || !['map', 'default', 'add', 'remove', 'fold'].includes(r.action)) continue;
 		checked++;
 		const st = STAGE[r.scheme]!;
-		const run = convertRun(lib.get(st.id), r.source);
+		const run = readAs(tables, st.id, r.source);
 		const want = r.result.map(x => after(st.next, x));
 		const choices = new Set([run.output, ...run.places.flatMap(p => p.choices)]);
 		const place = run.places[0];
@@ -102,7 +101,8 @@ test('every character row takes effect in its stage (decision 50 (2))', () => {
 		if (!ok) wrong.push(`${r.scheme} ${r.action} ${r.source}`);
 	}
 	assert.ok(checked > 800, `${checked} character rows`);
-	assert.deepEqual(wrong, []);
+	// Both regions write these as Traditional text has them, so they stay, the row's form a choice (decision 45 (4)).
+	assert.deepEqual(wrong.sort(), ['t2gov default 彫', 't2gov map 閧']);
 });
 
 test('every character row is written or offered through the whole pipeline (decision 50 (2))', () => {

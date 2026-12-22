@@ -1,43 +1,27 @@
-// Converting the selected text of a note: script detection, the scheme for each stretch, the rules
-// after it, and the report of what was and was not converted (方案第二稿 §3, steps 2 to 5). Nothing
-// here writes: the result says what to replace, and the editor layer writes it in one transaction
-// after the user has confirmed. The rules themselves are in rules/, what they know about a target in
-// target.ts.
+// Converting the selected text of a note: script detection, the tables for each stretch, the rules a
+// table cannot hold, and the report of what was and was not converted (方案第二稿 §3, steps 2 to 5).
+// Nothing here writes: the result says what to replace, and the editor layer writes it in one
+// transaction after the user has confirmed.
 
 import { detectScripts, overallScript, scriptEvidence, writesZhu } from './detect.ts';
 import type { DetectUnit, Script, ScriptSets } from './detect.ts';
-import { convertRun, groupPlaces, InvariantError } from './doubt.ts';
-import type { DoubtRow, Place } from './doubt.ts';
 import { isHan } from './han.ts';
 import { convertJoined } from './joined.ts';
-import { general } from './rules/general.ts';
-import { japaneseCommon, oldForms } from './rules/japanese.ts';
+import { groupPlaces, InvariantError } from './place.ts';
+import type { DoubtRow, Place } from './place.ts';
+import { read } from './read.ts';
+import type { Basis, Written } from './read.ts';
+import { mixed } from './rules/mixed.ts';
 import { surnames } from './rules/surname.ts';
-import { unify } from './rules/unify.ts';
-import { lazy } from './schemes.ts';
-import type { SchemeId, SchemeLibrary } from './schemes.ts';
 import { tally } from './segment.ts';
 import type { Segmentation, Tally } from './segment.ts';
-import { Stretch } from './stretch.ts';
-import type { Basis, Conflict } from './stretch.ts';
-import { routeOf, TargetTables } from './target.ts';
-import type { Target } from './target.ts';
+import { lazy } from './tables.ts';
+import type { Tables, Target } from './tables.ts';
 
-export { routeOf } from './target.ts';
-export type { Target } from './target.ts';
+export type { Target } from './tables.ts';
 
 // Where nothing in the text tells the script, assume the one the user is converting from.
 const FALLBACK: Record<Target, Script> = { s: 't', gov: 's', tw: 's', hk: 's', jp: 's' };
-
-// The rules after the route, in order, and the scripts of the stretches each reads (decision 46).
-// unify is decision 42 (with the Japanese route's own choices, 42 (5)) and decision 43.
-const RULES: ReadonlyArray<{ rule: (t: TargetTables, st: Stretch) => void; scripts: readonly Script[]; route: boolean }> = [
-	{ rule: general, scripts: ['s', 't', 'j'], route: true },
-	{ rule: surnames, scripts: ['s'], route: false },
-	{ rule: japaneseCommon, scripts: ['s'], route: true },
-	{ rule: unify, scripts: ['s', 't', 'j'], route: false },
-	{ rule: oldForms, scripts: ['s', 't', 'j'], route: false },
-];
 
 export interface Piece {
 	// UTF-16 span of the note.
@@ -47,12 +31,12 @@ export interface Piece {
 	// The text written with every place at its first choice.
 	output: string;
 	script: Script;
-	scheme: SchemeId | null;
+	// Whether the text is in another script than the target's.
+	converts: boolean;
 	// Places within this piece, in code points of source and output.
 	places: Place[];
-	// Per code point of the output, the evidence that wrote it, and where rules met (decision 46).
+	// Per code point of the output, what decided it.
 	basis: Basis[];
-	conflicts: Conflict[];
 	// A wikilink target without an alias: written as `target|output` (decision 23).
 	wikilink: { inTable: boolean } | null;
 }
@@ -67,7 +51,7 @@ export interface Report {
 	foldedRows: number;
 	// Han characters left as they are, by reason (structure, properties, unknown, wikilink part).
 	kept: Tally['kept'];
-	// Han characters in text already in the target script, or with no scheme yet.
+	// Han characters in text already in the target script.
 	unrouted: number;
 	unknownNames: string[];
 }
@@ -79,54 +63,37 @@ export interface Conversion {
 }
 
 export class Converter {
-	readonly library: SchemeLibrary;
+	readonly tables: Tables;
 	readonly unit: DetectUnit;
 	private readonly evidenceSets: () => ScriptSets;
-	private readonly tables = new Map<Target, TargetTables>();
 
-	constructor(library: SchemeLibrary, unit: DetectUnit = 'clause') {
-		this.library = library;
+	constructor(tables: Tables, unit: DetectUnit = 'clause') {
+		this.tables = tables;
 		this.unit = unit;
-		this.evidenceSets = lazy(() => scriptEvidence(library.scripts(), library.cues()));
-	}
-
-	private tablesFor(target: Target): TargetTables {
-		let t = this.tables.get(target);
-		if (!t) this.tables.set(target, (t = new TargetTables(target, this.library)));
-		return t;
+		this.evidenceSets = lazy(() => scriptEvidence(tables.scripts(), tables.cues()));
 	}
 
 	// The script of text no character decides: the target's usual source; but 著 where only Traditional
 	// text writes it (坐著) is Traditional.
 	private fallbackFor(target: Target, text: string): Script {
-		return FALLBACK[target] !== 't' && writesZhu(this.evidenceSets(), this.library.cues(), text) ? 't' : FALLBACK[target];
+		return FALLBACK[target] !== 't' && writesZhu(this.evidenceSets(), this.tables.cues(), text) ? 't' : FALLBACK[target];
 	}
 
 	// Convert one stretch of plain text: pieces by script. `fallback` is the script assumed where
 	// nothing in the stretch decides it.
 	convertText(target: Target, text: string, offset = 0, fallback: Script = this.fallbackFor(target, text)): Piece[] {
-		const pieces: Piece[] = [];
-		const tables = this.tablesFor(target);
-		for (const span of detectScripts(this.evidenceSets(), text, fallback, this.unit)) {
-			const source = text.slice(span.from, span.to);
-			const id = routeOf(target, span.script);
-			const scheme = tables.scheme(span.script);
-			const base = { from: offset + span.from, to: offset + span.to, source, script: span.script, scheme: id, wikilink: null };
-			if (![...source].some(isHan)) {
-				pieces.push({ ...base, output: source, places: [], basis: [...source].map(() => 'source'), conflicts: [] });
-				continue;
-			}
-			const converted = scheme ? convertRun(scheme, source) : { output: source, places: [] };
-			const st = new Stretch(source, span.script, converted, scheme ? 'route' : 'source');
-			for (const { rule, scripts, route } of RULES) {
-				if (!scripts.includes(span.script) || (route && !scheme)) continue;
-				rule(tables, st);
-			}
-			const output = st.output;
+		const { tables } = this;
+		return detectScripts(this.evidenceSets(), text, fallback, this.unit).map(({ from, to, script }) => {
+			const source = text.slice(from, to);
+			const column = [...source].some(isHan) ? tables.column(target, script) : null;
+			const src = [...source];
+			const w: Written = column ? read(column, source) : { src, out: [...src], basis: src.map(() => 'source'), places: [] };
+			if (column && script === 's') surnames(tables.target(target).surnames, column, w);
+			mixed(tables, target, script, source, w);
+			const output = w.out.join('');
 			checkInvariant(source, output);
-			pieces.push({ ...base, output, places: st.places, basis: st.basis, conflicts: st.conflicts });
-		}
-		return pieces;
+			return { from: offset + from, to: offset + to, source, output, script, converts: !(script === 's' && target === 's') && !(script === 'j' && target === 'jp'), places: w.places, basis: w.basis, wikilink: null };
+		});
 	}
 
 	// Convert the text segments of the selections, and the targets of wikilinks without an alias.
@@ -143,11 +110,9 @@ export class Converter {
 				// One piece for the whole target: the alias is the converted target.
 				const output = converted.map(p => p.output).join('');
 				const places: Place[] = [];
-				const conflicts: Conflict[] = [];
 				let shift = 0;
 				for (const p of converted) {
 					for (const place of p.places) places.push({ ...place, start: place.start + shift, end: place.end + shift });
-					for (const c of p.conflicts) conflicts.push({ ...c, i: c.i + shift });
 					shift += [...p.source].length;
 				}
 				pieces.push({
@@ -156,10 +121,9 @@ export class Converter {
 					source: text.slice(seg.from, seg.to),
 					output,
 					script: converted[0]?.script ?? fallback,
-					scheme: converted.find(p => p.scheme)?.scheme ?? null,
+					converts: converted.some(p => p.converts),
 					places,
 					basis: converted.flatMap(p => p.basis),
-					conflicts,
 					wikilink: { inTable: seg.inTable },
 				});
 			}
@@ -193,8 +157,8 @@ function report(text: string, segmentation: Segmentation, pieces: readonly Piece
 	let changed = 0;
 	for (const p of pieces) {
 		const han = [...p.source].filter(isHan).length;
-		// A stretch with no scheme counts as sent when unifying changed some of it.
-		if (p.scheme || p.output !== p.source) sent += han;
+		// Text of the target's own script counts as sent where some of it was changed.
+		if (p.converts || p.output !== p.source) sent += han;
 		else unrouted += han;
 		changed += hanChanged(p.source, p.output);
 	}
