@@ -9,7 +9,7 @@ import type { Place } from '../src/core/doubt.ts';
 import { SchemeLibrary } from '../src/core/schemes.ts';
 import { LANGUAGES, uiStrings } from '../src/plugin/i18n.ts';
 import { askedRows, changedCount, choicesByPiece, contextOf, extensionForms, glossMeanings, meaningOf, placeIndex, selectionRanges, shownForm, sourceScripts } from '../src/plugin/logic.ts';
-import { readData } from './support/data.ts';
+import { readData, rowsFor } from './support/data.ts';
 
 const library = new SchemeLibrary(readData);
 const converter = new Converter(library);
@@ -68,7 +68,7 @@ test('every asked row says what each of its choices means, by word or by charact
 	const silent: string[] = [];
 	let checked = 0;
 	for (const [scheme, target] of Object.entries(TARGETS)) {
-		for (const r of library.correctionsFor(scheme)) {
+		for (const r of rowsFor(scheme)) {
 			// Personal names no dictionary settles have two forms and no meanings to tell apart.
 			if (!r.doubt || r.action === 'surname' || r.action === 'general' || !r.gloss) continue;
 			for (const p of converter.convertText(target, r.source, 0, scheme.startsWith('s') ? 's' : scheme.startsWith('t') ? 't' : 'j')) {

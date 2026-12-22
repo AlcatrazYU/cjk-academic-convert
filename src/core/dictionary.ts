@@ -130,6 +130,14 @@ export class Trie implements Matcher {
 		return hit ? { end, key: hit.key!, values: hit.values!, dict: this.name } : null;
 	}
 
+	*entries(): IterableIterator<Entry> {
+		const nodes = [this.root];
+		for (let node = nodes.pop(); node; node = nodes.pop()) {
+			if (node.values !== null) yield [node.key!, node.values];
+			if (node.children) nodes.push(...node.children.values());
+		}
+	}
+
 	// Every key starting at s[i], shortest first.
 	matchAll(s: string, i: number): Match[] {
 		const out: Match[] = [];

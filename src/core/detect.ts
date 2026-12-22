@@ -3,44 +3,71 @@
 // paragraph mixing Simplified and Traditional, each clause is judged on its own, so a Traditional
 // quotation in Simplified text never goes through Simplified to Traditional (方案 R6).
 
-import type { Entry } from './dictionary.ts';
+import type { Cues } from './cues.ts';
 
 export type Script = 's' | 't' | 'j';
 
-export interface ScriptSets {
+// What each character says about the script it stands in (src/data/scripts.tsv, made by
+// scripts/gen/derived.ts from the dictionaries), worked out before the plugin is built: telling the
+// script of a text reads no target's dictionaries.
+export interface ScriptTable {
 	// Characters only Simplified Chinese uses, only Traditional Chinese uses, only Japanese uses.
 	simplified: ReadonlySet<string>;
 	traditional: ReadonlySet<string>;
 	japanese: ReadonlySet<string>;
+	// Simplified characters that a Traditional standard writes too (麽 藴 群 床): no evidence of
+	// Simplified text (decision 55).
+	shared: ReadonlySet<string>;
 	// Modern Japanese forms (shinjitai, also those Simplified shares: 学 会 内), and the old forms
 	// modern Japanese replaced (國 學 說).
 	japaneseForms: ReadonlySet<string>;
 	oldForms: ReadonlySet<string>;
 	// The characters Japanese uses in common writing (Joyo and Jinmeiyo): 机 芸 灯 are Simplified forms
-	// of other characters, and ordinary Japanese ones. Empty where a caller does not give it.
-	japaneseCommon?: ReadonlySet<string>;
+	// of other characters, and ordinary Japanese ones.
+	japaneseCommon: ReadonlySet<string>;
+	// Before 著 these verbs show it is the particle (坐著), and so do these words (睡不著).
+	zheVerbs: ReadonlySet<string>;
+	zheWords: readonly string[];
 }
 
-// From OpenCC's character dictionaries. A Japanese shinjitai form counts as Japanese only when no
-// Chinese dictionary (`chinese`: phrase and variant dictionaries) uses the character anywhere.
-export function scriptSets(st: readonly Entry[], ts: readonly Entry[], jp: readonly Entry[], chinese: readonly (readonly Entry[])[] = []): ScriptSets {
-	const onlyKeys = (entries: readonly Entry[]): Set<string> => {
-		const values = new Set(entries.flatMap(([, v]) => v));
-		return new Set(entries.filter(([k, v]) => !values.has(k) && !(v.length === 1 && v[0] === k)).map(([k]) => k));
+const TABLE_SETS = ['simplified', 'traditional', 'japanese', 'shared', 'japanese-forms', 'old-forms', 'japanese-common', 'zhe-verbs', 'zhe-words'] as const;
+
+export function parseScriptTable(text: string): ScriptTable {
+	const rows = new Map(text.split('\n').filter(line => line && !line.startsWith('#')).map(line => line.split('\t') as [string, string]));
+	if (rows.size !== TABLE_SETS.length || TABLE_SETS.some(name => !rows.get(name))) throw new Error('scripts.tsv: unexpected sets');
+	const chars = (name: (typeof TABLE_SETS)[number]): Set<string> => new Set(rows.get(name)!);
+	return {
+		simplified: chars('simplified'),
+		traditional: chars('traditional'),
+		japanese: chars('japanese'),
+		shared: chars('shared'),
+		japaneseForms: chars('japanese-forms'),
+		oldForms: chars('old-forms'),
+		japaneseCommon: chars('japanese-common'),
+		zheVerbs: chars('zhe-verbs'),
+		zheWords: rows.get('zhe-words')!.split(' '),
 	};
-	const simplified = onlyKeys(st);
-	const traditional = onlyKeys(ts);
-	const used = new Set<string>();
-	for (const entries of [st, ts, ...chinese]) {
-		for (const [k, v] of entries) {
-			for (const c of k) used.add(c);
-			for (const x of v) for (const c of x) used.add(c);
-		}
-	}
-	const japanese = new Set(jp.map(([k]) => k).filter(k => !used.has(k)));
-	const japaneseForms = new Set(jp.map(([k]) => k));
-	const oldForms = new Set(jp.flatMap(([, v]) => v).filter(c => !japaneseForms.has(c)));
-	return { simplified, traditional, japanese, japaneseForms, oldForms };
+}
+
+// What decides the script of a text: the table, less the Simplified characters that decide nothing,
+// and the words Chinese sentences are made of and Japanese never has.
+export interface ScriptSets extends ScriptTable {
+	chinese: RegExp;
+}
+
+export function scriptEvidence(table: ScriptTable, cues: Cues): ScriptSets {
+	return { ...table, simplified: new Set([...table.simplified].filter(c => !table.shared.has(c))), chinese: cues.pattern('chinese') };
+}
+
+// Whether text no character decides is Traditional after all: 著 after a verb (坐著, 睡不著), as
+// Simplified writes 着 there.
+export function writesZhu(sets: ScriptSets, cues: Cues, text: string): boolean {
+	const zhu = cues.one('zhu');
+	if (!text.includes(zhu)) return false;
+	if (sets.zheWords.some(w => text.includes(w))) return true;
+	const before = cues.set('zhe-before');
+	const chars = [...text];
+	return chars.some((c, i) => c === zhu && i > 0 && (sets.zheVerbs.has(chars[i - 1]!) || before.has(chars[i - 1]!)));
 }
 
 // Hiragana and katakana, without the middle dot and the long vowel mark Chinese text also uses.
@@ -51,9 +78,6 @@ const HAN = /\p{Script=Han}/u;
 // character no dictionary word holds (decision 51). The text between two of them was a piece of
 // its own in the note, so it ends a clause, and it is Japanese if it is Japanese on its own.
 export const KEPT = '\uFFFC';
-// Words Chinese sentences are made of and Japanese never has. 這 is left out: older Japanese writes 這入る.
-// 后 is Japanese only for an empress, 里 only for a village: 然后 以后 后面 里面 are Simplified Chinese.
-const CHINESE_WORDS = /[你您她吧呢啊很哪怎这吗嗎们們么麼种]|[然以之最今背]后|后[来面]|里[的面有]|[裡裏][的有]|写[着在]|[我他](?:把|在(?![レル一二三上下]))|(?<![利自])他的|(?<![自无無])我的/u;
 // Clause boundaries: sentence and clause punctuation, quotation marks and brackets, kept Markdown.
 const CLAUSE_END = /[。！？；，、：!?;,:「」『』“”‘’《》〈〉（）()\[\]【】\uFFFC]/u;
 const OPEN_QUOTE = '「『“‘';
@@ -230,12 +254,12 @@ function japaneseClauses(sets: ScriptSets, text: string, from: number, to: numbe
 		const simplified = new Set<string>();
 		let traditional = false;
 		for (const c of clause) {
-			if (sets.japaneseCommon?.has(c) || sets.japaneseForms.has(c)) continue;
+			if (sets.japaneseCommon.has(c) || sets.japaneseForms.has(c)) continue;
 			if (sets.simplified.has(c)) simplified.add(c);
 			else if (sets.traditional.has(c) && !sets.oldForms.has(c)) traditional = true;
 		}
 		const kanaRuns = clause.match(KANA_RUNS)?.length ?? 0;
-		if (CHINESE_WORDS.test(clause) || simplified.size > Math.max(1, kanaRuns)) return false;
+		if (sets.chinese.test(clause) || simplified.size > Math.max(1, kanaRuns)) return false;
 		return KANA.test(clause) || [...clause].some(c => sets.japanese.has(c)) ? true : simplified.size || traditional ? false : null;
 	});
 	if (!own.includes(false)) return [[from, to]];

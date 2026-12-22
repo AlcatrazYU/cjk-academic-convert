@@ -10,7 +10,7 @@ import { SchemeLibrary } from '../src/core/schemes.ts';
 import type { SchemeId } from '../src/core/schemes.ts';
 import type { Target } from '../src/core/convert.ts';
 import { phraseOverrides } from '../scripts/check/phrase-overrides.ts';
-import { readData } from './support/data.ts';
+import { readData, rowsFor } from './support/data.ts';
 
 const lib = new SchemeLibrary(readData);
 const converter = new Converter(lib);
@@ -18,7 +18,7 @@ const converter = new Converter(lib);
 test('the general standard does not write a variant Annex 1 restricts to other uses (decision 52 (2))', () => {
 	// Annex 1 notes: these variants are written only in the senses or names the notes give.
 	const restricted = new Set([...'祕釐蒐吒氾讎脩昇鉅劄谿澂']);
-	const rows = lib.correctionsFor('s2gov').filter(r => r.layer === 'char' && r.action === 'general' && r.result.some(x => restricted.has(x)));
+	const rows = rowsFor('s2gov').filter(r => r.layer === 'char' && r.action === 'general' && r.result.some(x => restricted.has(x)));
 	assert.deepEqual(rows.map(r => `${r.source}→${r.result.join(' ')}`), []);
 });
 
@@ -52,7 +52,7 @@ test('every word row of ours is what the whole pipeline writes for that word (de
 	};
 	const wrong: string[] = [];
 	let checked = 0;
-	for (const r of lib.correctionsFor(Object.keys(ROUTE).join('+'))) {
+	for (const r of rowsFor(Object.keys(ROUTE).join('+'))) {
 		if (r.layer !== 'word' || !['map', 'keep', 'general'].includes(r.action)) continue;
 		const route = ROUTE[r.scheme]!;
 		checked++;
@@ -86,7 +86,7 @@ const after = (next: SchemeId | undefined, x: string): string => (next ? convert
 test('every character row takes effect in its stage (decision 50 (2))', () => {
 	const wrong: string[] = [];
 	let checked = 0;
-	for (const r of lib.correctionsFor(Object.keys(STAGE).join('+'))) {
+	for (const r of rowsFor(Object.keys(STAGE).join('+'))) {
 		if (r.layer !== 'char' || !['map', 'default', 'add', 'remove', 'fold'].includes(r.action)) continue;
 		checked++;
 		const st = STAGE[r.scheme]!;
@@ -126,7 +126,7 @@ test('every character row is written or offered through the whole pipeline (deci
 	const wrong: string[] = [];
 	const offeredOnly: string[] = [];
 	let checked = 0;
-	for (const r of lib.correctionsFor(Object.keys(TARGETS).join('+'))) {
+	for (const r of rowsFor(Object.keys(TARGETS).join('+'))) {
 		if (r.layer !== 'char') continue;
 		for (const target of TARGETS[r.scheme]!) {
 			let want: string[];

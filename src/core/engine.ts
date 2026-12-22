@@ -166,6 +166,10 @@ export class Engine {
 		return this.stages.chain;
 	}
 
+	get segmentation(): Matcher | null {
+		return this.stages.segmentation;
+	}
+
 	convert(s: string): string {
 		return this.inspect(s).output;
 	}

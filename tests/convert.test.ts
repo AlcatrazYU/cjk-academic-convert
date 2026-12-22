@@ -11,7 +11,7 @@ import { SchemeLibrary } from '../src/core/schemes.ts';
 import type { SchemeId } from '../src/core/schemes.ts';
 import { segment } from '../src/core/segment.ts';
 import type { Segmentation, SyntaxNode } from '../src/core/segment.ts';
-import { readData } from './support/data.ts';
+import { readData, rowsFor } from './support/data.ts';
 
 const lib = new SchemeLibrary(readData);
 const converter = new Converter(lib);
@@ -312,7 +312,7 @@ test('no example word of a gloss is asked about, and each is written as its glos
 	const writtenIn = (target: 'tw' | 'jp', w: string) => [...converter.convertText(target, w, 0, 's').map(p => p.output).join('')];
 	const bad: string[] = [];
 	let checked = 0;
-	for (const r of lib.correctionsFor(Object.keys(ROUTE).join('+'))) {
+	for (const r of rowsFor(Object.keys(ROUTE).join('+'))) {
 		if (!r.doubt || !r.gloss || r.layer !== 'char') continue;
 		const [target, script] = ROUTE[r.scheme]!;
 		for (const part of r.gloss.split('；')) {
@@ -389,7 +389,7 @@ test('a variant written only in some words appears in no other word, written or 
 	assert.deepEqual(both('gov', '崑曲'), { output: '昆曲', places: [] });
 	assert.deepEqual(both('gov', '崑崙山'), { output: '崑崙山', places: ['崑崙山:崑崙山/昆侖山:multiple:folded'] });
 	assert.equal(both('gov', '彿').output, '佛');
-	const only = lib.correctionsFor('s2gov').filter(r => r.action === 'only');
+	const only = rowsFor('s2gov').filter(r => r.action === 'only');
 	const words = new Map(only.map(r => [r.source, r.result]));
 	const outside = (text: string): string[] =>
 		[...text].flatMap((c, i) => {

@@ -5,6 +5,8 @@
 import type { Place } from './doubt.ts';
 import type { Script } from './detect.ts';
 
+export const unique = <T>(xs: readonly T[]): T[] => [...new Set(xs)];
+
 // The evidence that wrote a code point.
 //   source     nothing: the stretch is already in the target's script and no rule changed it
 //   route      the stretch's own route (dictionaries and our corrections)

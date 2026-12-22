@@ -7,7 +7,7 @@ The conversion dictionaries come from two projects under the Apache License 2.0.
 - Project: Open Chinese Convert, https://github.com/BYVoid/OpenCC
 - Version: 1.4.2 (npm package `opencc`)
 - Licence: Apache License 2.0, `opencc/LICENSE`
-- Used: the text dictionaries in `opencc/dictionary/` and the conversion configs in `opencc/config/`. Three dictionaries the configs name are derived in memory, the way OpenCC's own build scripts derive them: the reversed variant tables (`*Rev`), `TSCharactersExt` (the entries marked `@tofu-risk` in `TSCharacters.txt`) and `STPhrases_GeneratedFromRegionalPhrases` (the keys of `TWPhrases.txt` and `HKPhrases.txt` converted to Simplified Chinese).
+- Used: the text dictionaries in `opencc/dictionary/` and the conversion configs in `opencc/config/`. Three dictionaries the configs name are derived the way OpenCC's own build scripts derive them: in memory, the reversed variant tables (`*Rev`) and `TSCharactersExt` (the entries marked `@tofu-risk` in `TSCharacters.txt`); beforehand, `STPhrases_GeneratedFromRegionalPhrases` (the keys of `TWPhrases.txt` and `HKPhrases.txt` converted to Simplified Chinese), which is `src/data/regional-phrases.tsv`.
 
 ## TerryTian-tech: Traditional Chinese according to the Chinese government standard
 
@@ -15,6 +15,10 @@ The conversion dictionaries come from two projects under the Apache License 2.0.
 - Version: commit 64c87c323d1fe18efb84541d371be65badd4ccaa
 - Licence: Apache License 2.0, `terrytian/LICENSE`
 - Used: the text dictionaries and configs in `terrytian/t2gov/` for the general standard Traditional Chinese of the Table of General Standard Chinese Characters (2013), and for Traditional to Simplified conversion.
+
+## Tables derived from both projects: `src/data/regional-phrases.tsv`, `src/data/scripts.tsv`, `src/data/regions.tsv`
+
+`scripts/gen/derived.ts` works these out from the dictionaries above and `src/data/corrections.tsv`, and checks them with `--check`: OpenCC's Simplified forms of its regional phrases, what each character says about the script of a text, and what Taiwan and Hong Kong write where the general standard follows them. They hold content of the dictionaries in changed form and are distributed under the Apache License 2.0, as the dictionaries are.
 
 ## Variant forms in Japanese text: `src/data/jp-variants.tsv`
 

@@ -14,6 +14,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SchemeLibrary } from '../../src/core/schemes.ts';
 import { Converter } from '../../src/core/convert.ts';
+import { TargetTables } from '../../src/core/target.ts';
 import { convertRun } from '../../src/core/doubt.ts';
 import { parseCorrections } from '../../src/core/corrections.ts';
 import type { Correction } from '../../src/core/corrections.ts';
@@ -90,7 +91,7 @@ for (const script of ['t', 's'] as const) {
 		spells.set(s, { words: [...(known?.words ?? []), w], script: known?.script ?? script });
 	}
 }
-const foreign = new Map(TARGETS.map(([, target]) => [target, (converter as unknown as { foreignTo(t: string): Set<string> }).foreignTo(target)]));
+const foreign = new Map(TARGETS.map(([, target]) => [target, new TargetTables(target, lib).foreign()]));
 for (const [s, { words, script }] of spells) {
 	const clash = [...pi].find(p => s.includes(p) || p.includes(s));
 	if (clash) {

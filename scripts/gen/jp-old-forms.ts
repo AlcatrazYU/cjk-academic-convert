@@ -32,7 +32,7 @@ import { join } from 'node:path';
 import { SchemeLibrary } from '../../src/core/schemes.ts';
 import { convertRun } from '../../src/core/doubt.ts';
 import { parseCorrections } from '../../src/core/corrections.ts';
-import { readData } from '../../tests/support/data.ts';
+import { readData, rowsFor } from '../../tests/support/data.ts';
 import { PATHS, keptAsWritten, kyotoOneToOne, need, rewritings, standards, unihan } from './jp-sources.ts';
 
 const ROOT = join(import.meta.dirname, '..', '..');
@@ -78,7 +78,7 @@ for (const [main, bracket] of Object.entries(std.jinmeiyo)) {
 const candidates = new Set<string>();
 for (const name of ['JPShinjitaiCharacters']) for (const [k, values] of lib.entries('opencc', name)) for (const w of [k, ...values]) if ([...w].length === 1) candidates.add(w);
 for (const [k] of lib.entries('opencc', 'CJK_Compatibility_Ideographs')) if ([...k].length === 1) candidates.add(k);
-const ours = new Map(lib.correctionsFor('t2jp').filter(r => r.layer === 'char' && r.action === 'map').map(r => [r.source, r]));
+const ours = new Map(rowsFor('t2jp').filter(r => r.layer === 'char' && r.action === 'map').map(r => [r.source, r]));
 for (const k of ours.keys()) candidates.add(k);
 
 const compat = (c: string): boolean => {

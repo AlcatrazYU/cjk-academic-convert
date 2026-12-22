@@ -5,7 +5,7 @@
 import { listingKey } from './schemes.ts';
 import type { BuiltScheme } from './schemes.ts';
 import type { Ambiguity } from './engine.ts';
-import { isVernacular, zheBeforeWord, zheBeside, zhuKept } from './rules.ts';
+import type { Neighbours } from './corrections.ts';
 
 // 'multiple': the dictionary offers more than one candidate. 'overlap': the word taken runs into
 // another word that writes the shared characters differently. 'rare': where Traditional becomes
@@ -35,12 +35,6 @@ export interface Converted {
 // The output would not line up with the input character by character: nothing may be written.
 export class InvariantError extends Error {}
 
-// Two words claiming the same character are asked about only where the first word may well be the
-// wrong one (decision 59): what it leaves before the character is a word of its own (不|复制, 这|只发生),
-// or the character begins many words (只 干 发, and 云 in 老子云|彩: said, or a cloud). 标签|名 is not 标|签名: written without asking.
-const STANDS_ALONE = new Set('不是别別这這那被敢没沒未也就都还還又再要会會能可把将將在从從到之而上下');
-const BEGINS_WORDS = new Set('只干发云');
-
 // A gloss names its forms as the row's stage writes them; the choices are the target's own forms
 // (裏 is 裡 for Taiwan, 辦 is 办 in Simplified), so the names go through the later stages as they do.
 const glossIn = (gloss: string, finish: (form: string) => string): string =>
@@ -49,16 +43,19 @@ const glossIn = (gloss: string, finish: (form: string) => string): string =>
 		return at > 0 ? finish(part.slice(0, at)) + part.slice(at) : part;
 	}).join('；');
 
-const NONE: ReadonlySet<string> = new Set();
-
 const astral = (s: string): boolean => /[\u{10000}-\u{10FFFF}]/u.test(s);
 
 function unique(list: readonly string[]): string[] {
 	return [...new Set(list)];
 }
 
+// Decision 59: beside certain characters the written form is certain (乾 in 很乾, 著 in 看著).
+export function settledBy(near: Neighbours | undefined, before: string | undefined, after: string | undefined, vernacular: boolean): boolean {
+	return !!near && ((near.vernacular && vernacular) || near.before.has('*') || near.after.has('*') || near.before.has(before ?? '') || near.after.has(after ?? ''));
+}
+
 export function convertRun(scheme: BuiltScheme, s: string): Converted {
-	const { engine } = scheme;
+	const { engine, cues } = scheme;
 	const r = engine.inspect(s);
 	const src = [...s];
 	const out = [...r.output];
@@ -74,22 +71,14 @@ export function convertRun(scheme: BuiltScheme, s: string): Converted {
 	index.set(offset, src.length);
 	const starts = [...index.keys()];
 
-	const inWord = (at: number, words: ReadonlySet<string>): boolean => r.first.some(t => t.from <= at && at < t.to && words.has(s.slice(t.from, t.to)));
-	// 著書 and 著說 themselves are what a verb before them breaks.
-	const laterInWord = (at: number): boolean => inWord(at, scheme.zhuWords) && !r.first.some(t => t.from === at);
+	const vernacular = cues.pattern('vernacular').test(s);
 	for (let n = 0; n < src.length; n++) {
 		const pin = scheme.pinned.get(src[n]!);
 		if (pin !== undefined) out[n] = pin;
-		if (scheme.zhu && src[n] === '著') {
-			const takesZhe = scheme.near.get('著')?.before ?? NONE;
-			if (out[n] === '着' && !inWord(starts[n]!, scheme.zhe) && zhuKept(s, starts[n]!, takesZhe)) out[n] = '著';
-			else if (out[n] === '著' && !laterInWord(starts[n]!) && zheBeforeWord(s, starts[n]!, takesZhe)) out[n] = '着';
-			else if (out[n] === '著' && scheme.zhu === '著' && !inWord(starts[n]!, scheme.zhuWords) && zheBeside(s, starts[n]!, takesZhe, scheme.near.get('著')?.after ?? NONE)) out[n] = '着';
-		}
+		if (scheme.zhu && src[n] === scheme.zhu.zhu) out[n] = scheme.zhu.at(s, starts[n]!, out[n]!, r.first, vernacular);
 	}
 
 	// A character older texts write otherwise, alone in vernacular text (他藉風力飛行: 借).
-	const vernacular = isVernacular(s);
 	if (vernacular) for (const t of r.first) {
 		const today = t.to - t.from === 1 ? scheme.near.get(s.slice(t.from, t.to))?.today : null;
 		if (today) out[index.get(t.from)!] = today;
@@ -102,11 +91,7 @@ export function convertRun(scheme: BuiltScheme, s: string): Converted {
 		return chars.map((c, i) => scheme.pinned.get(src[start + i]!) ?? c).join('');
 	};
 
-	// Decision 59: beside certain characters the written form is certain (乾 in 很乾, 著 in 看著).
-	const settled = (start: number, end: number): boolean => {
-		const near = scheme.near.get(src.slice(start, end).join(''));
-		return !!near && ((near.vernacular && vernacular) || near.before.has('*') || near.after.has('*') || near.before.has(src[start - 1] ?? '') || near.after.has(src[end] ?? ''));
-	};
+	const settled = (start: number, end: number): boolean => settledBy(scheme.near.get(src.slice(start, end).join('')), src[start - 1], src[end], vernacular);
 
 	const places: Place[] = [];
 	const add = (start: number, end: number, alternatives: readonly string[], kind: PlaceKind, folded: boolean, gloss: string): void => {
@@ -154,7 +139,11 @@ export function convertRun(scheme: BuiltScheme, s: string): Converted {
 				if (shared === t.out.slice(k - a)) continue;
 				const start = index.get(a)!;
 				const alternative = engine.convertFrom(1, engine.convertFrom(0, s.slice(a, k)) + shared);
-				const doubtful = STANDS_ALONE.has(s.slice(a, k)) || BEGINS_WORDS.has(s.slice(k, b));
+				// Asked about only where the first word may well be the wrong one (decision 59): what it leaves
+				// before the character is a word of its own (不|复制, 这|只发生; stands-alone in src/data/cues.tsv),
+				// or the character begins many words (只 干 发, and 云 in 老子云|彩: said, or a cloud; begins-words).
+				// 标签|名 is not 标|签名: written without asking.
+				const doubtful = cues.set('stands-alone').has(s.slice(a, k)) || cues.set('begins-words').has(s.slice(k, b));
 				// What the shared character means either way, where a row of ours says (老子云|彩).
 				const key = '\t' + s.slice(k, b);
 				const rule = doubtful ? [...scheme.listing].find(([name, x]) => x.gloss && name.endsWith(key))?.[1] : undefined;

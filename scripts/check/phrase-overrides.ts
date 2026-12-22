@@ -9,7 +9,7 @@
 import { SCHEMES, SchemeLibrary } from '../../src/core/schemes.ts';
 import type { SchemeId } from '../../src/core/schemes.ts';
 import { convertRun } from '../../src/core/doubt.ts';
-import { readData } from '../../tests/support/data.ts';
+import { readData, rowsFor } from '../../tests/support/data.ts';
 
 const PHRASES: Record<string, Array<[string, string]>> = {
 	opencc: [['opencc', 'STPhrases'], ['opencc', 'TSPhrases'], ['opencc', 'JPShinjitaiPhrases']],
@@ -33,7 +33,7 @@ export function phraseOverrides(lib: SchemeLibrary): Override[] {
 		const c = stage.corrections;
 		const name = (Array.isArray(c) ? c[0] : c) as string | null | undefined;
 		if (!name) continue;
-		const all = lib.correctionsFor(name);
+		const all = rowsFor(name);
 		const rows = all.filter(r => r.layer === 'char' && (r.action === 'map' || r.action === 'default'));
 		const removes = all.filter(r => r.layer === 'char' && r.action === 'remove' && r.result[0] !== r.source);
 		if (!rows.length && !removes.length) continue;

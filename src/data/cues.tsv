@@ -1,0 +1,28 @@
+# What the rules look for around a character: words and characters, one list a row, a list in several rows where the conditions differ.
+# list: the name the rule asks for. words: separated by spaces. not-before, not-after: characters that must not stand before or after the word.
+# decision is the project decision number. The rules are in src/core/rules, src/core/detect.ts and src/core/doubt.ts; none of them names a Chinese
+# character itself (tests/structure.test.ts).
+list	words	not-before	not-after	decision	note
+zhu	著			35	the character the authorship rule is about, as Traditional text writes it
+zhe	着			35	the particle
+zhe-before	不 得			34	before 著 these show the particle too (睡不著), when the script is guessed
+surname-title	先生 女士 小姐 太太 夫人 老师 老師 教授 博士 同学 同學 师傅 師傅 师父 師父 医生 醫生 医师 醫師 大夫 律师 律師 经理 經理 总经理 總經理 老板 老闆 董事长 董事長 总裁 總裁 主任 局长 局長 部长 部長 处长 處長 科长 科長 厅长 廳長 院长 院長 校长 校長 所长 所長 社长 社長 会长 會長 市长 市長 县长 縣長 省长 省長 镇长 鎮長 村长 村長 队长 隊長 班长 班長 将军 將軍 教练 教練 编辑 編輯 记者 記者 导演 導演 护士 護士 工程师 工程師 秘书 秘書 祕書 助理 同志 阿姨 叔叔 伯伯 爷爷 爺爺 奶奶 大哥 大姐 大爷 大爺 大妈 大媽 大叔 大娘 氏 某			44	after a character, shows it is a surname; 主席 委员 书记 often follow 党, so they are left out
+surname-title	姓		名氏	44	涂姓, not 姓名 or 姓氏
+surname-mark	姓	百		44	before a character, shows it is a surname (姓涂), not in 百姓
+surname-before	的 和 与 與 跟 及 请 請 问 問 叫 找 是 给 給 让 讓 被 把			44	a surname may stand after these; after another character it is not read as one (这种老师, 对于老师)
+vernacular	的 了 这 這 们 們 嗎 吗 呢 吧 很 什麼 什么 沒有 没有			59	words only vernacular Chinese uses: a stretch with one of them is not classical
+chinese	你 您 她 吧 呢 啊 很 哪 怎 这 吗 嗎 们 們 么 麼 种			62	words Chinese sentences are made of and Japanese never has; 這 is left out: older Japanese writes 這入る
+chinese	然后 以后 之后 最后 今后 背后 后来 后面			62	后 is Japanese only for an empress
+chinese	里的 里面 里有 裡的 裡有 裏的 裏有			62	里 is Japanese only for a village
+chinese	写着 写在 我把 他把			62	
+chinese	我在 他在		レル一二三上下	62	
+chinese	他的	利自		62	not 利他的 自他的
+chinese	我的	自无無		62	not 自我的 無我的
+author-before	编 編 合 译 譯 原 撰			35	before 著, shows authorship (合著)
+author-has	有			35	after 著, shows authorship (他著有多部小說); before 著 and a writing word, too (有著錄)
+publisher	出版社 出版公司 書局 书局 印書館 印书馆 書店 书店 出版			35	in the clause after 著，shows authorship (王力著，商務印書館)
+writing	書 书 說 说 述 譯 译 論 论 錄 录 録 稱 称			35	after 著, makes a word for writing (著書), unless a verb before takes 着 (抱著書包)
+writing-word-after	愁 有 關 关			35	after these 著書 and the like are words for writing after all (憂愁著書, 有著述, 相關著述)
+name-or-classical	有 沉 沈 樂 乐 張 张 燉 頤 颐 亮 朝 藏 蓋 盖 因 亂 乱 動 动 教 本 循 長 长 高 光 白 黑 紅 红 綠 绿 反 流 飛 飞 舉 举 美 衣 雕 刻 畫 画 閒 闲 閑 計 计 顧 顾 愁 暖 彎 弯 直 明 暗 平			63	take 着, and also end a name or stand before 著 in classical text (李樂著, 王朝著): they show 着 in vernacular text only
+stands-alone	不 是 别 別 这 這 那 被 敢 没 沒 未 也 就 都 还 還 又 再 要 会 會 能 可 把 将 將 在 从 從 到 之 而 上 下			59	a word of its own before a character two words claim (不|复制): the place is asked about
+begins-words	只 干 发 云			59	begin many words (老子云|彩: said, or a cloud): the place is asked about
