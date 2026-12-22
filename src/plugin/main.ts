@@ -17,7 +17,7 @@ import { bundledData } from './data.ts';
 import { selectedRanges, syntaxNodes, viewOf } from './editor.ts';
 import { uiStrings } from './i18n.ts';
 import type { UiStrings } from './i18n.ts';
-import { askedRows, changedCount, extensionForms, sourceScripts } from './logic.ts';
+import { changedCount, extensionForms, questionsOf, sourceScripts } from './logic.ts';
 import { ConvertSettingTab, DEFAULT_SETTINGS, isStandard } from './settings.ts';
 import type { Settings, SettingsHost } from './settings.ts';
 
@@ -137,8 +137,8 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 		const scripts = sourceScripts(conversion.pieces);
 		const direction = scripts.length ? ui.direction(scripts.map(s => ui.scripts[s]), ui.targets[target]) : '';
 		const write = (choices: Map<Piece, Map<number, string>>): void => this.write(editor, state.doc, conversion, choices, direction, target);
-		const rows = askedRows(conversion.rows);
-		if (rows.length) new ConfirmModal(this.app, ui, { pieces: conversion.pieces, rows, direction, convert: write }).open();
+		const questions = questionsOf(conversion.rows);
+		if (questions.length) new ConfirmModal(this.app, ui, { pieces: conversion.pieces, questions, direction, convert: write }).open();
 		else write(new Map());
 	}
 
@@ -151,12 +151,15 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 			return;
 		}
 		const changes = edits(conversion.pieces, choices);
-		if (changes.length) {
-			editor.transaction({ changes: changes.map(c => ({ from: editor.offsetToPos(c.from), to: editor.offsetToPos(c.to), text: c.insert })) });
-		}
+		// Without the editor's transaction filters: Obsidian's own renumber the lists and put a blank
+		// line before the tables a change touches, and only characters are to change (hard rule 13).
+		if (changes.length) view.dispatch({ changes, filter: false });
 		const changed = changedCount(conversion.pieces, choices);
-		const lines = [direction ? (changed ? ui.done(direction, changed) : ui.nothingToChange(direction)) : ui.alreadyTarget(ui.targets[target])];
-		const kept = conversion.report.kept;
+		const { kept, sent, unrouted } = conversion.report;
+		const lines: string[] = [];
+		if (direction) lines.push(changed ? ui.done(direction, changed) : ui.nothingToChange(direction));
+		else if (sent + unrouted) lines.push(ui.alreadyTarget(ui.targets[target]));
+		else if (kept.structure) lines.push(ui.onlyKept);
 		const extension = extensionForms(conversion.pieces, choices);
 		if (extension.length) lines.push(ui.extensionForms(extension.slice(0, 5).join(' '), extension.length));
 		if (kept.properties) lines.push(ui.keptProperties);

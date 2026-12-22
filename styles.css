@@ -37,6 +37,38 @@
 	font-family: var(--font-text);
 }
 
+/* A text at several places: under its row, how many, with Obsidian's arrow to open them (OneNote
+   Ferry's tree has the same arrow); a row for each, set in under it. */
+.cjk-academic-convert-places {
+	display: flex;
+	align-items: center;
+	gap: var(--size-2-2);
+	width: fit-content;
+	margin-top: var(--size-2-1);
+	cursor: var(--cursor);
+}
+
+.cjk-academic-convert-places:hover {
+	color: var(--text-normal);
+}
+
+.cjk-academic-convert-places .collapse-icon {
+	position: static;
+	width: auto;
+	margin: 0;
+	padding: 0;
+}
+
+.cjk-academic-convert-confirm .setting-item.cjk-academic-convert-place {
+	margin-inline-start: var(--size-4-6);
+	align-items: center;
+}
+
+/* No description: the text in line with its controls. */
+.cjk-academic-convert-place .setting-item-description {
+	display: none;
+}
+
 /* The footer (OneNote Ferry's .onenote-ferry-footer and .onenote-ferry-summary). */
 .cjk-academic-convert-footer {
 	align-items: flex-end;

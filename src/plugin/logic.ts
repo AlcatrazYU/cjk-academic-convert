@@ -30,8 +30,23 @@ export function placeIndex(pieces: readonly Piece[]): Map<Place, { piece: Piece;
 	return map;
 }
 
-// The rows the confirmation window asks about: the ones not folded (decision 59: only real doubt).
-export const askedRows = (rows: readonly DoubtRow[]): DoubtRow[] => rows.filter(r => !r.folded);
+// One thing the confirmation window asks about: a text of the note the converter cannot settle, at
+// the places where it cannot. Each place keeps its own choice (decision 68).
+export interface Question {
+	places: Place[];
+	// The forms of all the places, the first place's written form first.
+	choices: string[];
+	gloss: string;
+}
+
+// The questions of a conversion (decision 59: only real doubt). Where the same text is settled by
+// what stands beside it, that place is not part of the question: an answer does not change it.
+export function questionsOf(rows: readonly DoubtRow[]): Question[] {
+	return rows.filter(r => !r.folded).map(r => {
+		const places = r.places.filter(p => !p.folded);
+		return { places, choices: [...new Set(places.flatMap(p => p.choices))], gloss: r.gloss };
+	});
+}
 
 // The meanings a row's gloss gives, by character ("颱：台风；臺：平台、讲台") or by word ("髮卡：头发饰物").
 export function glossMeanings(gloss: string): Map<string, string> {
@@ -65,9 +80,9 @@ export function meaningOf(choice: string, choices: readonly string[], meanings: 
 // the note, untouched, and are not shown.
 export const shownForm = (choice: string): string => [...choice].filter(isHan).join('');
 
-// What stands around a place in its piece's written text: a few characters each side, on one line.
-export function contextOf(piece: Piece, place: Place, width = 10): { before: string; after: string; cutBefore: boolean; cutAfter: boolean } {
-	const out = [...piece.output];
+// What stands around a place in its piece's text, given as code points: a few characters each side,
+// on one line.
+export function contextOf(out: readonly string[], place: Place, width = 10): { before: string; after: string; cutBefore: boolean; cutAfter: boolean } {
 	const line = (s: string[]): string => s.join('').replace(/\s*\n\s*/g, ' ');
 	const from = Math.max(0, place.start - width);
 	const to = Math.min(out.length, place.end + width);
@@ -75,16 +90,14 @@ export function contextOf(piece: Piece, place: Place, width = 10): { before: str
 }
 
 // The user's choices as the core takes them: by piece, by place index.
-export function choicesByPiece(rows: ReadonlyMap<DoubtRow, string>, index: ReadonlyMap<Place, { piece: Piece; index: number }>): Map<Piece, Map<number, string>> {
+export function choicesByPiece(chosen: ReadonlyMap<Place, string>, index: ReadonlyMap<Place, { piece: Piece; index: number }>): Map<Piece, Map<number, string>> {
 	const out = new Map<Piece, Map<number, string>>();
-	for (const [row, choice] of rows) {
-		for (const place of row.places) {
-			const at = index.get(place);
-			if (!at) continue;
-			let m = out.get(at.piece);
-			if (!m) out.set(at.piece, (m = new Map()));
-			m.set(at.index, choice);
-		}
+	for (const [place, choice] of chosen) {
+		const at = index.get(place);
+		if (!at) continue;
+		let m = out.get(at.piece);
+		if (!m) out.set(at.piece, (m = new Map()));
+		m.set(at.index, choice);
 	}
 	return out;
 }

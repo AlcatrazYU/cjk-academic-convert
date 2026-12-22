@@ -5,10 +5,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Converter, edits, typedChoice, writtenText } from '../src/core/convert.ts';
 import type { Piece } from '../src/core/convert.ts';
+import { groupPlaces } from '../src/core/doubt.ts';
 import type { Place } from '../src/core/doubt.ts';
 import { SchemeLibrary } from '../src/core/schemes.ts';
 import { LANGUAGES, uiStrings } from '../src/plugin/i18n.ts';
-import { askedRows, changedCount, choicesByPiece, contextOf, extensionForms, glossMeanings, meaningOf, placeIndex, selectionRanges, shownForm, sourceScripts } from '../src/plugin/logic.ts';
+import { changedCount, choicesByPiece, contextOf, extensionForms, glossMeanings, meaningOf, placeIndex, questionsOf, selectionRanges, shownForm, sourceScripts } from '../src/plugin/logic.ts';
 import { readData, rowsFor } from './support/data.ts';
 
 const library = new SchemeLibrary(readData);
@@ -40,27 +41,44 @@ test('a row shows the converted text around its place, on one line, cut where it
 	const pieces = converter.convertText('gov', text);
 	const piece = pieces.find(p => p.places.some(q => !q.folded))!;
 	const place = piece.places.find(q => !q.folded)!;
-	const ctx = contextOf(piece, place, 6);
+	const ctx = contextOf([...piece.output], place, 6);
 	assert.ok(!ctx.before.includes('\n') && !ctx.after.includes('\n'));
 	assert.equal([...ctx.before].length, 6);
 	assert.ok(ctx.cutBefore && ctx.cutAfter);
 });
 
-test('choices go to every place of a row, and the count of changed characters follows them', () => {
+test('each place of a question keeps its own choice, and the count of changed characters follows them (decision 68)', () => {
 	const text = '他一头乱发，乱发遮住了眼睛。';
 	const conversion = converter.convert('gov', text, plain(text));
-	const row = askedRows(conversion.rows).find(r => r.source === '乱发')!;
-	assert.ok(row, 'the row for 乱发 is asked');
-	assert.equal(row.places.length, 2);
+	const question = questionsOf(conversion.rows).find(q => q.places[0]!.source === '乱发')!;
+	assert.ok(question, '乱发 is asked');
+	assert.equal(question.places.length, 2);
 	const index = placeIndex(conversion.pieces);
 	const firstCount = changedCount(conversion.pieces);
-	const other = row.choices.find(c => c !== row.choices[0])!;
-	const choices = choicesByPiece(new Map([[row, other]]), index);
-	let out = text;
-	for (const e of [...edits(conversion.pieces, choices)].reverse()) out = out.slice(0, e.from) + e.insert + out.slice(e.to);
-	assert.equal(out.split(other).length - 1, 2, out);
-	// 亂髮 and 亂發 both differ from 乱发 in every character: the count stays.
-	assert.equal(changedCount(conversion.pieces, choices), firstCount);
+	const other = question.choices.find(c => c !== question.choices[0])!;
+	const written = (places: readonly Place[]): string => {
+		const choices = choicesByPiece(new Map(places.map(p => [p, other])), index);
+		// 亂髮 and 亂發 both differ from 乱发 in every character: the count stays.
+		assert.equal(changedCount(conversion.pieces, choices), firstCount);
+		let out = text;
+		for (const e of [...edits(conversion.pieces, choices)].reverse()) out = out.slice(0, e.from) + e.insert + out.slice(e.to);
+		return out;
+	};
+	const [first, second] = [question.choices[0]!, other];
+	assert.equal(written([]), `他一頭${first}，${first}遮住了眼睛。`);
+	assert.equal(written(question.places), `他一頭${second}，${second}遮住了眼睛。`);
+	assert.equal(written(question.places.slice(1)), `他一頭${first}，${second}遮住了眼睛。`);
+});
+
+test('a question leaves out the places of the same text that need no asking (decision 68)', () => {
+	const place = (start: number, folded: boolean, choices: string[]): Place => ({ start, end: start + 1, source: '甲', choices, kind: 'multiple', folded, gloss: '' });
+	const settled = place(0, true, ['乙', '丙']);
+	const asked = [place(3, false, ['乙', '丙']), place(6, false, ['丙', '丁'])];
+	const [question, ...none] = questionsOf(groupPlaces([settled, ...asked]));
+	assert.equal(none.length, 0);
+	assert.deepEqual(question!.places, asked);
+	assert.deepEqual(question!.choices, ['乙', '丙', '丁']);
+	assert.deepEqual(questionsOf(groupPlaces([settled])), []);
 });
 
 test('every asked row says what each of its choices means, by word or by character (decision 59)', () => {
