@@ -21,6 +21,10 @@ const KNOWN: Record<string, string> = {
 	'jp-words.corpus|gov|鲁迅著': 'Traditional 著 at the end of a clause',
 	'public-s2t.corpus|gov|对著干': 'Traditional 著 between two verbs',
 	'public-s2t.corpus|gov|老板板著脸': 'Traditional 著 between two verbs',
+	// A verb before 著 shows 着 there too (decision 63); the first pass read the sentence as Simplified, where 著 is kept.
+	'public-s2t.corpus|hk|对著干': 'Traditional 著 between two verbs',
+	'public-s2t.corpus|hk|老板板著脸': 'Traditional 著 between two verbs',
+	'public-s2t.corpus|jp|老板板著脸': 'Traditional 著 between two verbs',
 	// The general standard keeps 术 in 蒼术 (a Simplified-only form beside a Traditional-only one).
 	's2t-annex.corpus|gov|苍术': 'one Simplified-only and one Traditional-only form',
 	// 徵才 is Traditional, but both characters are also Simplified ones, so alone it reads as Simplified.

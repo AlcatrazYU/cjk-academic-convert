@@ -216,7 +216,7 @@ export class Converter {
 			const t2s = this.library.get('t2s');
 			const twoWay = new Set([...sets.simplified].filter(c => own.has(c) && convertRun(t2s, c).output !== c));
 			const regional = new Set(['TWVariants', 'HKVariants'].flatMap(name => this.library.entries('opencc', name).flatMap(([, v]) => v)).filter(c => c !== '么' && c !== '秘'));
-			this.evidence = { ...sets, simplified: new Set([...sets.simplified].filter(c => !twoWay.has(c) && !regional.has(c))) };
+			this.evidence = { ...sets, japaneseCommon: this.library.jpCommon(), simplified: new Set([...sets.simplified].filter(c => !twoWay.has(c) && !regional.has(c))) };
 		}
 		return this.evidence;
 	}

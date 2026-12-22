@@ -52,24 +52,19 @@ surname.corpus:10	to-jp	trap 1	listed	谷 want 穀
 surname.corpus:10	to-tw	trap 1	listed	谷 want 穀
 surname.corpus:17	to-jp	trap 1	folded	卜 want 蔔
 surname.corpus:24	to-jp	trap 0	folded	哲 want 喆
-surname.corpus:25	to-gov	trap 0	folded	坤 want 堃
-surname.corpus:25	to-s	trap 0	folded	坤 want 堃
-surname.corpus:26	to-gov	trap 0	folded	渺 want 淼
-surname.corpus:26	to-s	trap 0	folded	渺 want 淼
-surname.corpus:27	to-gov	trap 0	folded	哲 want 喆
 surname.corpus:27	to-jp	trap 0	folded	哲 want 喆
-surname.corpus:27	to-s	trap 0	folded	哲 want 喆
 surname.corpus:4	to-gov	trap 0	folded	於 want 于
 surname.corpus:4	to-hk	trap 0	folded	於 want 于
 surname.corpus:4	to-jp	trap 0	folded	於 want 于
 surname.corpus:4	to-tw	trap 0	folded	於 want 于
 zhe.corpus:10	to-gov	trap 0	silent unoffered	著 want 着
 zhe.corpus:10	to-hk	trap 0	silent unoffered	著 want 着
-zhe.corpus:11	to-hk	trap 0	silent unoffered	著 want 着
+zhe.corpus:10	to-jp	trap 0	silent unoffered	著 want 着
 zhe.corpus:12	to-hk	trap 0	silent unoffered	著 want 着
-zhe.corpus:13	to-hk	trap 0	silent unoffered	著 want 着
-zhe.corpus:16	to-hk	trap 0	silent unoffered	著 want 着
-zhe.corpus:3	to-hk	trap 0	silent unoffered	著 want 着
-zhe.corpus:4	to-hk	trap 0	silent unoffered	著 want 着
-zhe.corpus:4	to-hk	trap 1	silent unoffered	著 want 着
-zhe.corpus:9	to-hk	trap 0	silent unoffered	著 want 着
+zhe.corpus:12	to-jp	trap 0	folded	著 want 着
+zhe.corpus:22	to-gov	trap 0	folded	着 want 著
+zhe.corpus:22	to-s	trap 0	folded	着 want 著
+zhe.corpus:23	to-gov	trap 0	folded	着 want 著
+zhe.corpus:23	to-s	trap 0	folded	着 want 著
+zhe.corpus:4	to-hk	trap 1	folded	著 want 着
+zhe.corpus:4	to-jp	trap 1	folded	著 want 着

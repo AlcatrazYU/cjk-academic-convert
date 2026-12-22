@@ -81,7 +81,7 @@ test('the invariant: same number of code points, non-Han code points unchanged',
 });
 
 test('detection: kana means Japanese; a clause decides for itself; quotations judged apart', () => {
-	const sets = (converter as unknown as { scriptSets(): Parameters<typeof detectScripts>[0] }).scriptSets();
+	const sets = (converter as unknown as { evidenceSets(): Parameters<typeof detectScripts>[0] }).evidenceSets();
 	const scripts = (text: string) => detectScripts(sets, text, 's').map(s => `${text.slice(s.from, s.to)}=${s.script}`);
 	assert.deepEqual(scripts('这是简体字。'), ['这是简体字。=s']);
 	assert.deepEqual(scripts('這是繁體字。'), ['這是繁體字。=t']);
@@ -91,7 +91,7 @@ test('detection: kana means Japanese; a clause decides for itself; quotations ju
 });
 
 test('detection over text joined around kept Markdown judges each piece as before (decision 51)', () => {
-	const sets = (converter as unknown as { scriptSets(): Parameters<typeof detectScripts>[0] }).scriptSets();
+	const sets = (converter as unknown as { evidenceSets(): Parameters<typeof detectScripts>[0] }).evidenceSets();
 	// | stands for kept Markdown (a link's address, code, an HTML tag) between two pieces of text.
 	const scripts = (text: string) => {
 		const t = text.replaceAll('|', KEPT);
@@ -102,9 +102,10 @@ test('detection over text joined around kept Markdown judges each piece as befor
 	assert.deepEqual(scripts('茶道\n茶道の作法を学ぶ'), ['茶道\n茶道の作法を学ぶ=j']);
 	assert.deepEqual(scripts('### 目次\n原文：他通过考试\n引文：これは試験の話です'), ['### 目次\n原文：他通过考试\n=s', '引文：これは試験の話です=j']);
 	assert.deepEqual(scripts('写法说明：\n- 「這」「这」都可以\n- 日本語では「です」を文末に置く'), ['写法说明：\n- 「=s', '這」=t', '「这」都可以\n=s', '- 日本語では「です」を文末に置く=j']);
-	// A piece Japanese on its own stays Japanese in a Chinese line; Chinese pieces stay Chinese.
+	// A piece Japanese on its own stays Japanese in a Chinese line; Chinese pieces stay Chinese. A clause
+	// with 这 is Chinese though it names something in kana (decision 62; decision 51 read it as Japanese).
 	assert.deepEqual(scripts('参见|山田先生著、海辺の町の記録|。'), ['参见|=s', '山田先生著、海辺の町の記録|。=j']);
-	assert.deepEqual(scripts('这本カタログ的用法|，请把这一节加进目录'), ['这本カタログ的用法|=j', '，请把这一节加进目录=s']);
+	assert.deepEqual(scripts('这本カタログ的用法|，请把这一节加进目录'), ['这本カタログ的用法|，请把这一节加进目录=s']);
 	// A piece nothing decides goes with the nearest piece that is decided.
 	assert.deepEqual(scripts('|貸出／返却|窓口で手続きします'), ['|貸出／返却|窓口で手続きします=j']);
 	assert.deepEqual(scripts('我们的笔记里有|目次番号|，还有检索方法'), ['我们的笔记里有|目次番号|，还有检索方法=s']);

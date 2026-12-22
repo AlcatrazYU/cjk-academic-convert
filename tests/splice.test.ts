@@ -27,24 +27,27 @@ const JOIN = ['', '，', '。', ' ', '\n', '\n\n', '：', '、', '；', '…'];
 // character of its own that shows its script (仆人, 台風, 沈重, 豆干): it follows its neighbours,
 // and after the first pass the neighbours read the other way (P3 category 2, step 2 item 5).
 // Decision 55 (藴 麽 no longer read as Simplified) and 58 (沈 stays 沈) took five of them away; 59 (彫零 is 凋零
-// in Traditional text only) added one.
+// in Traditional text only) added one. Decisions 61 to 66 took seven away; the nine they added are the
+// same kind: 落后 and 五谷 beside Japanese follow it at first, and read as Traditional afterwards.
 const KNOWN = [
+	'gov #147 后→後',
 	'gov #1399 舍→捨',
+	'gov #1765 谷→穀',
 	'gov #2403 里→裏',
 	'gov #2719 甦→蘇',
-	'hk #966 台→颱',
-	'hk #1551 台→颱',
-	'hk #2093 台→颱',
-	'hk #2120 台→颱',
-	'hk #2558 台→颱',
+	'tw #147 后→後',
+	'tw #1765 谷→穀',
+	'tw #2403 里→裡',
+	'hk #147 后→後',
+	'hk #1765 谷→穀',
+	'hk #2403 里→裏',
 	'jp #1 谷→穀',
 	'jp #636 沈→瀋',
 	'jp #636 干→乾',
 	'jp #770 涂→塗',
 	'jp #913 划→劃',
 	'jp #913 干→乾',
-	'jp #2879 辟→闢',
-	'jp #2879 折→摺',
+	'jp #1974 种→種',
 ];
 
 function combos(): string[] {

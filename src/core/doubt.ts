@@ -5,7 +5,7 @@
 import { listingKey } from './schemes.ts';
 import type { BuiltScheme } from './schemes.ts';
 import type { Ambiguity } from './engine.ts';
-import { isVernacular, zheBeforeWord, zhuKept } from './rules.ts';
+import { isVernacular, zheBeforeWord, zheBeside, zhuKept } from './rules.ts';
 
 // 'multiple': the dictionary offers more than one candidate. 'overlap': the word taken runs into
 // another word that writes the shared characters differently. 'rare': where Traditional becomes
@@ -84,6 +84,7 @@ export function convertRun(scheme: BuiltScheme, s: string): Converted {
 			const takesZhe = scheme.near.get('著')?.before ?? NONE;
 			if (out[n] === '着' && !inWord(starts[n]!, scheme.zhe) && zhuKept(s, starts[n]!, takesZhe)) out[n] = '著';
 			else if (out[n] === '著' && !laterInWord(starts[n]!) && zheBeforeWord(s, starts[n]!, takesZhe)) out[n] = '着';
+			else if (out[n] === '著' && scheme.zhu === '著' && !inWord(starts[n]!, scheme.zhuWords) && zheBeside(s, starts[n]!, takesZhe, scheme.near.get('著')?.after ?? NONE)) out[n] = '着';
 		}
 	}
 

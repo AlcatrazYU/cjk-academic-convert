@@ -16,6 +16,9 @@ export interface ScriptSets {
 	// modern Japanese replaced (國 學 說).
 	japaneseForms: ReadonlySet<string>;
 	oldForms: ReadonlySet<string>;
+	// The characters Japanese uses in common writing (Joyo and Jinmeiyo): 机 芸 灯 are Simplified forms
+	// of other characters, and ordinary Japanese ones. Empty where a caller does not give it.
+	japaneseCommon?: ReadonlySet<string>;
 }
 
 // From OpenCC's character dictionaries. A Japanese shinjitai form counts as Japanese only when no
@@ -42,11 +45,15 @@ export function scriptSets(st: readonly Entry[], ts: readonly Entry[], jp: reado
 
 // Hiragana and katakana, without the middle dot and the long vowel mark Chinese text also uses.
 const KANA = /[\u3041-\u3096\u309d\u309e\u30a1-\u30fa\u30fd\u30fe\u31f0-\u31ff\uff66-\uff9d]/u;
+const KANA_RUNS = new RegExp(`${KANA.source}+`, 'gu');
 const HAN = /\p{Script=Han}/u;
 // Where the converter joined text around kept Markdown (a link's address, code, an HTML tag): one
 // character no dictionary word holds (decision 51). The text between two of them was a piece of
 // its own in the note, so it ends a clause, and it is Japanese if it is Japanese on its own.
 export const KEPT = '\uFFFC';
+// Words Chinese sentences are made of and Japanese never has. 這 is left out: older Japanese writes 這入る.
+// 后 is Japanese only for an empress, 里 only for a village: 然后 以后 后面 里面 are Simplified Chinese.
+const CHINESE_WORDS = /[你您她吧呢啊很哪怎这吗嗎们們么麼种]|[然以之最今背]后|后[来面]|里[的面有]|[裡裏][的有]|写[着在]|[我他](?:把|在(?![レル一二三上下]))|(?<![利自])他的|(?<![自无無])我的/u;
 // Clause boundaries: sentence and clause punctuation, quotation marks and brackets, kept Markdown.
 const CLAUSE_END = /[。！？；，、：!?;,:「」『』“”‘’《》〈〉（）()\[\]【】\uFFFC]/u;
 const OPEN_QUOTE = '「『“‘';
@@ -151,22 +158,7 @@ export function detectScripts(sets: ScriptSets, text: string, fallback: Script, 
 			push(from, Math.min(at, text.length), lineJapanese ? 'j' : paragraph);
 			continue;
 		}
-		// Clauses, each ending after its punctuation; a clause inside quotation marks is quoted.
-		const clauses: Array<{ from: number; to: number; quoted: boolean; script: Script | null }> = [];
-		let start = from;
-		let depth = 0;
-		let startDepth = 0;
-		for (let i = from; i < to; i++) {
-			const char = text[i]!;
-			if (OPEN_QUOTE.includes(char)) depth++;
-			else if (CLOSE_QUOTE.includes(char)) depth = Math.max(0, depth - 1);
-			if (CLAUSE_END.test(char)) {
-				clauses.push({ from: start, to: i + 1, quoted: startDepth > 0, script: null });
-				start = i + 1;
-				startDepth = depth;
-			}
-		}
-		if (start < to) clauses.push({ from: start, to, quoted: startDepth > 0, script: null });
+		const clauses = splitClauses(text, from, to).map(cl => ({ ...cl, script: null as Script | null }));
 		// A clause in a Japanese piece is Japanese, and decides no other clause.
 		const forced = clauses.map(cl => japanese.some(([a, b]) => cl.from >= a && cl.to <= b));
 		clauses.forEach((cl, i) => {
@@ -194,14 +186,15 @@ export function detectScripts(sets: ScriptSets, text: string, fallback: Script, 
 	return spans;
 }
 
-// The pieces of text[from, to) between kept Markdown, each with the KEPT that ends it, that are
-// Japanese. A piece is Japanese on its own, or Chinese if it holds a character only Chinese writes
-// (这 國); a piece that is neither (貸出, 目次) goes with the nearest piece that is, before it, else
-// after it, else with the line. 'all' when the whole line is Japanese: a Japanese line without kept
-// Markdown, or one whose every piece is.
+// The parts of text[from, to) that are Japanese; 'all' when the whole line is. The line is judged by
+// its pieces between kept Markdown (decision 51), and a piece with kana by its clauses (decision 62):
+// 老师说「ありがとう」以后，心里很高兴 is a Chinese sentence quoting Japanese, not a Japanese one.
+// A piece is Japanese on its own, or Chinese if it holds a character only Chinese writes (这 國); a
+// piece that is neither (貸出, 目次) goes with the nearest piece that is, before it, else after it, else
+// with the line.
 function japanesePieces(sets: ScriptSets, text: string, from: number, to: number, lineJapanese: boolean): Array<[number, number]> | 'all' {
 	const line = text.slice(from, to);
-	if (!line.includes(KEPT)) return lineJapanese ? 'all' : [];
+	if (!lineJapanese && !line.includes(KEPT)) return [];
 	const pieces: Array<{ from: number; to: number; japanese: boolean | null }> = [];
 	let start = from;
 	for (const piece of line.split(KEPT)) {
@@ -217,6 +210,60 @@ function japanesePieces(sets: ScriptSets, text: string, from: number, to: number
 		const after = own.slice(i + 1).find(x => x !== null);
 		p.japanese = before ?? after ?? lineJapanese;
 	});
-	const found = pieces.filter(p => p.japanese).map((p): [number, number] => [p.from, p.to]);
-	return found.length === pieces.length ? 'all' : found;
+	const found = pieces.filter(p => p.japanese).flatMap(p => japaneseClauses(sets, text, p.from, p.to));
+	return found.length === 1 && found[0]![0] === from && found[0]![1] === to ? 'all' : found.reduce((n, [a, b]) => n + b - a, 0) === to - from ? 'all' : found;
+}
+
+// The clauses of a Japanese piece that are Japanese: all of them, unless one shows it is Chinese. A
+// clause is Chinese if it holds a character only Chinese writes and Japanese does not commonly use
+// (这 说, not 机), or a word only Chinese sentences have (很 你 吗); with kana in it, only such a
+// word, or two different Simplified characters and more of them than stretches of kana, show it: 樱が咲く
+// is Japanese, so is a clause with a form only Japanese writes (帰 実), and so is annotated classical Chinese (东ニ行カント欲ス). A clause that shows neither (以后)
+// goes with the nearest one that does on the same side of the quotation marks, before it, else after
+// it; else with the nearest one, else it is Japanese.
+function japaneseClauses(sets: ScriptSets, text: string, from: number, to: number): Array<[number, number]> {
+	// Without kana there is no Japanese sentence to quote: classical Chinese in Japanese forms stays whole.
+	if (!KANA.test(text.slice(from, to))) return [[from, to]];
+	const clauses = splitClauses(text, from, to);
+	const own = clauses.map((cl): boolean | null => {
+		const clause = text.slice(cl.from, cl.to);
+		const simplified = new Set<string>();
+		let traditional = false;
+		for (const c of clause) {
+			if (sets.japaneseCommon?.has(c) || sets.japaneseForms.has(c)) continue;
+			if (sets.simplified.has(c)) simplified.add(c);
+			else if (sets.traditional.has(c) && !sets.oldForms.has(c)) traditional = true;
+		}
+		const kanaRuns = clause.match(KANA_RUNS)?.length ?? 0;
+		if (CHINESE_WORDS.test(clause) || simplified.size > Math.max(1, kanaRuns)) return false;
+		return KANA.test(clause) || [...clause].some(c => sets.japanese.has(c)) ? true : simplified.size || traditional ? false : null;
+	});
+	if (!own.includes(false)) return [[from, to]];
+	const nearest = (i: number, side: boolean): boolean | null => {
+		const fits = (k: number): boolean => own[k] !== null && (!side || clauses[k]!.quoted === clauses[i]!.quoted);
+		for (let k = i - 1; k >= 0; k--) if (fits(k)) return own[k]!;
+		for (let k = i + 1; k < own.length; k++) if (fits(k)) return own[k]!;
+		return null;
+	};
+	return clauses.filter((_, i) => own[i] ?? nearest(i, true) ?? nearest(i, false) ?? true).map(cl => [cl.from, cl.to]);
+}
+
+// Clauses, each ending after its punctuation; a clause inside quotation marks is quoted.
+function splitClauses(text: string, from: number, to: number): Array<{ from: number; to: number; quoted: boolean }> {
+	const clauses: Array<{ from: number; to: number; quoted: boolean }> = [];
+	let start = from;
+	let depth = 0;
+	let startDepth = 0;
+	for (let i = from; i < to; i++) {
+		const char = text[i]!;
+		if (OPEN_QUOTE.includes(char)) depth++;
+		else if (CLOSE_QUOTE.includes(char)) depth = Math.max(0, depth - 1);
+		if (CLAUSE_END.test(char)) {
+			clauses.push({ from: start, to: i + 1, quoted: startDepth > 0 });
+			start = i + 1;
+			startDepth = depth;
+		}
+	}
+	if (start < to) clauses.push({ from: start, to, quoted: startDepth > 0 });
+	return clauses;
 }

@@ -36,8 +36,20 @@ export function zhuKept(s: string, i: number, takesZhe: ReadonlySet<string>): bo
 
 // The other way round: a word for writing (著書, 著說, 著錄) read across a verb and its 着
 // (抱著書包, 笑著說, 帶著錄音機); after 愁, 有 and 關 it is the word (憂愁著書, 有著述, 相關著述). 著名 and 著作 stay: 看著名畫家的展覽 is as good a reading.
-const WRITING = new Set('書书說说述譯译論论錄录稱称');
+const WRITING = new Set('書书說说述譯译論论錄录録稱称');
 export function zheBeforeWord(s: string, i: number, takesZhe: ReadonlySet<string>): boolean {
 	const prev = s.slice(Math.max(0, i - 8), i).replaceAll(KEPT, '').slice(-1);
 	return takesZhe.has(prev) && prev !== '愁' && prev !== '有' && prev !== '關' && prev !== '关' && !AUTHOR_PREFIX.has(prev) && WRITING.has(s.slice(i + 1, i + 40).replaceAll(KEPT, '')[0] ?? '');
+}
+
+// Whether a character beside the 著 at s[i] shows it is 着 (看著, 著急): the near row of 著 lists them.
+// Some of them also end an author's name or stand before 著 in classical text (李樂著, 王朝著, 有著錄):
+// those show it in vernacular text only.
+const NAME_OR_CLASSICAL = new Set('有沉沈樂乐張张燉頤颐亮朝藏蓋盖因亂乱動动教本循長长高光白黑紅红綠绿反流飛飞舉举美衣雕刻畫画閒闲閑計计顧顾愁暖彎弯直明暗平');
+export function zheBeside(s: string, i: number, takesZhe: ReadonlySet<string>, afterZhe: ReadonlySet<string>): boolean {
+	if (zhuKept(s, i, takesZhe)) return false;
+	const prev = s.slice(Math.max(0, i - 8), i).replaceAll(KEPT, '').slice(-1);
+	const next = s.slice(i + 1, i + 40).replaceAll(KEPT, '')[0] ?? '';
+	if (prev === '有' && WRITING.has(next)) return false;
+	return afterZhe.has(next) || (takesZhe.has(prev) && (!NAME_OR_CLASSICAL.has(prev) || isVernacular(s)));
 }

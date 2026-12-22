@@ -35,25 +35,27 @@ export const SCHEMES = {
 	s2tw: [{ project: 'opencc', config: 's2tw', corrections: ['s2tw', 't2tw'] }],
 	s2hk: [{ project: 'opencc', config: 's2hk', corrections: ['s2hk', 't2hk'] }],
 	s2jp: [{ project: 'opencc', config: 's2t', corrections: 's2jp' }, { project: 'opencc', config: 't2jp', corrections: 't2jp' }],
-	// Traditional source
+	// Traditional source. The .direct rows are for text written in Traditional: they do not act where the
+	// same dictionaries are the second stage of a route from Simplified or Japanese (decisions 63, 65).
 	t2s: [{ project: 'terrytian', config: 't2s', corrections: 't2s' }],
-	t2gov: [{ project: 'terrytian', config: 't2gov', corrections: 't2gov' }],
-	t2tw: [{ project: 'opencc', config: 't2tw', corrections: 't2tw' }],
-	t2hk: [{ project: 'opencc', config: 't2hk', corrections: 't2hk' }],
-	t2jp: [{ project: 'opencc', config: 't2jp', corrections: 't2jp' }],
+	t2gov: [{ project: 'terrytian', config: 't2gov', corrections: 't2gov+t2gov.direct' }],
+	t2tw: [{ project: 'opencc', config: 't2tw', corrections: 't2tw+t2tw.direct' }],
+	t2hk: [{ project: 'opencc', config: 't2hk', corrections: 't2hk+t2hk.direct' }],
+	t2jp: [{ project: 'opencc', config: 't2jp', corrections: 't2jp+t2jp.direct' }],
 	// Japanese source: the first stage carries our corrections for Japanese words (decision 41).
 	// Into Simplified, the jp2s rows drop what only Traditional needs listed (豫 in 予定, decision 42).
 	jp2s: [{ project: 'opencc', config: 'jp2t', corrections: 'jp2t+jp2s' }, { project: 'terrytian', config: 't2s', corrections: 't2s' }],
 	jp2gov: [{ project: 'opencc', config: 'jp2t', corrections: 'jp2t+jp2gov' }, { project: 'terrytian', config: 't2gov', corrections: 't2gov' }],
 	jp2tw: [{ project: 'opencc', config: 'jp2t', corrections: 'jp2t' }, { project: 'opencc', config: 't2tw', corrections: 't2tw' }],
-	jp2hk: [{ project: 'opencc', config: 'jp2t', corrections: 'jp2t' }, { project: 'opencc', config: 't2hk', corrections: 't2hk' }],
+	jp2hk: [{ project: 'opencc', config: 'jp2t', corrections: 'jp2t' }, { project: 'opencc', config: 't2hk', corrections: 't2hk+jp2hk' }],
 } as const satisfies Record<string, readonly Part[]>;
 
 export type SchemeId = keyof typeof SCHEMES;
 
-// The 著 context rule applies where Traditional text becomes Simplified or general-standard
-// Traditional (decision 35).
-export const ZHU_SCHEMES: ReadonlySet<SchemeId> = new Set<SchemeId>(['t2s', 't2gov']);
+// Where the 著 context rule applies, and what is written where nothing beside 著 tells: 着 into
+// Simplified and general-standard Traditional (decision 35); 著, as the text has it, for Hong Kong and
+// Japan, which write 著 too (李樂著, decision 63).
+export const ZHU_SCHEMES: ReadonlyMap<SchemeId, '着' | '著'> = new Map<SchemeId, '着' | '著'>([['t2s', '着'], ['t2gov', '着'], ['t2hk', '著'], ['t2jp', '著']]);
 
 // Schemes that turn Traditional text into Simplified: characters whose Simplified form is in an
 // extension block are marked, converted or not (decisions 22, 38, 59).
@@ -71,7 +73,7 @@ export interface BuiltScheme {
 	// Phrase dictionaries of the first conversion stage, for the overlap check (decision 36).
 	firstPhrases: Trie[];
 	// Whether the 著 rule applies (decision 35).
-	zhu: boolean;
+	zhu: '着' | '著' | null;
 	// Our words that settle their own 著, whatever the 著 rule says: 着 in 配合著 (合著 is writing
 	// together), 著 in 窮愁著書.
 	zhe: ReadonlySet<string>;
@@ -238,15 +240,17 @@ export class SchemeLibrary {
 		const stageFiles = files(dict);
 		const phraseFile = stageFiles.find(f => /Phrases/.test(f));
 		const charFile = stageFiles.find(f => !/Phrases/.test(f));
-		const phrases = phraseFile ? toMap(this.entries(project, phraseFile)) : null;
 		const chars = charFile ? toMap(this.entries(project, charFile)) : null;
+		// A stage without a phrase file (into Japanese forms) holds our words in its character file: the
+		// longest entry is taken there too.
+		const phrases = phraseFile ? toMap(this.entries(project, phraseFile)) : chars;
 		applyCorrections(rows, phrases, chars);
 		const overlay = new Map<string, Entry[]>();
 		if (phraseFile && phrases) overlay.set(baseName(phraseFile), [...phrases]);
 		if (charFile && chars) overlay.set(baseName(charFile), [...chars]);
 		// Listing rules, by the dictionary the key is matched in.
 		for (const [key, rule] of listingRules(rows)) {
-			const file = [...key].length > 1 ? phraseFile : charFile;
+			const file = [...key].length > 1 ? (phraseFile ?? charFile) : charFile;
 			if (file) listing.set(listingKey(`${project}/${baseName(file)}`, key), rule);
 		}
 		// A character mapped to itself is written that way in the target, phrases included.
@@ -267,7 +271,7 @@ export class SchemeLibrary {
 		const rare = RARE_SCHEMES.has(id) ? this.rareTable() : new Map<string, readonly string[]>();
 		const zhe = new Set<string>();
 		const zhuWords = new Set<string>();
-		if (ZHU_SCHEMES.has(id)) for (const r of this.correctionsFor(id)) if (r.layer === 'word' && r.action === 'map' && !r.doubt && r.source.includes('著')) (r.result[0]!.includes('著') ? zhuWords : zhe).add(r.source);
-		return { id, engine, listing, near, pinned, firstPhrases, zhu: ZHU_SCHEMES.has(id), zhe, zhuWords, rare };
+		if (ZHU_SCHEMES.has(id)) for (const r of this.correctionsFor([SCHEMES[id][0].corrections].flat().join('+'))) if (r.layer === 'word' && r.action === 'map' && !r.doubt && r.source.includes('著')) (r.result[0]!.includes('著') ? zhuWords : zhe).add(r.source);
+		return { id, engine, listing, near, pinned, firstPhrases, zhu: ZHU_SCHEMES.get(id) ?? null, zhe, zhuWords, rare };
 	}
 }
