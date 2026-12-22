@@ -1,0 +1,124 @@
+// The plugin's decisions that need no Obsidian (src/plugin/logic.ts) and typing one's own form in the
+// confirmation window (typedChoice in the core). Sentences invented.
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { Converter, edits, typedChoice, writtenText } from '../src/core/convert.ts';
+import type { Piece } from '../src/core/convert.ts';
+import type { Place } from '../src/core/doubt.ts';
+import { SchemeLibrary } from '../src/core/schemes.ts';
+import { LANGUAGES, uiStrings } from '../src/plugin/i18n.ts';
+import { askedRows, changedCount, choicesByPiece, contextOf, extensionForms, glossMeanings, meaningOf, placeIndex, selectionRanges, shownForm, sourceScripts } from '../src/plugin/logic.ts';
+import { readData } from './support/data.ts';
+
+const library = new SchemeLibrary(readData);
+const converter = new Converter(library);
+const plain = (text: string) => ({ ranges: [{ from: 0, to: text.length, segments: [{ kind: 'text' as const, from: 0, to: text.length }] }], unknownNames: [] });
+
+test('selections become ordered ranges, empty ones dropped and overlaps joined', () => {
+	assert.deepEqual(selectionRanges([{ from: 9, to: 4 }, { from: 2, to: 2 }, { from: 0, to: 3 }, { from: 5, to: 12 }]), [{ from: 0, to: 3 }, { from: 4, to: 12 }]);
+	assert.deepEqual(selectionRanges([{ from: 0, to: 3 }, { from: 3, to: 5 }]), [{ from: 0, to: 3 }, { from: 3, to: 5 }]);
+	assert.deepEqual(selectionRanges([{ from: 4, to: 4 }]), []);
+});
+
+test('a gloss gives each form its meaning, and a choice the meaning of what sets it apart', () => {
+	const meanings = glossMeanings('颱：台风；臺：平台、讲台');
+	assert.deepEqual([...meanings], [['颱', '台风'], ['臺', '平台、讲台']]);
+	assert.equal(meaningOf('颱風', ['颱風', '臺風'], meanings), '台风');
+	assert.equal(meaningOf('臺風', ['颱風', '臺風'], meanings), '平台、讲台');
+	assert.equal(meaningOf('台風', ['颱風', '台風'], meanings), '');
+	assert.deepEqual([...glossMeanings('')], []);
+});
+
+test('the window shows a choice without the formatting marks it crosses', () => {
+	assert.equal(shownForm('複**決'), '複決');
+	assert.equal(shownForm('麵'), '麵');
+});
+
+test('a row shows the converted text around its place, on one line, cut where it goes on', () => {
+	const text = '第一行的文字\n其后数年，他整理旧稿，又把乱发的通知收回去，最后交给出版社。';
+	const pieces = converter.convertText('gov', text);
+	const piece = pieces.find(p => p.places.some(q => !q.folded))!;
+	const place = piece.places.find(q => !q.folded)!;
+	const ctx = contextOf(piece, place, 6);
+	assert.ok(!ctx.before.includes('\n') && !ctx.after.includes('\n'));
+	assert.equal([...ctx.before].length, 6);
+	assert.ok(ctx.cutBefore && ctx.cutAfter);
+});
+
+test('choices go to every place of a row, and the count of changed characters follows them', () => {
+	const text = '他一头乱发，乱发遮住了眼睛。';
+	const conversion = converter.convert('gov', text, plain(text));
+	const row = askedRows(conversion.rows).find(r => r.source === '乱发')!;
+	assert.ok(row, 'the row for 乱发 is asked');
+	assert.equal(row.places.length, 2);
+	const index = placeIndex(conversion.pieces);
+	const firstCount = changedCount(conversion.pieces);
+	const other = row.choices.find(c => c !== row.choices[0])!;
+	const choices = choicesByPiece(new Map([[row, other]]), index);
+	let out = text;
+	for (const e of [...edits(conversion.pieces, choices)].reverse()) out = out.slice(0, e.from) + e.insert + out.slice(e.to);
+	assert.equal(out.split(other).length - 1, 2, out);
+	// 亂髮 and 亂發 both differ from 乱发 in every character: the count stays.
+	assert.equal(changedCount(conversion.pieces, choices), firstCount);
+});
+
+test('every asked row says what each of its choices means, by word or by character (decision 59)', () => {
+	const TARGETS = { s2gov: 'gov', s2tw: 'tw', s2hk: 'hk', s2jp: 'jp', t2gov: 'gov', t2s: 's', jp2t: 'tw' } as const;
+	const silent: string[] = [];
+	let checked = 0;
+	for (const [scheme, target] of Object.entries(TARGETS)) {
+		for (const r of library.correctionsFor(scheme)) {
+			// Personal names no dictionary settles have two forms and no meanings to tell apart.
+			if (!r.doubt || r.action === 'surname' || r.action === 'general' || !r.gloss) continue;
+			for (const p of converter.convertText(target, r.source, 0, scheme.startsWith('s') ? 's' : scheme.startsWith('t') ? 't' : 'j')) {
+				for (const q of p.places) {
+					if (q.folded || q.kind !== 'multiple' || !q.gloss) continue;
+					checked++;
+					for (const c of q.choices) if (!meaningOf(c, q.choices, glossMeanings(q.gloss))) silent.push(`${target} ${r.source}: ${c}`);
+				}
+			}
+		}
+	}
+	assert.ok(checked > 200, `${checked} rows`);
+	assert.deepEqual(silent, []);
+});
+
+test('the direction names the scripts converted from', () => {
+	const pieces: Piece[] = converter.convertText('gov', '我们在图书馆读书。\n私たちは図書館で本を読む。');
+	assert.deepEqual(sourceScripts(pieces), ['s', 'j']);
+	assert.deepEqual(sourceScripts(converter.convertText('s', '我们读书')), []);
+});
+
+test('a form typed in the window: as many Han characters as the place, marks it crosses kept', () => {
+	const place = (source: string): Place => ({ start: 0, end: [...source].length, source, choices: [source], kind: 'multiple', folded: false, gloss: '' });
+	assert.equal(typedChoice(place('柜台'), '櫃台'), '櫃台');
+	assert.equal(typedChoice(place('柜台'), ' 櫃台 '), '櫃台');
+	assert.equal(typedChoice(place('复**决'), '複決'), '複**決');
+	assert.equal(typedChoice(place('柜台'), '櫃'), null);
+	assert.equal(typedChoice(place('柜台'), '櫃a'), null);
+	const [piece] = converter.convertText('gov', '保护发展');
+	assert.ok(piece);
+	const typed = typedChoice(piece.places[0]!, '護髮');
+	assert.ok(typed);
+	assert.equal(writtenText(piece, new Map([[0, typed]])), '保護髮展');
+});
+
+test('every interface language has every text', () => {
+	const keys = Object.keys(LANGUAGES.en!).sort();
+	for (const [code, ui] of Object.entries(LANGUAGES)) assert.deepEqual(Object.keys(ui).sort(), keys, code);
+	assert.equal(uiStrings('zh-TW'), LANGUAGES.zh);
+	assert.equal(uiStrings('ja'), LANGUAGES.ja);
+	assert.equal(uiStrings('fr'), LANGUAGES.en);
+});
+
+test('rare characters some fonts cannot show are named after converting, not asked about (decision 59)', () => {
+	const pieces = converter.convertText('s', '青蘋之末，趙孟頫和頫的字');
+	assert.equal(pieces.flatMap(p => p.places).filter(q => !q.folded).length, 0);
+	assert.deepEqual(extensionForms(pieces), ['𬞟', '𫖯']);
+	assert.deepEqual(extensionForms(converter.convertText('s', '漢字的歷史')), []);
+	for (const [language, ui] of Object.entries(LANGUAGES)) {
+		assert.ok(ui.extensionForms('𬞟 𫖯', 2).includes('𬞟 𫖯'), language);
+		assert.notEqual(ui.extensionForms('𬞟', 1), ui.extensionForms('𬞟', 9), language);
+	}
+});

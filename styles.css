@@ -1,0 +1,60 @@
+/* CJK Academic Convert. The confirmation window is made of Obsidian's own parts, laid out as
+   OneNote Ferry's import window is: a setting group of rows, a footer with what will happen on the
+   left and one button on the right. Colours, sizes and fonts come from Obsidian's variables. */
+
+/* The window: the rows scroll, the footer always shows (OneNote Ferry's .onenote-ferry-wizard). */
+.cjk-academic-convert-confirm {
+	width: min(36rem, 92vw);
+	max-height: min(80vh, 40rem);
+	display: flex;
+	flex-direction: column;
+}
+
+.cjk-academic-convert-confirm .modal-content {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+
+.cjk-academic-convert-body {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+}
+
+/* Where the character stands, in the note's own font so the forms read as they will in the note. */
+.cjk-academic-convert-context {
+	font-family: var(--font-text);
+}
+
+.cjk-academic-convert-context mark {
+	background-color: var(--text-highlight-bg, var(--highlight-background-yellow));
+	color: var(--text-normal);
+	border-radius: var(--radius-s);
+}
+
+.cjk-academic-convert-confirm .setting-item-control .dropdown {
+	font-family: var(--font-text);
+}
+
+/* The footer (OneNote Ferry's .onenote-ferry-footer and .onenote-ferry-summary). */
+.cjk-academic-convert-footer {
+	align-items: flex-end;
+}
+
+.cjk-academic-convert-summary {
+	margin-inline-end: auto;
+	min-height: var(--input-height);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+	font-variant-numeric: tabular-nums;
+}
+
+/* Typing one's own form: the field takes the dropdown's place, about as wide. */
+.cjk-academic-convert-typed {
+	width: 8em;
+	font-family: var(--font-text);
+}
