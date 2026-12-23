@@ -1835,7 +1835,7 @@ s2tw	word	map	豆干	豆乾	no	前后两个词争一个字，按说得通的那�
 s2tw	word	map	吊死	弔死	no	教育部《國語辭典簡編本》词形；重編本另收「吊死」	dictionary		39
 s2tw	word	map	电杆	電桿	no	教育部《國語辭典簡編本》词形；重編本另收「電杆」	dictionary		39
 s2tw	word	map	电线杆	電線桿	no	教育部《國語辭典簡編本》词形；重編本另收「電線杆」	dictionary		39
-s2tw	word	map	敦煌	燉煌	no	教育部《國語辭典簡編本》词形；重編本另收「敦煌」	dictionary		39
+s2tw	word	map	敦煌	敦煌	no	教育部辞典词条、行文 135 处如此，3 处不同	dictionary		72
 s2tw	word	map	贪欲	貪欲	no	教育部《國語辭典簡編本》词形；重編本另收「貪慾」	dictionary		39
 s2tw	word	map	叹服	嘆服	no	教育部《國語辭典簡編本》词形；重編本另收「歎服」	dictionary		39
 s2tw	word	map	叹为观止	嘆為觀止	no	教育部《國語辭典簡編本》词形；重編本另收「歎為觀止」	dictionary		39
@@ -5000,7 +5000,7 @@ s2tw	word	map	资金占用	資金占用	no	《國語辭典簡編本》：「佔�
 s2tw	word	map	还占	還占	no	《國語辭典簡編本》：「佔」同「占」，所收的词都写「占」（占據、霸占、攻占）	dictionary		59	
 s2tw	word	map	进占	進占	no	《國語辭典簡編本》：「佔」同「占」，所收的词都写「占」（占據、霸占、攻占）	dictionary		59	
 s2tw	word	map	连占	連占	no	《國語辭典簡編本》：「佔」同「占」，所收的词都写「占」（占據、霸占、攻占）	dictionary		59	
-s2tw	word	map	隐占	隱占	no	《國語辭典簡編本》：「佔」同「占」，所收的词都写「占」（占據、霸占、攻占）	dictionary		59	
+s2tw	word	map	隐占	隱佔	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
 s2tw	word	map	霸占住	霸占住	no	《國語辭典簡編本》：「佔」同「占」，所收的词都写「占」（占據、霸占、攻占）	dictionary		59	
 s2tw	word	map	非占不可	非占不可	no	《國語辭典簡編本》：「佔」同「占」，所收的词都写「占」（占據、霸占、攻占）	dictionary		59	
 s2tw	word	map	鳌头独占	鰲頭獨占	no	《國語辭典簡編本》：「佔」同「占」，所收的词都写「占」（占據、霸占、攻占）	dictionary		59	
@@ -5032,17 +5032,17 @@ s2tw	word	map	凶相	凶相	no	《國語辭典簡編本》：「兇」通「凶�
 s2tw	word	map	凶相毕露	凶相畢露	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
 s2tw	word	map	凶虐	凶虐	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
 s2tw	word	map	凶起来	凶起來	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
-s2tw	word	map	凶顽	凶頑	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
+s2tw	word	map	凶顽	兇頑	no	教育部辞典行文 6 处如此，1 处不同	usage		72	
 s2tw	word	map	够凶	夠凶	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
 s2tw	word	map	妙探寻凶	妙探尋凶	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
 s2tw	word	map	嫌凶	嫌凶	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
 s2tw	word	map	很凶	很凶	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
 s2tw	word	map	恶凶凶	惡凶凶	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
 s2tw	word	map	愤而行凶	憤而行凶	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
-s2tw	word	map	步步行凶	步步行凶	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
+s2tw	word	map	步步行凶	步步行兇	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
 s2tw	word	map	疑凶	疑凶	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
 s2tw	word	map	真凶	真凶	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
-s2tw	word	map	真凶实犯	真凶實犯	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
+s2tw	word	map	真凶实犯	真兇實犯	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
 s2tw	word	map	穷凶极恶	窮凶極惡	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
 s2tw	word	map	穷凶极虐	窮凶極虐	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
 s2tw	word	map	行凶前	行凶前	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
@@ -5053,8 +5053,8 @@ s2tw	word	map	诛凶殄逆	誅凶殄逆	no	《國語辭典簡編本》：「兇�
 s2tw	word	map	诛凶讨逆	誅凶討逆	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
 s2tw	word	map	追凶	追凶	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
 s2tw	word	map	逞凶斗狠	逞凶鬥狠	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
-s2tw	word	map	顶凶	頂凶	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
-s2tw	word	map	骋凶骋势	騁凶騁勢	no	《國語辭典簡編本》：「兇」通「凶」，所收的词都写「凶」（凶手、行凶、凶狠）	dictionary		59	
+s2tw	word	map	顶凶	頂兇	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	骋凶骋势	騁兇騁勢	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
 s2tw	char	remove	钟	鈡	no	《國語辭典簡編本》不收「鈡」	dictionary		59	
 s2hk	char	remove	钟	鈡	no	《國語辭典簡編本》不收「鈡」	dictionary		59	
 s2jp	char	remove	钟	鈡	no	《國語辭典簡編本》不收「鈡」	dictionary		59	
@@ -5809,7 +5809,7 @@ s2jp	word	map	系绳	繫繩	no	辨析字典「系」：拴、绑作「繫」；�
 s2gov	word	map	系船	繫船	no	辨析字典「系」：拴、绑作「繫」；《國語辭典簡編本》「繫」	dictionary		59	
 s2tw	word	map	系船	繫船	no	辨析字典「系」：拴、绑作「繫」；《國語辭典簡編本》「繫」	dictionary		59	
 s2hk	word	map	系船	繫船	no	辨析字典「系」：拴、绑作「繫」；《國語辭典簡編本》「繫」	dictionary		59	
-s2jp	word	map	系船	繫船	no	辨析字典「系」：拴、绑作「繫」；《國語辭典簡編本》「繫」	dictionary		59	
+s2jp	word	map	系船	係船	no	日本法令 62 处如此	usage		72	
 s2jp	word	map	系马	繫馬	no	辨析字典「系」：拴、绑作「繫」；《國語辭典簡編本》「繫」	dictionary		59	
 s2tw	word	map	系舟	繫舟	no	辨析字典「系」：拴、绑作「繫」；《國語辭典簡編本》「繫」	dictionary		59	
 s2hk	word	map	系舟	繫舟	no	辨析字典「系」：拴、绑作「繫」；《國語辭典簡編本》「繫」	dictionary		59	
@@ -10329,7 +10329,7 @@ s2tw	word	map	里老板	裡老闆	no	词的边界：香港法例、《重編國�
 s2tw	word	map	里舍命	裡捨命	no	词的边界：香港法例、《重編國語辭典修訂本》例句 2 处如此，无反例	usage		61	
 s2tw	word	map	里长度	裡長度	no	词的边界：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
 s2tw	word	map	重制定	重制定	no	词的边界：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
-s2tw	word	map	重复信	重覆信	no	词的边界：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
+s2tw	word	map	重复信	重複信	no	「重复」在这里是一个词（重复信息）；原来的行照 1 处例句定，改正	usage		72	
 s2tw	word	map	重大	重大	no	词的边界：香港法例、《重編國語辭典修訂本》例句 9 处如此，无反例	usage		61	
 s2tw	word	map	重新	重新	no	词的边界：香港法例、《重編國語辭典修訂本》例句 33 处如此，无反例	usage		61	
 s2tw	word	map	重重	重重	no	词的边界：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
@@ -10813,7 +10813,7 @@ s2hk	word	map	并力图	並力圖	no	词的边界：香港法例、《重編國�
 s2hk	word	map	并发为	並發為	no	词的边界：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
 s2hk	word	map	并发号	並發號	no	词的边界：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
 s2hk	word	map	并发射	並發射	no	词的边界：香港法例、《重編國語辭典修訂本》例句 5 处如此，无反例	usage		61	
-s2hk	word	map	并发布	並發佈	no	词的边界：香港法例、《重編國語辭典修訂本》例句 2 处如此，无反例	usage		61	
+s2hk	word	map	并发布	並發布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
 s2hk	word	map	并发挥	並發揮	no	词的边界：香港法例、《重編國語辭典修訂本》例句 2 处如此，无反例	usage		61	
 s2hk	word	map	并发明	並發明	no	词的边界：香港法例、《重編國語辭典修訂本》例句 3 处如此，无反例	usage		61	
 s2hk	word	map	并发生	並發生	no	词的边界：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
@@ -11155,7 +11155,7 @@ s2hk	word	map	里老板	裏老闆	no	词的边界：香港法例、《重編國�
 s2hk	word	map	里舍命	裏捨命	no	词的边界：香港法例、《重編國語辭典修訂本》例句 2 处如此，无反例	usage		61	
 s2hk	word	map	里长度	裏長度	no	词的边界：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
 s2hk	word	map	重制定	重制定	no	词的边界：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
-s2hk	word	map	重复信	重覆信	no	词的边界：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
+s2hk	word	map	重复信	重複信	no	「重复」在这里是一个词（重复信息）；原来的行照 1 处例句定，改正	usage		72	
 s2hk	word	map	重大	重大	no	词的边界：香港法例、《重編國語辭典修訂本》例句 9 处如此，无反例	usage		61	
 s2hk	word	map	重新	重新	no	词的边界：香港法例、《重編國語辭典修訂本》例句 33 处如此，无反例	usage		61	
 s2hk	word	map	重重	重重	no	词的边界：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
@@ -11173,7 +11173,7 @@ s2hk	word	map	面点收	面點收	no	词的边界：香港法例、《重編國�
 s2hk	word	map	韩国制定	韓國制定	no	词的边界：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
 s2hk	word	map	须发予	須發予	no	词的边界：香港法例、《重編國語辭典修訂本》例句 15 处如此，无反例	usage		61	
 s2hk	word	map	须发出	須發出	no	词的边界：香港法例、《重編國語辭典修訂本》例句 298 处如此，无反例	usage		61	
-s2hk	word	map	须发布	須發佈	no	词的边界：香港法例、《重編國語辭典修訂本》例句 4 处如此，无反例	usage		61	
+s2hk	word	map	须发布	須發布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
 s2hk	word	map	须发挥	須發揮	no	词的边界：香港法例、《重編國語辭典修訂本》例句 4 处如此，无反例	usage		61	
 s2hk	word	map	须发收	須發收	no	词的边界：香港法例、《重編國語辭典修訂本》例句 6 处如此，无反例	usage		61	
 s2hk	word	map	须发放	須發放	no	词的边界：和「处长」「有关」同类，无反例	usage		61	
@@ -11605,7 +11605,7 @@ s2jp	word	map	并力图	並力圖	no	词的边界借台湾、香港官方文字�
 s2jp	word	map	并发为	並發爲	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
 s2jp	word	map	并发号	並發號	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
 s2jp	word	map	并发射	並發射	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 5 处如此，无反例	usage		61	
-s2jp	word	map	并发布	並發佈	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 2 处如此，无反例	usage		61	
+s2jp	word	map	并发布	並発布	no	常用漢字表只有「布」（分布、公布、発布）	usage		72	
 s2jp	word	map	并发挥	並發揮	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 2 处如此，无反例	usage		61	
 s2jp	word	map	并发明	並發明	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 3 处如此，无反例	usage		61	
 s2jp	word	map	并发生	並發生	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
@@ -11916,7 +11916,7 @@ s2jp	word	map	里老板	裏老闆	no	词的边界借台湾、香港官方文字�
 s2jp	word	map	里舍命	裏捨命	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 2 处如此，无反例	usage		61	
 s2jp	word	map	里长度	裏長度	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
 s2jp	word	map	重制定	重制定	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
-s2jp	word	map	重复信	重覆信	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
+s2jp	word	map	重复信	重複信	no	「重复」在这里是一个词（重复信息）；原来的行照 1 处例句定，改正	usage		72	
 s2jp	word	map	重大	重大	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 9 处如此，无反例	usage		61	
 s2jp	word	map	重新	重新	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 33 处如此，无反例	usage		61	
 s2jp	word	map	重重	重重	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
@@ -11934,7 +11934,7 @@ s2jp	word	map	面点收	面點收	no	词的边界借台湾、香港官方文字�
 s2jp	word	map	韩国制定	韓國制定	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
 s2jp	word	map	须发予	須發予	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 15 处如此，无反例	usage		61	
 s2jp	word	map	须发出	須發出	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 298 处如此，无反例	usage		61	
-s2jp	word	map	须发布	須發佈	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 4 处如此，无反例	usage		61	
+s2jp	word	map	须发布	須発布	no	常用漢字表只有「布」（分布、公布、発布）	usage		72	
 s2jp	word	map	须发挥	須發揮	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 4 处如此，无反例	usage		61	
 s2jp	word	map	须发收	須發收	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 6 处如此，无反例	usage		61	
 s2jp	word	map	须发放	須發放	no	词的边界借台湾、香港官方文字：和「处长」「有关」同类，无反例	usage		61	
@@ -14765,11 +14765,1746 @@ s2jp	word	map	周回顾	週回顧	no	「周」在这里是一星期，写「週�
 s2jp	word	map	周回顾了	周回顧了	no	后面有「了」，「周」是姓周的人；上一行的例外	usage		71	
 s2jp	word	map	周总结	週総結	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
 s2jp	word	map	周总结了	周総結了	no	后面有「了」，「周」是姓周的人；上一行的例外	usage		71	
-s2jp	word	map	周计划	週計劃	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
-s2jp	word	map	周计划了	周計劃了	no	后面有「了」，「周」是姓周的人；上一行的例外	usage		71	
+s2jp	word	map	周计划	週計画	no	同「计划」	usage		72	
+s2jp	word	map	周计划了	周計画了	no	同「计划」；后面有「了」，「周」是姓周的人	usage		72	
 s2jp	word	map	周安排	週安排	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
 s2jp	word	map	周安排了	周安排了	no	后面有「了」，「周」是姓周的人；上一行的例外	usage		71	
 s2jp	word	map	周目标	週目標	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
 s2jp	word	map	周课表	週課表	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
 s2jp	word	map	周任务	週任務	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
 s2jp	word	map	周复盘	週復盤	no	「周」在这里是一星期，写「週」：台湾教育部辞典「週會」「週報」	usage		71	
+s2hk	word	map	尽快	盡快	no	香港法例 1885 处如此，1 处不同	usage		72	
+s2hk	word	map	尽量	盡量	no	香港法例 458 处如此，0 处不同	usage		72	
+s2hk	word	map	尽可能	盡可能	no	香港法例 166 处如此，0 处不同	usage		72	
+s2hk	word	map	尽早	盡早	no	香港法例 46 处如此，0 处不同	usage		72	
+s2hk	word	map	尽速	盡速	no	香港法例 37 处如此，1 处不同	usage		72	
+s2hk	word	map	宣布	宣布	no	香港法例 1740 处如此，0 处不同	usage		72	
+s2hk	word	map	公布	公布	no	香港法例 980 处如此，0 处不同	usage		72	
+s2hk	word	map	周年	周年	no	香港法例 970 处如此，21 处不同	usage		72	
+s2hk	word	map	抵触	抵觸	no	香港法例 839 处如此，3 处不同	usage		72	
+s2hk	word	map	发布	發布	no	香港法例 822 处如此，0 处不同	usage		72	
+s2hk	word	map	布置	布置	no	香港法例 742 处如此，7 处不同	usage		72	
+s2hk	word	map	局限	局限	no	香港法例 618 处如此，0 处不同	usage		72	
+s2hk	word	map	抚恤	撫恤	no	香港法例 549 处如此，0 处不同	usage		72	
+s2hk	word	map	销毁	銷毀	no	香港法例 309 处如此，3 处不同	usage		72	
+s2hk	word	map	汇报	匯報	no	香港法例 296 处如此，3 处不同	usage		72	
+s2hk	word	map	托运	托運	no	香港法例 207 处如此，5 处不同	usage		72	
+s2hk	word	map	恤金	恤金	no	香港法例 105 处如此，0 处不同	usage		72	
+s2hk	word	map	分布	分布	no	香港法例 79 处如此，13 处不同	usage		72	
+s2hk	word	map	汇集	匯集	no	香港法例 63 处如此，33 处不同	usage		72	
+s2hk	word	map	颁布	頒布	no	香港法例 54 处如此，0 处不同	usage		72	
+s2hk	word	map	周期	周期	no	香港法例 43 处如此，9 处不同	usage		72	
+s2hk	word	map	霉菌	霉菌	no	香港法例 39 处如此，2 处不同	usage		72	
+s2hk	word	map	霉素	霉素	no	香港法例 38 处如此，1 处不同	usage		72	
+s2hk	word	map	布局	布局	no	香港法例 30 处如此，4 处不同	usage		72	
+s2hk	word	map	借助	借助	no	香港法例 30 处如此，0 处不同	usage		72	
+s2hk	word	map	回路	回路	no	香港法例 25 处如此，3 处不同	usage		72	
+s2hk	word	map	传布	傳布	no	香港法例 20 处如此，0 处不同	usage		72	
+s2hk	word	map	回流	回流	no	香港法例 19 处如此，0 处不同	usage		72	
+s2hk	word	map	捆扎	綑紮	no	香港法例 18 处如此，2 处不同	usage		72	
+s2hk	word	map	批荡	批盪	no	香港法例 17 处如此，0 处不同	usage		72	
+s2hk	word	map	吊杆	吊桿	no	香港法例 14 处如此，0 处不同	usage		72	
+s2hk	word	map	散布	散布	no	香港法例 9 处如此，1 处不同	usage		72	
+s2hk	word	map	卤味	鹵味	no	香港法例 7 处如此，0 处不同	usage		72	
+s2hk	word	map	贸易伙伴	貿易夥伴	no	香港法例 6 处如此，0 处不同	usage		72	
+s2hk	word	map	横杆	橫桿	no	香港法例 6 处如此，1 处不同	usage		72	
+s2hk	word	map	流布	流布	no	香港法例 6 处如此，0 处不同	usage		72	
+s2hk	word	map	背带	背帶	no	香港法例 6 处如此，0 处不同	usage		72	
+s2hk	word	map	个中	個中	no	香港法例 128 处写「個中」，1 处写「箇中」	usage		72	
+s2hk	word	map	扣针	扣針	no	香港法例 5 处如此，0 处不同	usage		72	
+s2hk	word	map	巨额	巨額	no	香港法例 5 处如此，0 处不同	usage		72	
+s2hk	word	map	回归	回歸	no	香港法例 5 处如此，0 处不同	usage		72	
+s2hk	word	map	锚杆	錨桿	no	香港法例 3 处如此，0 处不同	usage		72	
+s2hk	word	map	阀杆	閥桿	no	香港法例 2 处如此，0 处不同	usage		72	
+s2hk	word	map	扣环	扣環	no	香港法例 3 处如此，0 处不同	usage		72	
+s2hk	word	map	焚毁	焚毀	no	香港法例 3 处如此，0 处不同	usage		72	
+s2hk	word	map	烧毁	燒毀	no	香港法例 3 处如此，0 处不同	usage		72	
+s2hk	word	map	于海洋	於海洋	no	香港法例 2 处如此，0 处不同	usage		72	
+s2hk	word	map	人欲	人欲	no	香港法例 35 处如此，0 处不同	usage		72	
+s2hk	word	map	复核	覆核	no	香港法例 1903 处如此，2 处不同	usage		72	
+s2hk	word	map	并为	並為	no	香港法例 327 处写「並為」，20 处写「併為」	usage		72	
+s2hk	word	map	家具	家具	no	香港法例 171 处如此，1 处不同	usage		72	
+s2hk	word	map	准用	准用	no	香港法例 180 处写「准用」，2 处写「準用」	usage		72	
+s2hk	word	map	横梁	橫梁	no	香港法例 103 处写「橫梁」，14 处写「橫樑」	usage		72	
+s2hk	word	map	复检	覆檢	no	香港法例 63 处如此，0 处不同	usage		72	
+s2hk	word	map	系数	系數	no	香港法例 49 处如此，0 处不同	usage		72	
+s2hk	word	map	相关系数	相關系數	no	香港法例 24 处如此，0 处不同	usage		72	
+s2hk	word	map	安全系数	安全系數	no	香港法例 12 处如此，0 处不同	usage		72	
+s2hk	word	map	膨胀系数	膨脹系數	no	香港法例 4 处如此，0 处不同	usage		72	
+s2hk	word	map	胶卷	膠卷	no	香港法例 22 处如此，0 处不同	usage		72	
+s2hk	word	map	复审	覆審	no	香港法例 11 处如此，0 处不同	usage		72	
+s2hk	word	map	被发	被發	no	香港法例 10 处如此，0 处不同	usage		72	
+s2hk	word	map	液面	液面	no	香港法例 4 处如此，0 处不同	usage		72	
+s2hk	word	map	海参	海參	no	香港法例 6 处如此，0 处不同	usage		72	
+s2hk	word	map	党参	黨參	no	香港法例 3 处如此，0 处不同	usage		72	
+s2hk	word	map	玄参	玄參	no	香港法例 2 处如此，0 处不同	usage		72	
+s2hk	word	map	抓斗	抓斗	no	香港法例 3 处如此，0 处不同	usage		72	
+s2hk	word	map	无梁	無梁	no	香港法例 5 处如此，0 处不同	usage		72	
+s2hk	word	map	主梁	主梁	no	香港法例 2 处如此，0 处不同	usage		72	
+s2hk	word	map	拉制	拉製	no	香港法例 27 处如此，0 处不同	usage		72	
+s2hk	word	map	入伙纸	入伙紙	no	香港法例 3 处如此；「入伙」作入住	usage		72	
+s2hk	word	map	曲霉	曲霉	no	香港法例「黃曲霉毒素」4 处如此，无反例	usage		72	
+s2hk	word	map	曲霉毒素	曲霉毒素	no	香港法例「黃曲霉毒素」4 处如此，无反例	usage		72	
+s2hk	word	map	黄曲霉	黃曲霉	no	香港法例「黃曲霉毒素」4 处如此，无反例	usage		72	
+s2hk	word	map	黄曲霉毒素	黃曲霉毒素	no	香港法例「黃曲霉毒素」4 处如此，无反例	usage		72	
+s2hk	word	map	黄曲霉菌	黃曲霉菌	no	香港法例「黃曲霉毒素」4 处如此，无反例	usage		72	
+s2hk	word	map	棒曲霉素	棒曲霉素	no	香港法例「黃曲霉毒素」4 处如此，无反例	usage		72	
+s2tw	word	map	背着	背著	no	教育部辞典行文 52 处如此，0 处不同	usage		72	
+s2tw	word	map	了解	了解	no	教育部辞典词条、行文 296 处如此，51 处不同	dictionary		72	
+s2tw	word	map	困倦	困倦	no	教育部辞典词条、行文 30 处如此，3 处不同	dictionary		72	
+s2tw	word	map	蒙蔽	蒙蔽	no	教育部辞典词条、行文 44 处如此，3 处不同	dictionary		72	
+s2tw	word	map	拨弦	撥弦	no	教育部辞典词条、行文 11 处如此，0 处不同	dictionary		72	
+s2tw	word	map	蒙昧无知	蒙昧無知	no	教育部辞典词条、行文 5 处如此，1 处不同	dictionary		72	
+s2tw	word	map	分布区	分布區	no	教育部辞典行文 4 处如此，0 处不同	usage		72	
+s2tw	word	map	布署	布署	no	教育部辞典 23 处写「布署」，2 处写「佈署」	dictionary		72	
+s2tw	word	map	刮着	刮著	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	爹娘	爹娘	no	教育部辞典词条、行文 30 处如此，2 处不同	dictionary		72	
+s2tw	word	map	布下	布下	no	教育部辞典行文 7 处如此，0 处不同	usage		72	
+s2tw	word	map	分布于	分布於	no	教育部辞典行文 193 处如此，1 处不同	usage		72	
+s2tw	word	map	布网	布網	no	教育部辞典行文 4 处如此，0 处不同	usage		72	
+s2tw	word	map	蒙雾露	蒙霧露	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	北回归线	北回歸線	no	教育部辞典词条、行文 14 处如此，1 处不同	dictionary		72	
+s2tw	word	map	叹号	嘆號	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	巨富	巨富	no	教育部辞典词条、行文 13 处如此，1 处不同	dictionary		72	
+s2tw	word	map	布阵	布陣	no	教育部辞典词条、行文 8 处如此，1 处不同	dictionary		72	
+s2tw	word	map	挽幛	輓幛	no	教育部辞典行文 3 处如此，0 处不同	usage		72	
+s2tw	word	map	实业计划	實業計畫	no	教育部辞典 3 处写「實業計畫」，1 处写「實業計劃」	dictionary		72	
+s2tw	word	map	搜括	搜括	no	教育部辞典词条、行文 16 处如此，0 处不同	dictionary		72	
+s2tw	word	map	有计划	有計畫	no	教育部辞典行文 19 处如此，1 处不同	usage		72	
+s2tw	word	map	郁郁	鬱鬱	no	教育部辞典词条、行文 25 处如此，15 处不同	dictionary		72	
+s2tw	word	map	奶娘	奶娘	no	教育部辞典词条、行文 8 处如此，0 处不同	dictionary		72	
+s2tw	word	map	并为	並為	no	教育部辞典行文 58 处如此，5 处不同	usage		72	
+s2tw	word	map	补注	補注	no	教育部辞典行文 23 处如此，1 处不同	usage		72	
+s2tw	word	map	之欲	之欲	no	教育部辞典行文 29 处如此，3 处不同	usage		72	
+s2tw	word	map	卷上	卷上	no	教育部辞典行文 652 处如此，3 处不同	usage		72	
+s2tw	word	map	吕岩	呂巖	no	教育部辞典行文 8 处如此，1 处不同	usage		72	
+s2tw	word	map	大曲	大曲	no	教育部辞典词条、行文 30 处如此，3 处不同	dictionary		72	
+s2tw	word	map	浓云密布	濃雲密布	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	游扬	游揚	no	教育部辞典词条、行文 5 处如此，1 处不同	dictionary		72	
+s2tw	word	map	鞋扣	鞋扣	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	绳扣	繩扣	no	教育部辞典行文 3 处如此，0 处不同	usage		72	
+s2tw	word	map	凄切	淒切	no	教育部辞典词条、行文 15 处如此，1 处不同	dictionary		72	
+s2tw	word	map	刮了	刮了	no	教育部辞典行文 7 处如此，0 处不同	usage		72	
+s2tw	word	map	家私	家私	no	教育部辞典词条、行文 99 处如此，0 处不同	dictionary		72	
+s2tw	word	map	布政	布政	no	教育部辞典 43 处写「布政」，1 处写「佈政」	dictionary		72	
+s2tw	word	map	枕席	枕席	no	教育部辞典词条、行文 25 处如此，0 处不同	dictionary		72	
+s2tw	word	map	休戚	休戚	no	教育部辞典词条、行文 14 处如此，0 处不同	dictionary		72	
+s2tw	word	map	竹溪	竹溪	no	教育部辞典行文 3 处如此，0 处不同	usage		72	
+s2tw	word	map	横杆	橫桿	no	教育部辞典行文 6 处如此，0 处不同	usage		72	
+s2tw	word	map	弦线	弦線	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	五弦	五弦	no	教育部辞典行文 14 处如此，2 处不同	usage		72	
+s2tw	word	map	三弦	三弦	no	教育部辞典词条、行文 44 处如此，2 处不同	dictionary		72	
+s2tw	word	map	娘亲	娘親	no	教育部辞典词条、行文 7 处如此，0 处不同	dictionary		72	
+s2tw	word	map	在念	在念	no	教育部辞典行文 3 处如此，0 处不同	usage		72	
+s2tw	word	map	小云	小雲	no	教育部辞典行文 8 处如此，0 处不同	usage		72	
+s2tw	word	map	娘的	娘的	no	教育部辞典行文 28 处如此，0 处不同	usage		72	
+s2tw	word	map	刮去	刮去	no	教育部辞典行文 11 处如此，0 处不同	usage		72	
+s2tw	word	map	优哉游哉	優哉游哉	no	教育部辞典词条、行文 4 处如此，0 处不同	dictionary		72	
+s2tw	word	map	标注	標注	no	教育部辞典 34 处写「標注」，1 处写「標註」	dictionary		72	
+s2tw	word	map	单弦	單弦	no	教育部辞典词条、行文 7 处如此，1 处不同	dictionary		72	
+s2tw	word	map	弦轴	弦軸	no	教育部辞典行文 3 处如此，0 处不同	usage		72	
+s2tw	word	map	船夫	船夫	no	教育部辞典词条、行文 21 处如此，0 处不同	dictionary		72	
+s2tw	word	map	仙台	仙臺	no	教育部辞典行文 3 处如此，0 处不同	usage		72	
+s2tw	word	map	地志	地志	no	教育部辞典词条、行文 10 处如此，1 处不同	dictionary		72	
+s2tw	word	map	任人摆布	任人擺布	no	教育部辞典行文 3 处如此，0 处不同	usage		72	
+s2tw	word	map	悲悲戚戚	悲悲戚戚	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	钟山	鍾山	no	教育部辞典词条、行文 29 处如此，4 处不同	dictionary		72	
+s2tw	word	map	保准	保准	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	马夫	馬夫	no	教育部辞典词条、行文 20 处如此，0 处不同	dictionary		72	
+s2tw	word	map	帮懒钻闲	幫懶鑽閑	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	风土志	風土志	no	教育部辞典行文 3 处如此，0 处不同	usage		72	
+s2tw	word	map	计划书	計畫書	no	教育部辞典行文 3 处如此，0 处不同	usage		72	
+s2tw	word	map	伯娘	伯娘	no	教育部辞典词条、行文 8 处如此，0 处不同	dictionary		72	
+s2tw	word	map	仆夫	僕夫	no	教育部辞典词条、行文 14 处如此，0 处不同	dictionary		72	
+s2tw	word	map	银杯	銀杯	no	教育部辞典词条、行文 4 处如此，1 处不同	dictionary		72	
+s2tw	word	map	黄岩	黃巖	no	教育部辞典行文 4 处如此，0 处不同	usage		72	
+s2tw	word	map	鼻烟	鼻煙	no	教育部辞典词条、行文 4 处如此，0 处不同	dictionary		72	
+s2tw	word	map	赏鉴	賞鑒	no	教育部辞典词条、行文 10 处如此，0 处不同	dictionary		72	
+s2tw	word	map	阿娘	阿娘	no	教育部辞典词条、行文 4 处如此，0 处不同	dictionary		72	
+s2tw	word	map	复核	覆核	no	教育部辞典词条、行文 8 处如此，1 处不同	dictionary		72	
+s2tw	word	map	上不得台盘	上不得臺盤	no	教育部辞典词条、行文 6 处如此，0 处不同	dictionary		72	
+s2tw	word	map	刮得	刮得	no	教育部辞典 8 处写「刮得」，1 处写「颳得」	usage		72	
+s2tw	word	map	门吊儿	門弔兒	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	回銮	回鑾	no	教育部辞典词条、行文 4 处如此，0 处不同	dictionary		72	
+s2tw	word	map	粉面朱唇	粉面硃脣	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	烟袋杆儿	煙袋桿兒	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	地方志	地方志	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	伏尸流血	伏尸流血	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	风刮	風刮	no	教育部辞典行文 9 处如此，1 处不同	usage		72	
+s2tw	word	map	县志	縣志	no	教育部辞典词条、行文 16 处如此，0 处不同	dictionary		72	
+s2tw	word	map	娘舅	娘舅	no	教育部辞典词条、行文 4 处如此，0 处不同	dictionary		72	
+s2tw	word	map	闲淘气	閑淘氣	no	教育部辞典 4 处写「閑淘氣」，1 处写「閒淘氣」	dictionary		72	
+s2tw	word	map	定计划	定計畫	no	教育部辞典行文 8 处如此，0 处不同	usage		72	
+s2tw	word	map	大岩桐	大岩桐	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	仁杰	仁傑	no	教育部辞典行文 19 处如此，3 处不同	usage		72	
+s2tw	word	map	拐子	拐子	no	教育部辞典行文 22 处如此，0 处不同	usage		72	
+s2tw	word	map	钉扣	釘扣	no	教育部辞典行文 3 处如此，0 处不同	usage		72	
+s2tw	word	map	凤台	鳳臺	no	教育部辞典行文 6 处如此，0 处不同	usage		72	
+s2tw	word	map	凄清	淒清	no	教育部辞典词条、行文 13 处如此，1 处不同	dictionary		72	
+s2tw	word	map	异苔同岑	異苔同岑	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	改制为	改制為	no	教育部辞典行文 32 处如此，0 处不同	usage		72	
+s2tw	word	map	布于	布於	no	教育部辞典行文 11 处如此，1 处不同	usage		72	
+s2tw	word	map	凄绝	淒絕	no	教育部辞典词条、行文 4 处如此，0 处不同	dictionary		72	
+s2tw	word	map	娘儿	娘兒	no	教育部辞典词条、行文 15 处如此，0 处不同	dictionary		72	
+s2tw	word	map	日里	日裡	no	教育部辞典行文 10 处如此，1 处不同	usage		72	
+s2tw	word	map	仙迹	仙跡	no	教育部辞典行文 4 处如此，2 处不同	usage		72	
+s2tw	word	map	同心并力	同心并力	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	二弦	二弦	no	教育部辞典词条、行文 12 处如此，1 处不同	dictionary		72	
+s2tw	word	map	干娘	乾娘	no	教育部辞典词条、行文 23 处如此，0 处不同	dictionary		72	
+s2tw	word	map	袅娜纤巧	嬝娜纖巧	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	娘老子	娘老子	no	教育部辞典词条、行文 5 处如此，0 处不同	dictionary		72	
+s2tw	word	map	娘姨	娘姨	no	教育部辞典词条、行文 6 处如此，0 处不同	dictionary		72	
+s2tw	word	map	回娘家	回娘家	no	教育部辞典词条、行文 8 处如此，0 处不同	dictionary		72	
+s2tw	word	map	亲娘	親娘	no	教育部辞典词条、行文 11 处如此，0 处不同	dictionary		72	
+s2tw	word	map	了然不惑	了然不惑	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	回归年	回歸年	no	教育部辞典词条、行文 5 处如此，0 处不同	dictionary		72	
+s2tw	word	map	个中	個中	no	教育部辞典词条、行文 14 处如此，2 处不同	dictionary		72	
+s2tw	word	map	扣针	扣針	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	金杯	金杯	no	教育部辞典行文 9 处如此，2 处不同	usage		72	
+s2tw	word	map	卷心菜	卷心菜	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	一杆	一桿	no	教育部辞典行文 4 处如此，0 处不同	usage		72	
+s2tw	word	map	念到	念到	no	教育部辞典 10 处写「念到」，1 处写「唸到」	usage		72	
+s2tw	word	map	拐棍	拐棍	no	教育部辞典词条、行文 5 处如此，2 处不同	dictionary		72	
+s2tw	word	map	朱色	朱色	no	教育部辞典行文 3 处如此，0 处不同	usage		72	
+s2tw	word	map	夫役	夫役	no	教育部辞典 13 处写「夫役」，2 处写「伕役」	dictionary		72	
+s2tw	word	map	贡烟	貢煙	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	刊布	刊布	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	河里孩儿岸上娘	河裡孩兒岸上娘	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	干苔	乾苔	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	宣布破产	宣布破產	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	后娘	後娘	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	志异	志異	no	教育部辞典行文 5 处如此，0 处不同	usage		72	
+s2tw	word	map	旱烟	旱煙	no	教育部辞典词条、行文 8 处如此，0 处不同	dictionary		72	
+s2tw	word	map	厘金	釐金	no	教育部辞典行文 4 处如此，0 处不同	usage		72	
+s2tw	word	map	流布	流布	no	教育部辞典词条、行文 12 处如此，0 处不同	dictionary		72	
+s2tw	word	map	红冬冬	紅冬冬	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	念的	念的	no	教育部辞典 113 处写「念的」，8 处写「唸的」	usage		72	
+s2tw	word	map	脚夫	腳夫	no	教育部辞典 13 处写「腳夫」，2 处写「腳伕」	dictionary		72	
+s2tw	word	map	腾升	騰升	no	教育部辞典行文 2 处如此，1 处不同	usage		72	
+s2tw	word	map	九炼成钢	九煉成鋼	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	婶娘	嬸娘	no	教育部辞典词条、行文 5 处如此，0 处不同	dictionary		72	
+s2tw	word	map	麟游县	麟游縣	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	发擿奸伏	發擿姦伏	no	教育部辞典词条、行文 4 处如此，1 处不同	dictionary		72	
+s2tw	word	map	奸人之雄	姦人之雄	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	兼容并包	兼容并包	no	教育部辞典词条、行文 4 处如此，0 处不同	dictionary		72	
+s2tw	word	map	旱烟袋	旱煙袋	no	教育部辞典词条、行文 4 处如此，0 处不同	dictionary		72	
+s2tw	word	map	人物志	人物志	no	教育部辞典行文 8 处如此，0 处不同	usage		72	
+s2tw	word	map	卷尾猴	卷尾猴	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	舒卷	舒卷	no	教育部辞典词条、行文 6 处如此，1 处不同	dictionary		72	
+s2tw	word	map	凄咽	淒咽	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	心有戚戚	心有戚戚	no	教育部辞典行文 4 处如此，0 处不同	usage		72	
+s2tw	word	map	节欲	節欲	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	前车可鉴	前車可鑒	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	擒奸擿伏	擒姦擿伏	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	轻袅袅	輕嬝嬝	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	布列	布列	no	教育部辞典词条、行文 12 处如此，0 处不同	dictionary		72	
+s2tw	word	map	游心寓目	游心寓目	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	系争	系爭	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	表侄	表姪	no	教育部辞典词条、行文 14 处如此，0 处不同	dictionary		72	
+s2tw	word	map	远打周折	遠打週折	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	二娘	二娘	no	教育部辞典词条、行文 8 处如此，0 处不同	dictionary		72	
+s2tw	word	map	笺注	箋注	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	无欲	無欲	no	教育部辞典行文 12 处如此，0 处不同	usage		72	
+s2tw	word	map	重托	重托	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	游仪	游儀	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	优游不迫	優游不迫	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	细袅袅	細裊裊	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	服务台	服務臺	no	教育部辞典词条、行文 5 处如此，0 处不同	dictionary		72	
+s2tw	word	map	出陈布新	出陳布新	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	唇若抹朱	脣若抹硃	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	施仁布恩	施仁布恩	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	施仁布泽	施仁布澤	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	舍短录长	舍短錄長	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	舍我复谁	舍我復誰	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	舍近谋远	舍近謀遠	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	上不了台面	上不了臺面	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	布德	布德	no	教育部辞典词条、行文 12 处如此，0 处不同	dictionary		72	
+s2tw	word	map	热闹哄哄	熱鬧哄哄	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	再长爹娘	再長爹娘	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	念诗	念詩	no	教育部辞典行文 6 处如此，0 处不同	usage		72	
+s2tw	word	map	念了	念了	no	教育部辞典行文 10 处如此，0 处不同	usage		72	
+s2tw	word	map	台盘	臺盤	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	撒布	撒布	no	教育部辞典行文 4 处如此，0 处不同	usage		72	
+s2tw	word	map	六欲	六欲	no	教育部辞典 11 处写「六欲」，4 处写「六慾」	dictionary		72	
+s2tw	word	map	挨满	挨滿	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	一周遭	一週遭	no	教育部辞典词条、行文 6 处如此，0 处不同	dictionary		72	
+s2tw	word	map	以往鉴来	以往鑒來	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	牙签犀轴	牙簽犀軸	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	外烟	外煙	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	悠悠荡荡	悠悠蕩蕩	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	游戏尘寰	游戲塵寰	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	游勇	游勇	no	教育部辞典 3 处写「游勇」，1 处写「遊勇」	dictionary		72	
+s2tw	word	map	烟袋	煙袋	no	教育部辞典词条、行文 8 处如此，0 处不同	dictionary		72	
+s2tw	word	map	澹荡	澹蕩	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	背人	背人	no	教育部辞典词条、行文 7 处如此，0 处不同	dictionary		72	
+s2tw	word	map	注文	注文	no	教育部辞典词条、行文 8 处如此，2 处不同	dictionary		72	
+s2tw	word	map	鱼游釜底	魚遊釜底	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	鱼游釜中	魚遊釜中	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	合作伙伴	合作夥伴	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	分布范围	分布範圍	no	教育部辞典行文 4 处如此，0 处不同	usage		72	
+s2tw	word	map	铁拐	鐵拐	no	教育部辞典行文 7 处如此，4 处不同	usage		72	
+s2tw	word	map	念诵	念誦	no	教育部辞典词条、行文 11 处如此，2 处不同	dictionary		72	
+s2tw	word	map	水烟袋	水煙袋	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	人欲横流	人欲橫流	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	贸易伙伴	貿易夥伴	no	教育部辞典 3 处写「貿易夥伴」，1 处写「貿易伙伴」	usage		72	
+s2tw	word	map	回归线	回歸線	no	教育部辞典 25 处写「回歸線」，3 处写「迴歸線」	dictionary		72	
+s2tw	word	map	布教	布教	no	教育部辞典词条、行文 4 处如此，0 处不同	dictionary		72	
+s2tw	word	map	炼字	鍊字	no	教育部辞典词条、行文 4 处如此，0 处不同	dictionary		72	
+s2tw	word	map	炼句	鍊句	no	教育部辞典词条、行文 5 处如此，0 处不同	dictionary		72	
+s2tw	word	map	解扣	解扣	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	转注	轉注	no	教育部辞典词条、行文 6 处如此，0 处不同	dictionary		72	
+s2tw	word	map	巨商	巨商	no	教育部辞典词条、行文 5 处如此，0 处不同	dictionary		72	
+s2tw	word	map	饱汉不知饿汉饥	飽漢不知餓漢饑	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	念了一声	念了一聲	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	游宦	游宦	no	教育部辞典词条、行文 8 处如此，2 处不同	dictionary		72	
+s2tw	word	map	不上台盘	不上臺盤	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	不得台盘	不得臺盤	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	不赞一辞	不贊一辭	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	准定	准定	no	教育部辞典词条、行文 6 处如此，1 处不同	dictionary		72	
+s2tw	word	map	匹似闲	匹似閑	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	愁戚戚	愁戚戚	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	发号布令	發號布令	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	唱念	唱念	no	教育部辞典词条、行文 4 处如此，0 处不同	dictionary		72	
+s2tw	word	map	系累	係累	no	教育部辞典词条、行文 4 处如此，1 处不同	dictionary		72	
+s2tw	word	map	覆车之鉴	覆車之鑒	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	朱红色	朱紅色	no	教育部辞典行文 3 处如此，0 处不同	usage		72	
+s2tw	word	map	娘胎	娘胎	no	教育部辞典词条、行文 6 处如此，0 处不同	dictionary		72	
+s2tw	word	map	合家子	合家子	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	大金发苔	大金髮苔	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	宣布独立	宣布獨立	no	教育部辞典行文 15 处如此，0 处不同	usage		72	
+s2tw	word	map	扣环	扣環	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	地瓜签	地瓜簽	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	小丑跳梁	小醜跳梁	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	旱烟筒	旱煙筒	no	教育部辞典词条、行文 1 处如此，1 处不同	dictionary		72	
+s2tw	word	map	胡里胡涂	胡裡胡塗	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	荡悠悠	蕩悠悠	no	教育部辞典词条、行文 4 处如此，0 处不同	dictionary		72	
+s2tw	word	map	活扣	活扣	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	昏困	昏困	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	鸿篇巨制	鴻篇巨制	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	夹注	夾注	no	教育部辞典词条、行文 4 处如此，0 处不同	dictionary		72	
+s2tw	word	map	交口称赞	交口稱贊	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	舍短从长	舍短從長	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	于海洋	於海洋	no	教育部辞典行文 4 处如此，0 处不同	usage		72	
+s2tw	word	map	凄紧	淒緊	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	扩厂计划	擴廠計畫	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	凄艳	淒豔	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	棋罗星布	棋羅星布	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	诠注	詮注	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	新闻周刊	新聞周刊	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	彩船	彩船	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	沾洽	沾洽	no	教育部辞典词条、行文 4 处如此，1 处不同	dictionary		72	
+s2tw	word	map	站柜台	站櫃臺	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	朱砂符	朱砂符	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	舍本事末	舍本事末	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	捉奸见床	捉奸見床	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	钟王	鍾王	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	干戚	干戚	no	教育部辞典词条、行文 4 处如此，0 处不同	dictionary		72	
+s2tw	word	map	出自娘胎	出自娘胎	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	舍短用长	舍短用長	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	并刀	并刀	no	教育部辞典词条、行文 4 处如此，0 处不同	dictionary		72	
+s2tw	word	map	神魂摇荡	神魂搖蕩	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	神魂荡漾	神魂蕩漾	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	神摇魂荡	神搖魂蕩	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	烟袋荷包	煙袋荷包	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	别着	別著	no	教育部辞典行文 5 处如此，0 处不同	usage		72	
+s2tw	word	map	布设	布設	no	教育部辞典行文 3 处如此，0 处不同	usage		72	
+s2tw	word	map	竹林之游	竹林之游	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	一哄而集	一哄而集	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	无法克制	無法克制	no	教育部辞典行文 3 处如此，0 处不同	usage		72	
+s2tw	word	map	财布施	財布施	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	游耕	游耕	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	游头浪子	游頭浪子	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	游徼	游徼	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	游嘴光棍	游嘴光棍	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	迎奸卖俏	迎姦賣俏	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	赢奸卖俏	贏姦賣俏	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	弦琴	弦琴	no	教育部辞典 12 处写「弦琴」，1 处写「絃琴」	usage		72	
+s2tw	word	map	文擅雕龙	文擅彫龍	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	个中好手	個中好手	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	棋布	棋布	no	教育部辞典词条、行文 4 处如此，0 处不同	dictionary		72	
+s2tw	word	map	尝鲜	嘗鮮	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	席卷天下	席卷天下	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	背榜	背榜	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	背篓	背簍	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	布雷	布雷	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	游食之民	游食之民	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	墨沈	墨瀋	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	卖俏行奸	賣俏行姦	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	颟里颟顸	顢裡顢頇	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	明媚闲雅	明媚閑雅	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	背他	背他	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	巨舰	巨艦	no	教育部辞典行文 3 处如此，0 处不同	usage		72	
+s2tw	word	map	涤瑕荡垢	滌瑕蕩垢	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	涤秽荡瑕	滌穢蕩瑕	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	雕啄	彫啄	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	雕骚	彫騷	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	吊客眉	吊客眉	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	推诚布公	推誠布公	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	同休共戚	同休共戚	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	乳娘	乳娘	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	念叨	念叨	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	灵迹	靈跡	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	个旧	個舊	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	福生于微	福生於微	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	哄传一时	哄傳一時	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	偏信则暗	偏信則暗	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	鉴毛辨色	鑒毛辨色	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	七娘妈	七娘媽	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	递回	遞回	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	琴断朱弦	琴斷朱弦	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	息交绝游	息交絕游	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	棋布星罗	棋布星羅	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	星罗云布	星羅雲布	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	朱干玉戚	朱干玉戚	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	钟山县	鍾山縣	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	澄澹精致	澄澹精致	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	创获	創獲	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	冲退	沖退	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	重生爷娘	重生爺娘	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	施仁布德	施仁布德	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	施恩布德	施恩布德	no	教育部辞典词条、行文 4 处如此，0 处不同	dictionary		72	
+s2tw	word	map	师娘	師娘	no	教育部辞典词条、行文 7 处如此，0 处不同	dictionary		72	
+s2tw	word	map	舍本问末	舍本問末	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	舍正从邪	舍正從邪	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	经济计划	經濟計畫	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	缩栗	縮栗	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	一哄而起	一哄而起	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	爷饭娘羹	爺飯娘羹	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	爷羹娘饭	爺羹娘飯	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	游言	游言	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	烟袋哨子	煙袋哨子	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	烟袋锅子	煙袋鍋子	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	玩忽	玩忽	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	圣杯	聖杯	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
+s2tw	word	map	布雪	布雪	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	譬似闲	譬似閑	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	游手人户	游手人戶	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	没爷娘的祖宗	沒爺娘的祖宗	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	明鉴万里	明鑒萬里	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	挽歌郎	挽歌郎	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	荡荡悠悠	蕩蕩悠悠	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	荡船	蕩船	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	涤瑕荡秽	滌瑕蕩穢	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	雕飕	彫颼	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	洞鉴古今	洞鑒古今	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	推诚布信	推誠布信	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	袅娜风流	嬝娜風流	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	怒冲冲	怒沖沖	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	漏脯充饥	漏脯充饑	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	按计划	按計畫	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
+s2tw	word	map	禁烟节	禁煙節	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	举止闲冶	舉止閑冶	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	朽棘不雕	朽棘不彫	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
+s2tw	word	map	闲是闲非	閑是閑非	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	心闲手敏	心閑手敏	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	兴云布雨	興雲布雨	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	行兵布阵	行兵布陣	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	知往鉴今	知往鑒今	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	折椅	折椅	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	炊臼之戚	炊臼之戚	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	唇似抹朱	脣似抹硃	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	神人鉴知	神人鑒知	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	啧啧赞叹	嘖嘖讚嘆	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	烟袋嘴儿	煙袋嘴兒	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	太阳神计划	太陽神計畫	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	一哄而上	一哄而上	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	游目骋怀	游目騁懷	no	教育部辞典 1 处写「游目騁懷」，1 处写「遊目騁懷」	dictionary		72	
+s2tw	word	map	游心骋目	游心騁目	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	游辞浮说	游辭浮說	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	山岳	山岳	no	教育部辞典词条、行文 35 处如此，12 处不同	dictionary		72	
+s2tw	word	map	巨额	巨額	no	教育部辞典词条、行文 13 处如此，4 处不同	dictionary		72	
+s2gov	word	map	液面	液面	no	液体的表面，不是面食；香港法例 7 处如此，无反例	usage		72	
+s2tw	word	map	液面	液面	no	液体的表面，不是面食；香港法例 7 处如此，无反例	usage		72	
+s2jp	word	map	液面	液面	no	日本法令 162 处如此	usage		72	
+s2gov	word	map	抓斗	抓斗	no	起重机的斗，不是争斗；香港法例如此	usage		72	
+s2tw	word	map	抓斗	抓斗	no	起重机的斗，不是争斗；香港法例如此	usage		72	
+s2jp	word	map	抓斗	抓斗	no	起重机的斗，不是争斗；香港法例如此	usage		72	
+s2gov	word	map	志异	志異	no	书名《聊齋志異》；教育部辞典行文 5 处如此，无反例	usage		72	
+s2hk	word	map	志异	志異	no	书名《聊齋志異》；教育部辞典行文 5 处如此，无反例	usage		72	
+s2jp	word	map	志异	志異	no	书名《聊齋志異》；教育部辞典行文 5 处如此，无反例	usage		72	
+s2hk	word	map	呆着	呆着	no	只换字形，不把「呆」换成「待」	usage		72	
+s2jp	word	map	呆着	呆着	no	只换字形，不把「呆」换成「待」	usage		72	
+s2gov	word	map	别着	别着	no	「别」是不要（别着急）；教育部辞典行文 5 处写「別」，无反例	usage		72	
+s2hk	word	map	别着	別着	no	「别」是不要（别着急）；教育部辞典行文 5 处写「別」，无反例	usage		72	
+s2jp	word	map	别着	別着	no	「别」是不要（别着急）；教育部辞典行文 5 处写「別」，无反例	usage		72	
+s2gov	word	map	红冬冬	紅冬冬	no	教育部辞典词条	usage		72	
+s2hk	word	map	红冬冬	紅冬冬	no	教育部辞典词条	usage		72	
+s2gov	word	map	改制为	改制爲	no	改变制度，不是制造；教育部辞典行文 32 处如此，无反例	usage		72	
+s2hk	word	map	改制为	改制為	no	改变制度，不是制造；教育部辞典行文 32 处如此，无反例	usage		72	
+s2jp	word	map	改制为	改制為	no	改变制度，不是制造；教育部辞典行文 32 处如此，无反例	usage		72	
+s2gov	word	map	卷上	卷上	no	书的上卷；教育部辞典行文 652 处如此，3 处不同	usage		72	
+s2hk	word	map	卷上	卷上	no	书的上卷；教育部辞典行文 652 处如此，3 处不同	usage		72	
+s2gov	word	map	卷上去	捲上去	no	动作；上一行的例外	usage		72	
+s2tw	word	map	卷上去	捲上去	no	动作；上一行的例外	usage		72	
+s2hk	word	map	卷上去	捲上去	no	动作；上一行的例外	usage		72	
+s2gov	word	map	卷上来	捲上來	no	动作；上一行的例外	usage		72	
+s2tw	word	map	卷上来	捲上來	no	动作；上一行的例外	usage		72	
+s2hk	word	map	卷上来	捲上來	no	动作；上一行的例外	usage		72	
+s2gov	word	map	总发热量	總發熱量	no	「发热」是一个词；日本法令如此	usage		72	
+s2tw	word	map	总发热量	總發熱量	no	「发热」是一个词；日本法令如此	usage		72	
+s2hk	word	map	总发热量	總發熱量	no	「发热」是一个词；日本法令如此	usage		72	
+s2jp	word	map	总发热量	総発熱量	no	「发热」是一个词；日本法令如此	usage		72	
+s2gov	word	map	郁郁乎文哉	郁郁乎文哉	no	《论语》，文采义写「郁」；教育部辞典「郁郁乎文」	usage		72	
+s2tw	word	map	郁郁乎文哉	郁郁乎文哉	no	《论语》，文采义写「郁」；教育部辞典「郁郁乎文」	usage		72	
+s2hk	word	map	郁郁乎文哉	郁郁乎文哉	no	《论语》，文采义写「郁」；教育部辞典「郁郁乎文」	usage		72	
+s2jp	word	map	郁郁乎文哉	郁郁乎文哉	no	《论语》，文采义写「郁」；教育部辞典「郁郁乎文」	usage		72	
+s2hk	word	map	郁郁	鬱鬱	no	教育部辞典行文 25 处如此，2 处不同；原来得「鬱郁」，一个词写成两种字	usage		72	
+s2jp	word	map	郁郁	鬱鬱	no	教育部辞典行文 25 处如此，2 处不同；原来得「鬱郁」，一个词写成两种字	usage		72	
+s2tw	word	map	扎扎实实	扎扎實實	no	「扎实」教育部辞典写「扎實」，叠用时两个字一致	usage		72	
+s2hk	word	map	干苔	乾苔	no	教育部辞典词条	usage		72	
+s2hk	word	map	创获	創獲	no	教育部辞典词条	usage		72	
+s2jp	word	map	创获	創獲	no	教育部辞典词条	usage		72	
+s2tw	word	map	制铁	製鐵	no	制造；日本常用漢字表用例「製鉄」	usage		72	
+s2hk	word	map	制铁	製鐵	no	制造；日本常用漢字表用例「製鉄」	usage		72	
+s2tw	word	map	制钢	製鋼	no	制造；日本常用漢字表用例「製鋼」	usage		72	
+s2hk	word	map	制钢	製鋼	no	制造；日本常用漢字表用例「製鋼」	usage		72	
+s2hk	word	map	卷心菜	卷心菜	no	教育部辞典词条	usage		72	
+s2hk	word	map	个旧	個舊	no	云南地名；教育部辞典行文如此	usage		72	
+s2jp	word	map	个旧	個旧	no	云南地名；教育部辞典行文如此	usage		72	
+s2jp	word	map	个中	個中	no	教育部辞典词条；日文写「個」	usage		72	
+s2hk	word	map	异苔同岑	異苔同岑	no	教育部辞典词条	usage		72	
+s2hk	word	map	大金发苔	大金髮苔	no	教育部辞典词条	usage		72	
+s2gov	word	map	克尽厥职	剋盡厥職	no	长词跟着已定的「克尽」	dictionary		72	
+s2gov	word	map	克尽夫道	剋盡夫道	no	长词跟着已定的「克尽」	dictionary		72	
+s2gov	word	map	克尽妇道	剋盡婦道	no	长词跟着已定的「克尽」	dictionary		72	
+s2gov	word	map	克尽己职	剋盡己職	no	长词跟着已定的「克尽」	dictionary		72	
+s2gov	word	map	弥月之喜	瀰月之喜	no	长词跟着已定的「弥月」	dictionary		72	
+s2gov	word	map	弥月酒	瀰月酒	no	长词跟着已定的「弥月」	dictionary		72	
+s2gov	word	map	弥天亘地	瀰天亙地	no	长词跟着已定的「弥天」	dictionary		72	
+s2gov	word	map	弥天大罪	瀰天大罪	no	长词跟着已定的「弥天」	dictionary		72	
+s2gov	word	map	弥天案	瀰天案	no	长词跟着已定的「弥天」	dictionary		72	
+s2gov	word	map	伤痕累累	傷痕纍纍	no	长词跟着已定的「累累」	dictionary		72	
+s2gov	word	map	罪恶累累	罪惡纍纍	no	长词跟着已定的「累累」	dictionary		72	
+s2gov	word	map	负债累累	負債纍纍	no	长词跟着已定的「累累」	dictionary		72	
+s2gov	word	map	累积性伤害症候群	纍積性傷害症候群	no	长词跟着已定的「累积」	dictionary		72	
+s2gov	word	map	累积折耗	纍積折耗	no	长词跟着已定的「累积」	dictionary		72	
+s2gov	word	map	面向对象	面向對象	no	长词跟着已定的「面向」	dictionary		72	
+s2gov	word	map	面向对象的技术	面向對象的技術	no	长词跟着已定的「面向」	dictionary		72	
+s2gov	word	map	面向对象语言	面向對象語言	no	长词跟着已定的「面向」	dictionary		72	
+s2gov	word	map	面向过程	面向過程	no	长词跟着已定的「面向」	dictionary		72	
+s2gov	word	map	平易谦冲	平易謙冲	no	长词跟着已定的「谦冲」	dictionary		72	
+s2gov	word	map	谦冲自牧	謙冲自牧	no	长词跟着已定的「谦冲」	dictionary		72	
+s2gov	word	map	蒙昧不清	蒙昧不清	no	长词跟着已定的「蒙昧」	dictionary		72	
+s2gov	word	map	蒙昧无知	蒙昧無知	no	长词跟着已定的「蒙昧」	dictionary		72	
+s2gov	word	map	危于累卵	危於纍卵	no	长词跟着已定的「累卵」	dictionary		72	
+s2tw	word	map	石钟山	石鐘山	no	苏轼《石鐘山記》；不是南京的鍾山	usage		72	
+s2hk	word	map	转注入	轉注入	no	香港法例 5 处如此	usage		72	
+s2tw	word	map	卷上天	捲上天	no	翻卷、卷起，不是书的上卷	usage		72	
+s2hk	word	map	卷上天	捲上天	no	翻卷、卷起，不是书的上卷	usage		72	
+s2gov	word	map	卷上天	捲上天	no	翻卷、卷起，不是书的上卷	usage		72	
+s2tw	word	map	卷上袖	捲上袖	no	翻卷、卷起，不是书的上卷	usage		72	
+s2hk	word	map	卷上袖	捲上袖	no	翻卷、卷起，不是书的上卷	usage		72	
+s2gov	word	map	卷上袖	捲上袖	no	翻卷、卷起，不是书的上卷	usage		72	
+s2tw	word	map	卷上衣袖	捲上衣袖	no	翻卷、卷起，不是书的上卷	usage		72	
+s2hk	word	map	卷上衣袖	捲上衣袖	no	翻卷、卷起，不是书的上卷	usage		72	
+s2gov	word	map	卷上衣袖	捲上衣袖	no	翻卷、卷起，不是书的上卷	usage		72	
+s2tw	word	map	卷上裤	捲上褲	no	翻卷、卷起，不是书的上卷	usage		72	
+s2hk	word	map	卷上裤	捲上褲	no	翻卷、卷起，不是书的上卷	usage		72	
+s2gov	word	map	卷上裤	捲上褲	no	翻卷、卷起，不是书的上卷	usage		72	
+s2tw	word	map	卷上岸	捲上岸	no	翻卷、卷起，不是书的上卷	usage		72	
+s2hk	word	map	卷上岸	捲上岸	no	翻卷、卷起，不是书的上卷	usage		72	
+s2gov	word	map	卷上岸	捲上岸	no	翻卷、卷起，不是书的上卷	usage		72	
+s2tw	word	map	被卷上	被捲上	no	翻卷、卷起，不是书的上卷	usage		72	
+s2hk	word	map	被卷上	被捲上	no	翻卷、卷起，不是书的上卷	usage		72	
+s2gov	word	map	被卷上	被捲上	no	翻卷、卷起，不是书的上卷	usage		72	
+s2jp	word	map	供托	供託	no	日本法令 4041 处如此	usage		72	
+s2jp	word	map	预托	預託	no	存放义写「預」；日本法令	usage		72	
+s2jp	word	map	托送	託送	no	日本法令 1086 处如此	usage		72	
+s2jp	word	map	负托	負託	no	日本法令 7 处如此	usage		72	
+s2jp	word	map	结托	結託	no	常用漢字表用例、日本法令 47 处如此	standard		72	
+s2jp	word	map	托宣	託宣	no	常用漢字表用例	standard		72	
+s2jp	word	map	上升	上昇	no	日本法令 632 处如此	usage		72	
+s2jp	word	map	升给	昇給	no	日本法令 447 处如此	usage		72	
+s2jp	word	map	升进	昇進	no	常用漢字表用例、日本法令 16 处如此	standard		72	
+s2jp	word	map	升降	昇降	no	日本法令 287 处如此	usage		72	
+s2jp	word	map	升格	昇格	no	日本法令 40 处如此	usage		72	
+s2jp	word	map	升任	昇任	no	日本法令 20 处如此	usage		72	
+s2jp	word	map	升压	昇圧	no	日本法令 61 处如此	usage		72	
+s2jp	word	map	准教授	准教授	no	日本法令 270 处如此	usage		72	
+s2jp	word	map	准看护师	准看護師	no	日本法令 404 处如此	usage		72	
+s2jp	word	map	准看护士	准看護士	no	日本法令 6 处如此	usage		72	
+s2jp	word	map	准看护妇	准看護婦	no	日本法令 14 处如此	usage		72	
+s2jp	word	map	准会员	准会員	no	日本法令 37 处如此	usage		72	
+s2jp	word	map	准组合员	准組合員	no	日本法令 166 处如此	usage		72	
+s2jp	word	map	准陆尉	准陸尉	no	日本法令 32 处如此	usage		72	
+s2jp	word	map	准海尉	准海尉	no	日本法令 32 处如此	usage		72	
+s2jp	word	map	准空尉	准空尉	no	日本法令 22 处如此	usage		72	
+s2jp	word	map	系留	係留	no	日本法令 685 处如此	usage		72	
+s2jp	word	map	系累	係累	no	常用漢字表用例	standard		72	
+s2jp	word	map	庶务系	庶務係	no	常用漢字表用例	standard		72	
+s2jp	word	map	定系港	定係港	no	日本法令 7 处如此	usage		72	
+s2jp	word	map	制钢	製鋼	no	常用漢字表用例、日本法令 39 处如此	standard		72	
+s2jp	word	map	制铁	製鉄	no	常用漢字表用例、日本法令 9 处如此	standard		72	
+s2jp	word	map	制靴	製靴	no	常用漢字表用例	standard		72	
+s2jp	word	map	制缶	製缶	no	常用漢字表用例	standard		72	
+s2jp	word	map	制丝	製糸	no	常用漢字表用例	standard		72	
+s2jp	word	map	制炼	製錬	no	日本法令 328 处如此	usage		72	
+s2jp	word	map	制油	製油	no	日本法令 5 处如此	usage		72	
+s2jp	word	map	制栓	製栓	no	日本法令 5 处如此	usage		72	
+s2jp	word	map	革制	革製	no	日本法令 62 处如此	usage		72	
+s2jp	word	map	合金制	合金製	no	日本法令 26 处如此	usage		72	
+s2jp	word	map	绵制	綿製	no	日本法令 8 处如此	usage		72	
+s2jp	word	map	石制	石製	no	日本法令 11 处如此	usage		72	
+s2jp	word	map	树脂制	樹脂製	no	日本法令 108 处如此	usage		72	
+s2jp	word	map	纤维制	繊維製	no	日本法令 57 处如此	usage		72	
+s2jp	word	map	磁器制	磁器製	no	日本法令 6 处如此	usage		72	
+s2jp	word	map	材料制	材料製	no	日本法令 6 处如此	usage		72	
+s2jp	word	map	重合体制	重合体製	no	日本法令 6 处如此	usage		72	
+s2jp	word	map	雕刻	彫刻	no	常用漢字表用例、日本法令 52 处如此	standard		72	
+s2jp	word	map	雕塑	彫塑	no	常用漢字表用例	standard		72	
+s2jp	word	map	木雕	木彫	no	常用漢字表用例	standard		72	
+s2jp	word	map	铳炮	銃砲	no	常用漢字表用例、日本法令 500 处如此	standard		72	
+s2jp	word	map	铁炮	鉄砲	no	常用漢字表用例	standard		72	
+s2jp	word	map	炮击	砲撃	no	常用漢字表用例、日本法令 8 处如此	standard		72	
+s2jp	word	map	炮弹	砲弾	no	日本法令 39 处如此	usage		72	
+s2jp	word	map	过疏	過疎	no	日本法令 408 处如此	usage		72	
+s2jp	word	map	据置	据置	no	日本法令 324 处如此	usage		72	
+s2jp	word	map	据付	据付	no	日本法令 80 处如此	usage		72	
+s2jp	word	map	干潟	干潟	no	常用漢字表用例、日本法令 33 处如此	standard		72	
+s2jp	word	map	干潮	干潮	no	常用漢字表用例	standard		72	
+s2jp	word	map	干拓	干拓	no	日本法令 303 处如此	usage		72	
+s2jp	word	map	干害	干害	no	日本法令 28 处如此	usage		72	
+s2jp	word	map	干舷	乾舷	no	日本法令 13 处如此	usage		72	
+s2jp	word	map	梅干	梅干	no	日本法令 11 处如此	usage		72	
+s2jp	word	map	里芋	里芋	no	常用漢字表用例	standard		72	
+s2jp	word	map	卷尺	巻尺	no	日本法令 205 处如此	usage		72	
+s2jp	word	map	卷扬	巻揚	no	日本法令 34 处如此	usage		72	
+s2jp	word	map	花卷市	花巻市	no	日本法令 7 处如此	usage		72	
+s2jp	word	map	龙卷	竜巻	no	常用漢字表用例	standard		72	
+s2jp	word	map	周期	周期	no	日本法令 130 处如此	usage		72	
+s2jp	word	map	高周波	高周波	no	日本法令 175 处如此	usage		72	
+s2jp	word	map	周回	周回	no	日本法令 24 处如此	usage		72	
+s2jp	word	map	外周线	外周線	no	日本法令 12 处如此	usage		72	
+s2jp	word	map	翌周	翌週	no	日本法令 6 处如此	usage		72	
+s2jp	word	map	赞美	賛美	no	常用漢字表用例	standard		72	
+s2jp	word	map	称赞	称賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	礼赞	礼賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	备赞濑户	備讃瀬戸	no	日本法令 73 处如此	usage		72	
+s2jp	word	map	惊叹	驚嘆	no	常用漢字表写「嘆」（驚嘆、詠嘆）	standard		72	
+s2jp	word	map	咏叹	詠嘆	no	常用漢字表写「嘆」（驚嘆、詠嘆）	standard		72	
+s2jp	word	map	遗迹	遺跡	no	常用漢字表用例、日本法令 29 处如此	standard		72	
+s2jp	word	map	史迹	史跡	no	日本法令 50 处如此	usage		72	
+s2jp	word	map	毁誉	毀誉	no	常用漢字表用例	standard		72	
+s2jp	word	map	精炼	精錬	no	常用漢字表用例、日本法令 63 处如此	standard		72	
+s2jp	word	map	氛围	雰囲	no	日本法令 9 处如此	usage		72	
+s2jp	word	map	浮游	浮遊	no	日本法令 134 处如此	usage		72	
+s2jp	word	map	游离	遊離	no	常用漢字表用例、日本法令 34 处如此	standard		72	
+s2jp	word	map	游牧	遊牧	no	常用漢字表用例	standard		72	
+s2jp	word	map	增筑	増築	no	日本法令 84 处如此	usage		72	
+s2jp	word	map	改筑	改築	no	日本法令 63 处如此	usage		72	
+s2jp	word	map	冲合	沖合	no	日本法令 94 处如此	usage		72	
+s2jp	word	map	复层	複層	no	日本法令 16 处如此	usage		72	
+s2jp	word	map	潜钟	潜鐘	no	日本法令 14 处如此	usage		72	
+s2jp	word	map	号钟	号鐘	no	日本法令 28 处如此	usage		72	
+s2jp	word	map	半钟	半鐘	no	常用漢字表用例	standard		72	
+s2jp	word	map	喜舍	喜捨	no	常用漢字表用例	standard		72	
+s2jp	word	map	舍象	捨象	no	常用漢字表用例	standard		72	
+s2jp	word	map	切舍	切捨	no	日本法令 18 处如此	usage		72	
+s2jp	word	map	舍石	捨石	no	日本法令 30 处如此	usage		72	
+s2jp	word	map	围棋	囲碁	no	常用漢字表用例	standard		72	
+s2jp	word	map	杂谷	雑穀	no	常用漢字表用例、日本法令 7 处如此	standard		72	
+s2jp	word	map	脱谷	脱穀	no	常用漢字表用例	standard		72	
+s2jp	word	map	吊辞	弔辞	no	常用漢字表用例	standard		72	
+s2jp	word	map	平愈	平癒	no	常用漢字表用例	standard		72	
+s2jp	word	map	净琉璃	浄瑠璃	no	常用漢字表用例	standard		72	
+s2jp	word	map	两胁	両脇	no	常用漢字表用例	standard		72	
+s2jp	word	map	面类	麺類	no	常用漢字表用例	standard		72	
+s2jp	word	map	淀川	淀川	no	日本法令 35 处如此	usage		72	
+s2jp	word	map	庄原市	庄原市	no	日本法令 11 处如此	usage		72	
+s2jp	word	map	本庄市	本庄市	no	日本法令 6 处如此	usage		72	
+s2jp	word	map	斜里郡	斜里郡	no	日本法令 6 处如此	usage		72	
+s2jp	word	map	四条畷市	四條畷市	no	日本法令 9 处如此	usage		72	
+s2jp	word	map	饭馆村	飯舘村	no	日本法令 30 处如此	usage		72	
+s2jp	word	map	水栖	水棲	no	日本法令 22 处如此	usage		72	
+s2jp	word	map	海栖	海棲	no	日本法令 6 处如此	usage		72	
+s2jp	word	map	压榨	圧搾	no	常用漢字表用例、日本法令 14 处如此	standard		72	
+s2jp	word	map	榨乳	搾乳	no	日本法令 76 处如此	usage		72	
+s2jp	word	map	恶心	悪心	no	日本法令 44 处如此	usage		72	
+s2jp	word	map	反复	反復	no	日本法令 261 处如此	usage		72	
+s2jp	word	map	了解	了解	no	常用漢字表用例、日本法令 22 处如此	standard		72	
+s2jp	word	map	广范	広範	no	日本法令 60 处如此	usage		72	
+s2jp	word	map	志面	誌面	no	常用漢字表用例	standard		72	
+s2jp	word	map	令娘	令嬢	no	常用漢字表用例	standard		72	
+s2jp	word	map	爱娘	愛嬢	no	常用漢字表用例	standard		72	
+s2jp	word	map	未曾有	未曾有	no	日本法令 5 处如此	usage		72	
+s2jp	word	map	制果	製菓	no	常用漢字表用例、日本法令 81 处如此	standard		72	
+s2jp	word	map	劳动	労働	no	常用漢字表用例、日本法令 58051 处如此	standard		72	
+s2jp	word	map	稼动	稼働	no	常用漢字表用例、日本法令 166 处如此	standard		72	
+s2jp	word	map	和果子	和菓子	no	日本法令 8 处如此	usage		72	
+s2jp	word	map	洋果子	洋菓子	no	日本法令 10 处如此	usage		72	
+s2jp	word	map	溯河	溯河	no	日本法令 12 处如此	usage		72	
+s2jp	word	map	氛围气	雰囲気	no	常用漢字表用例、日本法令 9 处如此	standard		72	
+s2jp	word	map	出乎预料	出乎予料	no	「预」是事先，日文写「予」（預 只用于存放）；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预借	予借	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预制	予製	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预制构件	予製構件	no	「预」是事先，日文写「予」（預 只用于存放）；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预卜	予卜	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预后	予後	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预处理器	予処理器	no	「预」是事先，日文写「予」（預 只用于存放）；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预征	予徴	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预想出	予想出	no	「预」是事先，日文写「予」（預 只用于存放）；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预扣	予扣	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预料出	予料出	no	「预」是事先，日文写「予」（預 只用于存放）；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预期收入票据	予期収入票拠	no	「预」是事先，日文写「予」（預 只用于存放）；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预测出	予測出	no	「预」是事先，日文写「予」（預 只用于存放）；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预算表	予算表	no	「预」是事先，日文写「予」（預 只用于存放）；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预警系统	予警系統	no	「预」是事先，日文写「予」（預 只用于存放）；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预防接种	予防接種	no	「预」是事先，日文写「予」（預 只用于存放）；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预防注射	予防注射	no	「预」是事先，日文写「予」（預 只用于存放）；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预防针	予防針	no	「预」是事先，日文写「予」（預 只用于存放）；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预金	預金	no	存放义写「預」；日本法令	usage		72	
+s2jp	word	map	预贮金	預貯金	no	存放义写「預」；日本法令	usage		72	
+s2jp	word	map	一赞	一賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	不赞	不賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	不赞一词	不賛一詞	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	不赞一辞	不賛一辞	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	交口称赞	交口称賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	值得称赞	値得称賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	叹为观止	嘆為観止	no	常用漢字表写「嘆」（驚嘆、詠嘆）	standard		72	
+s2jp	word	map	叹号	嘆号	no	常用漢字表写「嘆」（驚嘆、詠嘆）	standard		72	
+s2jp	word	map	叹吁	嘆吁	no	常用漢字表写「嘆」（驚嘆、詠嘆）	standard		72	
+s2jp	word	map	叹服	嘆服	no	常用漢字表写「嘆」（驚嘆、詠嘆）	standard		72	
+s2jp	word	map	叹绝	嘆絶	no	常用漢字表写「嘆」（驚嘆、詠嘆）	standard		72	
+s2jp	word	map	叹羡	嘆羨	no	常用漢字表写「嘆」（驚嘆、詠嘆）	standard		72	
+s2jp	word	map	叹赏	嘆賞	no	常用漢字表写「嘆」（驚嘆、詠嘆）	standard		72	
+s2jp	word	map	吟叹	吟嘆	no	常用漢字表写「嘆」（驚嘆、詠嘆）	standard		72	
+s2jp	word	map	啧啧称赞	嘖嘖称賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	啧啧赞叹	嘖嘖賛嘆	no	常用漢字表写「嘆」（驚嘆、詠嘆）	standard		72	
+s2jp	word	map	大表惊叹	大表驚嘆	no	常用漢字表写「嘆」（驚嘆、詠嘆）	standard		72	
+s2jp	word	map	大赞	大賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	夸赞	誇賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	徐赞升	徐賛昇	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	惊赞	驚賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	暗叹	暗嘆	no	常用漢字表写「嘆」（驚嘆、詠嘆）	standard		72	
+s2jp	word	map	有够赞	有夠賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	满口称赞	満口称賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	盛赞	盛賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	祝赞	祝賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	称叹	称嘆	no	常用漢字表写「嘆」（驚嘆、詠嘆）	standard		72	
+s2jp	word	map	称赞不已	称賛不已	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	羡叹	羨嘆	no	常用漢字表写「嘆」（驚嘆、詠嘆）	standard		72	
+s2jp	word	map	褒赞	褒賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	诔赞	誄賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	诗赞	詩賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	谬赞	謬賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赏赞	賞賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞一句	賛一句	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞一声	賛一声	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞一赞	賛一賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞不绝口	賛不絶口	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞两句	賛両句	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞个不	賛個不	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞乐	賛楽	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞了	賛了	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞佩	賛佩	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞佩不已	賛佩不已	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞口不	賛口不	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞叹	賛嘆	no	常用漢字表写「嘆」（驚嘆、詠嘆）	standard		72	
+s2jp	word	map	赞叹不已	賛嘆不已	no	常用漢字表写「嘆」（驚嘆、詠嘆）	standard		72	
+s2jp	word	map	赞叹声	賛嘆声	no	常用漢字表写「嘆」（驚嘆、詠嘆）	standard		72	
+s2jp	word	map	赞呗	賛唄	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞我	賛我	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞扬	賛揚	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞歌	賛歌	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞的	賛的	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞羡	賛羨	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞自己	賛自己	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞誉	賛誉	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞誉为	賛誉為	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞许	賛許	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞词	賛詞	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞语	賛語	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞赏	賛賞	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞赏不已	賛賞不已	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞辞	賛辞	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞道	賛道	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	赞颂	賛頌	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	超赞	超賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	颂赞	頌賛	no	常用漢字表写「賛」（賛美、称賛、礼賛）	standard		72	
+s2jp	word	map	反反复复	反反復復	no	「反復」；香气、文采用「郁」	usage		72	
+s2jp	word	map	郁郁菲菲	郁郁菲菲	no	「反復」；香气、文采用「郁」	usage		72	
+s2jp	word	map	文采郁郁	文采郁郁	no	「反復」；香气、文采用「郁」	usage		72	
+s2jp	word	map	郁郁青青	郁郁青青	no	香草浓郁的「郁」；教育部辞典行文	usage		72	
+s2jp	word	map	干预	干預	no	参与、存放的意思，或人名，不是「事先」	usage		72	
+s2jp	word	map	参预	参預	no	参与、存放的意思，或人名，不是「事先」	usage		72	
+s2jp	word	map	杜预	杜預	no	参与、存放的意思，或人名，不是「事先」	usage		72	
+s2jp	word	map	虞预	虞預	no	参与、存放的意思，或人名，不是「事先」	usage		72	
+s2jp	word	map	预闻	預聞	no	参与、存放的意思，或人名，不是「事先」	usage		72	
+s2jp	word	map	预存	預存	no	参与、存放的意思，或人名，不是「事先」	usage		72	
+s2jp	word	map	预习	予習	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预付	予付	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预兆	予兆	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预先	予先	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预告	予告	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预备	予備	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预定	予定	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预想	予想	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预感	予感	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预报	予報	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预料	予料	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预期	予期	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预测	予測	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预演	予演	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预知	予知	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预示	予示	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预祝	予祝	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预筹	予籌	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预算	予算	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预约	予約	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预缴	予繳	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预藏	予藏	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预见	予見	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预视	予視	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预言	予言	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预警	予警	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预计	予計	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预订	予訂	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预谋	予謀	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预赛	予賽	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预选	予選	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预防	予防	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预估	予估	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预埋	予埋	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预留	予留	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预售	予售	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预购	予購	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预设	予設	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预审	予審	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预科	予科	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预支	予支	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预断	予断	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预热	予熱	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预装	予装	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预览	予覧	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预判	予判	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预展	予展	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预产	予産	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预处	予処	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预收	予收	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预置	予置	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预拌	予拌	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预行	予行	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2jp	word	map	预应	予応	no	「预」是事先，日文写「予」；日本法令 8,360 处如此	usage		72	
+s2tw	word	map	设计划分	設計劃分	no	不是「计划」：前后是两个词；原来写成「計畫分」	usage		72	
+s2tw	word	map	统计划分	統計劃分	no	不是「计划」：前后是两个词；原来写成「計畫分」	usage		72	
+s2tw	word	map	估计划分	估計劃分	no	不是「计划」：前后是两个词；原来写成「計畫分」	usage		72	
+s2tw	word	map	预计划分	預計劃分	no	不是「计划」：前后是两个词；原来写成「計畫分」	usage		72	
+s2tw	word	map	预计划拨	預計劃撥	no	不是「计划」：前后是两个词；原来写成「計畫分」	usage		72	
+s2tw	word	map	预计划出	預計劃出	no	不是「计划」：前后是两个词；原来写成「計畫分」	usage		72	
+s2tw	word	map	预计划归	預計劃歸	no	不是「计划」：前后是两个词；原来写成「計畫分」	usage		72	
+s2tw	word	map	预计划入	預計劃入	no	不是「计划」：前后是两个词；原来写成「計畫分」	usage		72	
+s2tw	word	map	统计划拨	統計劃撥	no	不是「计划」：前后是两个词；原来写成「計畫分」	usage		72	
+s2tw	word	map	建设计划	建設計畫	no	上一组例外的例外：这里是「计划」	usage		72	
+s2tw	word	map	系统计划	系統計畫	no	上一组例外的例外：这里是「计划」	usage		72	
+s2tw	word	map	评估计划	評估計畫	no	上一组例外的例外：这里是「计划」	usage		72	
+s2tw	word	map	干预计划	干預計畫	no	上一组例外的例外：这里是「计划」	usage		72	
+s2jp	word	map	计划	計画	no	日本官方改用「計画」；第 42 条的例外，只限这 6 个词；日本法令无反例	usage		72	
+s2jp	word	map	企划	企画	no	日本官方改用「企画」；第 42 条的例外，只限这 6 个词；常用漢字表「画」用例	usage		72	
+s2jp	word	map	区划	区画	no	日本官方改用「区画」；第 42 条的例外，只限这 6 个词；常用漢字表「画」用例	usage		72	
+s2jp	word	map	整齐划一	整斉画一	no	日本官方改用「画一」；第 42 条的例外，只限这 6 个词	usage		72	
+s2jp	word	map	划一不二	画一不二	no	日本官方改用「画一」；第 42 条的例外，只限这 6 个词	usage		72	
+s2jp	word	map	划一的	画一的	no	日本官方改用「画一」；第 42 条的例外，只限这 6 个词；单独的「划一」常是「划一条、划一个」，不换	usage		72	
+s2jp	word	map	划一性	画一性	no	日本官方改用「画一」；第 42 条的例外，只限这 6 个词	usage		72	
+s2jp	word	map	划一化	画一化	no	日本官方改用「画一」；第 42 条的例外，只限这 6 个词	usage		72	
+s2jp	word	map	疏通	疎通	no	日本官方改用「疎通」；第 42 条的例外，只限这 6 个词	usage		72	
+s2jp	word	map	疏明材料	疎明材料	no	日本官方改用「疎明」；第 42 条的例外，只限这 6 个词；单独的「疏明」在古籍目录里常是「某某疏，明某某撰」，不换	usage		72	
+s2jp	word	map	疏明资料	疎明資料	no	日本官方改用「疎明」；第 42 条的例外，只限这 6 个词；单独的「疏明」在古籍目录里常是「某某疏，明某某撰」，不换	usage		72	
+s2jp	word	map	疏明义务	疎明義務	no	日本官方改用「疎明」；第 42 条的例外，只限这 6 个词；单独的「疏明」在古籍目录里常是「某某疏，明某某撰」，不换	usage		72	
+s2jp	word	map	疏明责任	疎明責任	no	日本官方改用「疎明」；第 42 条的例外，只限这 6 个词；单独的「疏明」在古籍目录里常是「某某疏，明某某撰」，不换	usage		72	
+s2jp	word	map	疏明事实	疎明事実	no	日本官方改用「疎明」；第 42 条的例外，只限这 6 个词；单独的「疏明」在古籍目录里常是「某某疏，明某某撰」，不换	usage		72	
+s2jp	word	map	疏明理由	疎明理由	no	日本官方改用「疎明」；第 42 条的例外，只限这 6 个词；单独的「疏明」在古籍目录里常是「某某疏，明某某撰」，不换	usage		72	
+s2jp	word	map	疏明方法	疎明方法	no	日本官方改用「疎明」；第 42 条的例外，只限这 6 个词；单独的「疏明」在古籍目录里常是「某某疏，明某某撰」，不换	usage		72	
+s2jp	word	map	疏明程度	疎明程度	no	日本官方改用「疎明」；第 42 条的例外，只限这 6 个词；单独的「疏明」在古籍目录里常是「某某疏，明某某撰」，不换	usage		72	
+s2jp	word	map	区划分	区劃分	no	不是「区划」：前后是两个词	usage		72	
+s2jp	word	map	区划归	区劃帰	no	不是「区划」：前后是两个词	usage		72	
+s2jp	word	map	区划入	区劃入	no	不是「区划」：前后是两个词	usage		72	
+s2jp	word	map	区划出	区劃出	no	不是「区划」：前后是两个词	usage		72	
+s2jp	word	map	区划定	区劃定	no	不是「区划」：前后是两个词	usage		72	
+s2jp	word	map	区划给	区劃給	no	不是「区划」：前后是两个词	usage		72	
+s2jp	word	map	区划拨	区劃撥	no	不是「区划」：前后是两个词	usage		72	
+s2jp	word	map	区划设	区劃設	no	不是「区划」：前后是两个词	usage		72	
+s2jp	word	map	区划成	区劃成	no	不是「区划」：前后是两个词	usage		72	
+s2jp	word	map	区划为	区劃為	no	不是「区划」：前后是两个词	usage		72	
+s2jp	word	map	区划在	区劃在	no	不是「区划」：前后是两个词	usage		72	
+s2jp	word	map	区划到	区劃到	no	不是「区划」：前后是两个词	usage		72	
+s2jp	word	map	区划作	区劃作	no	不是「区划」：前后是两个词	usage		72	
+s2jp	word	map	区划开	区劃開	no	不是「区划」：前后是两个词	usage		72	
+s2jp	word	map	区划走	区劃走	no	不是「区划」：前后是两个词	usage		72	
+s2jp	word	map	行政区划分	行政区劃分	no	不是「区划」：前后是两个词	usage		72	
+s2jp	word	map	设计划分	設計劃分	no	不是「计划」：前后是两个词	usage		72	
+s2jp	word	map	统计划分	統計劃分	no	不是「计划」：前后是两个词	usage		72	
+s2jp	word	map	估计划分	估計劃分	no	不是「计划」：前后是两个词	usage		72	
+s2jp	word	map	预计划分	予計劃分	no	不是「计划」：前后是两个词	usage		72	
+s2jp	word	map	预计划拨	予計劃撥	no	不是「计划」：前后是两个词	usage		72	
+s2jp	word	map	预计划出	予計劃出	no	不是「计划」：前后是两个词	usage		72	
+s2jp	word	map	预计划归	予計劃帰	no	不是「计划」：前后是两个词	usage		72	
+s2jp	word	map	预计划入	予計劃入	no	不是「计划」：前后是两个词	usage		72	
+s2jp	word	map	统计划拨	統計劃撥	no	不是「计划」：前后是两个词	usage		72	
+s2jp	word	map	建设计划	建設計画	no	上一组例外的例外：这里是「计划」	usage		72	
+s2jp	word	map	系统计划	系統計画	no	上一组例外的例外：这里是「计划」	usage		72	
+s2jp	word	map	评估计划	評估計画	no	上一组例外的例外：这里是「计划」	usage		72	
+s2jp	word	map	干预计划	干預計画	no	上一组例外的例外：这里是「计划」	usage		72	
+s2jp	word	map	聪明疏通	聡明疏通	no	《汉书》原文；古书里的「疏」照写	usage		72	
+s2jp	word	map	疏通知远	疏通知遠	no	《礼记》原文；古书里的「疏」照写	usage		72	
+s2jp	word	map	疏通证明	疏通証明	no	考据用语，「疏」照写	usage		72	
+s2jp	word	map	注疏通	注疏通	no	不是「疏通」：前后是两个词	usage		72	
+s2jp	word	map	义疏通	義疏通	no	不是「疏通」：前后是两个词	usage		72	
+s2jp	word	map	上疏通	上疏通	no	不是「疏通」：前后是两个词	usage		72	
+s2jp	word	map	奏疏通	奏疏通	no	不是「疏通」：前后是两个词	usage		72	
+s2hk	word	map	乌云密布	烏雲密布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	人口分布	人口分布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	任人摆布	任人擺布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	任由摆布	任由擺布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	光纤分布式数据介面	光纖分布式數據介面	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	光纤分布数据接口	光纖分布數據接口	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	公布于众	公布於眾	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	公布出来	公布出來	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	公布栏	公布欄	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	兴云布雨	興雲布雨	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	出陈布新	出陳布新	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	分布于	分布於	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	分布区	分布區	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	分布图	分布圖	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	分布学习	分布學習	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	分布式	分布式	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	分布式发展模型	分布式發展模型	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	分布式拒绝服务	分布式拒絕服務	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	分布式环境	分布式環境	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	分布式结构	分布式結構	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	分布式网络	分布式網絡	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	分布控制	分布控制	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	分布范围	分布範圍	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	分布连结网络	分布連結網絡	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	刊布	刊布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	发号布令	發號布令	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	发布会	發布會	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	合理布局	合理布局	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	埋布	埋布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	宣布无效	宣布無效	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	宣布独立	宣布獨立	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	宣布破产	宣布破產	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	密布	密布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	工厂布置	工廠布置	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布一个	布一個	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布下	布下	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布于	布於	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布会	布會	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布划	布劃	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布列	布列	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布势	布勢	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布哨	布哨	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布囊其口	布囊其口	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布岗	布崗	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布德	布德	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布慈	布慈	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布扣	布扣	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布摆	布擺	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布政	布政	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布教	布教	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布散	布散	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布施	布施	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布满	布滿	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布疑阵	布疑陣	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布线	布線	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布网	布網	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布署	布署	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布菜	布菜	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布让	布讓	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布设	布設	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布防	布防	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布阵	布陣	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布阵安营	布陣安營	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布雪	布雪	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布雷	布雷	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布雷封锁	布雷封鎖	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布雷的	布雷的	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布雷舰	布雷艦	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布雷艇	布雷艇	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布雷速度	布雷速度	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	布雷队	布雷隊	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	常态分布	常態分布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	广布	廣布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	开诚布公	開誠布公	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	当众宣布	當眾宣布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	战云密布	戰雲密布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	所布之	所布之	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	所布的	所布的	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	排兵布阵	排兵布陣	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	推诚布信	推誠布信	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	推诚布公	推誠布公	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	推陈布新	推陳布新	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	摆布	擺布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	散布开	散布開	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	散布者	散布者	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	新闻发布会	新聞發布會	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	施仁布德	施仁布德	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	施仁布恩	施仁布恩	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	施仁布泽	施仁布澤	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	施恩布德	施恩布德	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	无畏布施	無畏布施	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	星罗云布	星羅雲布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	星罗棋布	星羅棋布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	杯布	杯布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	棋布	棋布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	棋布星罗	棋布星羅	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	棋罗星布	棋羅星布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	歪摆布	歪擺布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	没做摆布	沒做擺布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	没摆布处	沒擺布處	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	泊松分布	泊松分布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	法布施	法布施	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	浓云密布	濃雲密布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	浓雾密布	濃霧密布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	海上布雷	海上布雷	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	海湾布雷	海灣布雷	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	满布疑云	滿布疑雲	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	火箭布雷	火箭布雷	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	空中布雷	空中布雷	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	空投布雷	空投布雷	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	篷盖布	篷蓋布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	纵横交布	縱橫交布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	综合布线	綜合布線	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	行兵布阵	行兵布陣	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	行针布线	行針布線	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	财布施	財布施	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	通布图	通布圖	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	遍布	遍布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	郑重宣布	鄭重宣布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	除旧布新	除舊布新	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	频数分布	頻數分布	no	香港法例 4,526 处写「布」，52 处写「佈」	usage		72	
+s2hk	word	map	局促	局促	no	香港字形表没有「侷」；香港法例 697 处写「局」，无反例	usage		72	
+s2hk	word	map	局限于	局限於	no	香港字形表没有「侷」；香港法例 697 处写「局」，无反例	usage		72	
+s2hk	word	map	臭局	臭局	no	香港字形表没有「侷」；香港法例 697 处写「局」，无反例	usage		72	
+s2hk	word	map	恤典	恤典	no	香港法例 654 处写「恤」，无反例	usage		72	
+s2hk	word	map	恤荒	恤荒	no	香港法例 654 处写「恤」，无反例	usage		72	
+s2hk	word	map	旌恤	旌恤	no	香港法例 654 处写「恤」，无反例	usage		72	
+s2hk	word	map	赐恤	賜恤	no	香港法例 654 处写「恤」，无反例	usage		72	
+s2hk	word	map	四库禁毁书丛刋	四庫禁毀書叢刋	no	香港法例 315 处写「毀」，3 处写「燬」	usage		72	
+s2hk	word	map	毁炎	毀炎	no	香港法例 315 处写「毀」，3 处写「燬」	usage		72	
+s2hk	word	map	毁犀	毀犀	no	香港法例 315 处写「毀」，3 处写「燬」	usage		72	
+s2hk	word	map	炸毁	炸毀	no	香港法例 315 处写「毀」，3 处写「燬」	usage		72	
+s2hk	word	map	熔毁	熔毀	no	香港法例 315 处写「毀」，3 处写「燬」	usage		72	
+s2hk	word	map	禁毁	禁毀	no	香港法例 315 处写「毀」，3 处写「燬」	usage		72	
+s2hk	word	map	禁毁书	禁毀書	no	香港法例 315 处写「毀」，3 处写「燬」	usage		72	
+s2hk	word	map	克林霉素	克林霉素	no	香港法例 101 处写「霉」，6 处写「黴」	usage		72	
+s2hk	word	map	克霉唑	克霉唑	no	香港法例 101 处写「霉」，6 处写「黴」	usage		72	
+s2hk	word	map	单端孢霉烯类毒素中毒症	單端孢霉烯類毒素中毒症	no	香港法例 101 处写「霉」，6 处写「黴」	usage		72	
+s2hk	word	map	发霉	發霉	no	香港法例 101 处写「霉」，6 处写「黴」	usage		72	
+s2hk	word	map	土霉素	土霉素	no	香港法例 101 处写「霉」，6 处写「黴」	usage		72	
+s2hk	word	map	白霉	白霉	no	香港法例 101 处写「霉」，6 处写「黴」	usage		72	
+s2hk	word	map	红霉素	紅霉素	no	香港法例 101 处写「霉」，6 处写「黴」	usage		72	
+s2hk	word	map	赤霉素	赤霉素	no	香港法例 101 处写「霉」，6 处写「黴」	usage		72	
+s2hk	word	map	链霉素	鏈霉素	no	香港法例 101 处写「霉」，6 处写「黴」	usage		72	
+s2hk	word	map	霉干菜	霉乾菜	no	香港法例 101 处写「霉」，6 处写「黴」	usage		72	
+s2hk	word	map	霉毒	霉毒	no	香港法例 101 处写「霉」，6 处写「黴」	usage		72	
+s2hk	word	map	霉气冲天	霉氣沖天	no	香港法例 101 处写「霉」，6 处写「黴」	usage		72	
+s2hk	word	map	霉运当头	霉運當頭	no	香港法例 101 处写「霉」，6 处写「黴」	usage		72	
+s2hk	word	map	霉黑	霉黑	no	香港法例 101 处写「霉」，6 处写「黴」	usage		72	
+s2hk	word	map	霉黧	霉黧	no	香港法例 101 处写「霉」，6 处写「黴」	usage		72	
+s2hk	word	map	青霉	青霉	no	香港法例 101 处写「霉」，6 处写「黴」	usage		72	
+s2hk	word	map	青霉素	青霉素	no	香港法例 101 处写「霉」，6 处写「黴」	usage		72	
+s2hk	word	map	卤制	鹵製	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	卤味面	鹵味麪	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	卤梅水	鹵梅水	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	卤水	鹵水	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	卤汁	鹵汁	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	卤湖	鹵湖	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	卤煮	鹵煮	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	卤牛肉	鹵牛肉	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	卤肉	鹵肉	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	卤肉面	鹵肉麪	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	卤肉饭	鹵肉飯	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	卤菜	鹵菜	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	卤虾	鹵蝦	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	卤虾油	鹵蝦油	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	卤蛋	鹵蛋	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	卤面	鹵麪	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	卤鸡	鹵雞	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	卤鸡肉	鹵雞肉	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	大卤面	大鹵麪	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	打卤面	打鹵麪	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	盐卤	鹽鹵	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	米卤蛋	米鹵蛋	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2hk	word	map	茶卤	茶鹵	no	香港字形表只有「鹵」；香港法例 31 处如此，无反例	usage		72	
+s2tw	word	map	人口分布	人口分布	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	任由摆布	任由擺布	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	光纤分布式数据介面	光纖分布式數據介面	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	光纤分布数据接口	光纖分布數據接口	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	公布于众	公布於眾	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	公布出来	公布出來	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	公布栏	公布欄	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	分布图	分布圖	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	分布学习	分布學習	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	分布式	分布式	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	分布式发展模型	分布式發展模型	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	分布式拒绝服务	分布式拒絕服務	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	分布式环境	分布式環境	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	分布式结构	分布式結構	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	分布式网络	分布式網絡	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	分布控制	分布控制	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	分布连结网络	分布連結網絡	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	发布会	發布會	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	合理布局	合理布局	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	埋布	埋布	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	宣布无效	宣布無效	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	工厂布置	工廠布置	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	布一个	布一個	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	布会	布會	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	布势	布勢	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	布告牌	布告牌	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	布哨	布哨	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	布囊其口	布囊其口	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	布岗	布崗	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	布慈	布慈	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	布扣	布扣	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	布摆	布擺	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	布散	布散	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	布疑阵	布疑陣	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	布线	布線	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	布阵安营	布陣安營	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	布雷封锁	布雷封鎖	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	布雷的	布雷的	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	布雷舰	布雷艦	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	布雷艇	布雷艇	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	布雷速度	布雷速度	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	布雷队	布雷隊	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	常态分布	常態分布	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	当众宣布	當眾宣布	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	所布之	所布之	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	所布的	所布的	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	排兵布阵	排兵布陣	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	推陈布新	推陳布新	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	散布开	散布開	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	散布者	散布者	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	新闻发布会	新聞發布會	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	无畏布施	無畏布施	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	机关布景	機關布景	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	杯布	杯布	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	歪摆布	歪擺布	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	没做摆布	沒做擺布	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	没摆布处	沒擺布處	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	泊松分布	泊松分布	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	法布施	法布施	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	浓雾密布	濃霧密布	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	海上布雷	海上布雷	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	海湾布雷	海灣布雷	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	满布疑云	滿布疑雲	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	火箭布雷	火箭布雷	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	空中布雷	空中布雷	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	空投布雷	空投布雷	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	篷盖布	篷蓋布	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	纵横交布	縱橫交布	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	综合布线	綜合布線	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	行针布线	行針布線	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	通布图	通布圖	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	郑重宣布	鄭重宣布	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	频数分布	頻數分布	no	教育部辞典行文 382 处写「布」，19 处写「佈」	usage		72	
+s2tw	word	map	一日叫娘	一日叫娘	no	教育部辞典行文 219 处写「娘」，13 处写「孃」	usage		72	
+s2tw	word	map	三娘教子	三娘教子	no	教育部辞典行文 219 处写「娘」，13 处写「孃」	usage		72	
+s2tw	word	map	天要下雨娘要嫁人	天要下雨娘要嫁人	no	教育部辞典行文 219 处写「娘」，13 处写「孃」	usage		72	
+s2tw	word	map	天要落雨娘要嫁人	天要落雨娘要嫁人	no	教育部辞典行文 219 处写「娘」，13 处写「孃」	usage		72	
+s2tw	word	map	娘儿俩	娘兒倆	no	教育部辞典行文 219 处写「娘」，13 处写「孃」	usage		72	
+s2tw	word	map	娘家姓	娘家姓	no	教育部辞典行文 219 处写「娘」，13 处写「孃」	usage		72	
+s2tw	word	map	峇峇娘惹	峇峇娘惹	no	教育部辞典行文 219 处写「娘」，13 处写「孃」	usage		72	
+s2tw	word	map	干你娘	幹你娘	no	教育部辞典行文 219 处写「娘」，13 处写「孃」	usage		72	
+s2tw	word	map	没爹没娘	沒爹沒娘	no	教育部辞典行文 219 处写「娘」，13 处写「孃」	usage		72	
+s2tw	word	map	爷娘	爺娘	no	教育部辞典行文 219 处写「娘」，13 处写「孃」	usage		72	
+s2tw	word	map	狗娘养的	狗娘養的	no	教育部辞典行文 219 处写「娘」，13 处写「孃」	usage		72	
+s2tw	word	map	老娘儿	老娘兒	no	教育部辞典行文 219 处写「娘」，13 处写「孃」	usage		72	
+s2tw	word	map	船娘	船娘	no	教育部辞典行文 219 处写「娘」，13 处写「孃」	usage		72	
+s2tw	word	map	走娘家	走娘家	no	教育部辞典行文 219 处写「娘」，13 处写「孃」	usage		72	
+s2tw	word	map	夫力	夫力	no	教育部辞典行文 79 处写「夫」，无反例	usage		72	
+s2tw	word	map	车马夫	車馬夫	no	教育部辞典行文 79 处写「夫」，无反例	usage		72	
+s2tw	word	map	送报夫	送報夫	no	教育部辞典行文 79 处写「夫」，无反例	usage		72	
+s2tw	word	map	马车夫	馬車夫	no	教育部辞典行文 79 处写「夫」，无反例	usage		72	
+s2tw	word	map	背你	背你	no	教育部辞典行文 71 处写「背」，无反例	usage		72	
+s2tw	word	map	背债	背債	no	教育部辞典行文 71 处写「背」，无反例	usage		72	
+s2tw	word	map	背出去	背出去	no	教育部辞典行文 71 处写「背」，无反例	usage		72	
+s2tw	word	map	背包袱	背包袱	no	教育部辞典行文 71 处写「背」，无反例	usage		72	
+s2tw	word	map	背回	背回	no	教育部辞典行文 71 处写「背」，无反例	usage		72	
+s2tw	word	map	背回家去	背回家去	no	教育部辞典行文 71 处写「背」，无反例	usage		72	
+s2tw	word	map	背她	背她	no	教育部辞典行文 71 处写「背」，无反例	usage		72	
+s2tw	word	map	背小孩	背小孩	no	教育部辞典行文 71 处写「背」，无反例	usage		72	
+s2tw	word	map	背我	背我	no	教育部辞典行文 71 处写「背」，无反例	usage		72	
+s2tw	word	map	背来	背來	no	教育部辞典行文 71 处写「背」，无反例	usage		72	
+s2tw	word	map	背物	背物	no	教育部辞典行文 71 处写「背」，无反例	usage		72	
+s2tw	word	map	背筐	背筐	no	教育部辞典行文 71 处写「背」，无反例	usage		72	
+s2tw	word	map	背走	背走	no	教育部辞典行文 71 处写「背」，无反例	usage		72	
+s2tw	word	map	背饥荒	背饑荒	no	教育部辞典行文 71 处写「背」，无反例	usage		72	
+s2tw	word	map	被人背	被人背	no	教育部辞典行文 71 处写「背」，无反例	usage		72	
+s2tw	word	map	下注解	下注解	no	长词跟着已定的「注解」	usage		72	
+s2tw	word	map	不克制	不克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	与克制	與克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	个中人	個中人	no	长词跟着已定的「个中」	usage		72	
+s2tw	word	map	个中原因	個中原因	no	长词跟着已定的「个中」	usage		72	
+s2tw	word	map	个中奥妙	個中奧妙	no	长词跟着已定的「个中」	usage		72	
+s2tw	word	map	个中奥秘	個中奧祕	no	长词跟着已定的「个中」	usage		72	
+s2tw	word	map	个中强手	個中強手	no	长词跟着已定的「个中」	usage		72	
+s2tw	word	map	个中消息	個中消息	no	长词跟着已定的「个中」	usage		72	
+s2tw	word	map	个中玄机	個中玄機	no	长词跟着已定的「个中」	usage		72	
+s2tw	word	map	个中理由	個中理由	no	长词跟着已定的「个中」	usage		72	
+s2tw	word	map	个中讯息	個中訊息	no	长词跟着已定的「个中」	usage		72	
+s2tw	word	map	个中资讯	個中資訊	no	长词跟着已定的「个中」	usage		72	
+s2tw	word	map	个中道理	個中道理	no	长词跟着已定的「个中」	usage		72	
+s2tw	word	map	个中高手	個中高手	no	长词跟着已定的「个中」	usage		72	
+s2tw	word	map	个旧市	個舊市	no	长词跟着已定的「个旧」	usage		72	
+s2tw	word	map	中程计划	中程計畫	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	也克制	也克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	了无挂碍	了無罣礙	no	长词跟着已定的「挂碍」	usage		72	
+s2tw	word	map	了然于心	了然於心	no	长词跟着已定的「了然」	usage		72	
+s2tw	word	map	了解到	了解到	no	长词跟着已定的「了解」	usage		72	
+s2tw	word	map	五年计划	五年計畫	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	他克制	他克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	优游自得	優游自得	no	长词跟着已定的「优游」	usage		72	
+s2tw	word	map	你克制	你克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	信义计划	信義計畫	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	克制不了	克制不了	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	克制不住	克制不住	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	共享计划	共享計畫	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	具体计划	具體計畫	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	军队克制	軍隊克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	凌氏惠平	凌氏惠平	no	长词跟着已定的「凌氏」	usage		72	
+s2tw	word	map	力克制	力克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	力拼众敌	力拚眾敵	no	长词跟着已定的「力拼」	usage		72	
+s2tw	word	map	历史遗迹	歷史遺跡	no	长词跟着已定的「遗迹」	usage		72	
+s2tw	word	map	原野游侠	原野游俠	no	长词跟着已定的「游侠」	usage		72	
+s2tw	word	map	发泄出来	發洩出來	no	长词跟着已定的「发泄」	usage		72	
+s2tw	word	map	口腹之欲	口腹之欲	no	长词跟着已定的「之欲」	usage		72	
+s2tw	word	map	古腾堡计划	古騰堡計畫	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	可以克制	可以克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	君子坦荡荡小人长戚戚	君子坦蕩蕩小人長戚戚	no	长词跟着已定的「戚戚」	usage		72	
+s2tw	word	map	和克制	和克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	商业计划	商業計畫	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	回归潮	回歸潮	no	长词跟着已定的「回归」	usage		72	
+s2tw	word	map	回归热	回歸熱	no	长词跟着已定的「回归」	usage		72	
+s2tw	word	map	国家发展计划委员会	國家發展計畫委員會	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	国家计划委员会	國家計畫委員會	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	国建计划	國建計畫	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	在克制	在克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	地克制	地克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	够克制	夠克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	大表惊叹	大表驚嘆	no	长词跟着已定的「惊叹」	usage		72	
+s2tw	word	map	她克制	她克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	学习计划	學習計畫	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	家具行	家具行	no	长词跟着已定的「家具」	usage		72	
+s2tw	word	map	小岩洞	小岩洞	no	长词跟着已定的「岩洞」	usage		72	
+s2tw	word	map	就克制	就克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	应克制	應克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	弦乐团	弦樂團	no	长词跟着已定的「弦乐」	usage		72	
+s2tw	word	map	彼此克制	彼此克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	得克制	得克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	快克制	快克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	您克制	您克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	想克制	想克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	意克制	意克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	我克制	我克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	扎实推进	扎實推進	no	长词跟着已定的「扎实」	usage		72	
+s2tw	word	map	折合椅	折合椅	no	长词跟着已定的「折合」	usage		72	
+s2tw	word	map	按照计划	按照計畫	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	据了解	據了解	no	长词跟着已定的「了解」	usage		72	
+s2tw	word	map	救恩计划	救恩計畫	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	散兵游勇	散兵游勇	no	长词跟着已定的「游勇」	usage		72	
+s2tw	word	map	早有计划	早有計畫	no	长词跟着已定的「有计划」	usage		72	
+s2tw	word	map	易克制	易克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	核计划	核計畫	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	浅尝者	淺嚐者	no	长词跟着已定的「浅尝」	usage		72	
+s2tw	word	map	游侠骑士	游俠騎士	no	长词跟着已定的「游侠」	usage		72	
+s2tw	word	map	烟袋嘴	煙袋嘴	no	长词跟着已定的「烟袋」	usage		72	
+s2tw	word	map	烟袋油子	煙袋油子	no	长词跟着已定的「烟袋」	usage		72	
+s2tw	word	map	物欲世界	物欲世界	no	长词跟着已定的「物欲」	usage		72	
+s2tw	word	map	物欲横流	物欲橫流	no	长词跟着已定的「物欲」	usage		72	
+s2tw	word	map	相克制	相克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	统一计划	統一計畫	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	而克制	而克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	能克制	能克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	脱衣舞娘	脫衣舞孃	no	长词跟着已定的「舞娘」	usage		72	
+s2tw	word	map	蒙头大睡	蒙頭大睡	no	长词跟着已定的「蒙头」	usage		72	
+s2tw	word	map	蒙头衲被	蒙頭衲被	no	长词跟着已定的「蒙头」	usage		72	
+s2tw	word	map	行动计划	行動計畫	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	要克制	要克制	no	长词跟着已定的「克制」	usage		72	
+s2tw	word	map	计划图	計畫圖	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	计划性	計畫性	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	计划案	計畫案	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	计划生育	計畫生育	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	计划目标	計畫目標	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	计划署	計畫署	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	计划者	計畫者	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	购物欲	購物欲	no	长词跟着已定的「物欲」	usage		72	
+s2tw	word	map	赞叹不已	讚嘆不已	no	长词跟着已定的「赞叹」	usage		72	
+s2tw	word	map	赞叹声	讚嘆聲	no	长词跟着已定的「赞叹」	usage		72	
+s2tw	word	map	超计划利润	超計畫利潤	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	转注字	轉注字	no	长词跟着已定的「转注」	usage		72	
+s2tw	word	map	通盘计划	通盤計畫	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	长程计划	長程計畫	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	阿波罗计划	阿波羅計畫	no	长词跟着已定的「计划」	usage		72	
+s2tw	word	map	霉气冲天	霉氣沖天	no	长词跟着已定的「霉气」	usage		72	
+s2tw	word	map	霉运当头	霉運當頭	no	长词跟着已定的「霉运」	usage		72	
+s2tw	word	map	霹雳游侠	霹靂游俠	no	长词跟着已定的「游侠」	usage		72	
+s2tw	word	map	颁发奖杯	頒發獎杯	no	长词跟着已定的「奖杯」	usage		72	
+s2tw	word	map	鼻烟盒	鼻煙盒	no	长词跟着已定的「鼻烟」	usage		72	
+s2hk	word	map	一周年	一周年	no	长词跟着已定的「周年」	usage		72	
+s2hk	word	map	三周年	三周年	no	长词跟着已定的「周年」	usage		72	
+s2hk	word	map	两周年	兩周年	no	长词跟着已定的「周年」	usage		72	
+s2hk	word	map	个中三昧	個中三昧	no	长词跟着已定的「个中」	usage		72	
+s2hk	word	map	个中人	個中人	no	长词跟着已定的「个中」	usage		72	
+s2hk	word	map	个中原因	個中原因	no	长词跟着已定的「个中」	usage		72	
+s2hk	word	map	个中奥妙	個中奧妙	no	长词跟着已定的「个中」	usage		72	
+s2hk	word	map	个中奥秘	個中奧祕	no	长词跟着已定的「个中」	usage		72	
+s2hk	word	map	个中好手	個中好手	no	长词跟着已定的「个中」	usage		72	
+s2hk	word	map	个中强手	個中強手	no	长词跟着已定的「个中」	usage		72	
+s2hk	word	map	个中消息	個中消息	no	长词跟着已定的「个中」	usage		72	
+s2hk	word	map	个中滋味	個中滋味	no	长词跟着已定的「个中」	usage		72	
+s2hk	word	map	个中玄机	個中玄機	no	长词跟着已定的「个中」	usage		72	
+s2hk	word	map	个中理由	個中理由	no	长词跟着已定的「个中」	usage		72	
+s2hk	word	map	个中讯息	個中訊息	no	长词跟着已定的「个中」	usage		72	
+s2hk	word	map	个中资讯	個中資訊	no	长词跟着已定的「个中」	usage		72	
+s2hk	word	map	个中道理	個中道理	no	长词跟着已定的「个中」	usage		72	
+s2hk	word	map	个中高手	個中高手	no	长词跟着已定的「个中」	usage		72	
+s2hk	word	map	个旧县	個舊縣	no	长词跟着已定的「个旧」	usage		72	
+s2hk	word	map	个旧市	個舊市	no	长词跟着已定的「个旧」	usage		72	
+s2hk	word	map	二项式系数	二項式系數	no	长词跟着已定的「系数」	usage		72	
+s2hk	word	map	五周年	五周年	no	长词跟着已定的「周年」	usage		72	
+s2hk	word	map	人欲横流	人欲橫流	no	长词跟着已定的「人欲」	usage		72	
+s2hk	word	map	会合周期	會合周期	no	长词跟着已定的「周期」	usage		72	
+s2hk	word	map	传热系数	傳熱系數	no	长词跟着已定的「系数」	usage		72	
+s2hk	word	map	体胀系数	體脹系數	no	长词跟着已定的「系数」	usage		72	
+s2hk	word	map	借助于	借助於	no	长词跟着已定的「借助」	usage		72	
+s2hk	word	map	偏相关系数	偏相關系數	no	长词跟着已定的「系数」	usage		72	
+s2hk	word	map	元素周期表	元素周期表	no	长词跟着已定的「周期」	usage		72	
+s2hk	word	map	光周期	光周期	no	长词跟着已定的「周期」	usage		72	
+s2hk	word	map	八周年	八周年	no	长词跟着已定的「周年」	usage		72	
+s2hk	word	map	六周年	六周年	no	长词跟着已定的「周年」	usage		72	
+s2hk	word	map	凌氏惠平	凌氏惠平	no	长词跟着已定的「凌氏」	usage		72	
+s2hk	word	map	利用系数	利用系數	no	长词跟着已定的「系数」	usage		72	
+s2hk	word	map	劲度系数	勁度系數	no	长词跟着已定的「系数」	usage		72	
+s2hk	word	map	北回归线	北回歸線	no	长词跟着已定的「回归」	usage		72	
+s2hk	word	map	十周年	十周年	no	长词跟着已定的「周年」	usage		72	
+s2hk	word	map	南回归线	南回歸線	no	长词跟着已定的「回归」	usage		72	
+s2hk	word	map	双周期性	雙周期性	no	长词跟着已定的「周期」	usage		72	
+s2hk	word	map	发情周期	發情周期	no	长词跟着已定的「周期」	usage		72	
+s2hk	word	map	变异系数	變異系數	no	长词跟着已定的「系数」	usage		72	
+s2hk	word	map	周年庆	周年慶	no	长词跟着已定的「周年」	usage		72	
+s2hk	word	map	周年纪念	周年紀念	no	长词跟着已定的「周年」	usage		72	
+s2hk	word	map	周年视差	周年視差	no	长词跟着已定的「周年」	usage		72	
+s2hk	word	map	周期函数	周期函數	no	长词跟着已定的「周期」	usage		72	
+s2hk	word	map	周期彗星	周期彗星	no	长词跟着已定的「周期」	usage		72	
+s2hk	word	map	周期律	周期律	no	长词跟着已定的「周期」	usage		72	
+s2hk	word	map	周期性	周期性	no	长词跟着已定的「周期」	usage		72	
+s2hk	word	map	周期数	周期數	no	长词跟着已定的「周期」	usage		72	
+s2hk	word	map	周期系	周期系	no	长词跟着已定的「周期」	usage		72	
+s2hk	word	map	周期表	周期表	no	长词跟着已定的「周期」	usage		72	
+s2hk	word	map	周期解	周期解	no	长词跟着已定的「周期」	usage		72	
+s2hk	word	map	四周年	四周年	no	长词跟着已定的「周年」	usage		72	
+s2hk	word	map	回归年	回歸年	no	长词跟着已定的「回归」	usage		72	
+s2hk	word	map	回归潮	回歸潮	no	长词跟着已定的「回归」	usage		72	
+s2hk	word	map	回归热	回歸熱	no	长词跟着已定的「回归」	usage		72	
+s2hk	word	map	回归线	回歸線	no	长词跟着已定的「回归」	usage		72	
+s2hk	word	map	家具行	家具行	no	长词跟着已定的「家具」	usage		72	
+s2hk	word	map	尽快地	盡快地	no	长词跟着已定的「尽快」	usage		72	
+s2hk	word	map	开发周期	開發周期	no	长词跟着已定的「周期」	usage		72	
+s2hk	word	map	恒星周期	恆星周期	no	长词跟着已定的「周期」	usage		72	
+s2hk	word	map	房室结回路	房室結回路	no	长词跟着已定的「回路」	usage		72	
+s2hk	word	map	摩擦系数	摩擦系數	no	长词跟着已定的「系数」	usage		72	
+s2hk	word	map	放大系数	放大系數	no	长词跟着已定的「系数」	usage		72	
+s2hk	word	map	数字系数	數字系數	no	长词跟着已定的「系数」	usage		72	
+s2hk	word	map	杨氏系数	楊氏系數	no	长词跟着已定的「系数」	usage		72	
+s2hk	word	map	查找周期	查找周期	no	长词跟着已定的「周期」	usage		72	
+s2hk	word	map	水面系数	水面系數	no	长词跟着已定的「系数」	usage		72	
+s2hk	word	map	波浪周期	波浪周期	no	长词跟着已定的「周期」	usage		72	
+s2hk	word	map	生命周期	生命周期	no	长词跟着已定的「周期」	usage		72	
+s2hk	word	map	繁殖系数	繁殖系數	no	长词跟着已定的「系数」	usage		72	
+s2hk	word	map	细胞周期	細胞周期	no	长词跟着已定的「周期」	usage		72	
+s2hk	word	map	经济周期	經濟周期	no	长词跟着已定的「周期」	usage		72	
+s2hk	word	map	置信系数	置信系數	no	长词跟着已定的「系数」	usage		72	
+s2hk	word	map	贝他系数	貝他系數	no	长词跟着已定的「系数」	usage		72	
+s2hk	word	map	零周期	零周期	no	长词跟着已定的「周期」	usage		72	
+s2hk	word	map	零系数	零系數	no	长词跟着已定的「系数」	usage		72	
+s2jp	word	map	上升为	上昇為	no	长词跟着已定的「上升」	usage		72	
+s2jp	word	map	上升趋势	上昇趨勢	no	长词跟着已定的「上升」	usage		72	
+s2jp	word	map	不了解	不了解	no	长词跟着已定的「了解」	usage		72	
+s2jp	word	map	个中三昧	個中三昧	no	长词跟着已定的「个中」	usage		72	
+s2jp	word	map	个中人	個中人	no	长词跟着已定的「个中」	usage		72	
+s2jp	word	map	个中原因	個中原因	no	长词跟着已定的「个中」	usage		72	
+s2jp	word	map	个中奥妙	個中奥妙	no	长词跟着已定的「个中」	usage		72	
+s2jp	word	map	个中奥秘	個中奥秘	no	长词跟着已定的「个中」	usage		72	
+s2jp	word	map	个中好手	個中好手	no	长词跟着已定的「个中」	usage		72	
+s2jp	word	map	个中强手	個中強手	no	长词跟着已定的「个中」	usage		72	
+s2jp	word	map	个中消息	個中消息	no	长词跟着已定的「个中」	usage		72	
+s2jp	word	map	个中滋味	個中滋味	no	长词跟着已定的「个中」	usage		72	
+s2jp	word	map	个中玄机	個中玄機	no	长词跟着已定的「个中」	usage		72	
+s2jp	word	map	个中理由	個中理由	no	长词跟着已定的「个中」	usage		72	
+s2jp	word	map	个中讯息	個中訊息	no	长词跟着已定的「个中」	usage		72	
+s2jp	word	map	个中资讯	個中資訊	no	长词跟着已定的「个中」	usage		72	
+s2jp	word	map	个中道理	個中道理	no	长词跟着已定的「个中」	usage		72	
+s2jp	word	map	个中高手	個中高手	no	长词跟着已定的「个中」	usage		72	
+s2jp	word	map	个旧县	個旧県	no	长词跟着已定的「个旧」	usage		72	
+s2jp	word	map	个旧市	個旧市	no	长词跟着已定的「个旧」	usage		72	
+s2jp	word	map	中程计划	中程計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	了解到	了解到	no	长词跟着已定的「了解」	usage		72	
+s2jp	word	map	五年计划	五年計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	企划书	企画書	no	长词跟着已定的「企划」	usage		72	
+s2jp	word	map	企划人	企画人	no	长词跟着已定的「企划」	usage		72	
+s2jp	word	map	企划厅	企画庁	no	长词跟着已定的「企划」	usage		72	
+s2jp	word	map	企划处	企画処	no	长词跟着已定的「企划」	usage		72	
+s2jp	word	map	企划案	企画案	no	长词跟着已定的「企划」	usage		72	
+s2jp	word	map	企划组	企画組	no	长词跟着已定的「企划」	usage		72	
+s2jp	word	map	企划部	企画部	no	长词跟着已定的「企划」	usage		72	
+s2jp	word	map	会合周期	会合周期	no	长词跟着已定的「周期」	usage		72	
+s2jp	word	map	信义计划	信義計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	元素周期表	元素周期表	no	长词跟着已定的「周期」	usage		72	
+s2jp	word	map	光周期	光周期	no	长词跟着已定的「周期」	usage		72	
+s2jp	word	map	全国劳动模范	全国労働模範	no	长词跟着已定的「劳动」	usage		72	
+s2jp	word	map	共享计划	共享計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	具体计划	具体計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	冉冉上升	冉冉上昇	no	长词跟着已定的「上升」	usage		72	
+s2jp	word	map	劳动党	労働党	no	长词跟着已定的「劳动」	usage		72	
+s2jp	word	map	劳动合同	労働合同	no	长词跟着已定的「劳动」	usage		72	
+s2jp	word	map	劳动基准法	労働基準法	no	长词跟着已定的「劳动」	usage		72	
+s2jp	word	map	劳动模范	労働模範	no	长词跟着已定的「劳动」	usage		72	
+s2jp	word	map	升任为	昇任為	no	长词跟着已定的「升任」	usage		72	
+s2jp	word	map	升格为	昇格為	no	长词跟着已定的「升格」	usage		72	
+s2jp	word	map	升格成	昇格成	no	长词跟着已定的「升格」	usage		72	
+s2jp	word	map	升降机	昇降機	no	长词跟着已定的「升降」	usage		72	
+s2jp	word	map	升降梯	昇降梯	no	长词跟着已定的「升降」	usage		72	
+s2jp	word	map	升降舵	昇降舵	no	长词跟着已定的「升降」	usage		72	
+s2jp	word	map	升降记号	昇降記号	no	长词跟着已定的「升降」	usage		72	
+s2jp	word	map	卷扬机	巻揚機	no	长词跟着已定的「卷扬」	usage		72	
+s2jp	word	map	历史遗迹	歴史遺跡	no	长词跟着已定的「遗迹」	usage		72	
+s2jp	word	map	双周期性	双周期性	no	长词跟着已定的「周期」	usage		72	
+s2jp	word	map	反复不一	反復不一	no	长词跟着已定的「反复」	usage		72	
+s2jp	word	map	反复不定	反復不定	no	长词跟着已定的「反复」	usage		72	
+s2jp	word	map	反复不常	反復不常	no	长词跟着已定的「反复」	usage		72	
+s2jp	word	map	反复思维	反復思維	no	长词跟着已定的「反复」	usage		72	
+s2jp	word	map	反复思量	反復思量	no	长词跟着已定的「反复」	usage		72	
+s2jp	word	map	反复性	反復性	no	长词跟着已定的「反复」	usage		72	
+s2jp	word	map	反复无常	反復無常	no	长词跟着已定的「反复」	usage		72	
+s2jp	word	map	发情周期	発情周期	no	长词跟着已定的「周期」	usage		72	
+s2jp	word	map	古腾堡计划	古騰堡計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	周期函数	周期函数	no	长词跟着已定的「周期」	usage		72	
+s2jp	word	map	周期彗星	周期彗星	no	长词跟着已定的「周期」	usage		72	
+s2jp	word	map	周期律	周期律	no	长词跟着已定的「周期」	usage		72	
+s2jp	word	map	周期性	周期性	no	长词跟着已定的「周期」	usage		72	
+s2jp	word	map	周期数	周期数	no	长词跟着已定的「周期」	usage		72	
+s2jp	word	map	周期系	周期系	no	长词跟着已定的「周期」	usage		72	
+s2jp	word	map	周期表	周期表	no	长词跟着已定的「周期」	usage		72	
+s2jp	word	map	周期解	周期解	no	长词跟着已定的「周期」	usage		72	
+s2jp	word	map	商业计划	商業計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	国家发展计划委员会	国家発展計画委員会	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	国家计划委员会	国家計画委員会	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	国建计划	国建計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	复杂劳动	複雑労働	no	长词跟着已定的「劳动」	usage		72	
+s2jp	word	map	太阳神计划	太陽神計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	学习计划	学習計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	定计划	定計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	实业计划	実業計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	家庭计划	家庭計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	平面雕刻	平面彫刻	no	长词跟着已定的「雕刻」	usage		72	
+s2jp	word	map	开发周期	開発周期	no	长词跟着已定的「周期」	usage		72	
+s2jp	word	map	循环反复	循環反復	no	长词跟着已定的「反复」	usage		72	
+s2jp	word	map	恒星周期	恒星周期	no	长词跟着已定的「周期」	usage		72	
+s2jp	word	map	恶心感	悪心感	no	长词跟着已定的「恶心」	usage		72	
+s2jp	word	map	打恶心	打悪心	no	长词跟着已定的「恶心」	usage		72	
+s2jp	word	map	扩厂计划	拡廠計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	按照计划	按照計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	按计划	按計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	据了解	拠了解	no	长词跟着已定的「了解」	usage		72	
+s2jp	word	map	救恩计划	救恩計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	教学计划	教学計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	早有计划	早有計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	有计划	有計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	朝鲜劳动党	朝鮮労働党	no	长词跟着已定的「劳动」	usage		72	
+s2jp	word	map	木雕像	木彫像	no	长词跟着已定的「木雕」	usage		72	
+s2jp	word	map	木雕家	木彫家	no	长词跟着已定的「木雕」	usage		72	
+s2jp	word	map	木雕师	木彫師	no	长词跟着已定的「木雕」	usage		72	
+s2jp	word	map	木雕泥塑	木彫泥塑	no	长词跟着已定的「木雕」	usage		72	
+s2jp	word	map	木雕节	木彫節	no	长词跟着已定的「木雕」	usage		72	
+s2jp	word	map	查找周期	査找周期	no	长词跟着已定的「周期」	usage		72	
+s2jp	word	map	核计划	核計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	梅干菜	梅干菜	no	长词跟着已定的「梅干」	usage		72	
+s2jp	word	map	毁誉参半	毀誉参半	no	长词跟着已定的「毁誉」	usage		72	
+s2jp	word	map	水龙卷	水竜巻	no	长词跟着已定的「龙卷」	usage		72	
+s2jp	word	map	波浪周期	波浪周期	no	长词跟着已定的「周期」	usage		72	
+s2jp	word	map	泥塑木雕	泥塑木彫	no	长词跟着已定的「木雕」	usage		72	
+s2jp	word	map	浮游动物	浮遊動物	no	长词跟着已定的「浮游」	usage		72	
+s2jp	word	map	浮游植物	浮遊植物	no	长词跟着已定的「浮游」	usage		72	
+s2jp	word	map	浮游生物	浮遊生物	no	长词跟着已定的「浮游」	usage		72	
+s2jp	word	map	游牧区	遊牧区	no	长词跟着已定的「游牧」	usage		72	
+s2jp	word	map	游牧民族	遊牧民族	no	长词跟着已定的「游牧」	usage		72	
+s2jp	word	map	游离层	遊離層	no	长词跟着已定的「游离」	usage		72	
+s2jp	word	map	游离电子	遊離電子	no	长词跟着已定的「游离」	usage		72	
+s2jp	word	map	游离票	遊離票	no	长词跟着已定的「游离」	usage		72	
+s2jp	word	map	游离辐射	遊離輻射	no	长词跟着已定的「游离」	usage		72	
+s2jp	word	map	生命周期	生命周期	no	长词跟着已定的「周期」	usage		72	
+s2jp	word	map	石屋制果	石屋製菓	no	长词跟着已定的「制果」	usage		72	
+s2jp	word	map	精炼厂	精錬廠	no	长词跟着已定的「精炼」	usage		72	
+s2jp	word	map	精炼炉	精錬炉	no	长词跟着已定的「精炼」	usage		72	
+s2jp	word	map	系船桩	係船樁	no	长词跟着已定的「系船」	usage		72	
+s2jp	word	map	细胞周期	細胞周期	no	长词跟着已定的「周期」	usage		72	
+s2jp	word	map	经济周期	経済周期	no	长词跟着已定的「周期」	usage		72	
+s2jp	word	map	经济计划	経済計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	统一计划	統一計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	节节上升	節節上昇	no	长词跟着已定的「上升」	usage		72	
+s2jp	word	map	葱葱郁郁	葱葱鬱鬱	no	长词跟着已定的「郁郁」	usage		72	
+s2jp	word	map	行动计划	行動計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	行政区划	行政区画	no	长词跟着已定的「区划」	usage		72	
+s2jp	word	map	行政区划图	行政区画図	no	长词跟着已定的「区划」	usage		72	
+s2jp	word	map	袅袅上升	裊裊上昇	no	长词跟着已定的「上升」	usage		72	
+s2jp	word	map	西梅干	西梅干	no	长词跟着已定的「梅干」	usage		72	
+s2jp	word	map	计划书	計画書	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	计划图	計画図	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	计划好	計画好	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	计划性	計画性	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	计划案	計画案	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	计划生育	計画生育	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	计划目标	計画目標	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	计划经济	計画経済	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	计划署	計画署	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	计划者	計画者	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	赞美有加	賛美有加	no	长词跟着已定的「赞美」	usage		72	
+s2jp	word	map	赞美歌	賛美歌	no	长词跟着已定的「赞美」	usage		72	
+s2jp	word	map	赞美诗	賛美詩	no	长词跟着已定的「赞美」	usage		72	
+s2jp	word	map	超计划利润	超計画利潤	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	通盘计划	通盤計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	都市计划	都市計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	长程计划	長程計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	阿波罗计划	阿波羅計画	no	长词跟着已定的「计划」	usage		72	
+s2jp	word	map	雕刻出	彫刻出	no	长词跟着已定的「雕刻」	usage		72	
+s2jp	word	map	雕刻刀	彫刻刀	no	长词跟着已定的「雕刻」	usage		72	
+s2jp	word	map	雕刻匠	彫刻匠	no	长词跟着已定的「雕刻」	usage		72	
+s2jp	word	map	雕刻品	彫刻品	no	长词跟着已定的「雕刻」	usage		72	
+s2jp	word	map	雕刻家	彫刻家	no	长词跟着已定的「雕刻」	usage		72	
+s2jp	word	map	雕刻师	彫刻師	no	长词跟着已定的「雕刻」	usage		72	
+s2jp	word	map	雕刻术	彫刻術	no	长词跟着已定的「雕刻」	usage		72	
+s2jp	word	map	雕刻画	彫刻画	no	长词跟着已定的「雕刻」	usage		72	
+s2jp	word	map	雕塑品	彫塑品	no	长词跟着已定的「雕塑」	usage		72	
+s2jp	word	map	雕塑家	彫塑家	no	长词跟着已定的「雕塑」	usage		72	
+s2jp	word	map	零周期	零周期	no	长词跟着已定的「周期」	usage		72	
+s2jp	word	map	非游离辐射伤害	非遊離輻射傷害	no	长词跟着已定的「游离」	usage		72	
+s2jp	word	map	龙卷风	竜巻風	no	长词跟着已定的「龙卷」	usage		72	
+s2gov	word	general	抵触	牴觸	no	辨析字典【特例】：「牴」只用于「牴觸、牴牾」；香港改写「抵觸」后，规范繁体不跟	dictionary		72	
+t2jp.direct	word	map	氛圍	雰囲	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	吊辭	弔辞	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	平愈	平癒	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	淨琉璃	浄瑠璃	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	噁心	悪心	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	令娘	令嬢	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	愛娘	愛嬢	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	勞動	労働	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	稼動	稼働	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	和果子	和菓子	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	洋果子	洋菓子	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	氛圍氣	雰囲気	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	出乎預料	出乎予料	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預借	予借	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預製	予製	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預製構件	予製構件	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預卜	予卜	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預後	予後	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預處理器	予処理器	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預徵	予徴	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預想出	予想出	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預扣	予扣	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預料出	予料出	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預測出	予測出	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預算表	予算表	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預警系統	予警系統	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預防接種	予防接種	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預防注射	予防注射	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預防針	予防針	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預習	予習	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預付	予付	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預兆	予兆	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預先	予先	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預告	予告	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預備	予備	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預定	予定	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預想	予想	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預感	予感	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預報	予報	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預料	予料	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預期	予期	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預測	予測	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預演	予演	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預知	予知	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預示	予示	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預祝	予祝	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預籌	予籌	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預算	予算	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預約	予約	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預繳	予繳	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預藏	予藏	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預見	予見	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預視	予視	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預言	予言	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預警	予警	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預計	予計	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預訂	予訂	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預謀	予謀	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預賽	予賽	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預選	予選	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預防	予防	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預估	予估	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預埋	予埋	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預留	予留	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預售	予售	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預購	予購	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預設	予設	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預審	予審	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預科	予科	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預支	予支	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預斷	予断	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預熱	予熱	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預裝	予装	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預覽	予覧	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預判	予判	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預展	予展	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預産	予産	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預產	予産	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預處	予処	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預收	予收	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預置	予置	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預拌	予拌	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預行	予行	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp.direct	word	map	預應	予応	no	和简体转日文同一依据（日本法令、常用漢字表用例）	usage		72	
+t2jp	char	map	礦	鉱	no	常用漢字表「鉱」；日本法令 6,602 处如此，无反例	standard		72	
+t2jp	char	map	娛	娯	no	常用漢字表的写法「娯」；字体差别	standard		72	
+t2jp	char	map	沉	沈	no	常用漢字表的写法「沈」；日本官方文字没有「沉」	standard		72	
+t2jp	char	map	軀	躯	no	日本法令「躯体」；字体差别	standard		72	
+t2jp	char	map	馱	駄	no	常用漢字表的写法「駄」；字体差别	standard		72	
+t2jp	char	map	榨	搾	no	常用漢字表的写法「搾」（搾取、圧搾）	standard		72	
+t2jp.direct	word	map	預金	預金	no	存放、参与的意思，或人名，不是「事先」	usage		72	
+t2jp.direct	word	map	預託	預託	no	存放、参与的意思，或人名，不是「事先」	usage		72	
+t2jp.direct	word	map	預貯金	預貯金	no	存放、参与的意思，或人名，不是「事先」	usage		72	
+t2jp.direct	word	map	預存	預存	no	存放、参与的意思，或人名，不是「事先」	usage		72	
+t2jp.direct	word	map	干預	干預	no	存放、参与的意思，或人名，不是「事先」	usage		72	
+t2jp.direct	word	map	參預	参預	no	存放、参与的意思，或人名，不是「事先」	usage		72	
+t2jp.direct	word	map	参預	参預	no	存放、参与的意思，或人名，不是「事先」	usage		72	
+t2jp.direct	word	map	杜預	杜預	no	存放、参与的意思，或人名，不是「事先」	usage		72	
+t2jp.direct	word	map	虞預	虞預	no	存放、参与的意思，或人名，不是「事先」	usage		72	
+t2jp	char	map	閒	閑	no	常用漢字表「閑」（閑静、繁閑）；只管简体「闲」：古书里的「閒」多是「間」，繁体原文不动	standard		72	
+t2jp.direct	char	map	閒	閒	no	常用漢字表「閑」（閑静、繁閑）；只管简体「闲」：古书里的「閒」多是「間」，繁体原文不动	standard		72	
+jp2t	word	map	予埋	預埋	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2s	word	map	予埋	預埋	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2t	word	map	予製	預製	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2s	word	map	予製	預製	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2t	word	map	予処理	預處理	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2s	word	map	予処理	預處理	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2t	word	map	予警	預警	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2s	word	map	予警	預警	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2t	word	map	予賽	預賽	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2s	word	map	予賽	預賽	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2t	word	map	予熱	預熱	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2s	word	map	予熱	預熱	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2t	word	map	予拌	預拌	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2s	word	map	予拌	預拌	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2t	word	map	予售	預售	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2s	word	map	予售	預售	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2t	word	map	予購	預購	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2s	word	map	予購	預購	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2t	word	map	予装	預裝	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2s	word	map	予装	預裝	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2t	word	map	予演	預演	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2s	word	map	予演	預演	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2t	word	map	予估	預估	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+jp2s	word	map	予估	預估	no	「予」在词里是预先的意思，中文作「預」（第 42 条（1）的做法）；简体转日文写出来的词要能转回	usage		72	
+t2jp.direct	word	map	計劃	計画	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	standard		72	
+t2jp.direct	word	map	企劃	企画	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	standard		72	
+t2jp.direct	word	map	區劃	区画	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	standard		72	
+t2jp.direct	word	map	整齊劃一	整斉画一	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	standard		72	
+t2jp.direct	word	map	劃一不二	画一不二	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	standard		72	
+t2jp.direct	word	map	劃一的	画一的	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	standard		72	
+t2jp.direct	word	map	劃一性	画一性	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	standard		72	
+t2jp.direct	word	map	劃一化	画一化	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	standard		72	
+t2jp.direct	word	map	區劃分	区劃分	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	區劃歸	区劃帰	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	區劃入	区劃入	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	區劃出	区劃出	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	區劃定	区劃定	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	區劃給	区劃給	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	區劃撥	区劃撥	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	區劃設	区劃設	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	區劃成	区劃成	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	區劃為	区劃為	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	區劃在	区劃在	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	區劃到	区劃到	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	區劃作	区劃作	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	區劃開	区劃開	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	區劃走	区劃走	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	區劃爲	区劃為	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	行政區劃分	行政区劃分	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	設計劃分	設計劃分	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	統計劃分	統計劃分	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	估計劃分	估計劃分	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	預計劃分	予計劃分	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	預計劃撥	予計劃撥	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	預計劃出	予計劃出	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	預計劃歸	予計劃帰	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	預計劃入	予計劃入	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	統計劃撥	統計劃撥	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	予計劃分	予計劃分	no	上一行写出来的词再转一遍不变	usage		72	
+t2jp.direct	word	map	予計劃撥	予計劃撥	no	上一行写出来的词再转一遍不变	usage		72	
+t2jp.direct	word	map	予計劃出	予計劃出	no	上一行写出来的词再转一遍不变	usage		72	
+t2jp.direct	word	map	予計劃帰	予計劃帰	no	上一行写出来的词再转一遍不变	usage		72	
+t2jp.direct	word	map	予計劃入	予計劃入	no	上一行写出来的词再转一遍不变	usage		72	
+t2jp.direct	word	map	建設計劃	建設計画	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	系統計劃	系統計画	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	評估計劃	評估計画	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+t2jp.direct	word	map	干預計劃	干預計画	no	日本官方改用的字；第 42 条的例外，只限这 6 个词；跨词的「地區／劃分」不换	usage		72	
+jp2t	word	map	企画	企劃	no	第 42 条的例外（6 个词）的回程：日文「企画」中文写「企劃」	usage		72	
+jp2s	word	map	企画	企劃	no	第 42 条的例外（6 个词）的回程：日文「企画」中文写「企劃」	usage		72	
+jp2t	word	map	区画	區劃	no	第 42 条的例外（6 个词）的回程：日文「区画」中文写「區劃」	usage		72	
+jp2s	word	map	区画	區劃	no	第 42 条的例外（6 个词）的回程：日文「区画」中文写「區劃」	usage		72	
+jp2t	word	map	整斉画一	整齊劃一	no	第 42 条的例外（6 个词）的回程：日文「整斉画一」中文写「整齊劃一」	usage		72	
+jp2s	word	map	整斉画一	整齊劃一	no	第 42 条的例外（6 个词）的回程：日文「整斉画一」中文写「整齊劃一」	usage		72	
+jp2t	word	map	画一不二	劃一不二	no	第 42 条的例外（6 个词）的回程：日文「画一不二」中文写「劃一不二」	usage		72	
+jp2s	word	map	画一不二	劃一不二	no	第 42 条的例外（6 个词）的回程：日文「画一不二」中文写「劃一不二」	usage		72	
+jp2t	word	map	画一的	劃一的	no	第 42 条的例外（6 个词）的回程：日文「画一的」中文写「劃一的」	usage		72	
+jp2s	word	map	画一的	劃一的	no	第 42 条的例外（6 个词）的回程：日文「画一的」中文写「劃一的」	usage		72	
+jp2t	word	map	画一性	劃一性	no	第 42 条的例外（6 个词）的回程：日文「画一性」中文写「劃一性」	usage		72	
+jp2s	word	map	画一性	劃一性	no	第 42 条的例外（6 个词）的回程：日文「画一性」中文写「劃一性」	usage		72	
+jp2t	word	map	画一化	劃一化	no	第 42 条的例外（6 个词）的回程：日文「画一化」中文写「劃一化」	usage		72	
+jp2s	word	map	画一化	劃一化	no	第 42 条的例外（6 个词）的回程：日文「画一化」中文写「劃一化」	usage		72	
+jp2t	word	map	疎通	疏通	no	第 42 条的例外（6 个词）的回程：日文「疎通」中文写「疏通」	usage		72	
+jp2s	word	map	疎通	疏通	no	第 42 条的例外（6 个词）的回程：日文「疎通」中文写「疏通」	usage		72	
+jp2t	word	map	疎明	疏明	no	第 42 条的例外（6 个词）的回程：日文「疎明」中文写「疏明」	usage		72	
+jp2s	word	map	疎明	疏明	no	第 42 条的例外（6 个词）的回程：日文「疎明」中文写「疏明」	usage		72	
+jp2gov	word	map	計画	計劃	no	第 42 条的例外（6 个词）的回程：日文「計画」中文写「計劃」；附件1「划（劃）」	standard		72	
+jp2hk	word	map	計畫	計劃	no	第 42 条的例外（6 个词）的回程：日文「計画」中文写「計劃」；香港法例 9,607 处写「計劃」，没有「計畫」	usage		72	
+jp2jp	word	map	計劃	計画	no	第 42 条的例外（6 个词）：转日文时不管原文是哪种字都写日本现在的写法	standard		72	
+jp2jp	word	map	计划	計画	no	第 42 条的例外（6 个词）：转日文时不管原文是哪种字都写日本现在的写法	standard		72	
+jp2jp	word	map	企劃	企画	no	第 42 条的例外（6 个词）：转日文时不管原文是哪种字都写日本现在的写法	standard		72	
+jp2jp	word	map	區劃	区画	no	第 42 条的例外（6 个词）：转日文时不管原文是哪种字都写日本现在的写法	standard		72	
+jp2jp	word	map	区劃	区画	no	第 42 条的例外（6 个词）：转日文时不管原文是哪种字都写日本现在的写法	standard		72	
+jp2jp	word	map	劃一的	画一的	no	第 42 条的例外（6 个词）：转日文时不管原文是哪种字都写日本现在的写法	standard		72	
+jp2jp	word	map	劃一性	画一性	no	第 42 条的例外（6 个词）：转日文时不管原文是哪种字都写日本现在的写法	standard		72	
+jp2jp	word	map	劃一化	画一化	no	第 42 条的例外（6 个词）：转日文时不管原文是哪种字都写日本现在的写法	standard		72	
+jp2jp	word	map	企划	企画	no	第 42 条的例外（6 个词）：转日文时不管原文是哪种字都写日本现在的写法	standard		72	
+jp2jp	word	map	区划	区画	no	第 42 条的例外（6 个词）：转日文时不管原文是哪种字都写日本现在的写法	standard		72	
+jp2jp	word	map	划一的	画一的	no	第 42 条的例外（6 个词）：转日文时不管原文是哪种字都写日本现在的写法	standard		72	
+jp2jp	word	map	划一性	画一性	no	第 42 条的例外（6 个词）：转日文时不管原文是哪种字都写日本现在的写法	standard		72	
+jp2jp	word	map	划一化	画一化	no	第 42 条的例外（6 个词）：转日文时不管原文是哪种字都写日本现在的写法	standard		72	
+jp2jp	word	map	区劃分	区劃分	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	区劃帰	区劃帰	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	区劃入	区劃入	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	区劃出	区劃出	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	区劃定	区劃定	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	区劃給	区劃給	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	区劃撥	区劃撥	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	区劃設	区劃設	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	区劃成	区劃成	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	区劃為	区劃為	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	区劃在	区劃在	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	区劃到	区劃到	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	区劃作	区劃作	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	区劃開	区劃開	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	区劃走	区劃走	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	行政区劃分	行政区劃分	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	設計劃分	設計劃分	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	統計劃分	統計劃分	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	估計劃分	估計劃分	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	予計劃分	予計劃分	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	予計劃撥	予計劃撥	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	予計劃出	予計劃出	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	予計劃帰	予計劃帰	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	予計劃入	予計劃入	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+jp2jp	word	map	統計劃撥	統計劃撥	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	

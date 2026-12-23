@@ -102,7 +102,8 @@ test('every character row takes effect in its stage (decision 50 (2))', () => {
 	}
 	assert.ok(checked > 800, `${checked} character rows`);
 	// Both regions write these as Traditional text has them, so they stay, the row's form a choice (decision 45 (4)).
-	assert.deepEqual(wrong.sort(), ['t2gov default 彫', 't2gov map 閧']);
+	// 閒 is 閑 for Japanese only where it comes from the Simplified 闲: old text writes 間 with it (decision 72).
+	assert.deepEqual(wrong.sort(), ['t2gov default 彫', 't2gov map 閧', 't2jp map 閒']);
 });
 
 test('every character row is written or offered through the whole pipeline (decision 50 (2))', () => {
@@ -153,7 +154,8 @@ test('every character row is written or offered through the whole pipeline (deci
 		}
 	}
 	assert.ok(checked > 1400, `${checked} checks`);
-	assert.deepEqual(wrong, []);
+	// 閒 in Traditional text stays: see the test above.
+	assert.deepEqual(wrong, ['t2jp map 閒 jp: 閒']);
 	// Written otherwise but offered, each for a reason. 干: the dictionary's word 干的 (乾的 幹的)
 	// decides the character, the surname a choice (decision 44: a longer word decides). 閧: both
 	// regions write it as Traditional text has it, so it stays, the row's 哄 a choice (decision 45 (4)); 彫 the same. 藉 is 借 in

@@ -302,8 +302,8 @@ test('only places with two ordinary meanings are asked about (decision 59)', () 
 });
 
 test('two words claiming one character are asked about by meaning, where a row gives it (decision 59)', () => {
-	const place = converter.convertText('tw', '有才干的人').flatMap(p => p.places).find(q => !q.folded)!;
-	assert.deepEqual([place.kind, place.choices, place.gloss], ['overlap', ['有才幹', '有才乾'], '幹：做、主干；乾：干燥；干：干支、盾牌、冒犯；榦：井栏、筑墙的柱子（文言）']);
+	const place = converter.convertText('tw', '他刚干完活').flatMap(p => p.places).find(q => !q.folded)!;
+	assert.deepEqual([place.kind, place.choices, place.gloss], ['overlap', ['剛乾', '剛幹'], '幹：做、主干；乾：干燥；干：干支、盾牌、冒犯；榦：井栏、筑墙的柱子（文言）']);
 });
 
 // Asking about a word the question itself explains (干燥 beside 乾燥) is what decision 59 forbids.

@@ -22,7 +22,7 @@ import type { From, Read, Route, Source, Target } from './layers.ts';
 import { asCommon, asModern, japaneseForms } from './japanese.ts';
 import type { JapaneseForms } from './japanese.ts';
 import { ordinaryWords } from './ordinary.ts';
-import { CORRECTIONS, parseRows } from './rows.ts';
+import { CORRECTIONS, parseRows, rowsOf } from './rows.ts';
 import type { Row } from './rows.ts';
 import { regionalPhrases, scriptTable } from './scripts.ts';
 import { foreignTo, rules } from './targets.ts';
@@ -116,7 +116,7 @@ export function columns(layers: Layers, corrections: readonly Row[], japanese: J
 	const rewritten = [...simplified.layers[0]!.forms.keys()].filter(w => [...w].length > 1 && [...w].some((c, i) => japanese.common.has(c) && [...cellOf(simplified, w).out][i] !== c));
 	const commonRows = (from: 's' | 't'): Parameters<typeof columnOf>[1] => ({
 		finish: (word, cell) => asModern(japanese, from === 's' ? asCommon(japanese, word, cell) : foreign.has(word) ? cellOf(simplified, word) : cell),
-		more: [...[...japanese.modern.keys()].filter(c => c.normalize('NFC') === c), ...(from === 's' ? [...japanese.words, ...joins(rewritten, japanese.words)] : [...foreign].filter(c => japanese.common.has(c)))],
+		more: [...[...japanese.modern.keys()].filter(c => c.normalize('NFC') === c), ...(from === 's' ? [...japanese.words.keys(), ...joins(rewritten, japanese.words.keys())] : [...foreign].filter(c => japanese.common.has(c)))],
 	});
 	for (const [from, targets] of Object.entries(ROUTES) as [From, (typeof ROUTES)[From]][]) for (const [target, sources] of Object.entries(targets) as [Target, readonly Source[]][]) {
 		const r = layers.route(sources);
@@ -152,12 +152,14 @@ export function columns(layers: Layers, corrections: readonly Row[], japanese: J
 		table.set(word, row);
 	}
 	out.set('jgov', { rows: read, route: first });
-	// Japanese text for the Japanese target: old forms and variants alone, the form of the text offered. A
+	// Japanese text for the Japanese target: old forms and variants, the form of the text offered. A
 	// compatibility ideograph is written as its unified character, or that character's common form.
 	const modern: Column = new Map();
 	const one = (c: string, { forms, asked, gloss }: { forms: readonly string[]; asked: boolean; gloss: string }): void => void modern.set(c, { out: [forms[0]!], places: [{ start: 0, end: 1, forms: [...forms, c], asked, gloss }], claims: true, yields: false, gloss: '' });
 	for (const [c, m] of japanese.modern) one(c, m);
 	for (const c of layers.dictionary('third_party/opencc/dictionary/CJK_Compatibility_Ideographs.txt').keys()) if (!modern.has(c)) one(c, japanese.modern.get(c.normalize('NFC')) ?? { forms: [c.normalize('NFC')], asked: false, gloss: '' });
+	// And the words Japan respelled (decision 72: 計劃 計画), with the words that only look like one (地区|劃分).
+	for (const r of rowsOf(corrections, 'jp2jp')) if (r.layer === 'word') modern.set(r.source, { out: [...r.result[0]!], places: r.result[0] === r.source ? [] : [{ start: 0, end: [...r.source].length, forms: [r.result[0]!, r.source], asked: r.doubt, gloss: r.gloss }], claims: true, yields: false, gloss: '' });
 	out.set('jjp', { rows: modern, route: first });
 	return out;
 }
@@ -197,7 +199,10 @@ export function make(read: Read): Map<string, string> {
 	const list = rules(layers, corrections, made, parseScriptTable(scripts), japanese, cues.one('zhu'));
 	const simplify = new Table(made.get('ts')!.rows);
 	const chinese = parseScriptTable(scripts);
-	const own = corrections.filter(r => r.layer === 'word' && made.get('stw')!.rows.has(r.source)).map(r => r.source);
+	// The words our corrections decide for a target; the general standard goes by both regions too.
+	const decided = (scheme: string): string[] => corrections.filter(r => r.layer === 'word' && r.scheme === scheme).map(r => r.source);
+	const regionsOwn = new Set(decided('s2hk'));
+	const own = new Map((['gov', 'tw', 'hk', 'jp'] as const).map(t => [t, [...decided(`s2${t}`), ...(t === 'gov' ? decided('s2tw').filter(w => regionsOwn.has(w)) : [])].filter(w => made.get(`s${t}`)!.rows.has(w))]));
 	return new Map([
 		...(['s', 't', 'j'] as const).map(from => [WORDS[from], wordTable(from, made)] as const),
 		[ORDINARY, `# Ordinary words, to cut Simplified text by: a cost, the lower the commoner, and its words (src/core/cut.ts).\n# Made by scripts/tables/make.ts from ICU's word list (third_party/icu), src/data/cues.tsv and src/data/corrections.tsv; do not edit.\n${ordinaryWords(read, cues, w => (w.includes(cues.one('zhu')) || simplify.write(w) === w) && ![...w].some(c => chinese.japanese.has(c)), own)}`],

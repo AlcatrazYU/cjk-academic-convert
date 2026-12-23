@@ -13,28 +13,29 @@ export const UNKNOWN = 200;
 const TABLE_WORD = 125;
 const LONGER = 20;
 // How much more the cut that keeps a word must cost before the word gives way; and how much more again
-// for a word of our own corrections, put there because the dictionaries had it wrong.
+// for a word our own corrections decide for the target, put there because the dictionaries had it wrong.
 const MARGIN = 20;
 const OWN = 20;
 
-export const OWN_WORDS = 'own';
+export const OWN_WORDS = 'own.';
 
 export class Vocabulary {
 	private readonly costs = new Map<string, number>();
-	private readonly own: ReadonlySet<string>;
+	// By target.
+	private readonly own: ReadonlyMap<string, ReadonlySet<string>>;
 	private readonly longest: number;
 	private readonly alone: ReadonlySet<string>;
 
-	// `text` is the table: a cost and its words a row, and a row of our own corrections' words. `alone` are
+	// `text` is the table: a cost and its words a row, and a row a target of our own corrections' words. `alone` are
 	// the characters whose usual form can be trusted where they stand alone.
 	constructor(text: string, alone: ReadonlySet<string>) {
 		this.alone = alone;
-		let own: ReadonlySet<string> = new Set();
+		const own = new Map<string, ReadonlySet<string>>();
 		let longest = 1;
 		for (const line of text.split('\n')) {
 			if (!line || line.startsWith('#')) continue;
 			const [cost, words = ''] = line.split('\t') as [string, string?];
-			if (cost === OWN_WORDS) own = new Set(words.split(' '));
+			if (cost.startsWith(OWN_WORDS)) own.set(cost.slice(OWN_WORDS.length), new Set(words.split(' ')));
 			else for (const word of words.split(' ')) {
 				this.costs.set(word, Number(cost));
 				longest = Math.max(longest, word.length);
@@ -44,8 +45,9 @@ export class Vocabulary {
 		this.longest = longest;
 	}
 
-	// Tells which words of a table give way in a text.
-	yielding(chars: readonly string[], table: Table): (start: number, end: number, row: TableRow) => boolean {
+	// Tells which words of a target's table give way in a text.
+	yielding(chars: readonly string[], table: Table, target: string): (start: number, end: number, row: TableRow) => boolean {
+		const own = this.own.get(target);
 		let made: Cut | null = null;
 		// Whether a character of a word is written otherwise in it than alone.
 		const otherwise = (row: TableRow, from: number, i: number): boolean => row.out[i - from] !== (table.get(chars[i]!)?.out[0] ?? chars[i]);
@@ -64,7 +66,7 @@ export class Vocabulary {
 						return other !== null && [...other.out.keys()].some(i => otherwise(other, from, from + i));
 					});
 			if (!gives) return false;
-			return cut.extra(start, end) >= MARGIN + (this.own.has(chars.slice(start, end).join('')) ? OWN : 0);
+			return cut.extra(start, end) >= MARGIN + (own?.has(chars.slice(start, end).join('')) ? OWN : 0);
 		};
 	}
 }

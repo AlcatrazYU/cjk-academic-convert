@@ -24,8 +24,9 @@ export interface JapaneseForms {
 	modern: ReadonlyMap<string, Common>;
 	// Forms Japanese writes beside the common one for a meaning (鬆 for 松: 骨粗鬆症).
 	kept: ReadonlySet<string>;
-	// The words our rows decide, less those that write every character as common writing does (私人).
-	words: ReadonlySet<string>;
+	// The words our rows decide and how they write them, less those that write every character as common
+	// writing does (私人).
+	words: ReadonlyMap<string, string>;
 }
 
 export function japaneseForms(read: Read, rows: readonly Row[]): JapaneseForms {
@@ -53,7 +54,7 @@ export function japaneseForms(read: Read, rows: readonly Row[]): JapaneseForms {
 		joyo,
 		modern,
 		kept: new Set(own.filter(r => r.layer === 'char' && r.action === 'keep').flatMap(r => r.result.map(x => r.source + x))),
-		words: new Set(own.filter(r => r.layer === 'word' && (r.action === 'map' || r.action === 'keep') && r.result[0] !== r.source).map(r => r.source)),
+		words: new Map(own.filter(r => r.layer === 'word' && (r.action === 'map' || r.action === 'keep') && r.result[0] !== r.source).map(r => [r.source, r.result[0]!])),
 	};
 }
 
@@ -72,7 +73,10 @@ export function asCommon({ common, joyo, kept, words }: JapaneseForms, word: str
 	const src = [...word];
 	const out = [...cell.out];
 	const decided = new Set<number>();
-	for (let i = 0; i < src.length; i++) for (let j = i + 2; j <= src.length; j++) if (words.has(src.slice(i, j).join(''))) for (let k = i; k < j; k++) decided.add(k);
+	// Only what the word itself writes: 核计划 writes 核, so 覈 in 审核计划 is not from it.
+	for (let i = 0; i < src.length; i++) for (let j = i + 2; j <= src.length; j++) [...(words.get(src.slice(i, j).join('')) ?? '')].forEach((c, k) => {
+		if (out[i + k] === c) decided.add(i + k);
+	});
 	let places = cell.places;
 	src.forEach((c, i) => {
 		const o = out[i]!;

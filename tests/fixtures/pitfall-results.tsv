@@ -17,7 +17,6 @@ s2t-annex.corpus:225	s2hk	trap 0	silent unoffered	曲 want 麯/麴
 s2t-annex.corpus:225	s2tw	trap 0	silent unoffered	曲 want 麯/麴
 s2t-annex.corpus:252	s2hk	trap 0	silent unoffered	伙 want 夥
 s2t-annex.corpus:252	s2tw	trap 0	silent unoffered	伙 want 夥
-s2t-annex.corpus:349	s2hk	trap 0	silent unoffered	滷 want 鹵
 s2t-annex.corpus:349	s2tw	trap 0	silent unoffered	滷 want 鹵
 s2t-annex.corpus:352	s2gov	trap 0	folded	鹵 want 滷
 s2t-annex.corpus:360	s2hk	trap 0	silent unoffered	矇 want 蒙
@@ -32,10 +31,6 @@ s2t-annex.corpus:387	s2tw	trap 0	listed	餘 want 余
 s2t-annex.corpus:388	s2gov	trap 0	listed	餘 want 余
 s2t-annex.corpus:388	s2hk	trap 0	listed	餘 want 余
 s2t-annex.corpus:388	s2tw	trap 0	listed	餘 want 余
-s2t-annex.corpus:468	s2gov	trap 0	listed	鬱 want 郁
-s2t-annex.corpus:468	s2gov	trap 1	listed	鬱 want 郁
-s2t-annex.corpus:468	s2hk	trap 0	silent unoffered	鬱 want 郁
-s2t-annex.corpus:468	s2tw	trap 0	silent unoffered	鬱 want 郁
 s2t-annex.corpus:529	s2gov	trap 0	silent unoffered	舍 want 捨
 s2t-annex.corpus:529	s2hk	trap 0	silent unoffered	舍 want 捨
 s2t-annex.corpus:529	s2tw	trap 0	silent unoffered	舍 want 捨

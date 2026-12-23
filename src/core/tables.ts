@@ -131,6 +131,7 @@ export class Tables {
 			return {
 				id,
 				tables: script === 'j' && target !== 'jp' ? [this.table('j', target), this.table('t', target, true)] : [this.table(script, target)],
+				target,
 				vocabulary: script === 's' ? this.vocabulary() : null,
 				pinned: this.chars(`${id} pinned`),
 				near,

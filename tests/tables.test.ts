@@ -48,7 +48,7 @@ test('a character description stays together', () => {
 	assert.equal(new Table([['木', '林']]).write('⿰木木木'), '⿰木木林');
 });
 
-const column = (...tables: [Table, Table?]): Column => ({ id: 'x', tables, vocabulary: null, pinned: new Set(), near: new Map(), zhu: null, cues: new Cues(readData(CUES)), rare: new Map(), agreed: new Set() });
+const column = (...tables: [Table, Table?]): Column => ({ id: 'x', target: 'tw', tables, vocabulary: null, pinned: new Set(), near: new Map(), zhu: null, cues: new Cues(readData(CUES)), rare: new Map(), agreed: new Set() });
 
 test('two words that share a character are listed where they write it differently, not where they agree', () => {
 	const t = new Table([['甲乙', '甲一'], ['乙丙', '二丙'], ['丙丁', '丙丁']]);
