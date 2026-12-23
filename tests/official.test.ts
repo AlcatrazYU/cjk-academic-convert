@@ -89,3 +89,32 @@ test('and not where the same characters belong to two words', () => {
 		['jp', '历史系长期招生', '歴史系長期招生'],
 	]);
 });
+
+test('the Japanese word for labour is written the Chinese way, and no other word with its last character (decision 77)', () => {
+	const written = (target: Target, text: string): string => converter.convertText(target, text).map(p => p.output).join('');
+	for (const [target, text, want] of [
+		['s', '労働時間を短縮する', '劳动时间を短缩する'],
+		['tw', '労働時間を短縮する', '勞動時間を短縮する'],
+		['hk', '勞働者有假期', '勞動者有假期'],
+		['gov', '劳働者有假期', '勞動者有假期'],
+		// Inside a Chinese sentence.
+		['s', '这个労働组合成立了', '这个劳动组合成立了'],
+		['gov', '這個労働組合成立了', '這個勞動組合成立了'],
+		['jp', '这个劳动组合成立了', '這個労働組合成立了'],
+		// The character by itself stays: it was made in Japan.
+		['s', '休日も働く人', '休日も働く人'],
+		['tw', '設備の稼働率', '設備の稼働率'],
+		// Overwork, and the day after 过.
+		['jp', '过劳动作要避免', '過労動作要避免'],
+		['jp', '一起过劳动节', '一起過労働節'],
+	] as const) assert.equal(written(target, text), want, `${target}: ${text}`);
+});
+
+test('an emperor\'s name, 后 and a comma or full stop are asked about: empress or after (decision 75)', () => {
+	const ask = (text: string): string[] => converter.convertText('tw', text).flatMap(p => p.places.filter(q => !q.folded).map(q => q.choices.join(' ')));
+	assert.deepEqual(ask('他拜见汉武帝后，回到家乡。'), ['漢武帝後， 漢武帝后，']);
+	assert.deepEqual(ask('她是光武帝后，出身名门。'), ['光武帝后， 光武帝後，']);
+	assert.deepEqual(ask('那位才女是文帝后。'), ['文帝后。 文帝後。']);
+	// What stands beside it settles these.
+	for (const text of ['刘备称帝后，封赏群臣。', '他拜见皇帝后，回到家乡。', '汉武帝后期国力下降。', '晋惠帝后（史书有传）。', '帝后，一同出席。']) assert.deepEqual(ask(text), [], text);
+});

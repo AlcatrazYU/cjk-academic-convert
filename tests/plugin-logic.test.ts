@@ -46,6 +46,14 @@ test('a row shows the converted text around its place, on one line, cut where it
 	assert.ok(ctx.cutBefore && ctx.cutAfter);
 });
 
+test('a row shows the comma its place ends with after the marked word', () => {
+	const piece = converter.convertText('tw', '他拜见汉武帝后，回到家乡。')[0]!;
+	const place = piece.places.find(q => !q.folded)!;
+	assert.deepEqual(place.choices.map(shownForm), ['漢武帝後', '漢武帝后']);
+	const ctx = contextOf([...piece.output], place);
+	assert.equal(`${ctx.before}[${shownForm(place.choices[0]!)}]${ctx.after}`, '他拜見[漢武帝後]，回到家鄉。');
+});
+
 test('each place of a question keeps its own choice, and the count of changed characters follows them (decision 68)', () => {
 	const text = '他一头乱发，乱发遮住了眼睛。';
 	const conversion = converter.convert('gov', text, plain(text));

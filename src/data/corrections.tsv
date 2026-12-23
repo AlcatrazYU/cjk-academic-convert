@@ -2310,7 +2310,7 @@ jp2gov	char	map	秘	秘	no	第 52 条（2）：规范繁体的规范字是「秘
 jp2t	word	map	猶予期間	猶豫期間	no	第 42 条（2）：常用词按词给默认；免得和「予期」争「予」（第 36 条）	standard		42	
 jp2t	word	map	猶予期限	猶豫期限	no	第 42 条（2）：常用词按词给默认；免得和「予期」争「予」（第 36 条）	standard		42	
 jp2t	char	map	著	著	no	第 42 条（3）：日文的「著」不作助词「着」	standard		42	
-jp2t	char	map	働	働	no	第 42 条（4）：国字，中文转换段会改成「動／动」	standard		42	
+jp2t	char	remove	働	動	no	第 42 条（4）：国字保留，撤掉「動」；「労働」一个词例外（第 77 条）	standard		42	
 jp2t	char	map	咲	咲	no	第 42 条（4）的道理：日文「咲く」是开花，中文转换段会改成「笑」	usage		42	
 # Japanese forms that Hong Kong and Taiwan text should not keep (decision 39 (5), second pass, 2026-12-21): forms neither
 # regional table has get the regional form; OpenCC variants of common characters (晄 萠 倂) are not written.
@@ -2382,8 +2382,8 @@ t2tw	char	map	駈	驅	no	日本文本写法（第 39 条（5））；台湾标�
 t2gov	char	map	倂	併	no	日本文本写法；倂是「併」的旧字形（常用漢字表 併〔倂〕），规范繁体作「併」（附件1 并：併）	standard		39	
 jp2t	char	map	晃	晃	no	OpenCC 日文字表把「晃」改成异体「晄」；中文三地都作「晃」	standard		42	
 jp2t	char	map	萌	萌	no	OpenCC 日文字表把「萌」改成异体「萠」；中文三地都作「萌」	standard		42	
-t2gov	char	map	働	働	no	第 42 条（4）：国字，繁体来源的文字里也不改成「動」	standard		42	
-t2s	char	map	働	働	no	第 42 条（4）：国字，繁体来源的文字里也不改成「动」	standard		42	
+t2gov	char	remove	働	動	no	第 42 条（4）：国字保留，撤掉「動」；「勞働」一个词例外（第 77 条）	standard		42	
+t2s	char	remove	働	动	no	第 42 条（4）：国字保留，撤掉「动」；「勞働」一个词例外（第 77 条）	standard		42	
 t2s	char	add	俛	勉	yes	《重編國語辭典》：「俛」同「勉」（俛焉）	standard	俯：俛首；勉：俛焉；俛：原文的写法	58
 t2s	char	add	殽	崤	yes	《重編國語辭典》：「殽」通「崤」（山名）、通「肴」	standard	淆：殽亂；崤：殽之戰；肴：嘉殽	58
 t2s	char	add	殽	肴	yes	《重編國語辭典》：「殽」通「崤」（山名）、通「肴」	standard	淆：殽亂；崤：殽之戰；肴：嘉殽	58
@@ -26465,48 +26465,6 @@ s2hk	word	map	邻几杂志	鄰幾雜志	no	借台湾官方文字：古书书名�
 s2jp	word	map	邻几杂志	隣幾雑志	no	借台湾官方文字：古书书名；教育部辞典行文如此	usage		74	
 s2tw	word	map	编制预算	編製預算	no	同上；日文写「予算」，另走	usage		74	
 s2hk	word	map	编制预算	編製預算	no	同上；日文写「予算」，另走	usage		74	
-s2tw	word	map	惠帝后（	惠帝后（	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2hk	word	map	惠帝后（	惠帝后（	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2gov	word	map	惠帝后（	惠帝后（	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2tw	word	map	武帝后（	武帝后（	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2hk	word	map	武帝后（	武帝后（	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2gov	word	map	武帝后（	武帝后（	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2tw	word	map	文帝后（	文帝后（	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2hk	word	map	文帝后（	文帝后（	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2gov	word	map	文帝后（	文帝后（	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2tw	word	map	明帝后（	明帝后（	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2hk	word	map	明帝后（	明帝后（	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2gov	word	map	明帝后（	明帝后（	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2tw	word	map	献帝后（	獻帝后（	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2hk	word	map	献帝后（	獻帝后（	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2gov	word	map	献帝后（	獻帝后（	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2tw	word	map	哀帝后（	哀帝后（	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2hk	word	map	哀帝后（	哀帝后（	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2gov	word	map	哀帝后（	哀帝后（	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2tw	word	map	炀帝后（	煬帝后（	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2hk	word	map	炀帝后（	煬帝后（	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2gov	word	map	炀帝后（	煬帝后（	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2tw	word	map	惠帝后。	惠帝后。	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2hk	word	map	惠帝后。	惠帝后。	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2gov	word	map	惠帝后。	惠帝后。	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2tw	word	map	武帝后。	武帝后。	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2hk	word	map	武帝后。	武帝后。	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2gov	word	map	武帝后。	武帝后。	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2tw	word	map	文帝后。	文帝后。	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2hk	word	map	文帝后。	文帝后。	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2gov	word	map	文帝后。	文帝后。	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2tw	word	map	明帝后。	明帝后。	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2hk	word	map	明帝后。	明帝后。	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2gov	word	map	明帝后。	明帝后。	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2tw	word	map	献帝后。	獻帝后。	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2hk	word	map	献帝后。	獻帝后。	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2gov	word	map	献帝后。	獻帝后。	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2tw	word	map	哀帝后。	哀帝后。	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2hk	word	map	哀帝后。	哀帝后。	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2gov	word	map	哀帝后。	哀帝后。	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2tw	word	map	炀帝后。	煬帝后。	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2hk	word	map	炀帝后。	煬帝后。	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
-s2gov	word	map	炀帝后。	煬帝后。	no	词义：皇后；后面是括号或句号时不会是「之后」	usage		74	
 s2tw	word	map	后王命	后王命	no	古书原句、译名、人名；教育部辞典如此写	usage		74	
 s2hk	word	map	后王命	后王命	no	借台湾官方文字：古书原句、译名、人名；教育部辞典如此写	usage		74	
 s2gov	word	map	后王命	后王命	no	借台湾官方文字：古书原句、译名、人名；教育部辞典如此写	usage		74	
@@ -26609,3 +26567,438 @@ jp2jp	char	oldform	旣	既	no	旧印刷体，《常用漢字表》《人名用�
 jp2jp	char	oldform	尙	尚	no	旧印刷体，《常用漢字表》《人名用漢字表》作「尚」	standard		74	
 jp2jp	char	oldform	吿	告	no	旧印刷体，《常用漢字表》《人名用漢字表》作「告」	standard		74	
 jp2jp	char	oldform	娛	娯	no	旧印刷体，《常用漢字表》《人名用漢字表》作「娯」	standard		74	
+jp2t	word	map	労働	勞動	no	辨析字典「働」是「动」的异体字，只用于「劳働」；第 42 条（4）的例外	dictionary		77	
+t2s	word	map	勞働	劳动	no	辨析字典「働」是「动」的异体字，只用于「劳働」；第 42 条（4）的例外	dictionary		77	
+t2gov	word	map	勞働	勞動	no	辨析字典「働」是「动」的异体字，只用于「劳働」；第 42 条（4）的例外	dictionary		77	
+t2tw	word	map	勞働	勞動	no	辨析字典「働」是「动」的异体字，只用于「劳働」；第 42 条（4）的例外	dictionary		77	
+t2hk	word	map	勞働	勞動	no	辨析字典「働」是「动」的异体字，只用于「劳働」；第 42 条（4）的例外	dictionary		77	
+s2gov	word	map	劳働	勞動	no	辨析字典「働」是「动」的异体字，只用于「劳働」；第 42 条（4）的例外	dictionary		77	
+s2tw	word	map	劳働	勞動	no	辨析字典「働」是「动」的异体字，只用于「劳働」；第 42 条（4）的例外	dictionary		77	
+s2hk	word	map	劳働	勞動	no	辨析字典「働」是「动」的异体字，只用于「劳働」；第 42 条（4）的例外	dictionary		77	
+s2jp	word	map	过劳	過労	no	词义：过度劳累；「过劳动节」是「过＋劳动节」，不受影响	usage		74	
+s2jp	word	map	疲劳动载荷	疲労動載荷	no	词义：疲劳＋动载荷	usage		74	
+s2jp	word	map	疲劳动荷载	疲労動荷載	no	词义：疲劳＋动载荷	usage		74	
+s2gov	word	map	惠帝后（	惠帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	惠帝后。	惠帝后。 惠帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	惠帝后，	惠帝後， 惠帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	武帝后（	武帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	武帝后。	武帝后。 武帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	武帝后，	武帝後， 武帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	文帝后（	文帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	文帝后。	文帝后。 文帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	文帝后，	文帝後， 文帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	景帝后（	景帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	景帝后。	景帝后。 景帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	景帝后，	景帝后， 景帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	明帝后（	明帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	明帝后。	明帝后。 明帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	明帝后，	明帝後， 明帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	灵帝后（	靈帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	灵帝后。	靈帝后。 靈帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	灵帝后，	靈帝后， 靈帝後，	yes	官方文字这个词 1 处，是皇后；「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	献帝后（	獻帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	献帝后。	獻帝后。 獻帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	献帝后，	獻帝後， 獻帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	成帝后（	成帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	成帝后。	成帝后。 成帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	成帝后，	成帝後， 成帝后，	yes	官方文字这个词 2 处，是之后；「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	元帝后（	元帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	元帝后。	元帝后。 元帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	元帝后，	元帝后， 元帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	哀帝后（	哀帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	哀帝后。	哀帝后。 哀帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	哀帝后，	哀帝後， 哀帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	平帝后（	平帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	平帝后。	平帝后。 平帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	平帝后，	平帝后， 平帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	章帝后（	章帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	章帝后。	章帝后。 章帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	章帝后，	章帝后， 章帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	和帝后（	和帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	和帝后。	和帝后。 和帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	和帝后，	和帝后， 和帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	安帝后（	安帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	安帝后。	安帝后。 安帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	安帝后，	安帝后， 安帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	顺帝后（	順帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	顺帝后。	順帝后。 順帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	顺帝后，	順帝后， 順帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	桓帝后（	桓帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	桓帝后。	桓帝后。 桓帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	桓帝后，	桓帝后， 桓帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	宣帝后（	宣帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	宣帝后。	宣帝后。 宣帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	宣帝后，	宣帝后， 宣帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	昭帝后（	昭帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	昭帝后。	昭帝后。 昭帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	昭帝后，	昭帝后， 昭帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	高帝后（	高帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	高帝后。	高帝后。 高帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	高帝后，	高帝后， 高帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	炀帝后（	煬帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	炀帝后。	煬帝后。 煬帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	炀帝后，	煬帝後， 煬帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	穆帝后（	穆帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	穆帝后。	穆帝后。 穆帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	穆帝后，	穆帝后， 穆帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	孝帝后（	孝帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	孝帝后。	孝帝后。 孝帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	孝帝后，	孝帝后， 孝帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	懿帝后（	懿帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	懿帝后。	懿帝后。 懿帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	懿帝后，	懿帝后， 懿帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	僖帝后（	僖帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	僖帝后。	僖帝后。 僖帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	僖帝后，	僖帝后， 僖帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	宗帝后（	宗帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	宗帝后。	宗帝后。 宗帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	宗帝后，	宗帝后， 宗帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	光武帝后（	光武帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	光武帝后。	光武帝后。 光武帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	光武帝后，	光武帝后， 光武帝後，	yes	官方文字这个词 1 处，是皇后；「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	汉武帝后（	漢武帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	汉武帝后。	漢武帝后。 漢武帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	汉武帝后，	漢武帝後， 漢武帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	梁武帝后（	梁武帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	梁武帝后。	梁武帝后。 梁武帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	梁武帝后，	梁武帝後， 梁武帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	魏文帝后（	魏文帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	魏文帝后。	魏文帝后。 魏文帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	魏文帝后，	魏文帝後， 魏文帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	宋文帝后（	宋文帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	宋文帝后。	宋文帝后。 宋文帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	宋文帝后，	宋文帝後， 宋文帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	周文帝后（	周文帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	周文帝后。	周文帝后。 周文帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	周文帝后，	周文帝後， 周文帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	汉明帝后（	漢明帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	汉明帝后。	漢明帝后。 漢明帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	汉明帝后，	漢明帝後， 漢明帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	汉献帝后（	漢獻帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	汉献帝后。	漢獻帝后。 漢獻帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	汉献帝后，	漢獻帝後， 漢獻帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	梁元帝后（	梁元帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	梁元帝后。	梁元帝后。 梁元帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	梁元帝后，	梁元帝后， 梁元帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	隋炀帝后（	隋煬帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2gov	word	map	隋炀帝后。	隋煬帝后。 隋煬帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2gov	word	map	隋炀帝后，	隋煬帝後， 隋煬帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	惠帝后（	惠帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	惠帝后。	惠帝后。 惠帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	惠帝后，	惠帝後， 惠帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	武帝后（	武帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	武帝后。	武帝后。 武帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	武帝后，	武帝後， 武帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	文帝后（	文帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	文帝后。	文帝后。 文帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	文帝后，	文帝後， 文帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	景帝后（	景帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	景帝后。	景帝后。 景帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	景帝后，	景帝后， 景帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	明帝后（	明帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	明帝后。	明帝后。 明帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	明帝后，	明帝後， 明帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	灵帝后（	靈帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	灵帝后。	靈帝后。 靈帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	灵帝后，	靈帝后， 靈帝後，	yes	官方文字这个词 1 处，是皇后；「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	献帝后（	獻帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	献帝后。	獻帝后。 獻帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	献帝后，	獻帝後， 獻帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	成帝后（	成帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	成帝后。	成帝后。 成帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	成帝后，	成帝後， 成帝后，	yes	官方文字这个词 2 处，是之后；「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	元帝后（	元帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	元帝后。	元帝后。 元帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	元帝后，	元帝后， 元帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	哀帝后（	哀帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	哀帝后。	哀帝后。 哀帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	哀帝后，	哀帝後， 哀帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	平帝后（	平帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	平帝后。	平帝后。 平帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	平帝后，	平帝后， 平帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	章帝后（	章帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	章帝后。	章帝后。 章帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	章帝后，	章帝后， 章帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	和帝后（	和帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	和帝后。	和帝后。 和帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	和帝后，	和帝后， 和帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	安帝后（	安帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	安帝后。	安帝后。 安帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	安帝后，	安帝后， 安帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	顺帝后（	順帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	顺帝后。	順帝后。 順帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	顺帝后，	順帝后， 順帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	桓帝后（	桓帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	桓帝后。	桓帝后。 桓帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	桓帝后，	桓帝后， 桓帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	宣帝后（	宣帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	宣帝后。	宣帝后。 宣帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	宣帝后，	宣帝后， 宣帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	昭帝后（	昭帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	昭帝后。	昭帝后。 昭帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	昭帝后，	昭帝后， 昭帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	高帝后（	高帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	高帝后。	高帝后。 高帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	高帝后，	高帝后， 高帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	炀帝后（	煬帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	炀帝后。	煬帝后。 煬帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	炀帝后，	煬帝後， 煬帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	穆帝后（	穆帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	穆帝后。	穆帝后。 穆帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	穆帝后，	穆帝后， 穆帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	孝帝后（	孝帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	孝帝后。	孝帝后。 孝帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	孝帝后，	孝帝后， 孝帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	懿帝后（	懿帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	懿帝后。	懿帝后。 懿帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	懿帝后，	懿帝后， 懿帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	僖帝后（	僖帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	僖帝后。	僖帝后。 僖帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	僖帝后，	僖帝后， 僖帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	宗帝后（	宗帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	宗帝后。	宗帝后。 宗帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	宗帝后，	宗帝后， 宗帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	光武帝后（	光武帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	光武帝后。	光武帝后。 光武帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	光武帝后，	光武帝后， 光武帝後，	yes	官方文字这个词 1 处，是皇后；「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	汉武帝后（	漢武帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	汉武帝后。	漢武帝后。 漢武帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	汉武帝后，	漢武帝後， 漢武帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	梁武帝后（	梁武帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	梁武帝后。	梁武帝后。 梁武帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	梁武帝后，	梁武帝後， 梁武帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	魏文帝后（	魏文帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	魏文帝后。	魏文帝后。 魏文帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	魏文帝后，	魏文帝後， 魏文帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	宋文帝后（	宋文帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	宋文帝后。	宋文帝后。 宋文帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	宋文帝后，	宋文帝後， 宋文帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	周文帝后（	周文帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	周文帝后。	周文帝后。 周文帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	周文帝后，	周文帝後， 周文帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	汉明帝后（	漢明帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	汉明帝后。	漢明帝后。 漢明帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	汉明帝后，	漢明帝後， 漢明帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	汉献帝后（	漢獻帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	汉献帝后。	漢獻帝后。 漢獻帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	汉献帝后，	漢獻帝後， 漢獻帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	梁元帝后（	梁元帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	梁元帝后。	梁元帝后。 梁元帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	梁元帝后，	梁元帝后， 梁元帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	隋炀帝后（	隋煬帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2tw	word	map	隋炀帝后。	隋煬帝后。 隋煬帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2tw	word	map	隋炀帝后，	隋煬帝後， 隋煬帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	惠帝后（	惠帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	惠帝后。	惠帝后。 惠帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	惠帝后，	惠帝後， 惠帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	武帝后（	武帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	武帝后。	武帝后。 武帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	武帝后，	武帝後， 武帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	文帝后（	文帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	文帝后。	文帝后。 文帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	文帝后，	文帝後， 文帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	景帝后（	景帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	景帝后。	景帝后。 景帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	景帝后，	景帝后， 景帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	明帝后（	明帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	明帝后。	明帝后。 明帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	明帝后，	明帝後， 明帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	灵帝后（	靈帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	灵帝后。	靈帝后。 靈帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	灵帝后，	靈帝后， 靈帝後，	yes	官方文字这个词 1 处，是皇后；「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	献帝后（	獻帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	献帝后。	獻帝后。 獻帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	献帝后，	獻帝後， 獻帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	成帝后（	成帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	成帝后。	成帝后。 成帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	成帝后，	成帝後， 成帝后，	yes	官方文字这个词 2 处，是之后；「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	元帝后（	元帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	元帝后。	元帝后。 元帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	元帝后，	元帝后， 元帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	哀帝后（	哀帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	哀帝后。	哀帝后。 哀帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	哀帝后，	哀帝後， 哀帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	平帝后（	平帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	平帝后。	平帝后。 平帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	平帝后，	平帝后， 平帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	章帝后（	章帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	章帝后。	章帝后。 章帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	章帝后，	章帝后， 章帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	和帝后（	和帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	和帝后。	和帝后。 和帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	和帝后，	和帝后， 和帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	安帝后（	安帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	安帝后。	安帝后。 安帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	安帝后，	安帝后， 安帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	顺帝后（	順帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	顺帝后。	順帝后。 順帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	顺帝后，	順帝后， 順帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	桓帝后（	桓帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	桓帝后。	桓帝后。 桓帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	桓帝后，	桓帝后， 桓帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	宣帝后（	宣帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	宣帝后。	宣帝后。 宣帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	宣帝后，	宣帝后， 宣帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	昭帝后（	昭帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	昭帝后。	昭帝后。 昭帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	昭帝后，	昭帝后， 昭帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	高帝后（	高帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	高帝后。	高帝后。 高帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	高帝后，	高帝后， 高帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	炀帝后（	煬帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	炀帝后。	煬帝后。 煬帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	炀帝后，	煬帝後， 煬帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	穆帝后（	穆帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	穆帝后。	穆帝后。 穆帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	穆帝后，	穆帝后， 穆帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	孝帝后（	孝帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	孝帝后。	孝帝后。 孝帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	孝帝后，	孝帝后， 孝帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	懿帝后（	懿帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	懿帝后。	懿帝后。 懿帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	懿帝后，	懿帝后， 懿帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	僖帝后（	僖帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	僖帝后。	僖帝后。 僖帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	僖帝后，	僖帝后， 僖帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	宗帝后（	宗帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	宗帝后。	宗帝后。 宗帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	宗帝后，	宗帝后， 宗帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	光武帝后（	光武帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	光武帝后。	光武帝后。 光武帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	光武帝后，	光武帝后， 光武帝後，	yes	官方文字这个词 1 处，是皇后；「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	汉武帝后（	漢武帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	汉武帝后。	漢武帝后。 漢武帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	汉武帝后，	漢武帝後， 漢武帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	梁武帝后（	梁武帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	梁武帝后。	梁武帝后。 梁武帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	梁武帝后，	梁武帝後， 梁武帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	魏文帝后（	魏文帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	魏文帝后。	魏文帝后。 魏文帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	魏文帝后，	魏文帝後， 魏文帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	宋文帝后（	宋文帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	宋文帝后。	宋文帝后。 宋文帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	宋文帝后，	宋文帝後， 宋文帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	周文帝后（	周文帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	周文帝后。	周文帝后。 周文帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	周文帝后，	周文帝後， 周文帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	汉明帝后（	漢明帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	汉明帝后。	漢明帝后。 漢明帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	汉明帝后，	漢明帝後， 漢明帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	汉献帝后（	漢獻帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	汉献帝后。	漢獻帝后。 漢獻帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	汉献帝后，	漢獻帝後， 漢獻帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	梁元帝后（	梁元帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	梁元帝后。	梁元帝后。 梁元帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	梁元帝后，	梁元帝后， 梁元帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	隋炀帝后（	隋煬帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2hk	word	map	隋炀帝后。	隋煬帝后。 隋煬帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2hk	word	map	隋炀帝后，	隋煬帝後， 隋煬帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	惠帝后（	恵帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	惠帝后。	恵帝后。 恵帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	惠帝后，	恵帝後， 恵帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	武帝后（	武帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	武帝后。	武帝后。 武帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	武帝后，	武帝後， 武帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	文帝后（	文帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	文帝后。	文帝后。 文帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	文帝后，	文帝後， 文帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	景帝后（	景帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	景帝后。	景帝后。 景帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	景帝后，	景帝后， 景帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	明帝后（	明帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	明帝后。	明帝后。 明帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	明帝后，	明帝後， 明帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	灵帝后（	霊帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	灵帝后。	霊帝后。 霊帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	灵帝后，	霊帝后， 霊帝後，	yes	官方文字这个词 1 处，是皇后；「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	献帝后（	献帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	献帝后。	献帝后。 献帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	献帝后，	献帝後， 献帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	成帝后（	成帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	成帝后。	成帝后。 成帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	成帝后，	成帝後， 成帝后，	yes	官方文字这个词 2 处，是之后；「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	元帝后（	元帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	元帝后。	元帝后。 元帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	元帝后，	元帝后， 元帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	哀帝后（	哀帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	哀帝后。	哀帝后。 哀帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	哀帝后，	哀帝後， 哀帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	平帝后（	平帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	平帝后。	平帝后。 平帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	平帝后，	平帝后， 平帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	章帝后（	章帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	章帝后。	章帝后。 章帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	章帝后，	章帝后， 章帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	和帝后（	和帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	和帝后。	和帝后。 和帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	和帝后，	和帝后， 和帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	安帝后（	安帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	安帝后。	安帝后。 安帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	安帝后，	安帝后， 安帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	顺帝后（	順帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	顺帝后。	順帝后。 順帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	顺帝后，	順帝后， 順帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	桓帝后（	桓帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	桓帝后。	桓帝后。 桓帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	桓帝后，	桓帝后， 桓帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	宣帝后（	宣帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	宣帝后。	宣帝后。 宣帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	宣帝后，	宣帝后， 宣帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	昭帝后（	昭帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	昭帝后。	昭帝后。 昭帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	昭帝后，	昭帝后， 昭帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	高帝后（	高帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	高帝后。	高帝后。 高帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	高帝后，	高帝后， 高帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	炀帝后（	煬帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	炀帝后。	煬帝后。 煬帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	炀帝后，	煬帝後， 煬帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	穆帝后（	穆帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	穆帝后。	穆帝后。 穆帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	穆帝后，	穆帝后， 穆帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	孝帝后（	孝帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	孝帝后。	孝帝后。 孝帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	孝帝后，	孝帝后， 孝帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	懿帝后（	懿帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	懿帝后。	懿帝后。 懿帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	懿帝后，	懿帝后， 懿帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	僖帝后（	僖帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	僖帝后。	僖帝后。 僖帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	僖帝后，	僖帝后， 僖帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	宗帝后（	宗帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	宗帝后。	宗帝后。 宗帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	宗帝后，	宗帝后， 宗帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	光武帝后（	光武帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	光武帝后。	光武帝后。 光武帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	光武帝后，	光武帝后， 光武帝後，	yes	官方文字这个词 1 处，是皇后；「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	汉武帝后（	漢武帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	汉武帝后。	漢武帝后。 漢武帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	汉武帝后，	漢武帝後， 漢武帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	梁武帝后（	梁武帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	梁武帝后。	梁武帝后。 梁武帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	梁武帝后，	梁武帝後， 梁武帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	魏文帝后（	魏文帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	魏文帝后。	魏文帝后。 魏文帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	魏文帝后，	魏文帝後， 魏文帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	宋文帝后（	宋文帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	宋文帝后。	宋文帝后。 宋文帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	宋文帝后，	宋文帝後， 宋文帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	周文帝后（	周文帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	周文帝后。	周文帝后。 周文帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	周文帝后，	周文帝後， 周文帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	汉明帝后（	漢明帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	汉明帝后。	漢明帝后。 漢明帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	汉明帝后，	漢明帝後， 漢明帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	汉献帝后（	漢献帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	汉献帝后。	漢献帝后。 漢献帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	汉献帝后，	漢献帝後， 漢献帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	梁元帝后（	梁元帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	梁元帝后。	梁元帝后。 梁元帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	梁元帝后，	梁元帝后， 梁元帝後，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	隋炀帝后（	隋煬帝后（	no	词义：皇后；后面的括号用来解释她	usage		74	
+s2jp	word	map	隋炀帝后。	隋煬帝后。 隋煬帝後。	yes	官方文字 1 处，是皇后；句子也可能是「之后」，列出来	usage	后：皇后；後：之后	75	
+s2jp	word	map	隋炀帝后，	隋煬帝後， 隋煬帝后，	yes	「某帝后，」官方文字里两种意思各 2 处，列出来	usage	后：皇后；後：之后	75	
+t2s	word	map	劳働	劳动	no	辨析字典「働」是「动」的异体字，只用于「劳働」；第 42 条（4）的例外	dictionary		77	
+t2s	word	map	労働	劳动	no	辨析字典「働」是「动」的异体字，只用于「劳働」；第 42 条（4）的例外	dictionary		77	
+t2gov	word	map	労働	勞動	no	辨析字典「働」是「动」的异体字，只用于「劳働」；第 42 条（4）的例外	dictionary		77	
+t2gov	word	map	劳働	勞動	no	辨析字典「働」是「动」的异体字，只用于「劳働」；第 42 条（4）的例外	dictionary		77	

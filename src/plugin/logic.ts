@@ -81,12 +81,15 @@ export function meaningOf(choice: string, choices: readonly string[], meanings: 
 export const shownForm = (choice: string): string => [...choice].filter(isHan).join('');
 
 // What stands around a place in its piece's text, given as code points: a few characters each side,
-// on one line.
+// on one line. A mark that ends the place (a comma that leaves 后 open) is not shown in it, so it
+// comes first in what follows.
 export function contextOf(out: readonly string[], place: Place, width = 10): { before: string; after: string; cutBefore: boolean; cutAfter: boolean } {
 	const line = (s: string[]): string => s.join('').replace(/\s*\n\s*/g, ' ');
 	const from = Math.max(0, place.start - width);
 	const to = Math.min(out.length, place.end + width);
-	return { before: line(out.slice(from, place.start)), after: line(out.slice(place.end, to)), cutBefore: from > 0, cutAfter: to < out.length };
+	let end = place.end;
+	while (end > place.start + 1 && !isHan(out[end - 1]!)) end--;
+	return { before: line(out.slice(from, place.start)), after: line(out.slice(end, to)), cutBefore: from > 0, cutAfter: to < out.length };
 }
 
 // The user's choices as the core takes them: by piece, by place index.

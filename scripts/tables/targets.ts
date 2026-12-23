@@ -65,6 +65,8 @@ export function rules(layers: Layers, rows: readonly Row[], columns: ReadonlyMap
 		const modern = (f: string): string => (target === 'jp' ? (japanese.modern.get(f)?.forms[0] ?? f) : f);
 		for (const r of first) if (r.action === 'surname') out.push([id, 'surname', r.source, r.result.map(modern).join(' '), r.gloss]);
 	}
+	const kept = new Set(rowsOf(rows, 'jp2t').filter(r => r.layer === 'char' && r.action === 'remove').map(r => r.source));
+	const wordsFromJapanese = rowsOf(rows, 'jp2t').filter(r => r.layer === 'word' && r.action === 'map');
 	for (const target of Object.keys(FORMS) as Target[]) {
 		const { words, rows: ids, standard } = FORMS[target];
 		const own = rowsOf(rows, ids);
@@ -74,6 +76,9 @@ export function rules(layers: Layers, rows: readonly Row[], columns: ReadonlyMap
 			const table = new Table(columns.get('tgov')!.rows);
 			for (const c of foreign) if (table.get(c)?.out[0] === c) foreign.delete(c);
 		}
+		// A character made in Japan stays, unless a word of ours writes it otherwise (decision 77): looked at
+		// in Chinese text too, where that word decides and anything else leaves it as it is.
+		if (target !== 'jp') for (const r of wordsFromJapanese) [...r.source].forEach((c, i) => { if (kept.has(c) && [...r.result[0]!][i] !== c) foreign.add(c); });
 		out.push([target, 'foreign', '', [...foreign].join(''), '']);
 		// Decision 43: common readings (a character the target's table lacks, the reading it has), and the
 		// Traditional words that write the character itself.
