@@ -57,11 +57,12 @@ test('every word row of ours is what the whole pipeline writes for that word (de
 		checked++;
 		const want = route.next ? readAs(tables, route.next, r.result[0]!).output : r.result[0]!;
 		// A Japanese word alone, without kana, is read as Chinese; a kana after it makes it Japanese.
-		const kana = r.scheme.startsWith('jp') ? 'の' : '';
+		// A Traditional one with a character that shows Simplified text (么女) is read with a Traditional one after it.
+		const kana = r.scheme.startsWith('jp') ? 'の' : r.scheme === 't2s' && r.source.includes('么') ? '們' : '';
 		// Where nothing decides the script, the row's own: 睡不著 may be all the text there is.
 		const from = r.scheme.startsWith('jp') ? 'j' : r.scheme.startsWith('t') ? 't' : 's';
 		const out = converter.convertText(route.target, r.source + kana, 0, from).map(p => p.output).join('');
-		const got = kana && out.endsWith(kana) ? out.slice(0, -kana.length) : out;
+		const got = kana ? out.slice(0, -kana.length) : out;
 		if (got !== want) wrong.push(`${r.scheme} ${r.source}`);
 	}
 	assert.ok(checked > 1000, `${checked} word rows`);

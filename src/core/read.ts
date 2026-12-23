@@ -48,14 +48,14 @@ export interface Written {
 }
 
 export function read(column: Column, source: string): Written {
-	const { tables: [first, then], target, vocabulary, pinned, near, zhu, cues, rare, agreed } = column;
+	const { tables: [first, then], vocabulary, pinned, near, zhu, cues, rare, agreed } = column;
 	const src = [...source];
 	// A compatibility ideograph is read as its unified character, unless the table has it.
 	const text = COMPATIBILITY.test(source) ? src.map(c => (COMPATIBILITY.test(c) && !first.get(c) ? c.normalize('NFC') : c)) : src;
 	const finish = then ? (form: string): string => then.write(form) : (form: string): string => form;
 	const written = (taken: readonly Taken[], from: readonly string[]): string[] => taken.flatMap(t => t.row?.out ?? from.slice(t.start, t.end));
 
-	const givesWay = vocabulary?.yielding(text, first, target);
+	const givesWay = vocabulary?.yielding(text, first);
 	const taken = first.take(text, givesWay);
 	const one = written(taken, text);
 	const second = then?.take(one);

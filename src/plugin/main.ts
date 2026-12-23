@@ -14,7 +14,7 @@ import { Tables } from '../core/tables.ts';
 import { segment } from '../core/segment.ts';
 import { ConfirmModal } from './confirm.ts';
 import { bundledData } from './data.ts';
-import { selectedRanges, syntaxNodes, viewOf } from './editor.ts';
+import { selectedRanges, syntaxNodes, viewOf, writing } from './editor.ts';
 import { uiStrings } from './i18n.ts';
 import type { UiStrings } from './i18n.ts';
 import { changedCount, extensionForms, questionsOf, sourceScripts } from './logic.ts';
@@ -151,9 +151,7 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 			return;
 		}
 		const changes = edits(conversion.pieces, choices);
-		// Without the editor's transaction filters: Obsidian's own renumber the lists and put a blank
-		// line before the tables a change touches, and only characters are to change (hard rule 13).
-		if (changes.length) view.dispatch({ changes, filter: false });
+		if (changes.length) view.dispatch(writing(changes));
 		const changed = changedCount(conversion.pieces, choices);
 		const { kept, sent, unrouted } = conversion.report;
 		const lines: string[] = [];

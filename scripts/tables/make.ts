@@ -199,13 +199,9 @@ export function make(read: Read): Map<string, string> {
 	const list = rules(layers, corrections, made, parseScriptTable(scripts), japanese, cues.one('zhu'));
 	const simplify = new Table(made.get('ts')!.rows);
 	const chinese = parseScriptTable(scripts);
-	// The words our corrections decide for a target; the general standard goes by both regions too.
-	const decided = (scheme: string): string[] => corrections.filter(r => r.layer === 'word' && r.scheme === scheme).map(r => r.source);
-	const regionsOwn = new Set(decided('s2hk'));
-	const own = new Map((['gov', 'tw', 'hk', 'jp'] as const).map(t => [t, [...decided(`s2${t}`), ...(t === 'gov' ? decided('s2tw').filter(w => regionsOwn.has(w)) : [])].filter(w => made.get(`s${t}`)!.rows.has(w))]));
 	return new Map([
 		...(['s', 't', 'j'] as const).map(from => [WORDS[from], wordTable(from, made)] as const),
-		[ORDINARY, `# Ordinary words, to cut Simplified text by: a cost, the lower the commoner, and its words (src/core/cut.ts).\n# Made by scripts/tables/make.ts from ICU's word list (third_party/icu), src/data/cues.tsv and src/data/corrections.tsv; do not edit.\n${ordinaryWords(read, cues, w => (w.includes(cues.one('zhu')) || simplify.write(w) === w) && ![...w].some(c => chinese.japanese.has(c)), own)}`],
+		[ORDINARY, `# Ordinary words, to cut Simplified text by: a cost, the lower the commoner, and its words (src/core/cut.ts).\n# Made by scripts/tables/make.ts from ICU's word list (third_party/icu) and src/data/cues.tsv; do not edit.\n${ordinaryWords(read, cues, w => (w.includes(cues.one('zhu')) || simplify.write(w) === w) && ![...w].some(c => chinese.japanese.has(c)))}`],
 		[RULES, `# What the converter goes by beside the word tables (src/core/tables.ts). whose: a target, or a script and a target.\n# ${MADE}\nwhose\tkind\tkey\tvalue\tgloss\n${list.map(r => r.join('\t').trimEnd()).join('\n')}\n`],
 		[SCRIPTS, `# What each character says about the script of a text (src/core/detect.ts, where the sets are explained).\n# ${MADE}\n${scripts}`],
 	]);

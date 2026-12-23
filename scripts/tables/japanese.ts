@@ -27,6 +27,8 @@ export interface JapaneseForms {
 	// The words our rows decide and how they write them, less those that write every character as common
 	// writing does (私人).
 	words: ReadonlyMap<string, string>;
+	// Names that keep an old form (豫章, though 豫 is written 予), as Japanese writes them.
+	names: readonly string[];
 }
 
 export function japaneseForms(read: Read, rows: readonly Row[]): JapaneseForms {
@@ -54,6 +56,7 @@ export function japaneseForms(read: Read, rows: readonly Row[]): JapaneseForms {
 		joyo,
 		modern,
 		kept: new Set(own.filter(r => r.layer === 'char' && r.action === 'keep').flatMap(r => r.result.map(x => r.source + x))),
+		names: rowsOf(rows, 'jp2jp').filter(r => r.layer === 'word' && [...r.result[0]!].some(c => modern.has(c))).map(r => r.result[0]!),
 		words: new Map(own.filter(r => r.layer === 'word' && (r.action === 'map' || r.action === 'keep') && r.result[0] !== r.source).map(r => [r.source, r.result[0]!])),
 	};
 }
@@ -87,13 +90,15 @@ export function asCommon({ common, joyo, kept, words }: JapaneseForms, word: str
 	return { out: out.join(''), places };
 }
 
-// Whatever the source, the common form (曬 晒, 綫 線), so that converting the text again changes nothing.
-export function asModern({ modern }: JapaneseForms, cell: Cell): Cell {
+// Whatever the source, the common form (曬 晒, 綫 線), so that converting the text again changes nothing. A name
+// stays as it is written.
+export function asModern({ modern, names }: JapaneseForms, cell: Cell): Cell {
 	const out = [...cell.out];
+	const named = new Set(names.flatMap(name => out.flatMap((_, i) => (cell.out.startsWith(name, i) ? [...name].map((_, k) => i + k) : []))));
 	let places = cell.places;
 	[...cell.out].forEach((c, i) => {
 		const m = modern.get(c);
-		if (!m) return;
+		if (!m || named.has(i)) return;
 		out[i] = m.forms[0]!;
 		places = rewrite(places, i, y => modern.get(y)?.forms[0] ?? y, { start: i, end: i + 1, forms: [...m.forms, c], asked: m.asked, gloss: m.gloss }, m.asked);
 	});

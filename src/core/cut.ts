@@ -12,42 +12,32 @@ export const UNKNOWN = 200;
 // What a word of the tables costs that the list lacks: two characters, and each one more.
 const TABLE_WORD = 125;
 const LONGER = 20;
-// How much more the cut that keeps a word must cost before the word gives way; and how much more again
-// for a word our own corrections decide for the target, put there because the dictionaries had it wrong.
-const MARGIN = 20;
-const OWN = 20;
-
-export const OWN_WORDS = 'own.';
+// How much more the cut that keeps a word must cost before the word gives way.
+const MARGIN = 15;
 
 export class Vocabulary {
 	private readonly costs = new Map<string, number>();
-	// By target.
-	private readonly own: ReadonlyMap<string, ReadonlySet<string>>;
 	private readonly longest: number;
 	private readonly alone: ReadonlySet<string>;
 
-	// `text` is the table: a cost and its words a row, and a row a target of our own corrections' words. `alone` are
-	// the characters whose usual form can be trusted where they stand alone.
+	// `text` is the table: a cost and its words a row. `alone` are the characters whose usual form can be trusted
+	// where they stand alone.
 	constructor(text: string, alone: ReadonlySet<string>) {
 		this.alone = alone;
-		const own = new Map<string, ReadonlySet<string>>();
 		let longest = 1;
 		for (const line of text.split('\n')) {
 			if (!line || line.startsWith('#')) continue;
 			const [cost, words = ''] = line.split('\t') as [string, string?];
-			if (cost.startsWith(OWN_WORDS)) own.set(cost.slice(OWN_WORDS.length), new Set(words.split(' ')));
-			else for (const word of words.split(' ')) {
+			for (const word of words.split(' ')) {
 				this.costs.set(word, Number(cost));
 				longest = Math.max(longest, word.length);
 			}
 		}
-		this.own = own;
 		this.longest = longest;
 	}
 
-	// Tells which words of a target's table give way in a text.
-	yielding(chars: readonly string[], table: Table, target: string): (start: number, end: number, row: TableRow) => boolean {
-		const own = this.own.get(target);
+	// Tells which words of a table give way in a text.
+	yielding(chars: readonly string[], table: Table): (start: number, end: number, row: TableRow) => boolean {
 		let made: Cut | null = null;
 		// Whether a character of a word is written otherwise in it than alone.
 		const otherwise = (row: TableRow, from: number, i: number): boolean => row.out[i - from] !== (table.get(chars[i]!)?.out[0] ?? chars[i]);
@@ -56,17 +46,17 @@ export class Vocabulary {
 			const across = cut.across(start, end);
 			if (!across.length) return false;
 			const claimed = [...row.out.keys()].map(i => start + i).filter(i => otherwise(row, start, i));
-			// The characters the word decides must belong to the word across its edge (发 to 发出), or be left
-			// alone and safe so (后 in 国王|后来). Otherwise the word is better evidence than none: 青铜|制 keeps
-			// 铜制. A word that decides nothing (种稻) gives way to one that does (稻谷).
+			// The characters the word decides must belong to the word across its edge (发 to 发出) or to another
+			// of the cut (制 in 体制|成为), or be left alone and safe so (后 in 国王|后来). Otherwise the word
+			// is better evidence than none: 青铜|制 keeps 铜制. A word that decides nothing (种稻) gives way to one that does (稻谷).
 			const gives = claimed.length
-				? claimed.some(i => across.some(([from, to]) => from <= i && i < to)) || claimed.every(i => this.alone.has(chars[i]!))
+				? claimed.some(i => across.some(([from, to]) => from <= i && i < to) || cut.housed(i)) || claimed.every(i => this.alone.has(chars[i]!))
 				: across.some(([from, to]) => {
 						const other = table.get(chars.slice(from, to).join(''));
 						return other !== null && [...other.out.keys()].some(i => otherwise(other, from, from + i));
 					});
 			if (!gives) return false;
-			return cut.extra(start, end) >= MARGIN + (own?.has(chars.slice(start, end).join('')) ? OWN : 0);
+			return cut.extra(start, end) >= MARGIN;
 		};
 	}
 }
@@ -130,6 +120,11 @@ class Cut {
 	// The words of the cut that lie across an edge of the stretch, or hold all of it and more.
 	across(start: number, end: number): Array<readonly [from: number, to: number]> {
 		return [start, end - 1].map(i => [this.from[i]!, this.to[i]!] as const).filter(([from, to]) => from < start || to > end);
+	}
+
+	// Whether the cut has the character in a word of two characters or more.
+	housed(i: number): boolean {
+		return this.to[i]! - this.from[i]! > 1;
 	}
 
 	// How much more the text costs with no word across the edges of the stretch, or with all of it in one.

@@ -6,10 +6,6 @@ asks.corpus:12	to-gov	trap 0	listed	髮卡 want 發卡
 asks.corpus:12	to-hk	trap 0	listed	髮卡 want 發卡
 asks.corpus:12	to-jp	trap 0	listed	髪卡 want 発卡
 asks.corpus:12	to-tw	trap 0	listed	髮卡 want 發卡
-asks.corpus:15	to-gov	trap 0	listed	幹了 want 乾了
-asks.corpus:15	to-hk	trap 0	listed	幹了 want 乾了
-asks.corpus:15	to-jp	trap 0	listed	幹了 want 乾了
-asks.corpus:15	to-tw	trap 0	listed	幹了 want 乾了
 asks.corpus:20	to-gov	trap 0	listed	白幹 want 白乾
 asks.corpus:20	to-hk	trap 0	listed	白幹 want 白乾
 asks.corpus:20	to-jp	trap 0	listed	白幹 want 白乾

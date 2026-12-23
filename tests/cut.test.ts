@@ -15,11 +15,11 @@ import { readData } from './support/data.ts';
 const converter = new Converter(new Tables(readData));
 const written = (target: Target, text: string): string => converter.convertText(target, text, 0, 's').map(p => p.output).join('');
 
-// 乙丙 is written 乙三, 丙 alone 丙. How a text is read, its words apart.
-const table = new Table(([['丙', '丙'], ['乙丙', '乙三'], ['丁', '四'], ['乙丁', '乙丁']] as const).map(([w, out]) => [w, parseCell(w, out)]));
+// 乙丙 is written 乙三, 丙 alone 丙; 辛壬癸 is written 辛九癸. How a text is read, its words apart.
+const table = new Table(([['丙', '丙'], ['乙丙', '乙三'], ['丁', '四'], ['乙丁', '乙丁'], ['辛壬癸', '辛九癸']] as const).map(([w, out]) => [w, parseCell(w, out)]));
 const reads = (words: string, text: string, alone = ''): string => {
 	const chars = [...text];
-	return table.take(chars, new Vocabulary(words, new Set(alone)).yielding(chars, table, 'tw')).map(t => t.row?.out.join('') ?? chars[t.start]).join('|');
+	return table.take(chars, new Vocabulary(words, new Set(alone)).yielding(chars, table)).map(t => t.row?.out.join('') ?? chars[t.start]).join('|');
 };
 
 test('a word gives way where an ordinary word that crosses its edge has the character', () => {
@@ -29,11 +29,6 @@ test('a word gives way where an ordinary word that crosses its edge has the char
 	// Not where both cuts are about as good, or no word crosses.
 	assert.equal(reads(`${singles}90\t乙丙\n155\t甲乙 丙戊\n`, '甲乙丙戊'), '甲|乙三|戊');
 	assert.equal(reads(`${singles}60\t甲 乙 丙\n`, '甲乙丙'), '甲|乙三');
-	// A word of our corrections needs more evidence.
-	assert.equal(reads(`${singles}125\t乙丙\n130\t甲乙 丙戊\n`, '甲乙丙戊'), '甲|乙|丙|戊');
-	assert.equal(reads(`${singles}125\t乙丙\n130\t甲乙 丙戊\nown.tw\t乙丙\n`, '甲乙丙戊'), '甲|乙三|戊');
-	// For the target that decided it only.
-	assert.equal(reads(`${singles}125\t乙丙\n130\t甲乙 丙戊\nown.hk\t乙丙\n`, '甲乙丙戊'), '甲|乙|丙|戊');
 });
 
 test('where the character is left alone the word stays, unless the character is safe alone', () => {
@@ -43,6 +38,13 @@ test('where the character is left alone the word stays, unless the character is 
 	// A word that keeps a character gives way as well: 丁 alone is 四.
 	assert.equal(reads(words, '甲乙丁'), '甲|乙丁');
 	assert.equal(reads(words, '甲乙丁', '丁'), '甲|乙|四');
+});
+
+test('a longer word gives way too where the character has a word of its own inside it', () => {
+	// As 体制成 does in 体制|成为: 制 stands in 体制, though the word across the edge is 成为.
+	const words = '80\t辛 壬 癸 子\n60\t癸子\n';
+	assert.equal(reads(`${words}70\t辛壬\n`, '辛壬癸子'), '辛|壬|癸|子');
+	assert.equal(reads(words, '辛壬癸子'), '辛九癸|子');
 });
 
 test('the words of the sentence decide between two words with a character in common (decision 71)', () => {
@@ -70,7 +72,7 @@ test('what was right stays right: the word is kept where the sentence does not t
 		['tw', '这是一件青铜制的器物', '這是一件青銅製的器物'],
 		['tw', '离城三十里', '離城三十里'],
 		['tw', '他中签了', '他中籤了'],
-		['tw', '两句并成了一句', '兩句併成了一句'],
+		['tw', '老师让他把四行并成了两行', '老師讓他把四行併成了兩行'],
 		['tw', '弹簧立刻回复原状', '彈簧立刻回復原狀'],
 		['tw', '农民种稻谷', '農民種稻穀'],
 		['tw', '可怜白发生', '可憐白髮生'],
@@ -86,10 +88,10 @@ test('what was right stays right: the word is kept where the sentence does not t
 
 test('the ordinary words: Simplified, short and common, no number and no verb with its particle', () => {
 	const cues = new Cues(readData(CUES));
-	const list = ordinaryWords(path => (path === ICU ? ' # 注释\t1\n石头\t88\n石頭\t88\n做了\t70\n为了\t70\n三十\t60\nかな\t50\n鬼头鬼脑的\t60\n罕词\t136\n石\t75\n砳\t240\n' : ''), cues, w => !w.includes('頭'), new Map([['tw', ['头发', '头发']]]));
+	const list = ordinaryWords(path => (path === ICU ? ' # 注释\t1\n石头\t88\n石頭\t88\n做了\t70\n为了\t70\n三十\t60\nかな\t50\n鬼头鬼脑的\t60\n罕词\t136\n石\t75\n砳\t240\n' : ''), cues, w => !w.includes('頭'));
 	const rows = new Map(list.trim().split('\n').map(line => line.split('\t') as [string, string]));
 	const added = [...cues.set('also-a-word')].sort().join(' ');
-	assert.deepEqual([...rows], [['70', '为了'], ['75', '石'], ['88', '石头'], ['90', added], ['own.tw', '头发']]);
+	assert.deepEqual([...rows], [['70', '为了'], ['75', '石'], ['88', '石头'], ['90', added]]);
 	// And the table itself: every word is there once.
 	const all = readData(ORDINARY).split('\n').filter(line => /^\d/.test(line)).flatMap(line => line.split('\t')[1]!.split(' '));
 	assert.equal(new Set(all).size, all.length);

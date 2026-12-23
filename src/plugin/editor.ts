@@ -3,7 +3,7 @@
 // for the tests).
 
 import { ensureSyntaxTree } from '@codemirror/language';
-import type { EditorState } from '@codemirror/state';
+import type { EditorState, TransactionSpec } from '@codemirror/state';
 import type { EditorView } from '@codemirror/view';
 import type { Editor } from 'obsidian';
 import type { Range, SyntaxNode } from '../core/segment.ts';
@@ -31,4 +31,13 @@ export function syntaxNodes(state: EditorState, from: number, to: number): Synta
 		},
 	});
 	return nodes;
+}
+
+/**
+ * The conversion as one transaction, so one undo restores the note, and without the editor's
+ * transaction filters: Obsidian's own renumber the lists and put a blank line before the tables a
+ * change touches, and only characters are to change (hard rules 4 and 13).
+ */
+export function writing(changes: ReadonlyArray<{ from: number; to: number; insert: string }>): TransactionSpec {
+	return { changes, filter: false };
 }

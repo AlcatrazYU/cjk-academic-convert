@@ -21,7 +21,3 @@ s-t.corpus:9	to-gov	trap 0	folded	面 want 麵
 s-t.corpus:9	to-hk	trap 0	folded	面 want 麪
 s-t.corpus:9	to-jp	trap 0	folded	面 want 麺
 s-t.corpus:9	to-tw	trap 0	folded	面 want 麵
-zh-ja.corpus:20	to-gov	trap 1	listed	幹 want 乾
-zh-ja.corpus:20	to-hk	trap 1	listed	幹 want 乾
-zh-ja.corpus:20	to-jp	trap 1	listed	幹 want 乾
-zh-ja.corpus:20	to-tw	trap 1	listed	幹 want 乾

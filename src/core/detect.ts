@@ -142,6 +142,21 @@ export interface ScriptSpan {
 
 export type DetectUnit = 'clause' | 'paragraph';
 
+// For each place, the nearest value before it, else after it, among the places with the same key: one walk
+// each way, as a line may have thousands of clauses.
+function nearest<T>(values: ReadonlyArray<T | null>, key: (i: number) => string = () => ''): Array<T | null> {
+	const found: Array<T | null> = values.map(() => null);
+	const walk = (i: number, last: Map<string, T>): void => {
+		found[i] ??= last.get(key(i)) ?? null;
+		const value = values[i]!;
+		if (value !== null) last.set(key(i), value);
+	};
+	const [before, after] = [new Map<string, T>(), new Map<string, T>()];
+	for (let i = 0; i < values.length; i++) walk(i, before);
+	for (let i = values.length - 1; i >= 0; i--) walk(i, after);
+	return found;
+}
+
 // Split text into spans of one script each. `fallback` is the script assumed where nothing in the
 // text decides it. Adjacent spans of the same script are joined.
 export function detectScripts(sets: ScriptSets, text: string, fallback: Script, unit: DetectUnit = 'clause'): ScriptSpan[] {
@@ -154,7 +169,7 @@ export function detectScripts(sets: ScriptSets, text: string, fallback: Script, 
 		const c = count(sets, line);
 		return isJapanese(c) ? 'j' : lean(c);
 	});
-	const nearLine = (i: number): Script | null => own.slice(0, i).reverse().find(x => x !== null) ?? own.slice(i + 1).find(x => x !== null) ?? null;
+	const nearLine = nearest(own);
 	const spans: ScriptSpan[] = [];
 	const push = (from: number, to: number, script: Script): void => {
 		if (to <= from) return;
@@ -177,14 +192,18 @@ export function detectScripts(sets: ScriptSets, text: string, fallback: Script, 
 			push(from, Math.min(at, text.length), 'j');
 			continue;
 		}
-		const paragraph = lean(c) ?? nearLine(index) ?? whole;
+		const paragraph = lean(c) ?? nearLine[index] ?? whole;
 		if (unit === 'paragraph') {
 			push(from, Math.min(at, text.length), lineJapanese ? 'j' : paragraph);
 			continue;
 		}
 		const clauses = splitClauses(text, from, to).map(cl => ({ ...cl, script: null as Script | null }));
 		// A clause in a Japanese piece is Japanese, and decides no other clause.
-		const forced = clauses.map(cl => japanese.some(([a, b]) => cl.from >= a && cl.to <= b));
+		let next = 0;
+		const forced = clauses.map(cl => {
+			while (next < japanese.length && japanese[next]![1] < cl.to) next++;
+			return next < japanese.length && cl.from >= japanese[next]![0];
+		});
 		clauses.forEach((cl, i) => {
 			cl.script = forced[i] ? 'j' : lean(count(sets, text.slice(cl.from, cl.to)));
 		});
@@ -192,17 +211,16 @@ export function detectScripts(sets: ScriptSets, text: string, fallback: Script, 
 		// same side of the quotation marks: first within its own piece of a joined line, then across
 		// pieces (decision 51); else with the paragraph.
 		const decided = clauses.map((cl, i) => (forced[i] ? null : cl.script));
-		const piece = clauses.map(cl => [...text.slice(from, cl.from)].filter(ch => ch === KEPT).length);
+		let pieces = 0;
+		const piece = clauses.map(cl => {
+			const at = pieces;
+			for (let i = cl.from; i < cl.to; i++) if (text[i] === KEPT) pieces++;
+			return at;
+		});
+		const within = nearest(decided, i => `${piece[i]} ${clauses[i]!.quoted}`);
+		const across = nearest(decided, i => `${clauses[i]!.quoted}`);
 		clauses.forEach((cl, i) => {
-			if (cl.script) return;
-			const near = (ks: number[]): Script | null => {
-				const k = ks.find(x => clauses[x]!.quoted === cl.quoted && decided[x] !== null);
-				return k === undefined ? null : decided[k]!;
-			};
-			const before = clauses.map((_, k) => k).slice(0, i).reverse();
-			const after = clauses.map((_, k) => k).slice(i + 1);
-			const own = (k: number): boolean => piece[k] === piece[i];
-			cl.script = near(before.filter(own)) ?? near(after.filter(own)) ?? near(before) ?? near(after) ?? paragraph;
+			cl.script ??= within[i] ?? across[i] ?? paragraph;
 		});
 		for (const cl of clauses) push(cl.from, cl.to, cl.script!);
 		push(to, Math.min(at, text.length), clauses[clauses.length - 1]?.script ?? paragraph);
@@ -227,12 +245,9 @@ function japanesePieces(sets: ScriptSets, text: string, from: number, to: number
 		pieces.push({ from: start, to: end, japanese: isJapanese(c) ? true : c.sx + c.tx > 0 ? false : null });
 		start = end;
 	}
-	const own = pieces.map(p => p.japanese);
+	const near = nearest(pieces.map(p => p.japanese));
 	pieces.forEach((p, i) => {
-		if (p.japanese !== null) return;
-		const before = own.slice(0, i).reverse().find(x => x !== null);
-		const after = own.slice(i + 1).find(x => x !== null);
-		p.japanese = before ?? after ?? lineJapanese;
+		p.japanese ??= near[i] ?? lineJapanese;
 	});
 	const found = pieces.filter(p => p.japanese).flatMap(p => japaneseClauses(sets, text, p.from, p.to));
 	return found.length === 1 && found[0]![0] === from && found[0]![1] === to ? 'all' : found.reduce((n, [a, b]) => n + b - a, 0) === to - from ? 'all' : found;
@@ -263,13 +278,9 @@ function japaneseClauses(sets: ScriptSets, text: string, from: number, to: numbe
 		return KANA.test(clause) || [...clause].some(c => sets.japanese.has(c)) ? true : simplified.size || traditional ? false : null;
 	});
 	if (!own.includes(false)) return [[from, to]];
-	const nearest = (i: number, side: boolean): boolean | null => {
-		const fits = (k: number): boolean => own[k] !== null && (!side || clauses[k]!.quoted === clauses[i]!.quoted);
-		for (let k = i - 1; k >= 0; k--) if (fits(k)) return own[k]!;
-		for (let k = i + 1; k < own.length; k++) if (fits(k)) return own[k]!;
-		return null;
-	};
-	return clauses.filter((_, i) => own[i] ?? nearest(i, true) ?? nearest(i, false) ?? true).map(cl => [cl.from, cl.to]);
+	const beside = nearest(own, i => `${clauses[i]!.quoted}`);
+	const any = nearest(own);
+	return clauses.filter((_, i) => own[i] ?? beside[i] ?? any[i] ?? true).map(cl => [cl.from, cl.to]);
 }
 
 // Clauses, each ending after its punctuation; a clause inside quotation marks is quoted.

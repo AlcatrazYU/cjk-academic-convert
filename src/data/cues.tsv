@@ -6,7 +6,8 @@ list	words	not-before	not-after	decision	note
 zhu	著			35	the character the authorship rule is about, as Traditional text writes it
 zhe	着			35	the particle
 zhe-before	不 得			34	before 著 these show the particle too (睡不著), when the script is guessed
-surname-title	先生 女士 小姐 太太 夫人 老师 老師 教授 博士 同学 同學 师傅 師傅 师父 師父 医生 醫生 医师 醫師 大夫 律师 律師 经理 經理 总经理 總經理 老板 老闆 董事长 董事長 总裁 總裁 主任 局长 局長 部长 部長 处长 處長 科长 科長 厅长 廳長 院长 院長 校长 校長 所长 所長 社长 社長 会长 會長 市长 市長 县长 縣長 省长 省長 镇长 鎮長 村长 村長 队长 隊長 班长 班長 将军 將軍 教练 教練 编辑 編輯 记者 記者 导演 導演 护士 護士 工程师 工程師 秘书 秘書 祕書 助理 同志 阿姨 叔叔 伯伯 爷爷 爺爺 奶奶 大哥 大姐 大爷 大爺 大妈 大媽 大叔 大娘 氏 某			44	after a character, shows it is a surname; 主席 委员 书记 often follow 党, so they are left out
+surname-title	先生 女士 小姐 太太 夫人 老师 老師 教授 博士 同学 同學 师傅 師傅 师父 師父 医生 醫生 医师 醫師 大夫 律师 律師 经理 經理 总经理 總經理 老板 老闆 董事长 董事長 总裁 總裁 主任 局长 局長 处长 處長 科长 科長 厅长 廳長 院长 院長 校长 校長 所长 所長 社长 社長 会长 會長 市长 市長 县长 縣長 省长 省長 镇长 鎮長 村长 村長 队长 隊長 班长 班長 将军 將軍 教练 教練 编辑 編輯 记者 記者 导演 導演 护士 護士 工程师 工程師 秘书 秘書 祕書 助理 同志 阿姨 叔叔 伯伯 爷爷 爺爺 奶奶 大哥 大姐 大爷 大爺 大妈 大媽 大叔 大娘 氏 某			44	after a character, shows it is a surname; 主席 委员 书记 often follow 党, so they are left out
+surname-title	部长 部長		期大时時久年远遠达達得住驻駐会會于於	74	干部|长期, not 干|部长
 surname-title	姓		名氏	44	涂姓, not 姓名 or 姓氏
 surname-mark	姓	百		44	before a character, shows it is a surname (姓涂), not in 百姓
 surname-before	的 和 与 與 跟 及 请 請 问 問 叫 找 是 给 給 让 讓 被 把			44	a surname may stand after these; after another character it is not read as one (这种老师, 对于老师)
@@ -27,9 +28,9 @@ name-or-classical	有 沉 沈 樂 乐 張 张 燉 頤 颐 亮 朝 藏 蓋 盖 �
 stands-alone	不 是 别 別 这 這 那 被 敢 没 沒 未 也 就 都 还 還 又 再 要 会 會 能 可 把 将 將 在 从 從 到 之 而 上 下			59	a word of its own before a character two words claim (不|复制): the place is asked about
 begins-words	只 干 发 云			59	begin many words (老子云|彩: said, or a cloud): the place is asked about
 simplified-evidence	么 秘			55	show Simplified text though the Taiwan or Hong Kong table writes them: 么 is Simplified for 麼, and Taiwan's own standard writes 祕
-alone	后 并 于 尽 别 个 几 里 须 回 了			71	standing alone these are nearly always written the usual way: a word that claims one may give way for it (国王|后|来, but 青铜|制 keeps 铜制)
-not-a-word	里加 海里 出前			71	in ICU's list of words, but far more often two (在窗口里|加载, 海|里, 演出|前)
-also-a-word	一并 里肌肉 干面粉 制面粉			71	not in ICU's list, or too rare there
+alone	后 并 于 尽 别 个 几 里 须 回 了 发 向 党 局 厂 致 合 家 表 和 曲 修 欲 胡 御			71	standing alone these are nearly always written the usual way: a word that claims one may give way for it (国王|后|来, but 青铜|制 keeps 铜制)
+not-a-word	里加 海里 出前 里外 里拉 了一 有一 我的 你的 他的 她的 它的			71	in ICU's list of words, but far more often two (在窗口里|加载, 海|里, 演出|前)
+also-a-word	一并 里肌肉 干面粉 制面粉 素日 稷下 专一 表面积 表面张力 表面层 候选人 植物人 负责人 参选 签立 签收 乡长 兄长 关长 军长 分会长 列车长 副会长 副局长 副市长 副部长 副院长 区长 厅长 司长 园长 处长 委员会 委员长 室长 护士长 检察长 理事长 秘书长 站长 署长 营长 董事长 连长 馆长 学长 事务长 墙角 照相机 款额 私下 配对 紧接 导电 分家 土法 加压 水表 白发 黑发 银发 秀发 短发 乱发 留发 握发 削发 落发 须发 合同制 会员制 股份制 代理制 保甲制 里甲制 行省制 学分制 责任制 承包制 聘任制 科举制 郡县制 分封制 井田制 总统制 内阁制 议会制 双轨制 配给制 供给制 工资制 终身制 导师制 学徒制 谷歌 矿长 面料 成绩表 汇总表 统计表 登记表 申请表 进度表 排行表 调查表 评分表 对照表 一览表 明细表 分类表 数据表 计划表 工资表 考勤表 财务表 预算表 负债表 利润表 价目表 价格表 课程表 时刻表 时间表 年代表 大事表 元素表 名单表 报名表 签到表 值班表 排班表 总表 行程表 甘特图表 参数表 记录表 登录表 推荐表 履历表 简历表 体检表 问卷表 信息表 资料表 数值表 函数表 对数表 音节表 声母表 韵母表 字母表 字表 词汇表 生词表 目录表 清单表 索引表 关系表 比较表 意见表 反馈表 评价表 考核表 审批表 流程表 任务表 安排表 名次表 积分表 得分表 价位表 税率表 汇率表 利率表 周期表 公历年			71	not in ICU's list, or too rare there
 numeral	〇 零 一 二 两 三 四 五 六 七 八 九 十 百 千 万 亿			71	a word that ends in two of these is a number, no evidence of where a word ends (三|十里)
 particle-end	了 着 过 得 的			71	after one character these are words of their own (做|了)
 whole-with-particle	为了 除了 极了 罢了 算了 觉得 值得 懂得 记得 使得 免得 获得 取得 难得 不得 只得 舍得 显得 晓得 认得 省得 赢得 博得 求得 所得 心得 应得 接着 跟着 随着 沿着 本着 向着 朝着 沉着 执着 附着 衣着 经过 通过 超过 不过 难过 度过 渡过 路过 透过 好过 罪过 改过 悔过 记过 越过 目的 别的 它的 他的 她的 我的 你的			71	words all the same
