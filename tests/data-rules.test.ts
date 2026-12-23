@@ -81,13 +81,17 @@ const STAGE: Record<string, { id: Direction; next?: Direction }> = {
 	jp2t: { id: 'jp2tw', next: 't2tw' },
 	jp2gov: { id: 'jp2gov', next: 't2gov' },
 };
+// Rows that act on Simplified text only: Traditional text keeps what it writes, by a .direct row for the same
+// character (decisions 72, 78). They have a test of their own below.
+const FORMS_FOR_SIMPLIFIED = rowsFor('t2tw.direct+t2hk.direct+t2jp.direct').filter(r => r.layer === 'char' && ((r.action === 'remove' && r.result[0] !== r.source) || (r.action === 'map' && r.result[0] === r.source)));
+const forSimplified = (scheme: string, c: string): boolean => FORMS_FOR_SIMPLIFIED.some(r => r.scheme === `${scheme}.direct` && r.source === c);
 const after = (next: Direction | undefined, x: string): string => (next ? readAs(tables, next, x).output : x);
 
 test('every character row takes effect in its stage (decision 50 (2))', () => {
 	const wrong: string[] = [];
 	let checked = 0;
 	for (const r of rowsFor(Object.keys(STAGE).join('+'))) {
-		if (r.layer !== 'char' || !['map', 'default', 'add', 'remove', 'fold'].includes(r.action)) continue;
+		if (r.layer !== 'char' || !['map', 'default', 'add', 'remove', 'fold'].includes(r.action) || forSimplified(r.scheme, r.source)) continue;
 		checked++;
 		const st = STAGE[r.scheme]!;
 		const run = readAs(tables, st.id, r.source);
@@ -103,8 +107,22 @@ test('every character row takes effect in its stage (decision 50 (2))', () => {
 	}
 	assert.ok(checked > 800, `${checked} character rows`);
 	// Both regions write these as Traditional text has them, so they stay, the row's form a choice (decision 45 (4)).
-	// 閒 is 閑 for Japanese only where it comes from the Simplified 闲: old text writes 間 with it (decision 72).
-	assert.deepEqual(wrong.sort(), ['t2gov default 彫', 't2gov map 閧', 't2jp map 閒']);
+	assert.deepEqual(wrong.sort(), ['t2gov default 彫', 't2gov map 閧']);
+});
+
+test('a form a target takes for Simplified text only: written there, and Traditional text keeps its own (decisions 72, 78)', () => {
+	const target = { 't2tw.direct': 'tw', 't2hk.direct': 'hk', 't2jp.direct': 'jp' } as Record<string, Target>;
+	const wrong: string[] = [];
+	for (const r of FORMS_FOR_SIMPLIFIED) {
+		const row = rowsFor(r.scheme.replace('.direct', '')).find(x => x.layer === 'char' && x.source === r.source && ['map', 'default'].includes(x.action));
+		const to = target[r.scheme]!;
+		const write = (text: string, from: 's' | 't'): string => converter.convertText(to, text, 0, from).map(p => p.output).join('');
+		const simplified = readAs(tables, 't2s', r.source).output;
+		if (!row || write(simplified, 's') !== row.result[0]) wrong.push(`${to} ${simplified} ${write(simplified, 's')}`);
+		if (!row || write(r.source, 't') === row.result[0]) wrong.push(`${to} ${r.source}`);
+	}
+	assert.ok(FORMS_FOR_SIMPLIFIED.length >= 10, `${FORMS_FOR_SIMPLIFIED.length} rows`);
+	assert.deepEqual(wrong, []);
 });
 
 test('every character row is written or offered through the whole pipeline (decision 50 (2))', () => {
@@ -129,7 +147,7 @@ test('every character row is written or offered through the whole pipeline (deci
 	const offeredOnly: string[] = [];
 	let checked = 0;
 	for (const r of rowsFor(Object.keys(TARGETS).join('+'))) {
-		if (r.layer !== 'char') continue;
+		if (r.layer !== 'char' || forSimplified(r.scheme, r.source)) continue;
 		for (const target of TARGETS[r.scheme]!) {
 			let want: string[];
 			let text = carrier(r.scheme, r.source);
@@ -155,8 +173,7 @@ test('every character row is written or offered through the whole pipeline (deci
 		}
 	}
 	assert.ok(checked > 1400, `${checked} checks`);
-	// 閒 in Traditional text stays: see the test above.
-	assert.deepEqual(wrong, ['t2jp map 閒 jp: 閒']);
+	assert.deepEqual(wrong, []);
 	// Written otherwise but offered, each for a reason. 干: the dictionary's word 干的 (乾的 幹的)
 	// decides the character, the surname a choice (decision 44: a longer word decides). 閧: both
 	// regions write it as Traditional text has it, so it stays, the row's 哄 a choice (decision 45 (4)); 彫 the same. 藉 is 借 in

@@ -50,9 +50,11 @@ export function phraseOverrides(tables: Tables): Override[] {
 		}
 		for (const r of removes) {
 			const gone = r.result[0]!;
+			// A word row of ours that writes the form decides the longer words it stands in (decision 78: 吃茶 → 喫茶).
+			const decided = all.filter(x => x.layer === 'word' && x.source.includes(r.source) && x.result[0]!.includes(gone)).map(x => x.source);
 			const over: string[] = [];
 			for (const w of words) {
-				if (!w.includes(r.source)) continue;
+				if (!w.includes(r.source) || decided.some(d => w.includes(d))) continue;
 				const out = [...readAs(tables, id, w).output];
 				if ([...w].some((x, j) => x === r.source && out[j] === gone)) over.push(`${w}→${out.join('')}`);
 			}

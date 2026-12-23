@@ -14,7 +14,6 @@ s2t-annex.corpus:161	s2hk	trap 0	silent unoffered	發 want 髮
 s2t-annex.corpus:161	s2tw	trap 0	silent unoffered	發 want 髮
 s2t-annex.corpus:203	s2tw	trap 0	silent unoffered	畫 want 劃
 s2t-annex.corpus:225	s2hk	trap 0	silent unoffered	曲 want 麯/麴
-s2t-annex.corpus:225	s2tw	trap 0	silent unoffered	曲 want 麯/麴
 s2t-annex.corpus:252	s2hk	trap 0	silent unoffered	伙 want 夥
 s2t-annex.corpus:252	s2tw	trap 0	silent unoffered	伙 want 夥
 s2t-annex.corpus:349	s2tw	trap 0	silent unoffered	滷 want 鹵
@@ -35,7 +34,6 @@ s2t-annex.corpus:543	s2hk	trap 0	folded	卷 want 捲
 s2t-annex.corpus:543	s2tw	trap 0	folded	卷 want 捲
 s2t-annex.corpus:560	s2hk	trap 0	silent unoffered	衚 want 胡
 s2t-annex.corpus:560	s2tw	trap 0	silent unoffered	衚 want 胡
-s2t-annex.corpus:620	s2gov	trap 0	folded	種 want 种
 s2t-annex.corpus:65	s2gov	trap 0	listed	雲 want 云
 s2t-annex.corpus:65	s2hk	trap 0	listed	雲 want 云
 s2t-annex.corpus:65	s2tw	trap 0	listed	雲 want 云

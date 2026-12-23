@@ -1114,7 +1114,7 @@ t2jp	char	map	冢	塚	no	常用漢字表（2010）只收「塚」	standard		32
 t2jp	char	map	釐	厘	no	常用漢字表（2010）只收「厘」	standard		32	
 t2jp	char	map	樸	朴	no	常用漢字表（2010）只收「朴」	usage		32	
 t2jp	char	map	兇	凶	no	常用漢字表（2010）只收「凶」	usage		32	
-s2jp	char	map	岩	岩	no	常用漢字表收「岩」，不经繁体	standard		32	
+s2jp	char	remove	岩	巖	no	常用漢字表收「岩」；专名里的「巌」由词行写（第 78 条）	standard		32	
 # Batch 2 (decision 35, 2026-12-20): s2gov single-character defaults back to OpenCC (钟 累 制), dictionary word lists those defaults relied on,
 # longer TerryTian phrases made consistent with corrected shorter words, 錶 only for portable timepieces, and guards against cross-word steals.
 s2gov	char	default	钟	鍾	yes	易错表：人名 钟繇、钟南山；OpenCC 单字默认鍾，鐘 的词都有词条	usage	鍾：姓、钟情；鐘：钟表、乐器	35	
@@ -1678,7 +1678,6 @@ t2hk	char	default	祕	祕	no	《常用字字形表》作「祕」；OpenCC 香�
 t2hk	char	default	脣	脣	no	《常用字字形表》作「脣」；OpenCC 香港方案改作「唇」，列出确认	standard		39
 t2hk	char	default	冗	宂	no	《常用字字形表》作「宂」；OpenCC 香港方案作「冗」，列出确认	standard		39
 t2hk	char	default	勖	勗	no	《常用字字形表》作「勗」；OpenCC 香港方案作「勖」，列出确认	standard		39
-t2hk	char	default	勳	勛	no	《常用字字形表》作「勛」；OpenCC 香港方案作「勳」，列出确认	standard		39
 t2hk	char	default	唇	脣	no	《常用字字形表》作「脣」；OpenCC 香港方案作「唇」，列出确认	standard		39
 t2hk	char	default	啓	啟	no	《常用字字形表》作「啟」；OpenCC 香港方案作「啓」，列出确认	standard		39
 t2hk	char	default	嘆	歎	no	《常用字字形表》作「歎」；OpenCC 香港方案作「嘆」，列出确认	standard		39
@@ -1899,7 +1898,7 @@ t2tw	char	remove	麼	么	no	OpenCC 台湾词典给「麼」的候选「么」：
 jp2t	word	map	台風	颱風	no	第 5 条：台湾标准作「颱風」；「台風」是同音の漢字による書きかえ（1956）颱風→台風	standard		5	
 t2jp	char	map	颱	台	no	第 19 条做法（方案问题 7）；同音の漢字による書きかえ（1956）颱風→台風	standard		19	
 t2jp	char	map	檯	台	no	第 19 条做法（方案问题 7）；常用漢字表 台〔臺〕，日本写「台」	standard		19	
-s2jp	char	map	吃	吃	no	第 19 条做法（方案 R16）：日本字形下「吃」不改成「喫」；钉住，继承词条也不写「喫」（第 53 条）	standard		53	
+s2jp	char	remove	吃	喫	no	第 19 条做法：日本字形下「吃」不改成「喫」；日本真有的词由词行写（喫茶、喫煙，第 78 条）	standard		53	
 s2gov	word	map	冲洗	衝洗	no	辨析字典「冲」 36页：冲²（衝）⑧「冲洗」（第 32 条看错了【特例】，更正）	dictionary		59	
 # Japanese direction (decision 42): (1) 書きかえ words keep the word and change only the glyphs, both ways; (2) the merged characters
 # 台 予 余 欠 弁 芸 岳 are listed when alone, common words decided; (3) Japanese 著 stays; (4) kokuji stay.
@@ -3771,7 +3770,6 @@ t2s	word	map	坏坯子	坏坯子	no	「坏」在这里是「壞」：教育部�
 t2s	word	map	坏处	坏处	no	「坏」在这里是「壞」：教育部《重編國語辭典修訂本》詞目「壞處」	dictionary		58
 t2s	word	map	坏家伙	坏家伙	no	「坏」在这里是「壞」：OpenCC、TerryTian 词表「壞傢伙」	dictionary		58
 t2s	word	map	坏帐	坏帐	no	「坏」在这里是「壞」：教育部《重編國語辭典修訂本》詞目「壞帳」	dictionary		58
-t2s	word	map	坏帳	坏帐	no	「坏」在这里是「壞」：教育部《重編國語辭典修訂本》詞目「壞帳」	dictionary		58
 t2s	word	map	坏心	坏心	no	「坏」在这里是「壞」：教育部《重編國語辭典修訂本》詞目「壞心」	dictionary		58
 t2s	word	map	坏心肝	坏心肝	no	「坏」在这里是「壞」：教育部《重編國語辭典修訂本》詞目「壞心肝」	dictionary		58
 t2s	word	map	坏恶	坏恶	no	「坏」在这里是「壞」：OpenCC、TerryTian 词表「壞惡」	dictionary		58
@@ -4746,9 +4744,9 @@ s2tw	word	map	云工作	雲工作	no	计算机用语，「雲」	dictionary		59
 s2hk	word	map	云工作	雲工作	no	计算机用语，「雲」	dictionary		59	
 s2jp	word	map	云工作	雲工作	no	计算机用语，「雲」	dictionary		59	
 s2gov	word	map	云账	雲賬	no	计算机用语，「雲」	dictionary		59	
-s2tw	word	map	云账	雲賬	no	计算机用语，「雲」	dictionary		59	
-s2hk	word	map	云账	雲賬	no	计算机用语，「雲」	dictionary		59	
-s2jp	word	map	云账	雲賬	no	计算机用语，「雲」	dictionary		59	
+s2tw	word	map	云账	雲帳	no	计算机用语，「雲」	dictionary		59	
+s2hk	word	map	云账	雲帳	no	计算机用语，「雲」	dictionary		59	
+s2jp	word	map	云账	雲帳	no	计算机用语，「雲」	dictionary		59	
 s2gov	word	map	系扣	繫扣	no	《國語辭典簡編本》「繫」：拴、綁；辨析字典「系」 323页	dictionary		59	
 s2tw	word	map	系扣	繫扣	no	《國語辭典簡編本》「繫」：拴、綁；辨析字典「系」 323页	dictionary		59	
 s2hk	word	map	系扣	繫扣	no	《國語辭典簡編本》「繫」：拴、綁；辨析字典「系」 323页	dictionary		59	
@@ -11722,7 +11720,6 @@ s2jp	word	map	武士	武士	no	词的边界借台湾、香港官方文字：香�
 s2jp	word	map	死路	死路	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
 s2jp	word	map	毫米	毫米	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
 s2jp	word	map	水谷糠	水穀糠	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
-s2jp	word	map	永历时	永歷時	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
 s2jp	word	map	污染	污染	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 2 处如此，无反例	usage		61	
 s2jp	word	map	没有	沒有	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 65 处如此，无反例	usage		61	
 s2jp	word	map	油面首	油面首	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
@@ -14874,7 +14871,6 @@ s2tw	word	map	仙台	仙臺	no	教育部辞典行文 3 处如此，0 处不同	u
 s2tw	word	map	地志	地志	no	教育部辞典词条、行文 10 处如此，1 处不同	dictionary		72	
 s2tw	word	map	任人摆布	任人擺布	no	教育部辞典行文 3 处如此，0 处不同	usage		72	
 s2tw	word	map	悲悲戚戚	悲悲戚戚	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
-s2tw	word	map	钟山	鍾山	no	教育部辞典词条、行文 29 处如此，4 处不同	dictionary		72	
 s2tw	word	map	保准	保准	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
 s2tw	word	map	马夫	馬夫	no	教育部辞典词条、行文 20 处如此，0 处不同	dictionary		72	
 s2tw	word	map	帮懒钻闲	幫懶鑽閑	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
@@ -15122,7 +15118,6 @@ s2tw	word	map	息交绝游	息交絕游	no	教育部辞典词条、行文 1 处�
 s2tw	word	map	棋布星罗	棋布星羅	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
 s2tw	word	map	星罗云布	星羅雲布	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
 s2tw	word	map	朱干玉戚	朱干玉戚	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	
-s2tw	word	map	钟山县	鍾山縣	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
 s2tw	word	map	澄澹精致	澄澹精致	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
 s2tw	word	map	创获	創獲	no	教育部辞典词条、行文 2 处如此，0 处不同	dictionary		72	
 s2tw	word	map	冲退	沖退	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
@@ -15247,7 +15242,6 @@ s2gov	word	map	谦冲自牧	謙冲自牧	no	长词跟着已定的「谦冲」	di
 s2gov	word	map	蒙昧不清	蒙昧不清	no	长词跟着已定的「蒙昧」	dictionary		72	
 s2gov	word	map	蒙昧无知	蒙昧無知	no	长词跟着已定的「蒙昧」	dictionary		72	
 s2gov	word	map	危于累卵	危於纍卵	no	长词跟着已定的「累卵」	dictionary		72	
-s2tw	word	map	石钟山	石鐘山	no	苏轼《石鐘山記》；不是南京的鍾山	usage		72	
 s2hk	word	map	转注入	轉注入	no	香港法例 5 处如此	usage		72	
 s2tw	word	map	卷上天	捲上天	no	翻卷、卷起，不是书的上卷	usage		72	
 s2hk	word	map	卷上天	捲上天	no	翻卷、卷起，不是书的上卷	usage		72	
@@ -15329,7 +15323,6 @@ s2jp	word	map	梅干	梅干	no	日本法令 11 处如此	usage		72
 s2jp	word	map	里芋	里芋	no	常用漢字表用例	standard		72	
 s2jp	word	map	卷尺	巻尺	no	日本法令 205 处如此	usage		72	
 s2jp	word	map	卷扬	巻揚	no	日本法令 34 处如此	usage		72	
-s2jp	word	map	花卷市	花巻市	no	日本法令 7 处如此	usage		72	
 s2jp	word	map	龙卷	竜巻	no	常用漢字表用例	standard		72	
 s2jp	word	map	周期	周期	no	日本法令 130 处如此	usage		72	
 s2jp	word	map	高周波	高周波	no	日本法令 175 处如此	usage		72	
@@ -15370,8 +15363,6 @@ s2jp	word	map	净琉璃	浄瑠璃	no	常用漢字表用例	standard		72
 s2jp	word	map	两胁	両脇	no	常用漢字表用例	standard		72	
 s2jp	word	map	面类	麺類	no	常用漢字表用例	standard		72	
 s2jp	word	map	淀川	淀川	no	日本法令 35 处如此	usage		72	
-s2jp	word	map	庄原市	庄原市	no	日本法令 11 处如此	usage		72	
-s2jp	word	map	本庄市	本庄市	no	日本法令 6 处如此	usage		72	
 s2jp	word	map	斜里郡	斜里郡	no	日本法令 6 处如此	usage		72	
 s2jp	word	map	四条畷市	四條畷市	no	日本法令 9 处如此	usage		72	
 s2jp	word	map	饭馆村	飯舘村	no	日本法令 30 处如此	usage		72	
@@ -16869,7 +16860,6 @@ s2hk	word	map	复氧化物	複氧化物	no	香港法例 2 处如此，0 处不�
 s2jp	word	map	复氧化物	複氧化物	no	词义；当地没有数到，借香港法例 2 处如此，0 处不同	usage		73	
 s2gov	word	map	来复诊	來複診	no	词义；同类的词官方都如此	usage		73	
 s2tw	word	map	来复诊	來複診	no	词义；同类的词官方都如此	usage		73	
-s2hk	word	map	来复诊	來複診	no	词义；同类的词官方都如此	usage		73	
 s2gov	word	map	来复查	來複查	no	词义；同类的词官方都如此	usage		73	
 s2gov	word	map	来复试	來複試	no	词义；同类的词官方都如此	usage		73	
 s2tw	word	map	来复试	來複試	no	词义；同类的词官方都如此	usage		73	
@@ -25491,9 +25481,9 @@ s2tw	word	map	菜单只	菜單只	no	词义：名单、清单；仅仅	usage		74
 s2hk	word	map	菜单只	菜單只	no	词义：名单、清单；仅仅	usage		74	
 s2jp	word	map	菜单只	菜単只	no	词义：名单、清单；仅仅	usage		74	
 s2gov	word	map	账单只	賬單衹	no	词义：名单、清单；仅仅	usage		74	
-s2tw	word	map	账单只	賬單只	no	词义：名单、清单；仅仅	usage		74	
-s2hk	word	map	账单只	賬單只	no	词义：名单、清单；仅仅	usage		74	
-s2jp	word	map	账单只	賬単只	no	词义：名单、清单；仅仅	usage		74	
+s2tw	word	map	账单只	帳單只	no	词义：名单、清单；仅仅	usage		74	
+s2hk	word	map	账单只	帳單只	no	词义：名单、清单；仅仅	usage		74	
+s2jp	word	map	账单只	帳単只	no	词义：名单、清单；仅仅	usage		74	
 s2gov	word	map	传单只	傳單衹	no	词义：名单、清单；仅仅	usage		74	
 s2tw	word	map	传单只	傳單只	no	词义：名单、清单；仅仅	usage		74	
 s2hk	word	map	传单只	傳單只	no	词义：名单、清单；仅仅	usage		74	
@@ -26330,9 +26320,9 @@ s2tw	word	map	编制报表	編製報表	no	香港法例「編製」599 处，教
 s2hk	word	map	编制报表	編製報表	no	香港法例「編製」599 处，教育部辞典行文 71 处，都指编写；「編制」指机构人员	usage		74	
 s2jp	word	map	编制报表	編製報表	no	借台湾、香港官方文字：香港法例「編製」599 处，教育部辞典行文 71 处，都指编写；「編制」指机构人员	usage		74	
 s2gov	word	map	编制账目	編製賬目	no	借台湾、香港官方文字：香港法例「編製」599 处，教育部辞典行文 71 处，都指编写；「編制」指机构人员	usage		74	
-s2tw	word	map	编制账目	編製賬目	no	香港法例「編製」599 处，教育部辞典行文 71 处，都指编写；「編制」指机构人员	usage		74	
-s2hk	word	map	编制账目	編製賬目	no	香港法例「編製」599 处，教育部辞典行文 71 处，都指编写；「編制」指机构人员	usage		74	
-s2jp	word	map	编制账目	編製賬目	no	借台湾、香港官方文字：香港法例「編製」599 处，教育部辞典行文 71 处，都指编写；「編制」指机构人员	usage		74	
+s2tw	word	map	编制账目	編製帳目	no	香港法例「編製」599 处，教育部辞典行文 71 处，都指编写；「編制」指机构人员	usage		74	
+s2hk	word	map	编制账目	編製帳目	no	香港法例「編製」599 处，教育部辞典行文 71 处，都指编写；「編制」指机构人员	usage		74	
+s2jp	word	map	编制账目	編製帳目	no	借台湾、香港官方文字：香港法例「編製」599 处，教育部辞典行文 71 处，都指编写；「編制」指机构人员	usage		74	
 s2gov	word	map	编制帐目	編製帳目	no	借台湾、香港官方文字：香港法例「編製」599 处，教育部辞典行文 71 处，都指编写；「編制」指机构人员	usage		74	
 s2tw	word	map	编制帐目	編製帳目	no	香港法例「編製」599 处，教育部辞典行文 71 处，都指编写；「編制」指机构人员	usage		74	
 s2hk	word	map	编制帐目	編製帳目	no	香港法例「編製」599 处，教育部辞典行文 71 处，都指编写；「編制」指机构人员	usage		74	
@@ -27002,3 +26992,1459 @@ t2s	word	map	劳働	劳动	no	辨析字典「働」是「动」的异体字，�
 t2s	word	map	労働	劳动	no	辨析字典「働」是「动」的异体字，只用于「劳働」；第 42 条（4）的例外	dictionary		77	
 t2gov	word	map	労働	勞動	no	辨析字典「働」是「动」的异体字，只用于「劳働」；第 42 条（4）的例外	dictionary		77	
 t2gov	word	map	劳働	勞動	no	辨析字典「働」是「动」的异体字，只用于「劳働」；第 42 条（4）的例外	dictionary		77	
+t2tw	char	default	賬	帳	no	台湾官方文字：帳 1334，賬 110	usage		78	
+t2tw.direct	char	remove	賬	帳	no	繁体原文里写明的字照旧（第 42、78 条）	usage		78	
+t2hk	char	default	賬	帳	no	香港法例：帳 6289，賬 118	usage		78	
+t2hk.direct	char	remove	賬	帳	no	繁体原文里写明的字照旧（第 42、78 条）	usage		78	
+t2tw	char	default	粘	黏	no	台湾官方文字：黏 738，粘 81	usage		78	
+t2tw.direct	char	remove	粘	黏	no	繁体原文里写明的字照旧（第 42、78 条）	usage		78	
+t2hk	char	default	粘	黏	no	香港法例：黏 378，粘 27	usage		78	
+t2hk.direct	char	remove	粘	黏	no	繁体原文里写明的字照旧（第 42、78 条）	usage		78	
+t2hk	word	map	轉賬	轉賬	no	香港法例：轉賬 73，轉帳 24	usage		78	
+t2tw	word	map	粘罕	粘罕	no	人名、姓、地名用字	dictionary		78	
+t2hk	word	map	粘罕	粘罕	no	人名、姓、地名用字	dictionary		78	
+t2tw	word	map	粘沒喝	粘沒喝	no	人名、姓、地名用字	dictionary		78	
+t2hk	word	map	粘沒喝	粘沒喝	no	人名、姓、地名用字	dictionary		78	
+t2tw	word	map	粘姓	粘姓	no	人名、姓、地名用字	dictionary		78	
+t2hk	word	map	粘姓	粘姓	no	人名、姓、地名用字	dictionary		78	
+t2tw	word	map	粘氏	粘氏	no	人名、姓、地名用字	dictionary		78	
+t2hk	word	map	粘氏	粘氏	no	人名、姓、地名用字	dictionary		78	
+t2tw	word	map	粘厝	粘厝	no	人名、姓、地名用字	dictionary		78	
+t2hk	word	map	粘厝	粘厝	no	人名、姓、地名用字	dictionary		78	
+t2tw	word	map	粘花惹草	粘花惹草	no	台湾教育部辞典里这样写	usage		78	
+t2tw	word	map	粘竿	粘竿	no	台湾教育部辞典里这样写	usage		78	
+t2hk	word	map	粘結	粘結	no	香港法例里这样写	usage		78	
+t2hk	word	map	粘液	粘液	no	香港法例里这样写	usage		78	
+t2hk	word	map	粘菌	粘菌	no	香港法例里这样写	usage		78	
+t2jp	char	map	賬	帳	no	常用漢字表收「帳」，日本不用「賬」	standard		78	
+t2jp	char	map	喻	喩	no	常用漢字表收「喩」，日本不用「喻」	standard		78	
+t2jp	char	map	嚐	嘗	no	常用漢字表收「嘗」，日本不用「嚐」	standard		78	
+t2jp	char	map	黏	粘	no	常用漢字表收「粘」，日本不用「黏」	standard		78	
+t2jp	char	default	炮	砲	no	常用漢字表收「砲」；法令和官方词例只写「砲」	standard		78	
+t2jp.direct	char	remove	炮	砲	no	繁体原文里写明的字照旧（第 42、78 条）	standard		78	
+t2jp	char	default	蹟	跡	no	常用漢字表收「跡」；法令和官方词例只写「跡」	standard		78	
+t2jp.direct	char	remove	蹟	跡	no	繁体原文里写明的字照旧（第 42、78 条）	standard		78	
+t2jp	char	default	饑	飢	no	常用漢字表收「飢」；法令和官方词例只写「飢」	standard		78	
+t2jp.direct	char	remove	饑	飢	no	繁体原文里写明的字照旧（第 42、78 条）	standard		78	
+t2jp	char	default	雕	彫	no	常用漢字表收「彫」；法令和官方词例只写「彫」	standard		78	
+t2jp.direct	char	remove	雕	彫	no	繁体原文里写明的字照旧（第 42、78 条）	standard		78	
+t2jp	char	default	仿	倣	no	常用漢字表收「倣」；法令和官方词例只写「倣」	standard		78	
+t2jp.direct	char	remove	仿	倣	no	繁体原文里写明的字照旧（第 42、78 条）	standard		78	
+t2jp	char	default	檟	榎	no	人名用漢字表收「榎」，「檟」不在日本的字表里	standard		78	
+t2jp.direct	char	remove	檟	榎	no	繁体原文里写明的字照旧（第 42、78 条）	standard		78	
+t2jp	word	map	炮製	炮製	no	「炮」在这里是烧、炙，不是火炮	dictionary		78	
+t2jp	word	map	炮烙	炮烙	no	「炮」在这里是烧、炙，不是火炮	dictionary		78	
+t2jp	word	map	炮煉	炮煉	no	「炮」在这里是烧、炙，不是火炮	dictionary		78	
+t2jp	word	map	炮炙	炮炙	no	「炮」在这里是烧、炙，不是火炮	dictionary		78	
+t2jp	word	map	炮豚	炮豚	no	「炮」在这里是烧、炙，不是火炮	dictionary		78	
+t2jp	word	map	炮肉	炮肉	no	「炮」在这里是烧、炙，不是火炮	dictionary		78	
+t2jp	word	map	炮羔	炮羔	no	「炮」在这里是烧、炙，不是火炮	dictionary		78	
+t2jp	word	map	炮鼈	炮鼈	no	「炮」在这里是烧、炙，不是火炮	dictionary		78	
+t2jp	word	map	炮羊	炮羊	no	「炮」在这里是烧、炙，不是火炮	dictionary		78	
+t2jp	word	map	炮鳳	炮鳳	no	「炮」在这里是烧、炙，不是火炮	dictionary		78	
+t2jp	char	default	巖	岩	no	常用漢字表收「岩」；继承词条里的「巖」不要（第 32 条）	standard		78	
+t2jp.direct	char	remove	巖	岩	no	繁体原文里写明的字照旧（第 42、78 条）	standard		78	
+t2jp	char	default	喫	吃	no	继承词条里的「喫」不要（第 19、53 条）	standard		78	
+t2jp.direct	char	remove	喫	吃	no	繁体原文里写明的字照旧（第 42、78 条）	standard		78	
+t2jp	word	map	喫茶	喫茶	no	法令：喫煙 12；常用漢字表收「喫」	usage		78	
+t2jp	word	map	喫煙	喫煙	no	法令：喫煙 12；常用漢字表收「喫」	usage		78	
+t2jp	word	map	喫緊	喫緊	no	法令：喫煙 12；常用漢字表收「喫」	usage		78	
+t2jp	word	map	喫水	喫水	no	法令：喫煙 12；常用漢字表收「喫」	usage		78	
+t2jp	word	map	滿喫	満喫	no	法令：喫煙 12；常用漢字表收「喫」	usage		78	
+t2jp	word	map	欠缺	欠缺	no	ICU 词表收「欠缺」（法律用语）；不写「欠欠」	dictionary		78	
+jp2jp	word	map	欠缺	欠缺	no	ICU 词表收「欠缺」（法律用语）；不写「欠欠」	dictionary		78	
+t2jp	word	map	満喫	満喫	no	「满吃」在日本写「満喫」	usage		78	
+s2jp	word	map	岩画	岩画	no	常用漢字表收「岩」「画」	usage		78	
+t2s	word	map	帳號	账号	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	帳戶	账户	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	帳户	账户	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	帳單	账单	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	帳目	账目	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	帳簿	账簿	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	帳冊	账册	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	帳册	账册	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	帳款	账款	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	帳務	账务	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	帳本	账本	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	帳項	账项	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	帳面	账面	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	記帳	记账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	轉帳	转账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	算帳	算账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	結帳	结账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	付帳	付账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	混帳	混账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	查帳	查账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	對帳	对账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	賒帳	赊账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	欠帳	欠账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	爛帳	烂账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	舊帳	旧账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	認帳	认账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	管帳	管账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	銷帳	销账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	報帳	报账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	總帳	总账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	壞帳	坏账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	坏帳	坏账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	呆帳	呆账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	流水帳	流水账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	還帳	还账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	借帳	借账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	賴帳	赖账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	倒帳	倒账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	死帳	死账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	陳帳	陈账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	收帳	收账	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	帳房	账房	no	《第一批异形词整理表》（GF 1001-2001）：账本、帐本取「账本」，管钱用「账」，布帐用「帐」	standard		78	
+t2s	word	map	軍帳房	军帐房	no	台湾官方「中軍帳房」：军中的帐篷	usage		78	
+t2s	word	map	黏貼	粘贴	no	简体写「粘贴」（zhān）；「黏」只读 nián	usage		78	
+t2s	word	map	記帳篷	记帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	記帳子	记帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	記帳幕	记帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	記帳棚	记帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	轉帳篷	转帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	轉帳子	转帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	轉帳幕	转帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	轉帳棚	转帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	算帳篷	算帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	算帳子	算帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	算帳幕	算帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	算帳棚	算帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	結帳篷	结帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	結帳子	结帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	結帳幕	结帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	結帳棚	结帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	付帳篷	付帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	付帳子	付帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	付帳幕	付帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	付帳棚	付帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	查帳篷	查帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	查帳子	查帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	查帳幕	查帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	查帳棚	查帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	對帳篷	对帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	對帳子	对帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	對帳幕	对帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	對帳棚	对帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	賒帳篷	赊帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	賒帳子	赊帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	賒帳幕	赊帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	賒帳棚	赊帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	欠帳篷	欠帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	欠帳子	欠帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	欠帳幕	欠帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	欠帳棚	欠帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	爛帳篷	烂帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	爛帳子	烂帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	爛帳幕	烂帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	爛帳棚	烂帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	舊帳篷	旧帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	舊帳子	旧帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	舊帳幕	旧帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	舊帳棚	旧帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	認帳篷	认帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	認帳子	认帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	認帳幕	认帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	認帳棚	认帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	管帳篷	管帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	管帳子	管帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	管帳幕	管帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	管帳棚	管帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	銷帳篷	销帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	銷帳子	销帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	銷帳幕	销帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	銷帳棚	销帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	報帳篷	报帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	報帳子	报帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	報帳幕	报帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	報帳棚	报帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	總帳篷	总帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	總帳子	总帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	總帳幕	总帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	總帳棚	总帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	壞帳篷	坏帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	壞帳子	坏帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	壞帳幕	坏帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	壞帳棚	坏帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	還帳篷	还帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	還帳子	还帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	還帳幕	还帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	還帳棚	还帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	借帳篷	借帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	借帳子	借帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	借帳幕	借帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	借帳棚	借帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	賴帳篷	赖帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	賴帳子	赖帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	賴帳幕	赖帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	賴帳棚	赖帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	倒帳篷	倒帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	倒帳子	倒帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	倒帳幕	倒帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	倒帳棚	倒帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	死帳篷	死帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	死帳子	死帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	死帳幕	死帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	死帳棚	死帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	陳帳篷	陈帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	陳帳子	陈帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	陳帳幕	陈帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	陳帳棚	陈帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	收帳篷	收帐篷	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	收帳子	收帐子	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	收帳幕	收帐幕	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+t2s	word	map	收帳棚	收帐棚	no	挡住「付帳、還帳」一类：说的是帐篷	usage		78	
+s2jp	word	map	西胁	西脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁役	脇役	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	宫胁	宮脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	山胁	山脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	门胁	門脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	森胁	森脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁田	脇田	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	池胁	池脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁町	脇町	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁腹	脇腹	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	关胁	関脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁坂	脇坂	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁道	脇道	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	寺胁	寺脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	大胁	大脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	小胁	小脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁本	脇本	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁野泽	脇野沢	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	北胁	北脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	滨胁	浜脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	井胁	井脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	樋胁	樋脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁山	脇山	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁差	脇差	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁滨	脇浜	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁屋	脇屋	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁毛	脇毛	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	谷胁	谷脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	岩胁	岩脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁目	脇目	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冢胁	塚脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	石胁	石脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁见	脇見	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	上胁	上脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	真胁	真脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	鸟胁	鳥脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁田町	脇田町	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁谷	脇谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁野	脇野	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	竹胁无我	竹脇無我	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁川	脇川	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁村	脇村	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁滨海岸通	脇浜海岸通	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	堂胁	堂脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	东胁	東脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	竹胁	竹脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	木胁	木脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	下佐胁	下佐脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	川胁	川脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁之岛	脇之島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	立胁	立脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	绳文真胁	縄文真脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁田本	脇田本	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁元	脇元	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁岬	脇岬	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁野田	脇野田	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	长胁差	長脇差	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	市胁	市脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	鬼胁	鬼脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	泷胁	滝脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁神	脇神	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	幸胁	幸脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	户胁	戸脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁户	脇戸	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	馆胁	館脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	坂胁	坂脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	藤胁	藤脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	田胁	田脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	上佐胁	上佐脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	嶋胁	嶋脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	北胁新田	北脇新田	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	辻胁	辻脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	上胁町	上脇町	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	保木胁	保木脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁本富永	脇本富永	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	唐桥门胁	唐橋門脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	大宅辻胁	大宅辻脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	大胁台	大脇台	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	松胁	松脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	片胁	片脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	矢仓胁	矢倉脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	佐胁滨	佐脇浜	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	石胁下	石脇下	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	久野胁	久野脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	大宅鸟井胁	大宅鳥井脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	矢之胁	矢之脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	山之胁	山之脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	石胁上	石脇上	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁本浦田	脇本浦田	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁袋	脇袋	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	池之胁	池之脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁之浦	脇之浦	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁川新田	脇川新田	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁本樽泽	脇本樽沢	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁本百川	脇本百川	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁野泽川	脇野沢川	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	乌胁	烏脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	立野胁	立野脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	养蚕胁	養蚕脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	垣胁	垣脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	马场胁	馬場脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	鸟屋胁	鳥屋脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	龟胁	亀脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	蓑胁	蓑脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	松帆胁田	松帆脇田	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁田口	脇田口	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	北嶋胁	北嶋脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	名乡胁	名郷脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	小野胁	小野脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	须胁	須脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	诸泽下胁	諸沢下脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	古馆胁	古館脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	大石胁	大石脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	胁本浦	脇本浦	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	舆胁	輿脇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲永良部	沖永良部	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲野	沖野	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	荒川冲	荒川沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲永良部岛	沖永良部島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲宿	沖宿	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲岛	沖島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲浦	沖浦	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲村	沖村	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲本	沖本	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲津	沖津	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	笹冲	笹沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲洲	沖洲	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲矶	沖磯	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲馆	沖館	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲滨	沖浜	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	契冲	契沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲野上	沖野上	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	宫冲	宮沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲井	沖井	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲滨东	沖浜東	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲滨町	沖浜町	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	北冲洲	北沖洲	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲之岛	沖之島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	东冲野	東沖野	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲新田	沖新田	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	箕冲	箕沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	南冲洲	南沖洲	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	东冲洲	東沖洲	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲松岛	沖松島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲宇部	沖宇部	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲大东岛	沖大東島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲家室岛	沖家室島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲端	沖端	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	仲冲	仲沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲野々	沖野々	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	神西冲	神西沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲仲仕	沖仲仕	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲鹤	沖鶴	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	北荒川冲	北荒川沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	向原冲	向原沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	江波冲	江波沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲臼	沖臼	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	川边冲	川辺沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	中荒川冲	中荒川沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	仁保冲	仁保沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲之乡	沖之郷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	和田冲	和田沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲盐屋	沖塩屋	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲饭诘	沖飯詰	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲馆川	沖館川	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲之须	沖之須	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲今宿	沖今宿	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	吉冲	吉沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	水桥冲	水橋沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲冢原	沖塚原	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲布目	沖布目	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲黑岛	沖黒島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲小岛	沖小島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲新保	沖新保	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲松浦	沖松浦	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	由良冲	由良沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲野岛	沖野島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	矶鸡冲	磯鶏沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	市子冲	市子沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲濑	沖瀬	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	上冲洲	上沖洲	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	上冲谷地	上沖谷地	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲端川	沖端川	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲须	沖須	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲山梨	沖山梨	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	白石冲	白石沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	藏人冲名	蔵人沖名	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	长冲新田	長沖新田	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	南冲须贺	南沖須賀	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	向洋冲	向洋沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲黑濑	沖黒瀬	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	下冲洲	下沖洲	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	关谷冲名	関谷沖名	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲浦丙	沖浦丙	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	南冲山	南沖山	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲津岛	沖津島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	上条冲	上条沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	内沼冲	内沼沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	扫部冲名	掃部沖名	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲柳	沖柳	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲秋目岛	沖秋目島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲右卫门丸	沖右衛門丸	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲无垢岛	沖無垢島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲浦乙	沖浦乙	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲浦甲	沖浦甲	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲吉岛	沖吉島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲内川	沖内川	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲山岩	沖山岩	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲村川	沖村川	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	鹿内冲	鹿内沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲葛岛	沖葛島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲鼓岛	沖鼓島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲椎根岛	沖椎根島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲波山	沖波山	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	鼻面冲	鼻面沖	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲裸岛	沖裸島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲钓礁	沖釣礁	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冲安甫岛	沖安甫島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	久里滨	久里浜	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	久留里线	久留里線	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	濑里奈	瀬里奈	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	诸见里	諸見里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	满里奈	満里奈	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	大网白里	大網白里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	绘里奈	絵里奈	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	香绪里	香緒里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	香里园	香里園	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里绪菜	里緒菜	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	鬼无里	鬼無里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	东日暮里	東日暮里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	久里滨线	久里浜線	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	友里惠	友里恵	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	惠里子	恵里子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里山边	里山辺	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	真荣里	真栄里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	诗央里	詩央里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	越后中里	越後中里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	东香里	東香里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	满里子	満里子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	远里小野	遠里小野	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	稻里町	稲里町	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	首里石岭	首里石嶺	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	纯名里沙	純名里沙	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里神乐	里神楽	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	爱里纱	愛里紗	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	东中里	東中里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	滋贺里	滋賀里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	麻里绘	麻里絵	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	东今里	東今里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	嬉里乡	嬉里郷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	下间久里	下間久里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	鹤里町	鶴里町	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	下总丰里	下総豊里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	中里见	中里見	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	知夫里岛	知夫里島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	纱央里	紗央里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里惠子	里恵子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	首里仪保	首里儀保	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	首里当藏	首里当蔵	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	友里绘	友里絵	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	岸里东	岸里東	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	首里鸟堀	首里鳥堀	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	上里见	上里見	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	优香里	優香里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	山边里	山辺里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	大泽里	大沢里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	纳米里	納米里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	羽前丰里	羽前豊里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	野里东	野里東	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	上间久里	上間久里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	久里滨工场	久里浜工場	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	优里香	優里香	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	东曲里	東曲里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里绘子	里絵子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	首里久场川	首里久場川	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	壹里山	壱里山	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	陆前丰里	陸前豊里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	吉见里	吉見里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	东母里	東母里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	诗绪里	詩緒里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	中里团地	中里団地	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	惠麻里	恵麻里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	松里园	松里園	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	丰里台	豊里台	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里丸冈	里丸岡	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里波见	里波見	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	小绪里	小緒里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	安贺里	安賀里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冈田由里	岡田由里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	濑里菜	瀬里菜	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里别所	里別所	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里冢一条	里塚一条	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里矢场	里矢場	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里野宫	里野宮	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里冢二条	里塚二条	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里饭野	里飯野	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	马乘里	馬乗里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里冢三条	里塚三条	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里穗刈	里穂刈	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	今里乡	今里郷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	内里别所	内里別所	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	内里荒场	内里荒場	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	万贺里川	万賀里川	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	内里极乐桥	内里極楽橋	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	绫里湾	綾里湾	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里冢四条	里塚四条	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	内里东	内里東	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	桐古里乡	桐古里郷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里鹈岛新田	里鵜島新田	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	可绪里	可緒里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	河边由里	河辺由里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	渡里泽	渡里沢	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	下远山里	下遠山里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	东丰里	東豊里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里冢	里塚	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里谣	里謡	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	并用	併用	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	周番	週番	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	还历	還暦	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	改历	改暦	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	正历寺	正暦寺	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	历学	暦学	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	历年龄	暦年齢	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	梅历	梅暦	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	延历寺山	延暦寺山	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	七曜历	七曜暦	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	略本历	略本暦	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	东庄	東庄	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	黑田庄	黒田庄	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	庄兵卫	庄兵衛	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	本庄东	本庄東	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	鸭庄	鴨庄	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	庄荣	庄栄	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	东新庄	東新庄	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	备后庄原	備後庄原	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	枣庄	棗庄	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	美浓庄	美濃庄	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	庄濑	庄瀬	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	田结庄	田結庄	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	东本庄	東本庄	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	纪伊新庄	紀伊新庄	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	岛庄	島庄	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	庄岛	庄島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	新庄东	新庄東	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	备后本庄	備後本庄	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	新庄线	新庄線	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	本庄滨	本庄浜	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	东安下庄	東安下庄	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	中庄团地	中庄団地	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	东庄内	東庄内	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	洼之庄	窪之庄	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	庄野共进	庄野共進	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	藏之庄	蔵之庄	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	庄兵卫新田	庄兵衛新田	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	新庄银座	新庄銀座	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	贺庄	賀庄	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	丹后庄	丹後庄	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	庄野东	庄野東	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	气比庄	気比庄	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	矶部福庄	磯部福庄	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	新庄马场	新庄馬場	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	烧山本庄	焼山本庄	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	东庄境	東庄境	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	庄原线	庄原線	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	庄内东	庄内東	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	升顺	昇順	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	升级	昇級	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	升段	昇段	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	升龙	昇竜	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	春风亭柳升	春風亭柳昇	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	梵钟	梵鐘	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	钟崎	鐘崎	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	钓钟	釣鐘	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	钟纺	鐘紡	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	早钟	早鐘	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	钟突	鐘突	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	钓钟草	釣鐘草	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	钟铸	鐘鋳	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	钟卷	鐘巻	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	小野钟付田	小野鐘付田	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	钟撞堂山	鐘撞堂山	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	钟尾	鐘尾	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	钟德	鐘徳	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	阵钟	陣鐘	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	明钟岬	明鐘岬	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	茶发	茶髪	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	危机一发	危機一髪	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	间一发	間一髪	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	遗发	遺髪	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	洋发	洋髪	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	发切虫	髪切虫	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	斩发	斬髪	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	御发山	御髪山	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	网干	網干	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	干满	干満	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	网干区	網干区	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	干期	乾期	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	干板	乾板	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	干场	干場	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	网干线	網干線	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	干海苔	乾海苔	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	干溜	乾溜	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	干茧	乾繭	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	干鲷	干鯛	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	网干滨	網干浜	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	饭干峠	飯干峠	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	干珠岛	干珠島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	自家制	自家製	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	制本	製本	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	制粉	製粉	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	谨制	謹製	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	制贩	製販	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	私制	私製	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	赞岐	讃岐	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	予赞线	予讃線	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	土赞线	土讃線	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	和赞	和讃	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	赞岐富士	讃岐富士	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	本四备赞线	本四備讃線	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	赞岐平野	讃岐平野	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	赞岐盐屋	讃岐塩屋	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	予赞本线	予讃本線	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	赞岐山脉	讃岐山脈	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	赞岐白鸟	讃岐白鳥	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	赞岐牟礼	讃岐牟礼	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	赞岐相生	讃岐相生	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	土赞本线	土讃本線	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	赞岐典侍	讃岐典侍	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	三帖和赞	三帖和讃	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	赞州寺	讃州寺	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	赞良东	讃良東	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	赞良西	讃良西	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	伊赞美	伊讃美	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	赞予线	讃予線	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	疏外	疎外	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	疏开	疎開	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	疏远	疎遠	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	空疏	空疎	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	疏林	疎林	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	疏密	疎密	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	安积疏水	安積疎水	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	亲疏	親疎	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	疏漏	疎漏	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	疏隔	疎隔	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	疏略	疎略	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	那须疏水	那須疎水	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	疏音	疎音	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	舍吉	捨吉	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	世舍人	世捨人	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	姥舍山	姥捨山	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	舍松	捨松	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	斩舍御免	斬捨御免	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	舍钵	捨鉢	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	二舍三入	二捨三入	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	舍扶持	捨扶持	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	九谷烧	九谷焼	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	小谷场	小谷場	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	早稻谷	早稲谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	户田谷	戸田谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	盐田谷	塩田谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	东布谷	東布谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	饭川谷	飯川谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	新早稻谷	新早稲谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	江户川谷	江戸川谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	淀屋桥	淀屋橋	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	淀桥	淀橋	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	东大淀	東大淀	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	上淀废寺	上淀廃寺	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	淀师	淀師	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	淀际目	淀際目	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	会志	会誌	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	吊事	弔事	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	吊电	弔電	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	吊意	弔意	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	俳志	俳誌	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	白须贺	白須賀	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	长须贺	長須賀	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里长屋	裏長屋	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	黑须田	黒須田	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	长须鲸	長須鯨	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	追吊	追弔	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	敬吊	敬弔	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	吊炮	弔砲	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	吊歌	弔歌	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	吊诗	弔詩	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	吊铳	弔銃	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	吊合战	弔合戦	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	同栖	同棲	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	栖息	棲息	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	梧栖	梧棲	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	陆栖	陸棲	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	隐栖	隠棲	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	栖身	棲身	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	两栖类	両棲類	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	共栖	共棲	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	群栖	群棲	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	两栖	両棲	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	栖所	棲所	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	栖居	棲居	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	幽栖	幽棲	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	梧栖港	梧棲港	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	铭果	銘菓	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	驮果子	駄菓子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	生果子	生菓子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	茶果子	茶菓子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	岩流岛	巌流島	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冷果	冷菓	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冰果	氷菓	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	瑞岩寺	瑞巌寺	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	饼果子	餅菓子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	冰果子	氷菓子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	大岩寺	大巌寺	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	东岩城	東巌城	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	雏果子	雛菓子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	蒸果子	蒸菓子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	琉璃	瑠璃	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	百战炼磨	百戦錬磨	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	炼三郎	錬三郎	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	琉璃光寺	瑠璃光寺	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	琉璃光	瑠璃光	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	炼磨	錬磨	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	炼太郎	錬太郎	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	碧琉璃	碧瑠璃	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	琉璃鸟	瑠璃鳥	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	琉璃小路	瑠璃小路	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	泛用	汎用	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	团子	団子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	系员	係員	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	花卷	花巻	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	合办	合弁	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	轮回	輪廻	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	筑丰	筑豊	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	预稿	予稿	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	回游	回遊	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	游泳	遊泳	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	席卷	席巻	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	东筑摩	東筑摩	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	复素数	複素数	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	游击	遊撃	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	乾面	乾麺	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	预价	予価	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	广泛	広汎	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	预察	予察	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	游击手	遊撃手	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	游水地	遊水地	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	屈托	屈託	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	发禁	発禁	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	神托	神託	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	筑穗	筑穂	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	面棒	麺棒	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	征夷大将军	征夷大将軍	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	游水池	遊水池	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	花卷空港	花巻空港	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	快愈	快癒	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	卷纸	巻紙	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	御托	御託	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	东筑	東筑	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	筑丰本线	筑豊本線	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	一莲托生	一蓮托生	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	卷云	巻雲	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	泛神论	汎神論	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	只腕	隻腕	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	泛爱	汎愛	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	源范赖	源範頼	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	饱托	飽託	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	索面	索麺	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	附托	附託	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	预震	予震	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	只脚	隻脚	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	泛称	汎称	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	小泽征良	小沢征良	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	泛心论	汎心論	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	着录	著録	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	据风吕	据風呂	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	全愈	全癒	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	日暮里	日暮里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	筑摩	筑摩	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	郁子	郁子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	郁夫	郁夫	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	西日暮里	西日暮里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	沙里奈	沙里奈	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	由香里	由香里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	大淀	大淀	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	香里奈	香里奈	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	郁美	郁美	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	由里子	由里子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	美野里	美野里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	麻里子	麻里子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	江里子	江里子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	伊川谷	伊川谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	真里奈	真里奈	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	美登里	美登里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	淀江	淀江	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	郁雄	郁雄	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里佳子	里佳子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	加布里	加布里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	郁代	郁代	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	美土里	美土里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	麻里奈	麻里奈	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	久留里	久留里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	大淀中	大淀中	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	大今里	大今里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	斜里岳	斜里岳	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	朝里川温泉	朝里川温泉	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	枝里子	枝里子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	安良里	安良里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	安茂里	安茂里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	真里子	真里子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	郁生	郁生	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	仁淀	仁淀	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	郁男	郁男	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	小野里	小野里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	志筑	志筑	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	朝里川	朝里川	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	郁郎	郁郎	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	淀君	淀君	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	友里子	友里子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	大淀南	大淀南	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	小松里	小松里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	淀殿	淀殿	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	玉淀	玉淀	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	郁朗	郁朗	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	新今里	新今里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	江里口	江里口	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	祐里子	祐里子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	麻由里	麻由里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里江子	里江子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	友香里	友香里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	小川谷	小川谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	郁三	郁三	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	郁太郎	郁太郎	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	三木里	三木里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	久比里	久比里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	川田谷	川田谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	真里谷	真里谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	能里子	能里子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里枝子	里枝子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	首里金城	首里金城	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	香保里	香保里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	斜里川	斜里川	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	有里巳	有里巳	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	栗田谷	栗田谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	筑土八幡	筑土八幡	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	郁雨	郁雨	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	十三元今里	十三元今里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	小里川	小里川	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	新中里	新中里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	郁二郎	郁二郎	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	香里南之	香里南之	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	首里山川	首里山川	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	佳保里	佳保里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	大淀北	大淀北	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里小牧	里小牧	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	首里末吉	首里末吉	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	首里赤	首里赤	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	桂野里	桂野里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	淀山	淀山	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	郁枝	郁枝	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	千代里	千代里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	早夕里	早夕里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	砂央里	砂央里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	首里崎山	首里崎山	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	首里汀良	首里汀良	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	香里本通	香里本通	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	平久里	平久里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	新田谷	新田谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	有香里	有香里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	留里子	留里子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	三田谷	三田谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	伊里前	伊里前	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	前里添	前里添	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	大石淀	大石淀	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	朝里岳	朝里岳	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	淀下津	淀下津	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	淀木津	淀木津	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	淀美豆	淀美豆	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	淀野	淀野	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	三杉里	三杉里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	中斜里	中斜里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	杏里沙	杏里沙	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	沙由里	沙由里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	美都里	美都里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	裕里子	裕里子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	郁奈	郁奈	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里津子	里津子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	首里寒川	首里寒川	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	六九谷	六九谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	喜里川	喜里川	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	小田谷	小田谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	平久里川	平久里川	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	淀樋爪	淀樋爪	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	深草田谷	深草田谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	生琉里	生琉里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	男山松里	男山松里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	香淀	香淀	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	和久里	和久里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	富厚里	富厚里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	朝里峠	朝里峠	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	淀生津	淀生津	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	首里平良	首里平良	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	首里真和志	首里真和志	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	香里北之	香里北之	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	香里西之	香里西之	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	山本野里	山本野里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	早央里	早央里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	真我里	真我里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	米谷清	米谷清	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里代子	里代子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	首里池端	首里池端	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	淀水垂	淀水垂	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	火打谷	火打谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	西古里	西古里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	野里上野	野里上野	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	首里桃原	首里桃原	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	伊里中	伊里中	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	南今里	南今里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	枝里佳	枝里佳	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	淀大下津	淀大下津	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里改田	里改田	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	里本江	里本江	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	麻里香	麻里香	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	中志筑	中志筑	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	古保里	古保里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	小有里	小有里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	山大淀	山大淀	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	御山里	御山里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	行里川	行里川	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	野里堀留	野里堀留	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	野里月丘	野里月丘	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	中里川	中里川	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	南面里	南面里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	圭郁	圭郁	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	有可里	有可里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	朝妻筑摩	朝妻筑摩	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	淀原	淀原	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	淀平	淀平	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	茉里子	茉里子	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	西曲里	西曲里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	今里川合方	今里川合方	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	西母里	西母里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	野里中	野里中	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	野里大和	野里大和	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	野里寺	野里寺	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	上志筑	上志筑	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	中里新田	中里新田	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	月出里	月出里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	武野里	武野里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	竹鼻火打谷	竹鼻火打谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	美保里	美保里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	高野由里	高野由里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	三尾里	三尾里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	上秋里	上秋里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	清里峠	清里峠	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	下志筑	下志筑	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	沙有里	沙有里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	由津里	由津里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	青里岳	青里岳	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	打穴里	打穴里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	登和里	登和里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	萩乃里	萩乃里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	加美谷台	加美谷台	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	斜里平野	斜里平野	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	足水中里	足水中里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	中今里	中今里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	久田谷	久田谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	千重里	千重里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	川淀	川淀	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	希里江	希里江	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	田谷沼	田谷沼	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	福生里	福生里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	江里免	江里免	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	越中里	越中里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	青砂里	青砂里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	下秋里	下秋里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	椿草里	椿草里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	上里原	上里原	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	玉川中里	玉川中里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	田谷前	田谷前	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	安可里	安可里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	梅暮里	梅暮里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	高奉淀	高奉淀	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	真川谷	真川谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	田谷峠	田谷峠	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	淀新	淀新	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	池田谷	池田谷	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	淀本	淀本	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	筑摩郎	筑摩郎	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	首里	首里	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	首里城	首里城	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	煮干	煮干	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	丸干	丸干	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	潮干狩	潮干狩	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	潮干	潮干	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	虫干	虫干	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	土用干	土用干	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	干瓢	干瓢	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	干隈	干隈	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	不入斗	不入斗	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	丑寅	丑寅	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	丑松	丑松	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	丑之助	丑之助	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	丑次郎	丑次郎	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	据膳	据膳	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	上膳据膳	上膳据膳	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	周五郎	周五郎	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	周一郎	周一郎	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	一周忌	一周忌	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	三周忌	三周忌	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	真志喜	真志喜	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	志喜屋	志喜屋	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	登志喜	登志喜	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	采配	采配	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	自制心	自制心	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	了然寺	了然寺	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	征四郎	征四郎	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	征士郎	征士郎	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	征二郎	征二郎	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	征矢野	征矢野	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	庄屋	庄屋	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	庄司	庄司	no	ICU 词表（第三方日语词表）里的日语词	dictionary		78	
+s2jp	word	map	周年	周年	no	第 78 条	dictionary		78	
+s2jp	word	map	一周年	一周年	no	第 78 条	dictionary		78	
+s2jp	word	map	百周年	百周年	no	第 78 条	dictionary		78	
+s2jp	word	map	十周年	十周年	no	第 78 条	dictionary		78	
+s2jp	word	map	五周年	五周年	no	第 78 条	dictionary		78	
+s2jp	word	map	周年纪念	周年紀念	no	第 78 条	dictionary		78	
+s2jp	word	map	创立周年	創立周年	no	第 78 条	dictionary		78	
+s2jp	word	map	延历	延暦	no	日本年号	dictionary		78	
+s2jp	word	map	正历	正暦	no	日本年号	dictionary		78	
+s2jp	word	map	长历	長暦	no	日本年号	dictionary		78	
+s2jp	word	map	承历	承暦	no	日本年号	dictionary		78	
+s2jp	word	map	永历	永暦	no	日本年号	dictionary		78	
+s2jp	word	map	元历	元暦	no	日本年号	dictionary		78	
+s2jp	word	map	建历	建暦	no	日本年号	dictionary		78	
+s2jp	word	map	嘉历	嘉暦	no	日本年号	dictionary		78	
+s2jp	word	map	明历	明暦	no	日本年号	dictionary		78	
+s2jp	word	map	宝历	宝暦	no	日本年号	dictionary		78	
+s2jp	word	map	天历	天暦	no	日本年号	dictionary		78	
+s2jp	word	map	庆历	慶暦	no	日本年号	dictionary		78	
+s2jp	word	map	万历	万暦	no	日本年号	dictionary		78	
+s2jp	word	map	大历	大暦	no	日本年号	dictionary		78	
+s2jp	word	map	历应	暦応	no	第 78 条	dictionary		78	
+s2jp	word	map	历仁	暦仁	no	第 78 条	dictionary		78	
+s2jp	word	map	延历寺	延暦寺	no	第 78 条	dictionary		78	
+s2jp	word	map	明历大火	明暦大火	no	第 78 条	dictionary		78	
+s2jp	word	map	征夷	征夷	no	第 78 条	dictionary		78	
+s2jp	word	map	征韩论	征韓論	no	第 78 条	dictionary		78	
+s2jp	word	map	小泽征尔	小沢征爾	no	第 78 条	dictionary		78	
+s2jp	word	map	采石矶	采石磯	no	第 78 条	dictionary		78	
+s2jp	word	map	欠缺	欠缺	no	第 78 条	dictionary		78	
+s2jp	word	map	新泻	新潟	no	第 78 条	dictionary		78	
+s2jp	word	map	新泻县	新潟県	no	第 78 条	dictionary		78	
+s2jp	word	map	新泻市	新潟市	no	第 78 条	dictionary		78	
+s2jp	word	map	枥木	栃木	no	第 78 条	dictionary		78	
+s2jp	word	map	枥木县	栃木県	no	第 78 条	dictionary		78	
+s2jp	word	map	冲之鸟岛	沖之鳥島	no	第 78 条	dictionary		78	
+s2jp	word	map	冲之鸟礁	沖之鳥礁	no	第 78 条	dictionary		78	
+s2jp	word	map	咸临丸	咸臨丸	no	第 78 条	dictionary		78	
+s2jp	word	map	几帐面	几帳面	no	第 78 条	dictionary		78	
+s2jp	word	map	准后	准后	no	第 78 条	dictionary		78	
+s2jp	word	map	太阁	太閤	no	第 78 条	dictionary		78	
+s2jp	word	map	太阁记	太閤記	no	第 78 条	dictionary		78	
+s2jp	word	map	丰太阁	豊太閤	no	第 78 条	dictionary		78	
+s2jp	word	map	太阁检地	太閤検地	no	第 78 条	dictionary		78	
+s2jp	word	map	里见八犬传	里見八犬伝	no	第 78 条	dictionary		78	
+s2jp	word	map	胁屋义助	脇屋義助	no	第 78 条	dictionary		78	
+s2jp	word	map	筑摩书房	筑摩書房	no	第 78 条	dictionary		78	
+s2jp	word	map	赞岐国	讃岐国	no	第 78 条	dictionary		78	
+s2jp	word	map	轮回转生	輪廻転生	no	第 78 条	dictionary		78	
+s2jp	word	map	大岛绸	大島紬	no	第 78 条	dictionary		78	
+s2jp	word	map	结城绸	結城紬	no	第 78 条	dictionary		78	
+s2jp	word	map	山崎暗斋	山崎闇斎	no	第 78 条	dictionary		78	
+s2jp	word	map	和制汉语	和製漢語	no	第 78 条	dictionary		78	
+s2jp	word	map	和制英语	和製英語	no	第 78 条	dictionary		78	
+s2jp	word	map	买办	買弁	no	第 78 条	dictionary		78	
+s2jp	word	map	吃茶	喫茶	no	第 78 条	dictionary		78	
+s2jp	word	map	吃茶店	喫茶店	no	第 78 条	dictionary		78	
+s2jp	word	map	吃茶去	喫茶去	no	第 78 条	dictionary		78	
+s2jp	word	map	吃烟	喫煙	no	第 78 条	dictionary		78	
+s2jp	word	map	吃紧	喫緊	no	第 78 条	dictionary		78	
+s2jp	word	map	满吃	満喫	no	第 78 条	dictionary		78	
+s2jp	word	map	吃水	喫水	no	第 78 条	dictionary		78	
+s2jp	word	map	吃水线	喫水線	no	第 78 条	dictionary		78	
+s2jp	word	map	泛函	汎函	no	第 78 条	dictionary		78	
+s2jp	word	map	泛太平洋	汎太平洋	no	第 78 条	dictionary		78	
+s2jp	word	map	叹异抄	歎異抄	no	第 78 条	dictionary		78	
+s2jp	word	map	团子坂	団子坂	no	第 78 条	dictionary		78	
+s2jp	word	map	先斗町	先斗町	no	第 78 条	dictionary		78	
+s2jp	word	map	里亲制度	里親制度	no	第 78 条	dictionary		78	
+s2jp	word	map	切干大根	切干大根	no	第 78 条	dictionary		78	
+s2jp	word	map	复素平面	複素平面	no	第 78 条	dictionary		78	
+s2jp	word	map	复素函数	複素函数	no	第 78 条	dictionary		78	
+s2jp	word	map	人体炼成	人体錬成	no	第 78 条	dictionary		78	
+s2jp	word	map	胁侍	脇侍	no	第 78 条	dictionary		78	
+s2jp	word	map	里见氏	里見氏	no	第 78 条	dictionary		78	
+s2jp	word	map	书志学	書誌学	no	第 78 条	dictionary		78	
+s2jp	word	map	书志信息	書誌信息	no	第 78 条	dictionary		78	
+s2jp	word	map	康历元年	康暦元年	no	第 78 条	dictionary		78	
+s2jp	word	map	康历二年	康暦二年	no	第 78 条	dictionary		78	
+s2jp	word	map	康历政变	康暦政変	no	第 78 条	dictionary		78	
+s2jp	word	map	数周间	数週間	no	第 78 条	dictionary		78	
+s2jp	word	map	上疏开	上疏開	no	第 78 条	dictionary		78	
+s2jp	word	map	制本须	制本須	no	第 78 条	dictionary		78	
+s2jp	word	map	饼茶发	餅茶発	no	第 78 条	dictionary		78	
+s2jp	word	map	新庄市	新庄市	no	第 78 条	dictionary		78	
+s2jp	word	map	本庄市	本庄市	no	第 78 条	dictionary		78	
+s2jp	word	map	庄原市	庄原市	no	第 78 条	dictionary		78	
+s2jp	word	map	庄内平野	庄内平野	no	第 78 条	dictionary		78	
+s2jp	word	map	庄内藩	庄内藩	no	第 78 条	dictionary		78	
+s2jp	word	map	庄内川	庄内川	no	第 78 条	dictionary		78	
+s2jp	word	map	中外合办	中外合弁	no	第 78 条	dictionary		78	
+s2jp	word	map	斜里町	斜里町	no	第 78 条	dictionary		78	
+s2jp	word	map	花卷市	花巻市	no	第 78 条	dictionary		78	
+s2jp	word	map	万顷琉璃	万頃瑠璃	no	随「琉璃」（原来 万頃琉璃）	dictionary		78	
+s2jp	word	map	三周年	三周年	no	随「周年」（原来 三週年）	dictionary		78	
+s2jp	word	map	不吃烟火食	不喫煙火食	no	随「吃烟」（原来 不吃煙火食）	dictionary		78	
+s2jp	word	map	两周年	両周年	no	随「周年」（原来 両週年）	dictionary		78	
+s2jp	word	map	八周年	八周年	no	随「周年」（原来 八週年）	dictionary		78	
+s2jp	word	map	六道轮回	六道輪廻	no	随「轮回」（原来 六道輪回）	dictionary		78	
+s2jp	word	map	北京国家游泳中心	北京国家遊泳中心	no	随「游泳」（原来 北京国家游泳中心）	dictionary		78	
+s2jp	word	map	升级性	昇級性	no	随「升级」（原来 升級性）	dictionary		78	
+s2jp	word	map	升级成	昇級成	no	随「升级」（原来 升級成）	dictionary		78	
+s2jp	word	map	升级换代	昇級換代	no	随「升级」（原来 升級換代）	dictionary		78	
+s2jp	word	map	升级版	昇級版	no	随「升级」（原来 升級版）	dictionary		78	
+s2jp	word	map	周年庆	周年慶	no	随「周年」（原来 週年慶）	dictionary		78	
+s2jp	word	map	周年视差	周年視差	no	随「周年」（原来 週年視差）	dictionary		78	
+s2jp	word	map	四周年	四周年	no	随「周年」（原来 四週年）	dictionary		78	
+s2jp	word	map	官商合办	官商合弁	no	随「合办」（原来 官商合辦）	dictionary		78	
+s2jp	word	map	席卷一空	席巻一空	no	随「席卷」（原来 席捲一空）	dictionary		78	
+s2jp	word	map	席卷亚洲	席巻亜洲	no	随「席卷」（原来 席捲亜洲）	dictionary		78	
+s2jp	word	map	席卷天下	席巻天下	no	随「席卷」（原来 席捲天下）	dictionary		78	
+s2jp	word	map	席卷而来	席巻而来	no	随「席卷」（原来 席捲而来）	dictionary		78	
+s2jp	word	map	席卷而逃	席巻而逃	no	随「席卷」（原来 席捲而逃）	dictionary		78	
+s2jp	word	map	恩威并用	恩威併用	no	随「并用」（原来 恩威並用）	dictionary		78	
+s2jp	word	map	打游击	打遊撃	no	随「游击」（原来 打游撃）	dictionary		78	
+s2jp	word	map	永历时	永暦時	no	随「永历」（原来 永歴時）	dictionary		78	
+s2jp	word	map	淀山湖	淀山湖	no	随「淀山」（原来 澱山湖）	dictionary		78	
+s2jp	word	map	游击区	遊撃区	no	随「游击」（原来 游撃区）	dictionary		78	
+s2jp	word	map	游击战	遊撃戦	no	随「游击」（原来 游撃戦）	dictionary		78	
+s2jp	word	map	游击队	遊撃隊	no	随「游击」（原来 游撃隊）	dictionary		78	
+s2jp	word	map	游泳圈	遊泳圏	no	随「游泳」（原来 游泳圏）	dictionary		78	
+s2jp	word	map	游泳池	遊泳池	no	随「游泳」（原来 游泳池）	dictionary		78	
+s2jp	word	map	游泳衣	遊泳衣	no	随「游泳」（原来 游泳衣）	dictionary		78	
+s2jp	word	map	游泳裤	遊泳袴	no	随「游泳」（原来 游泳袴）	dictionary		78	
+s2jp	word	map	游泳课	遊泳課	no	随「游泳」（原来 游泳課）	dictionary		78	
+s2jp	word	map	游泳赛	遊泳賽	no	随「游泳」（原来 游泳賽）	dictionary		78	
+s2jp	word	map	游泳镜	遊泳鏡	no	随「游泳」（原来 游泳鏡）	dictionary		78	
+s2jp	word	map	游泳队	遊泳隊	no	随「游泳」（原来 游泳隊）	dictionary		78	
+s2jp	word	map	游泳馆	遊泳館	no	随「游泳」（原来 游泳館）	dictionary		78	
+s2jp	word	map	琉璃厂	瑠璃廠	no	随「琉璃」（原来 琉璃廠）	dictionary		78	
+s2jp	word	map	生死轮回	生死輪廻	no	随「轮回」（原来 生死輪回）	dictionary		78	
+s2jp	word	map	眼手并用	眼手併用	no	随「并用」（原来 眼手並用）	dictionary		78	
+s2jp	word	map	空疏无据	空疎無拠	no	随「空疏」（原来 空疏無拠）	dictionary		78	
+s2jp	word	map	纯吃茶	純喫茶	no	随「吃茶」（原来 純吃茶）	dictionary		78	
+s2jp	word	map	花样游泳	花様遊泳	no	随「游泳」（原来 花様游泳）	dictionary		78	
+s2jp	word	map	逐步升级	逐歩昇級	no	随「升级」（原来 逐歩升級）	dictionary		78	
+s2gov	word	map	种世衡	种世衡	no	台湾官方 种世衡 3，種世衡 1；种姓（chóng）不写種	usage		78	
+s2tw	word	map	种世衡	种世衡	no	台湾官方 种世衡 3，種世衡 1；种姓（chóng）不写種	usage		78	
+s2hk	word	map	种世衡	种世衡	no	台湾官方 种世衡 3，種世衡 1；种姓（chóng）不写種	usage		78	
+s2jp	word	map	种世衡	种世衡	no	台湾官方 种世衡 3，種世衡 1；种姓（chóng）不写種	usage		78	
+s2gov	word	map	种谔	种諤	no	台湾官方 种諤 1，種諤 0	usage		78	
+s2tw	word	map	种谔	种諤	no	台湾官方 种諤 1，種諤 0	usage		78	
+s2hk	word	map	种谔	种諤	no	台湾官方 种諤 1，種諤 0	usage		78	
+s2jp	word	map	种谔	种諤	no	台湾官方 种諤 1，種諤 0	usage		78	
+s2gov	word	map	种劭	种劭	no	后汉人名，种姓	dictionary		78	
+s2tw	word	map	种劭	种劭	no	后汉人名，种姓	dictionary		78	
+s2hk	word	map	种劭	种劭	no	后汉人名，种姓	dictionary		78	
+s2jp	word	map	种劭	种劭	no	后汉人名，种姓	dictionary		78	
+s2gov	word	map	种家军	种家軍	no	种姓	dictionary		78	
+s2tw	word	map	种家军	种家軍	no	种姓	dictionary		78	
+s2hk	word	map	种家军	种家軍	no	种姓	dictionary		78	
+s2jp	word	map	种家军	种家軍	no	种姓	dictionary		78	
+s2gov	word	map	樗里	樗里	no	台湾官方 樗里 17，樗裡 0	usage		78	
+s2tw	word	map	樗里	樗里	no	台湾官方 樗里 17，樗裡 0	usage		78	
+s2hk	word	map	樗里	樗里	no	台湾官方 樗里 17，樗裡 0	usage		78	
+s2jp	word	map	樗里	樗里	no	台湾官方 樗里 17，樗裡 0	usage		78	
+s2gov	word	map	樗里子	樗里子	no	台湾官方 樗里子 16	usage		78	
+s2tw	word	map	樗里子	樗里子	no	台湾官方 樗里子 16	usage		78	
+s2hk	word	map	樗里子	樗里子	no	台湾官方 樗里子 16	usage		78	
+s2jp	word	map	樗里子	樗里子	no	台湾官方 樗里子 16	usage		78	
+s2gov	word	map	绮里季	綺里季	no	台湾官方 綺里季 2，綺裡季 0	usage		78	
+s2tw	word	map	绮里季	綺里季	no	台湾官方 綺里季 2，綺裡季 0	usage		78	
+s2hk	word	map	绮里季	綺里季	no	台湾官方 綺里季 2，綺裡季 0	usage		78	
+s2jp	word	map	绮里季	綺里季	no	台湾官方 綺里季 2，綺裡季 0	usage		78	
+s2gov	word	map	里耶	里耶	no	湖南地名	dictionary		78	
+s2tw	word	map	里耶	里耶	no	湖南地名	dictionary		78	
+s2hk	word	map	里耶	里耶	no	湖南地名	dictionary		78	
+s2jp	word	map	里耶	里耶	no	湖南地名	dictionary		78	
+s2gov	word	map	里耶秦简	里耶秦簡	no	湖南地名	dictionary		78	
+s2tw	word	map	里耶秦简	里耶秦簡	no	湖南地名	dictionary		78	
+s2hk	word	map	里耶秦简	里耶秦簡	no	湖南地名	dictionary		78	
+s2jp	word	map	里耶秦简	里耶秦簡	no	湖南地名	dictionary		78	
+s2gov	word	map	里克	里克	no	台湾官方 里克 7，裡克 0（晋大夫）	usage		78	
+s2tw	word	map	里克	里克	no	台湾官方 里克 7，裡克 0（晋大夫）	usage		78	
+s2hk	word	map	里克	里克	no	台湾官方 里克 7，裡克 0（晋大夫）	usage		78	
+s2jp	word	map	里克	里克	no	台湾官方 里克 7，裡克 0（晋大夫）	usage		78	
+s2gov	word	map	郁久闾	郁久閭	no	柔然姓氏	dictionary		78	
+s2tw	word	map	郁久闾	郁久閭	no	柔然姓氏	dictionary		78	
+s2hk	word	map	郁久闾	郁久閭	no	柔然姓氏	dictionary		78	
+s2jp	word	map	郁久闾	郁久閭	no	柔然姓氏	dictionary		78	
+s2gov	word	map	说文解字系传	説文解字繫傳	no	台湾官方 繫傳 3（徐鍇書名）	usage		78	
+s2tw	word	map	说文解字系传	說文解字繫傳	no	台湾官方 繫傳 3（徐鍇書名）	usage		78	
+s2hk	word	map	说文解字系传	説文解字繫傳	no	台湾官方 繫傳 3（徐鍇書名）	usage		78	
+s2jp	word	map	说文解字系传	説文解字繫伝	no	台湾官方 繫傳 3（徐鍇書名）	usage		78	
+s2gov	word	map	说文系传	説文繫傳	no	同上	dictionary		78	
+s2tw	word	map	说文系传	說文繫傳	no	同上	dictionary		78	
+s2hk	word	map	说文系传	説文繫傳	no	同上	dictionary		78	
+s2jp	word	map	说文系传	説文繫伝	no	同上	dictionary		78	
+s2gov	word	map	扬子云	揚子雲	no	台湾官方 揚子雲 3，揚子云 0	usage		78	
+s2tw	word	map	扬子云	揚子雲	no	台湾官方 揚子雲 3，揚子云 0	usage		78	
+s2hk	word	map	扬子云	揚子雲	no	台湾官方 揚子雲 3，揚子云 0	usage		78	
+s2jp	word	map	扬子云	揚子雲	no	台湾官方 揚子雲 3，揚子云 0	usage		78	
+s2gov	word	map	子云亭	子雲亭	no	扬雄字子云	dictionary		78	
+s2tw	word	map	子云亭	子雲亭	no	扬雄字子云	dictionary		78	
+s2hk	word	map	子云亭	子雲亭	no	扬雄字子云	dictionary		78	
+s2jp	word	map	子云亭	子雲亭	no	扬雄字子云	dictionary		78	
+s2gov	word	map	法后王	法後王	no	台湾官方 法後王 3，法后王 0	usage		78	
+s2tw	word	map	法后王	法後王	no	台湾官方 法後王 3，法后王 0	usage		78	
+s2hk	word	map	法后王	法後王	no	台湾官方 法後王 3，法后王 0	usage		78	
+s2jp	word	map	法后王	法後王	no	台湾官方 法後王 3，法后王 0	usage		78	
+s2gov	word	map	后缗	后緡	no	台湾官方 后緡 2，後緡 0	usage		78	
+s2tw	word	map	后缗	后緡	no	台湾官方 后緡 2，後緡 0	usage		78	
+s2hk	word	map	后缗	后緡	no	台湾官方 后緡 2，後緡 0	usage		78	
+s2jp	word	map	后缗	后緡	no	台湾官方 后緡 2，後緡 0	usage		78	
+s2gov	word	map	后夔	后夔	no	台湾官方 后夔 4，後夔 0	usage		78	
+s2tw	word	map	后夔	后夔	no	台湾官方 后夔 4，後夔 0	usage		78	
+s2hk	word	map	后夔	后夔	no	台湾官方 后夔 4，後夔 0	usage		78	
+s2jp	word	map	后夔	后夔	no	台湾官方 后夔 4，後夔 0	usage		78	
+s2gov	word	map	汉冲帝	漢冲帝	no	台湾官方 沖帝 1，衝帝 0；规范繁体沖写冲	usage		78	
+s2tw	word	map	汉冲帝	漢沖帝	no	台湾官方 沖帝 1，衝帝 0；规范繁体沖写冲	usage		78	
+s2hk	word	map	汉冲帝	漢沖帝	no	台湾官方 沖帝 1，衝帝 0；规范繁体沖写冲	usage		78	
+s2jp	word	map	汉冲帝	漢沖帝	no	台湾官方 沖帝 1，衝帝 0；规范繁体沖写冲	usage		78	
+s2gov	word	map	曹冲	曹冲	no	人名，沖	dictionary		78	
+s2tw	word	map	曹冲	曹沖	no	人名，沖	dictionary		78	
+s2hk	word	map	曹冲	曹沖	no	人名，沖	dictionary		78	
+s2jp	word	map	曹冲	曹沖	no	人名，沖	dictionary		78	
+s2gov	word	map	曹冲称象	曹冲稱象	no	人名，沖	dictionary		78	
+s2tw	word	map	曹冲称象	曹沖稱象	no	人名，沖	dictionary		78	
+s2hk	word	map	曹冲称象	曹沖稱象	no	人名，沖	dictionary		78	
+s2jp	word	map	曹冲称象	曹沖称象	no	人名，沖	dictionary		78	
+s2gov	word	map	赵汝适	趙汝适	no	《諸蕃志》作者，适（kuò）	dictionary		78	
+s2tw	word	map	赵汝适	趙汝适	no	《諸蕃志》作者，适（kuò）	dictionary		78	
+s2hk	word	map	赵汝适	趙汝适	no	《諸蕃志》作者，适（kuò）	dictionary		78	
+s2jp	word	map	赵汝适	趙汝适	no	《諸蕃志》作者，适（kuò）	dictionary		78	
+s2tw	word	map	南宫适	南宮适	no	台湾官方 南宮适 1，南宮適 0	usage		78	
+s2hk	word	map	南宫适	南宮适	no	台湾官方 南宮适 1，南宮適 0	usage		78	
+s2jp	word	map	南宫适	南宮适	no	台湾官方 南宮适 1，南宮適 0	usage		78	
+s2gov	word	map	唐德宗李适	唐德宗李适	no	适（kuò）	dictionary		78	
+s2tw	word	map	唐德宗李适	唐德宗李适	no	适（kuò）	dictionary		78	
+s2hk	word	map	唐德宗李适	唐德宗李适	no	适（kuò）	dictionary		78	
+s2jp	word	map	唐德宗李适	唐徳宗李适	no	适（kuò）	dictionary		78	
+s2gov	word	map	德宗李适	德宗李适	no	适（kuò）	dictionary		78	
+s2tw	word	map	德宗李适	德宗李适	no	适（kuò）	dictionary		78	
+s2hk	word	map	德宗李适	德宗李适	no	适（kuò）	dictionary		78	
+s2jp	word	map	德宗李适	徳宗李适	no	适（kuò）	dictionary		78	
+s2gov	word	map	咸丘	咸丘	no	台湾官方 咸丘 1，鹹丘 0	usage		78	
+s2tw	word	map	咸丘	咸丘	no	台湾官方 咸丘 1，鹹丘 0	usage		78	
+s2hk	word	map	咸丘	咸丘	no	台湾官方 咸丘 1，鹹丘 0	usage		78	
+s2jp	word	map	咸丘	咸丘	no	台湾官方 咸丘 1，鹹丘 0	usage		78	
+s2gov	word	map	咸丘蒙	咸丘蒙	no	《孟子》人名	dictionary		78	
+s2tw	word	map	咸丘蒙	咸丘蒙	no	《孟子》人名	dictionary		78	
+s2hk	word	map	咸丘蒙	咸丘蒙	no	《孟子》人名	dictionary		78	
+s2jp	word	map	咸丘蒙	咸丘蒙	no	《孟子》人名	dictionary		78	
+s2gov	word	map	折子戏	折子戲	no	台湾官方 折子戲 1，辞典词条同；元杂剧一折	usage		78	
+s2tw	word	map	折子戏	折子戲	no	台湾官方 折子戲 1，辞典词条同；元杂剧一折	usage		78	
+s2hk	word	map	折子戏	折子戲	no	台湾官方 折子戲 1，辞典词条同；元杂剧一折	usage		78	
+s2jp	word	map	折子戏	折子戯	no	台湾官方 折子戲 1，辞典词条同；元杂剧一折	usage		78	
+s2gov	word	map	钟山	鍾山	no	台湾官方 鍾山 39，鐘山 6；香港 1 比 0	usage		78	
+s2tw	word	map	钟山	鍾山	no	台湾官方 鍾山 39，鐘山 6；香港 1 比 0	usage		78	
+s2hk	word	map	钟山	鍾山	no	台湾官方 鍾山 39，鐘山 6；香港 1 比 0	usage		78	
+s2jp	word	map	钟山	鍾山	no	台湾官方 鍾山 39，鐘山 6；香港 1 比 0	usage		78	
+s2gov	word	map	钟山县	鍾山縣	no	同上	dictionary		78	
+s2tw	word	map	钟山县	鍾山縣	no	同上	dictionary		78	
+s2hk	word	map	钟山县	鍾山縣	no	同上	dictionary		78	
+s2jp	word	map	钟山县	鍾山県	no	同上	dictionary		78	
+s2gov	word	map	回归	回歸	no	台湾官方 回歸 74，迴歸 9；香港 6 比 0	usage		78	
+s2gov	word	map	尸子	尸子	no	台湾官方 尸子 10，屍子 0（书名、人名）	usage		78	
+s2tw	word	map	尸子	尸子	no	台湾官方 尸子 10，屍子 0（书名、人名）	usage		78	
+s2hk	word	map	尸子	尸子	no	台湾官方 尸子 10，屍子 0（书名、人名）	usage		78	
+s2jp	word	map	尸子	尸子	no	台湾官方 尸子 10，屍子 0（书名、人名）	usage		78	
+s2gov	word	map	征人怨	征人怨	no	诗题	dictionary		78	
+s2tw	word	map	征人怨	征人怨	no	诗题	dictionary		78	
+s2hk	word	map	征人怨	征人怨	no	诗题	dictionary		78	
+s2jp	word	map	征人怨	征人怨	no	诗题	dictionary		78	
+s2gov	word	map	一夜征人	一夜征人	no	诗句	dictionary		78	
+s2tw	word	map	一夜征人	一夜征人	no	诗句	dictionary		78	
+s2hk	word	map	一夜征人	一夜征人	no	诗句	dictionary		78	
+s2jp	word	map	一夜征人	一夜征人	no	诗句	dictionary		78	
+s2gov	word	map	征鸿	征鴻	no	台湾官方 征鴻 4，徵鴻 0	usage		78	
+s2tw	word	map	征鸿	征鴻	no	台湾官方 征鴻 4，徵鴻 0	usage		78	
+s2hk	word	map	征鸿	征鴻	no	台湾官方 征鴻 4，徵鴻 0	usage		78	
+s2jp	word	map	征鸿	征鴻	no	台湾官方 征鴻 4，徵鴻 0	usage		78	
+s2gov	word	map	干霄	干霄	no	台湾官方 干霄 2，幹霄 0	usage		78	
+s2tw	word	map	干霄	干霄	no	台湾官方 干霄 2，幹霄 0	usage		78	
+s2hk	word	map	干霄	干霄	no	台湾官方 干霄 2，幹霄 0	usage		78	
+s2jp	word	map	干霄	干霄	no	台湾官方 干霄 2，幹霄 0	usage		78	
+s2gov	word	map	余甚惑之	余甚惑之	no	台湾官方 余甚 2，餘甚 0	usage		78	
+s2tw	word	map	余甚惑之	余甚惑之	no	台湾官方 余甚 2，餘甚 0	usage		78	
+s2hk	word	map	余甚惑之	余甚惑之	no	台湾官方 余甚 2，餘甚 0	usage		78	
+s2jp	word	map	余甚惑之	余甚惑之	no	台湾官方 余甚 2，餘甚 0	usage		78	
+s2gov	word	map	圣历	聖曆	no	台湾官方 聖曆 2，聖歷 0（武周年号）	usage		78	
+s2tw	word	map	圣历	聖曆	no	台湾官方 聖曆 2，聖歷 0（武周年号）	usage		78	
+s2hk	word	map	圣历	聖曆	no	台湾官方 聖曆 2，聖歷 0（武周年号）	usage		78	
+s2jp	word	map	圣历	聖暦	no	台湾官方 聖曆 2，聖歷 0（武周年号）	usage		78	
+s2gov	word	map	应历元年	應曆元年	no	辽年号	dictionary		78	
+s2tw	word	map	应历元年	應曆元年	no	辽年号	dictionary		78	
+s2hk	word	map	应历元年	應曆元年	no	辽年号	dictionary		78	
+s2jp	word	map	应历元年	応暦元年	no	辽年号	dictionary		78	
+s2gov	word	map	应历年间	應曆年間	no	辽年号	dictionary		78	
+s2tw	word	map	应历年间	應曆年間	no	辽年号	dictionary		78	
+s2hk	word	map	应历年间	應曆年間	no	辽年号	dictionary		78	
+s2jp	word	map	应历年间	応暦年間	no	辽年号	dictionary		78	
+s2gov	word	map	司历	司曆	no	台湾官方 司曆 3，司歷 1（官名）	usage		78	
+s2tw	word	map	司历	司曆	no	台湾官方 司曆 3，司歷 1（官名）	usage		78	
+s2hk	word	map	司历	司曆	no	台湾官方 司曆 3，司歷 1（官名）	usage		78	
+s2jp	word	map	司历	司暦	no	台湾官方 司曆 3，司歷 1（官名）	usage		78	
+s2gov	word	map	高后	高后	no	台湾官方 高后 24，高後 3（吕后）	usage		78	
+s2tw	word	map	高后	高后	no	台湾官方 高后 24，高後 3（吕后）	usage		78	
+s2hk	word	map	高后	高后	no	台湾官方 高后 24，高後 3（吕后）	usage		78	
+s2jp	word	map	高后	高后	no	台湾官方 高后 24，高後 3（吕后）	usage		78	
+s2tw	word	map	点赞	點讚	no	台湾辞典 讚：称讚；官方 讚好 2，贊好 0	usage		78	
+s2hk	word	map	点赞	點讚	no	台湾辞典 讚：称讚；官方 讚好 2，贊好 0	usage		78	
+s2tw	word	map	按赞	按讚	no	同上	dictionary		78	
+s2hk	word	map	按赞	按讚	no	同上	dictionary		78	
+s2tw	word	map	赞好	讚好	no	台湾官方 讚好 2，贊好 0	usage		78	
+s2hk	word	map	赞好	讚好	no	台湾官方 讚好 2，贊好 0	usage		78	
+s2gov	word	map	姜葱	薑葱	no	附件1 姜(薑)；作菜的姜	dictionary		78	
+s2tw	word	map	姜葱	薑蔥	no	附件1 姜(薑)；作菜的姜	dictionary		78	
+s2hk	word	map	姜葱	薑葱	no	附件1 姜(薑)；作菜的姜	dictionary		78	
+s2gov	word	map	沙姜	沙薑	no	植物名	dictionary		78	
+s2tw	word	map	沙姜	沙薑	no	植物名	dictionary		78	
+s2hk	word	map	沙姜	沙薑	no	植物名	dictionary		78	
+s2gov	word	map	沙姜鸡	沙薑鷄	no	菜名	dictionary		78	
+s2tw	word	map	沙姜鸡	沙薑雞	no	菜名	dictionary		78	
+s2hk	word	map	沙姜鸡	沙薑雞	no	菜名	dictionary		78	
+s2gov	word	map	葱姜	葱薑	no	作菜的姜	dictionary		78	
+s2tw	word	map	葱姜	蔥薑	no	作菜的姜	dictionary		78	
+s2hk	word	map	葱姜	葱薑	no	作菜的姜	dictionary		78	
+s2gov	word	map	干煎	乾煎	no	台湾官方 乾煎 2，幹煎 0	usage		78	
+s2tw	word	map	干煎	乾煎	no	台湾官方 乾煎 2，幹煎 0	usage		78	
+s2hk	word	map	干煎	乾煎	no	台湾官方 乾煎 2，幹煎 0	usage		78	
+s2jp	word	map	干煎	乾煎	no	台湾官方 乾煎 2，幹煎 0	usage		78	
+s2gov	word	map	干蒸	乾蒸	no	台湾、香港官方各 1，幹蒸 0	usage		78	
+s2tw	word	map	干蒸	乾蒸	no	台湾、香港官方各 1，幹蒸 0	usage		78	
+s2hk	word	map	干蒸	乾蒸	no	台湾、香港官方各 1，幹蒸 0	usage		78	
+s2jp	word	map	干蒸	乾蒸	no	台湾、香港官方各 1，幹蒸 0	usage		78	
+s2gov	word	map	干炸	乾炸	no	同乾煎	dictionary		78	
+s2tw	word	map	干炸	乾炸	no	同乾煎	dictionary		78	
+s2hk	word	map	干炸	乾炸	no	同乾煎	dictionary		78	
+s2jp	word	map	干炸	乾炸	no	同乾煎	dictionary		78	
+s2gov	word	map	干煸	乾煸	no	同乾煎	dictionary		78	
+s2tw	word	map	干煸	乾煸	no	同乾煎	dictionary		78	
+s2hk	word	map	干煸	乾煸	no	同乾煎	dictionary		78	
+s2jp	word	map	干煸	乾煸	no	同乾煎	dictionary		78	
+s2gov	word	map	干锅	乾鍋	no	同乾煎	dictionary		78	
+s2tw	word	map	干锅	乾鍋	no	同乾煎	dictionary		78	
+s2hk	word	map	干锅	乾鍋	no	同乾煎	dictionary		78	
+s2jp	word	map	干锅	乾鍋	no	同乾煎	dictionary		78	
+s2gov	word	map	后母戊	后母戊	no	商代铜鼎名，后是商王后	dictionary		78	
+s2tw	word	map	后母戊	后母戊	no	商代铜鼎名，后是商王后	dictionary		78	
+s2hk	word	map	后母戊	后母戊	no	商代铜鼎名，后是商王后	dictionary		78	
+s2jp	word	map	后母戊	后母戊	no	商代铜鼎名，后是商王后	dictionary		78	
+s2gov	word	map	后母戊鼎	后母戊鼎	no	同上	dictionary		78	
+s2tw	word	map	后母戊鼎	后母戊鼎	no	同上	dictionary		78	
+s2hk	word	map	后母戊鼎	后母戊鼎	no	同上	dictionary		78	
+s2jp	word	map	后母戊鼎	后母戊鼎	no	同上	dictionary		78	
+s2gov	word	map	宁采臣	寧采臣	no	《聊斋》人名	dictionary		78	
+s2tw	word	map	宁采臣	寧采臣	no	《聊斋》人名	dictionary		78	
+s2hk	word	map	宁采臣	寧采臣	no	《聊斋》人名	dictionary		78	
+s2jp	word	map	宁采臣	寧采臣	no	《聊斋》人名	dictionary		78	
+s2gov	word	map	塔什库尔干	塔什庫爾干	no	地名译音	dictionary		78	
+s2tw	word	map	塔什库尔干	塔什庫爾干	no	地名译音	dictionary		78	
+s2hk	word	map	塔什库尔干	塔什庫爾干	no	地名译音	dictionary		78	
+s2jp	word	map	塔什库尔干	塔什庫爾干	no	地名译音	dictionary		78	
+s2gov	word	map	江干	江干	no	台湾官方 江干 12，江幹 0	usage		78	
+s2tw	word	map	江干	江干	no	台湾官方 江干 12，江幹 0	usage		78	
+s2hk	word	map	江干	江干	no	台湾官方 江干 12，江幹 0	usage		78	
+s2jp	word	map	江干	江干	no	台湾官方 江干 12，江幹 0	usage		78	
+s2gov	word	map	江干区	江干區	no	杭州地名	dictionary		78	
+s2tw	word	map	江干区	江干區	no	杭州地名	dictionary		78	
+s2hk	word	map	江干区	江干區	no	杭州地名	dictionary		78	
+s2jp	word	map	江干区	江干区	no	杭州地名	dictionary		78	
+s2gov	word	map	干德道	干德道	no	香港官方 干德道 3（路名）	usage		78	
+s2tw	word	map	干德道	干德道	no	香港官方 干德道 3（路名）	usage		78	
+s2hk	word	map	干德道	干德道	no	香港官方 干德道 3（路名）	usage		78	
+s2jp	word	map	干德道	干徳道	no	香港官方 干德道 3（路名）	usage		78	
+s2hk	word	map	占士	占士	no	香港译名 James	dictionary		78	
+s2tw	word	map	占士邦	占士邦	no	香港译名	dictionary		78	
+s2hk	word	map	占士邦	占士邦	no	香港译名	dictionary		78	
+s2hk	word	map	唔系	唔係	no	粤语「係」	dictionary		78	
+s2hk	word	map	系咪	係咪	no	粤语「係」	dictionary		78	
+s2hk	word	map	系唔系	係唔係	no	粤语「係」	dictionary		78	
+s2hk	word	map	系咁	係咁	no	粤语「係」	dictionary		78	
+s2gov	word	map	钟楚红	鍾楚紅	no	姓鍾	dictionary		78	
+s2tw	word	map	钟楚红	鍾楚紅	no	姓鍾	dictionary		78	
+s2hk	word	map	钟楚红	鍾楚紅	no	姓鍾	dictionary		78	
+s2jp	word	map	钟楚红	鍾楚紅	no	姓鍾	dictionary		78	
+s2gov	word	map	游坦之	游坦之	no	小说人名，姓游	dictionary		78	
+s2tw	word	map	游坦之	游坦之	no	小说人名，姓游	dictionary		78	
+s2hk	word	map	游坦之	游坦之	no	小说人名，姓游	dictionary		78	
+s2jp	word	map	游坦之	游坦之	no	小说人名，姓游	dictionary		78	
+s2gov	word	map	咒术回战	咒術迴戰	no	作品的正式译名、原名	dictionary		78	
+s2tw	word	map	咒术回战	咒術迴戰	no	作品的正式译名、原名	dictionary		78	
+s2hk	word	map	咒术回战	咒術迴戰	no	作品的正式译名、原名	dictionary		78	
+s2jp	word	map	咒术回战	呪術廻戦	no	作品的正式译名、原名	dictionary		78	
+s2gov	word	map	发如雪	髮如雪	no	歌名、诗句，头发	dictionary		78	
+s2tw	word	map	发如雪	髮如雪	no	歌名、诗句，头发	dictionary		78	
+s2hk	word	map	发如雪	髮如雪	no	歌名、诗句，头发	dictionary		78	
+s2jp	word	map	发如雪	髪如雪	no	歌名、诗句，头发	dictionary		78	
+s2gov	word	map	关庙面	關廟麵	no	面食	dictionary		78	
+s2tw	word	map	关庙面	關廟麵	no	面食	dictionary		78	
+s2hk	word	map	关庙面	關廟麪	no	面食	dictionary		78	
+s2gov	word	map	碱水面	鹼水麵	no	面食	dictionary		78	
+s2tw	word	map	碱水面	鹼水麵	no	面食	dictionary		78	
+s2hk	word	map	碱水面	鹼水麪	no	面食	dictionary		78	
+s2gov	word	map	面线糊	麵線糊	no	台湾官方 麵線 7，面線 1	usage		78	
+s2tw	word	map	面线糊	麵線糊	no	台湾官方 麵線 7，面線 1	usage		78	
+s2hk	word	map	面线糊	麪線糊	no	台湾官方 麵線 7，面線 1	usage		78	
+s2gov	word	map	全蛋面	全蛋麵	no	面食	dictionary		78	
+s2tw	word	map	全蛋面	全蛋麵	no	面食	dictionary		78	
+s2hk	word	map	全蛋面	全蛋麪	no	面食	dictionary		78	
+s2gov	word	map	冲之鸟	冲之鳥	no	日本岛名，沖	dictionary		78	
+s2tw	word	map	冲之鸟	沖之鳥	no	日本岛名，沖	dictionary		78	
+s2hk	word	map	冲之鸟	沖之鳥	no	日本岛名，沖	dictionary		78	
+s2jp	word	map	冲之鸟	沖之鳥	no	日本岛名，沖	dictionary		78	
+s2gov	word	map	冲之鸟礁	冲之鳥礁	no	同上	dictionary		78	
+s2tw	word	map	冲之鸟礁	沖之鳥礁	no	同上	dictionary		78	
+s2hk	word	map	冲之鸟礁	沖之鳥礁	no	同上	dictionary		78	
+s2hk	word	map	复诊	覆診	no	香港医院管理局网站一律写「覆診」（2026-12-23 查）	dictionary		78	
+s2hk	word	map	来复诊	來覆診	no	随「复诊」	dictionary		78	
+s2gov	word	map	前高后低	前高後低	no	台湾官方 前高後低 2；挡住「高后」	usage		78	
+s2tw	word	map	前高后低	前高後低	no	台湾官方 前高後低 2；挡住「高后」	usage		78	
+s2hk	word	map	前高后低	前高後低	no	台湾官方 前高後低 2；挡住「高后」	usage		78	
+s2jp	word	map	前高后低	前高後低	no	台湾官方 前高後低 2；挡住「高后」	usage		78	
+s2gov	word	map	石钟山	石鐘山	no	台湾官方 石鐘山 6（蘇軾〈石鐘山記〉）；挡住「钟山」	usage		78	
+s2tw	word	map	石钟山	石鐘山	no	台湾官方 石鐘山 6（蘇軾〈石鐘山記〉）；挡住「钟山」	usage		78	
+s2hk	word	map	石钟山	石鐘山	no	台湾官方 石鐘山 6（蘇軾〈石鐘山記〉）；挡住「钟山」	usage		78	
+s2jp	word	map	石钟山	石鐘山	no	台湾官方 石鐘山 6（蘇軾〈石鐘山記〉）；挡住「钟山」	usage		78	
+s2gov	word	map	尸子云	尸子云	no	挡住「子云」：「尸子云」是「尸子说」	dictionary		78	
+s2tw	word	map	尸子云	尸子云	no	挡住「子云」：「尸子云」是「尸子说」	dictionary		78	
+s2hk	word	map	尸子云	尸子云	no	挡住「子云」：「尸子云」是「尸子说」	dictionary		78	
+s2jp	word	map	尸子云	尸子云	no	挡住「子云」：「尸子云」是「尸子说」	dictionary		78	
+s2gov	word	map	前高后下	前高後下	no	台湾官方 前高後下 1；挡住「高后」	usage		78	
+s2tw	word	map	前高后下	前高後下	no	台湾官方 前高後下 1；挡住「高后」	usage		78	
+s2hk	word	map	前高后下	前高後下	no	台湾官方 前高後下 1；挡住「高后」	usage		78	
+s2jp	word	map	前高后下	前高後下	no	台湾官方 前高後下 1；挡住「高后」	usage		78	
+s2gov	word	map	乐正后夔	樂正后夔	no	随「后夔」	dictionary		78	
+s2tw	word	map	乐正后夔	樂正后夔	no	随「后夔」	dictionary		78	
+s2hk	word	map	乐正后夔	樂正后夔	no	随「后夔」	dictionary		78	
+s2jp	word	map	乐正后夔	楽正后夔	no	随「后夔」	dictionary		78	
+s2tw	word	map	红曲	紅麴	no	台湾官方 紅麴 1，紅曲 0	usage		78	
+s2tw	word	map	红曲米	紅麴米	no	随「红曲」	dictionary		78	
+s2tw	word	map	红曲线	紅曲線	no	挡住「红曲」	dictionary		78	
