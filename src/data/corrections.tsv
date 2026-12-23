@@ -16508,3 +16508,1844 @@ jp2jp	word	map	予計劃出	予計劃出	no	不是「区劃、計劃」：前后
 jp2jp	word	map	予計劃帰	予計劃帰	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
 jp2jp	word	map	予計劃入	予計劃入	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
 jp2jp	word	map	統計劃撥	統計劃撥	no	不是「区劃、計劃」：前后是两个词；写出来的再转一遍不变	usage		72	
+s2tw	word	map	石制	石製	no	教育部辞典行文 14 处如此，0 处不同	usage		73	
+s2hk	word	map	石制	石製	no	香港法例 5 处如此，0 处不同	usage		73	
+s2gov	word	map	布制	布製	no	词义；当地没有数到，借教育部辞典行文 29 处如此，0 处不同	usage		73	
+s2tw	word	map	布制	布製	no	教育部辞典行文 29 处如此，0 处不同	usage		73	
+s2hk	word	map	布制	布製	no	香港法例 1 处如此，0 处不同	usage		73	
+s2jp	word	map	布制	布製	no	词义；当地没有数到，借教育部辞典行文 29 处如此，0 处不同	usage		73	
+s2gov	word	map	瓦制	瓦製	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	瓦制	瓦製	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	瓦制	瓦製	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2jp	word	map	瓦制	瓦製	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	丝制	絲製	no	教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2hk	word	map	丝制	絲製	no	香港法例 1 处如此，1 处不同	usage		73	
+s2jp	word	map	丝制	糸製	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2gov	word	map	毡制	氈製	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	毡制	氈製	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	毡制	氈製	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	毡制	氈製	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	麻制	麻製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	麻制	麻製	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	麻制	麻製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	麻制	麻製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	锡制	錫製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	锡制	錫製	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	锡制	錫製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	锡制	錫製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	帛制	帛製	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2tw	word	map	帛制	帛製	no	教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2hk	word	map	帛制	帛製	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2jp	word	map	帛制	帛製	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2gov	word	map	绸制	綢製	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	绸制	綢製	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	绸制	綢製	no	香港法例 1 处如此，0 处不同	usage		73	
+s2jp	word	map	绸制	綢製	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	缎制	緞製	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2tw	word	map	缎制	緞製	no	教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2hk	word	map	缎制	緞製	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2jp	word	map	缎制	緞製	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2gov	word	map	绢制	絹製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	绢制	絹製	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	绢制	絹製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	绢制	絹製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	泥制	泥製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	泥制	泥製	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	泥制	泥製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	泥制	泥製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	瓷制	瓷製	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2tw	word	map	瓷制	瓷製	no	教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2hk	word	map	瓷制	瓷製	no	香港法例 1 处如此，0 处不同	usage		73	
+s2jp	word	map	瓷制	瓷製	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2gov	word	map	陶瓷制	陶瓷製	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2tw	word	map	陶瓷制	陶瓷製	no	教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2hk	word	map	陶瓷制	陶瓷製	no	香港法例 1 处如此，0 处不同	usage		73	
+s2jp	word	map	陶瓷制	陶瓷製	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2gov	word	map	玻璃制	玻璃製	no	词义；当地没有数到，借教育部辞典行文 18 处如此，0 处不同	usage		73	
+s2tw	word	map	玻璃制	玻璃製	no	教育部辞典行文 18 处如此，0 处不同	usage		73	
+s2hk	word	map	玻璃制	玻璃製	no	香港法例 4 处如此，0 处不同	usage		73	
+s2jp	word	map	玻璃制	玻璃製	no	词义；当地没有数到，借教育部辞典行文 18 处如此，0 处不同	usage		73	
+s2gov	word	map	塑料制	塑料製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	塑料制	塑料製	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	塑料制	塑料製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	塑料制	塑料製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	橡胶制	橡膠製	no	词义；当地没有数到，借教育部辞典行文 15 处如此，0 处不同	usage		73	
+s2tw	word	map	橡胶制	橡膠製	no	教育部辞典行文 15 处如此，0 处不同	usage		73	
+s2hk	word	map	橡胶制	橡膠製	no	香港法例 4 处如此，0 处不同	usage		73	
+s2jp	word	map	橡胶制	橡膠製	no	词义；当地没有数到，借教育部辞典行文 15 处如此，0 处不同	usage		73	
+s2gov	word	map	胶制	膠製	no	词义；当地没有数到，借教育部辞典行文 39 处如此，0 处不同	usage		73	
+s2tw	word	map	胶制	膠製	no	教育部辞典行文 39 处如此，0 处不同	usage		73	
+s2hk	word	map	胶制	膠製	no	香港法例 34 处如此，0 处不同	usage		73	
+s2jp	word	map	胶制	膠製	no	词义；当地没有数到，借教育部辞典行文 39 处如此，0 处不同	usage		73	
+s2gov	word	map	皮革制	皮革製	no	词义；当地没有数到，借教育部辞典行文 21 处如此，0 处不同	usage		73	
+s2tw	word	map	皮革制	皮革製	no	教育部辞典行文 21 处如此，0 处不同	usage		73	
+s2hk	word	map	皮革制	皮革製	no	香港法例 3 处如此，0 处不同	usage		73	
+s2gov	word	map	象牙制	象牙製	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2tw	word	map	象牙制	象牙製	no	教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2hk	word	map	象牙制	象牙製	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2jp	word	map	象牙制	象牙製	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2gov	word	map	牛角制	牛角製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	牛角制	牛角製	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	牛角制	牛角製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	牛角制	牛角製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	合金制	合金製	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2tw	word	map	合金制	合金製	no	教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2hk	word	map	合金制	合金製	no	香港法例 11 处如此，0 处不同	usage		73	
+s2gov	word	map	树脂制	樹脂製	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	树脂制	樹脂製	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	树脂制	樹脂製	no	香港法例 1 处如此，0 处不同	usage		73	
+s2gov	word	map	不锈钢制	不銹鋼製	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	不锈钢制	不鏽鋼製	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	不锈钢制	不鏽鋼製	no	香港法例 3 处如此，0 处不同	usage		73	
+s2jp	word	map	不锈钢制	不鏽鋼製	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	面粉制	麵粉製	no	词义；当地没有数到，借教育部辞典行文 12 处如此，0 处不同	usage		73	
+s2tw	word	map	面粉制	麵粉製	no	教育部辞典行文 12 处如此，0 处不同	usage		73	
+s2hk	word	map	面粉制	麪粉製	no	香港法例 1 处如此，0 处不同	usage		73	
+s2jp	word	map	面粉制	麺粉製	no	词义；当地没有数到，借教育部辞典行文 12 处如此，0 处不同	usage		73	
+s2gov	word	map	米粉制	米粉製	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	米粉制	米粉製	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	米粉制	米粉製	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	米粉制	米粉製	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	木材制	木材製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	木材制	木材製	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	木材制	木材製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	木材制	木材製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	蚕丝制	蠶絲製	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	蚕丝制	蠶絲製	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2jp	word	map	蚕丝制	蚕糸製	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	骨制	骨製	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	骨制	骨製	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	骨制	骨製	no	香港法例 2 处如此，0 处不同	usage		73	
+s2jp	word	map	骨制	骨製	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	蜡制	蠟製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	蜡制	蠟製	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	蜡制	蠟製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	蜡制	蠟製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	贝壳制	貝殻製	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	贝壳制	貝殼製	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	贝壳制	貝殼製	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2jp	word	map	贝壳制	貝殻製	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	焙制	焙製	no	词义；当地没有数到，借教育部辞典行文 12 处如此，0 处不同	usage		73	
+s2tw	word	map	焙制	焙製	no	教育部辞典行文 12 处如此，0 处不同	usage		73	
+s2hk	word	map	焙制	焙製	no	香港法例 2 处如此，1 处不同	usage		73	
+s2jp	word	map	焙制	焙製	no	词义；当地没有数到，借教育部辞典行文 12 处如此，0 处不同	usage		73	
+s2gov	word	map	薰制	薰製	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	薰制	薰製	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	薰制	薰製	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	薰制	薫製	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	炒制	炒製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	炒制	炒製	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	炒制	炒製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	炒制	炒製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	煮制	煮製	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	煮制	煮製	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	煮制	煮製	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	煮制	煮製	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	蒸制	蒸製	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2tw	word	map	蒸制	蒸製	no	教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2hk	word	map	蒸制	蒸製	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2jp	word	map	蒸制	蒸製	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2gov	word	map	碾制	碾製	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	碾制	碾製	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	碾制	碾製	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2jp	word	map	碾制	碾製	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	塑制	塑製	no	教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2hk	word	map	塑制	塑製	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2jp	word	map	塑制	塑製	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2tw	word	map	刻制	刻製	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	刻制	刻製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	刻制	刻製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	拍制	拍製	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	拍制	拍製	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	拍制	拍製	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	熟制	熟製	no	词义；当地没有数到，借香港法例 19 处如此，0 处不同	usage		73	
+s2tw	word	map	熟制	熟製	no	词义；当地没有数到，借香港法例 19 处如此，0 处不同	usage		73	
+s2hk	word	map	熟制	熟製	no	香港法例 19 处如此，0 处不同	usage		73	
+s2jp	word	map	熟制	熟製	no	词义；当地没有数到，借香港法例 19 处如此，0 处不同	usage		73	
+s2gov	word	map	拼制	拼製	no	词义；当地没有数到，借教育部辞典行文 1 处如此，1 处不同	usage		73	
+s2tw	word	map	拼制	拼製	no	教育部辞典行文 1 处如此，1 处不同	usage		73	
+s2hk	word	map	拼制	拼製	no	香港法例 1 处如此，0 处不同	usage		73	
+s2jp	word	map	拼制	拼製	no	词义；当地没有数到，借教育部辞典行文 1 处如此，1 处不同	usage		73	
+s2gov	word	map	伪制	僞製	no	词义；当地没有数到，借香港法例 46 处如此，0 处不同	usage		73	
+s2tw	word	map	伪制	偽製	no	词义；当地没有数到，借香港法例 46 处如此，0 处不同	usage		73	
+s2hk	word	map	伪制	偽製	no	香港法例 46 处如此，0 处不同	usage		73	
+s2jp	word	map	伪制	偽製	no	词义；当地没有数到，借香港法例 46 处如此，0 处不同	usage		73	
+s2gov	word	map	赝制	贋製	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	赝制	贗製	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	赝制	贋製	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	赝制	贋製	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	旋制	旋製	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	旋制	旋製	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	旋制	旋製	no	香港法例 3 处如此，0 处不同	usage		73	
+s2jp	word	map	旋制	旋製	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	擀制	擀製	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	擀制	擀製	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	擀制	擀製	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2jp	word	map	擀制	擀製	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	烩制	燴製	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	烩制	燴製	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	烩制	燴製	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2jp	word	map	烩制	燴製	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	烤制	烤製	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	烤制	烤製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	烤制	烤製	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	铸制	鑄製	no	教育部辞典行文 3 处如此，1 处不同	usage		73	
+s2hk	word	map	铸制	鑄製	no	香港法例 1 处如此，0 处不同	usage		73	
+s2jp	word	map	铸制	鋳製	no	词义；当地没有数到，借教育部辞典行文 3 处如此，1 处不同	usage		73	
+s2gov	word	map	制而成	製而成	no	词义；当地没有数到，借教育部辞典行文 98 处如此，0 处不同	usage		73	
+s2tw	word	map	制而成	製而成	no	教育部辞典行文 98 处如此，0 处不同	usage		73	
+s2hk	word	map	制而成	製而成	no	香港法例 15 处如此，0 处不同	usage		73	
+s2jp	word	map	制而成	製而成	no	词义；当地没有数到，借教育部辞典行文 98 处如此，0 处不同	usage		73	
+s2tw	word	map	编制而成	編製而成	no	教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2hk	word	map	编制而成	編製而成	no	香港法例 8 处如此，0 处不同	usage		73	
+s2jp	word	map	编制而成	編製而成	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2gov	word	map	所制的	所製的	no	词义；当地没有数到，借教育部辞典行文 27 处如此，1 处不同	usage		73	
+s2tw	word	map	所制的	所製的	no	教育部辞典行文 27 处如此，1 处不同	usage		73	
+s2hk	word	map	所制的	所製的	no	香港法例 7 处如此，0 处不同	usage		73	
+s2jp	word	map	所制的	所製的	no	词义；当地没有数到，借教育部辞典行文 27 处如此，1 处不同	usage		73	
+s2gov	word	map	制炼	製煉	no	词义；当地没有数到，借香港法例 4 处如此，0 处不同	usage		73	
+s2tw	word	map	制炼	製煉	no	词义；当地没有数到，借香港法例 4 处如此，0 处不同	usage		73	
+s2hk	word	map	制炼	製煉	no	香港法例 4 处如此，0 处不同	usage		73	
+s2tw	word	map	制模	製模	no	词义；当地没有数到，借香港法例 5 处如此，1 处不同	usage		73	
+s2hk	word	map	制模	製模	no	香港法例 5 处如此，1 处不同	usage		73	
+s2jp	word	map	制模	製模	no	词义；当地没有数到，借香港法例 5 处如此，1 处不同	usage		73	
+s2gov	word	map	制榫	製榫	no	词义；当地没有数到，借香港法例 3 处如此，0 处不同	usage		73	
+s2tw	word	map	制榫	製榫	no	词义；当地没有数到，借香港法例 3 处如此，0 处不同	usage		73	
+s2hk	word	map	制榫	製榫	no	香港法例 3 处如此，0 处不同	usage		73	
+s2jp	word	map	制榫	製榫	no	词义；当地没有数到，借香港法例 3 处如此，0 处不同	usage		73	
+s2tw	word	map	制瓷	製瓷	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	制瓷	製瓷	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	制瓷	製瓷	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	制墨	製墨	no	词义；当地没有数到，借教育部辞典行文 9 处如此，1 处不同	usage		73	
+s2tw	word	map	制墨	製墨	no	教育部辞典行文 9 处如此，1 处不同	usage		73	
+s2hk	word	map	制墨	製墨	no	词义；当地没有数到，借教育部辞典行文 9 处如此，1 处不同	usage		73	
+s2jp	word	map	制墨	製墨	no	词义；当地没有数到，借教育部辞典行文 9 处如此，1 处不同	usage		73	
+s2tw	word	map	制笔	製筆	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	制笔	製筆	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2jp	word	map	制笔	製筆	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	制琴	製琴	no	词义；当地没有数到，借教育部辞典行文 10 处如此，0 处不同	usage		73	
+s2tw	word	map	制琴	製琴	no	教育部辞典行文 10 处如此，0 处不同	usage		73	
+s2hk	word	map	制琴	製琴	no	词义；当地没有数到，借教育部辞典行文 10 处如此，0 处不同	usage		73	
+s2jp	word	map	制琴	製琴	no	词义；当地没有数到，借教育部辞典行文 10 处如此，0 处不同	usage		73	
+s2gov	word	map	制鼓	製鼓	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	制鼓	製鼓	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	制鼓	製鼓	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	制鼓	製鼓	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	制哨	製哨	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	制哨	製哨	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	制哨	製哨	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	制哨	製哨	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	制酱	製醬	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	制酱	製醬	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	制酱	製醬	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	制酱	製醬	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	制饼	製餅	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	制饼	製餅	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	制饼	製餅	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	制饼	製餅	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	制糕	製糕	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	制糕	製糕	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	制糕	製糕	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2jp	word	map	制糕	製糕	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	制绳	製繩	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	制绳	製繩	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	制绳	製繩	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	制绳	製縄	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	制裘	製裘	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2tw	word	map	制裘	製裘	no	教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2hk	word	map	制裘	製裘	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2jp	word	map	制裘	製裘	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2gov	word	map	制箭	製箭	no	词义；当地没有数到，借教育部辞典行文 5 处如此，1 处不同	usage		73	
+s2tw	word	map	制箭	製箭	no	教育部辞典行文 5 处如此，1 处不同	usage		73	
+s2hk	word	map	制箭	製箭	no	词义；当地没有数到，借教育部辞典行文 5 处如此，1 处不同	usage		73	
+s2jp	word	map	制箭	製箭	no	词义；当地没有数到，借教育部辞典行文 5 处如此，1 处不同	usage		73	
+s2gov	word	map	制箭杆	製箭桿	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	制箭杆	製箭桿	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	制箭杆	製箭桿	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2jp	word	map	制箭杆	製箭桿	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	制印	製印	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	制印	製印	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	制印	製印	no	香港法例 2 处如此，0 处不同	usage		73	
+s2jp	word	map	制印	製印	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	制铜	製銅	no	词义；当地没有数到，借香港法例 5 处如此，0 处不同	usage		73	
+s2tw	word	map	制铜	製銅	no	词义；当地没有数到，借香港法例 5 处如此，0 处不同	usage		73	
+s2hk	word	map	制铜	製銅	no	香港法例 5 处如此，0 处不同	usage		73	
+s2jp	word	map	制铜	製銅	no	词义；当地没有数到，借香港法例 5 处如此，0 处不同	usage		73	
+s2gov	word	map	制器具	製器具	no	词义；当地没有数到，借教育部辞典行文 12 处如此，0 处不同	usage		73	
+s2tw	word	map	制器具	製器具	no	教育部辞典行文 12 处如此，0 处不同	usage		73	
+s2hk	word	map	制器具	製器具	no	词义；当地没有数到，借教育部辞典行文 12 处如此，0 处不同	usage		73	
+s2jp	word	map	制器具	製器具	no	词义；当地没有数到，借教育部辞典行文 12 处如此，0 处不同	usage		73	
+s2gov	word	map	制器物	製器物	no	词义；当地没有数到，借教育部辞典行文 5 处如此，2 处不同	usage		73	
+s2tw	word	map	制器物	製器物	no	教育部辞典行文 5 处如此，2 处不同	usage		73	
+s2hk	word	map	制器物	製器物	no	词义；当地没有数到，借教育部辞典行文 5 处如此，2 处不同	usage		73	
+s2jp	word	map	制器物	製器物	no	词义；当地没有数到，借教育部辞典行文 5 处如此，2 处不同	usage		73	
+s2gov	word	map	制器皿	製器皿	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	制器皿	製器皿	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	制器皿	製器皿	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	制器皿	製器皿	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	制家具	製傢俱	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2tw	word	map	制家具	製家具	no	教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2hk	word	map	制家具	製家具	no	香港法例 1 处如此，0 处不同	usage		73	
+s2jp	word	map	制家具	製家具	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2gov	word	map	制乐器	製樂器	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	制乐器	製樂器	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	制乐器	製樂器	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	制乐器	製楽器	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	制农具	製農具	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	制农具	製農具	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	制农具	製農具	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	制农具	製農具	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	制竹器	製竹器	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	制竹器	製竹器	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	制竹器	製竹器	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2jp	word	map	制竹器	製竹器	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	制果汁	製果汁	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	制果汁	製果汁	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	制果汁	製果汁	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2jp	word	map	制果汁	製果汁	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	制果酱	製果醬	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	制果酱	製果醬	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	制果酱	製果醬	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2jp	word	map	制果酱	製果醬	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	制皮革	製皮革	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	制皮革	製皮革	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	制皮革	製皮革	no	香港法例 1 处如此，0 处不同	usage		73	
+s2jp	word	map	制皮革	製皮革	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	制皮鞋	製皮鞋	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	制皮鞋	製皮鞋	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	制皮鞋	製皮鞋	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2jp	word	map	制皮鞋	製皮鞋	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	制肥皂	製肥皂	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	制肥皂	製肥皂	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	制肥皂	製肥皂	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2jp	word	map	制肥皂	製肥皂	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	制肥料	製肥料	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	制肥料	製肥料	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	制肥料	製肥料	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2jp	word	map	制肥料	製肥料	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	制淀粉	製澱粉	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	制淀粉	製澱粉	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	制淀粉	製澱粉	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	制淀粉	製澱粉	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	制香水	製香水	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	制香水	製香水	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	制香水	製香水	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	制香水	製香水	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	制香料	製香料	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	制香料	製香料	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	制香料	製香料	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	制香料	製香料	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	制染料	製染料	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	制染料	製染料	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	制染料	製染料	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	制染料	製染料	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	制食品	製食品	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2tw	word	map	制食品	製食品	no	教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2hk	word	map	制食品	製食品	no	香港法例 2 处如此，0 处不同	usage		73	
+s2jp	word	map	制食品	製食品	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2gov	word	map	制眼镜	製眼鏡	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	制眼镜	製眼鏡	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	制眼镜	製眼鏡	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	制眼镜	製眼鏡	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	制刀剑	製刀劍	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	制刀剑	製刀劍	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	制刀剑	製刀劍	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2jp	word	map	制刀剑	製刀剣	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	制砚	製硯	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	制砚	製硯	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	制砚	製硯	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	制砚	製硯	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	制墨工	製墨工	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	制墨工	製墨工	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	制墨工	製墨工	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	制墨工	製墨工	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	制的器具	製的器具	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2tw	word	map	制的器具	製的器具	no	教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2hk	word	map	制的器具	製的器具	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2jp	word	map	制的器具	製的器具	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2gov	word	map	制的器物	製的器物	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	制的器物	製的器物	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	制的器物	製的器物	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	制的器物	製的器物	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	制的器皿	製的器皿	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	制的器皿	製的器皿	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	制的器皿	製的器皿	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2jp	word	map	制的器皿	製的器皿	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	制的食品	製的食品	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2tw	word	map	制的食品	製的食品	no	教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2hk	word	map	制的食品	製的食品	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2jp	word	map	制的食品	製的食品	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2gov	word	map	制的衣服	製的衣服	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2tw	word	map	制的衣服	製的衣服	no	教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2hk	word	map	制的衣服	製的衣服	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2jp	word	map	制的衣服	製的衣服	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2gov	word	map	制为主	制爲主	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	制为主	制為主	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	制为主	制為主	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2jp	word	map	制为主	制為主	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	狗只	狗隻	no	词义；当地没有数到，借香港法例 361 处如此，0 处不同	usage		73	
+s2hk	word	map	狗只	狗隻	no	香港法例 361 处如此，0 处不同	usage		73	
+s2jp	word	map	狗只	狗隻	no	词义；当地没有数到，借香港法例 361 处如此，0 处不同	usage		73	
+s2gov	word	map	猫只	貓隻	no	词义；当地没有数到，借香港法例 59 处如此，0 处不同	usage		73	
+s2tw	word	map	猫只	貓隻	no	词义；当地没有数到，借香港法例 59 处如此，0 处不同	usage		73	
+s2hk	word	map	猫只	貓隻	no	香港法例 59 处如此，0 处不同	usage		73	
+s2jp	word	map	猫只	猫隻	no	词义；当地没有数到，借香港法例 59 处如此，0 处不同	usage		73	
+s2gov	word	map	艇只	艇隻	no	词义；当地没有数到，借香港法例 26 处如此，0 处不同	usage		73	
+s2tw	word	map	艇只	艇隻	no	词义；当地没有数到，借香港法例 26 处如此，0 处不同	usage		73	
+s2hk	word	map	艇只	艇隻	no	香港法例 26 处如此，0 处不同	usage		73	
+s2jp	word	map	艇只	艇隻	no	词义；当地没有数到，借香港法例 26 处如此，0 处不同	usage		73	
+s2gov	word	map	凤只鸾孤	鳳隻鸞孤	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	凤只鸾孤	鳳隻鸞孤	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	凤只鸾孤	鳳隻鸞孤	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2jp	word	map	凤只鸾孤	鳳隻鸞孤	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	复伞形	複傘形	no	词义；当地没有数到，借教育部辞典行文 19 处如此，0 处不同	usage		73	
+s2tw	word	map	复伞形	複傘形	no	教育部辞典行文 19 处如此，0 处不同	usage		73	
+s2hk	word	map	复伞形	複傘形	no	词义；当地没有数到，借教育部辞典行文 19 处如此，0 处不同	usage		73	
+s2jp	word	map	复伞形	複傘形	no	词义；当地没有数到，借教育部辞典行文 19 处如此，0 处不同	usage		73	
+s2gov	word	map	复聚伞	複聚傘	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	复聚伞	複聚傘	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	复聚伞	複聚傘	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2jp	word	map	复聚伞	複聚傘	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	复总状	複總狀	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	复总状	複總狀	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	复总状	複總狀	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2jp	word	map	复总状	複総状	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	复叠	複疊	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	复叠	複疊	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	复叠	複畳	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	复瓣	複瓣	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	复瓣	複瓣	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	复瓣	複瓣	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	复瓣	複弁	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	复轮	複輪	no	词义；当地没有数到，借香港法例 5 处如此，0 处不同	usage		73	
+s2hk	word	map	复轮	複輪	no	香港法例 5 处如此，0 处不同	usage		73	
+s2jp	word	map	复轮	複輪	no	词义；当地没有数到，借香港法例 5 处如此，0 处不同	usage		73	
+s2gov	word	map	复氧化物	複氧化物	no	词义；当地没有数到，借香港法例 2 处如此，0 处不同	usage		73	
+s2tw	word	map	复氧化物	複氧化物	no	词义；当地没有数到，借香港法例 2 处如此，0 处不同	usage		73	
+s2hk	word	map	复氧化物	複氧化物	no	香港法例 2 处如此，0 处不同	usage		73	
+s2jp	word	map	复氧化物	複氧化物	no	词义；当地没有数到，借香港法例 2 处如此，0 处不同	usage		73	
+s2gov	word	map	来复诊	來複診	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	来复诊	來複診	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	来复诊	來複診	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	来复查	來複查	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	来复试	來複試	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	来复试	來複試	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	来复试	來複試	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	来复习	來複習	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	显示复选	顯示複選	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	显示复选	顯示複選	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	显示复选	顯示複選	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	显示复选	顕示複選	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	又复合	又復合	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	又复合	又復合	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	又复合	又復合	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	又复合	又復合	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	晓钟	曉鐘	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	晓钟	曉鐘	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	晓钟	曉鐘	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2jp	word	map	晓钟	暁鐘	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	疏钟	疏鐘	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	疏钟	疏鐘	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	疏钟	疏鐘	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	疏钟	疏鐘	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	号钟	號鐘	no	词义；当地没有数到，借香港法例 9 处如此，0 处不同	usage		73	
+s2hk	word	map	号钟	號鐘	no	香港法例 9 处如此，0 处不同	usage		73	
+s2gov	word	map	标准钟	標準鐘	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	标准钟	標準鐘	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	标准钟	標準鐘	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2jp	word	map	标准钟	標準鐘	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	翦发	翦髮	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	翦发	翦髮	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	翦发	翦髮	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2jp	word	map	翦发	翦髪	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	发苍苍	髮蒼蒼	no	词义；当地没有数到，借教育部辞典行文 10 处如此，0 处不同	usage		73	
+s2tw	word	map	发苍苍	髮蒼蒼	no	教育部辞典行文 10 处如此，0 处不同	usage		73	
+s2hk	word	map	发苍苍	髮蒼蒼	no	词义；当地没有数到，借教育部辞典行文 10 处如此，0 处不同	usage		73	
+s2jp	word	map	发苍苍	髪蒼蒼	no	词义；当地没有数到，借教育部辞典行文 10 处如此，0 处不同	usage		73	
+s2gov	word	map	扎发	扎髮	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	扎发	扎髮	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	扎发	扎髮	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	扎发	扎髪	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	濯发	濯髮	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	濯发	濯髮	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	濯发	濯髮	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	濯发	濯髪	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	眉发	眉髮	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	眉发	眉髮	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	眉发	眉髮	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	眉发	眉髪	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	赤发	赤髮	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	赤发	赤髮	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	赤发	赤髪	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	髭发	髭髮	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	髭发	髭髮	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	髭发	髭髮	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	髭发	髭髪	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	髻发	髻髮	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	髻发	髻髮	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	髻发	髻髮	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	髻发	髻髪	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	发垢	髮垢	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	发垢	髮垢	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	发垢	髮垢	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	发垢	髪垢	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	带发修	帶髮修	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	带发修	帶髮修	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	带发修	帶髮修	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2jp	word	map	带发修	帯髪修	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	冲冠发	衝冠髮	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	冲冠发	衝冠髮	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	冲冠发	衝冠髮	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	冲冠发	衝冠髪	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	总发电量	總發電量	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	总发电量	總發電量	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	总发电量	總發電量	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	总发电量	総発電量	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	木头发霉	木頭發黴	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	木头发霉	木頭發黴	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	木头发霉	木頭發黴	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	木头发霉	木頭発黴	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	换发新证	换發新證	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	换发新证	換發新證	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	换发新证	換發新證	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	换发新证	換発新証	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	换发新	换發新	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	换发新	換發新	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	换发新	換發新	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	换发新	換発新	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	铁卷门	鐵捲門	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	铁卷门	鐵捲門	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	铁卷门	鐵捲門	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	卷珠帘	捲珠簾	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	卷珠帘	捲珠簾	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	卷珠帘	捲珠簾	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	铺盖卷	鋪蓋捲	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	铺盖卷	鋪蓋捲	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	铺盖卷	鋪蓋捲	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	卷轮	捲輪	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	卷轮	捲輪	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	卷轮	捲輪	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	帘半卷	簾半捲	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	帘半卷	簾半捲	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	帘半卷	簾半捲	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	面制食品	麵制食品	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	面制食品	麵制食品	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	面制食品	麪制食品	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	面制食品	麺制食品	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	面制品	麵製品	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	面制品	麵製品	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	面制品	麪製品	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	面制品	麺製品	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	半斤面	半斤麵	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	半斤面	半斤麵	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	半斤面	半斤麪	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2jp	word	map	半斤面	半斤麺	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	一斤面	一斤麵	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	一斤面	一斤麵	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	一斤面	一斤麪	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2jp	word	map	一斤面	一斤麺	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	两斤面	兩斤麵	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	两斤面	兩斤麵	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	两斤面	兩斤麪	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	两斤面	両斤麺	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	鼠须	鼠鬚	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	鼠须	鼠鬚	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	鼠须	鼠鬚	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	鼠须	鼠鬚	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	捋须	捋鬚	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	捋须	捋鬚	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	捋须	捋鬚	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	捋须	捋鬚	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	须状	鬚狀	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	须状	鬚狀	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2jp	word	map	须状	鬚状	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	姜科植物	薑科植物	no	词义；当地没有数到，借香港法例 4 处如此，2 处不同	usage		73	
+s2tw	word	map	姜科植物	薑科植物	no	词义；当地没有数到，借香港法例 4 处如此，2 处不同	usage		73	
+s2gov	word	map	姜属植物	薑屬植物	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	姜属植物	薑屬植物	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	姜属植物	薑屬植物	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	姜科姜属	薑科薑屬	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	姜科姜属	薑科薑屬	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	姜科姜属	薑科薑屬	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	粗松	粗鬆	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2tw	word	map	粗松	粗鬆	no	教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2hk	word	map	粗松	粗鬆	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2gov	word	map	较松	較鬆	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	较松	較鬆	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	较松	較鬆	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	质地松	質地鬆	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	质地松	質地鬆	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	质地松	質地鬆	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	厮并	廝併	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	厮并	廝併	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	厮并	廝併	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2jp	word	map	厮并	廝併	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	奏准	奏准	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2tw	word	map	奏准	奏准	no	教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2hk	word	map	奏准	奏准	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2jp	word	map	奏准	奏准	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2gov	word	map	奉准	奉准	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	奉准	奉准	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	奉准	奉准	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	奉准	奉准	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	暂准	暫准	no	词义；当地没有数到，借香港法例 217 处如此，0 处不同	usage		73	
+s2tw	word	map	暂准	暫准	no	词义；当地没有数到，借香港法例 217 处如此，0 处不同	usage		73	
+s2hk	word	map	暂准	暫准	no	香港法例 217 处如此，0 处不同	usage		73	
+s2jp	word	map	暂准	暫准	no	词义；当地没有数到，借香港法例 217 处如此，0 处不同	usage		73	
+s2gov	word	map	拒准	拒准	no	词义；当地没有数到，借香港法例 44 处如此，0 处不同	usage		73	
+s2tw	word	map	拒准	拒准	no	词义；当地没有数到，借香港法例 44 处如此，0 处不同	usage		73	
+s2hk	word	map	拒准	拒准	no	香港法例 44 处如此，0 处不同	usage		73	
+s2jp	word	map	拒准	拒准	no	词义；当地没有数到，借香港法例 44 处如此，0 处不同	usage		73	
+s2gov	word	map	准他	准他	no	词义；当地没有数到，借教育部辞典行文 4 处如此，6 处不同	usage		73	
+s2hk	word	map	准他	准他	no	香港法例 26 处如此，0 处不同	usage		73	
+s2jp	word	map	准他	准他	no	词义；当地没有数到，借教育部辞典行文 4 处如此，6 处不同	usage		73	
+s2gov	word	map	准她	准她	no	词义；当地没有数到，借香港法例 1 处如此，0 处不同	usage		73	
+s2tw	word	map	准她	准她	no	词义；当地没有数到，借香港法例 1 处如此，0 处不同	usage		73	
+s2hk	word	map	准她	准她	no	香港法例 1 处如此，0 处不同	usage		73	
+s2jp	word	map	准她	准她	no	词义；当地没有数到，借香港法例 1 处如此，0 处不同	usage		73	
+s2gov	word	map	准该	准該	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	准该	准該	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	准该	准該	no	香港法例 358 处如此，0 处不同	usage		73	
+s2jp	word	map	准该	准該	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	准载	准載	no	词义；当地没有数到，借香港法例 14 处如此，5 处不同	usage		73	
+s2tw	word	map	准载	准載	no	词义；当地没有数到，借香港法例 14 处如此，5 处不同	usage		73	
+s2hk	word	map	准载	准載	no	香港法例 14 处如此，5 处不同	usage		73	
+s2jp	word	map	准载	准載	no	词义；当地没有数到，借香港法例 14 处如此，5 处不同	usage		73	
+s2gov	word	map	准给	准給	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	准给	准給	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	准给	准給	no	香港法例 14 处如此，0 处不同	usage		73	
+s2jp	word	map	准给	准給	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	这批准备	這批準備	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	这批准备	這批準備	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	这批准备	這批準備	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	这批准备	這批準備	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	首批准备	首批準備	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	首批准备	首批準備	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	首批准备	首批準備	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	首批准备	首批準備	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	冲晒	沖曬	no	词义；当地没有数到，借香港法例 6 处如此，0 处不同	usage		73	
+s2tw	word	map	冲晒	沖晒	no	词义；当地没有数到，借香港法例 6 处如此，0 处不同	usage		73	
+s2hk	word	map	冲晒	沖曬	no	香港法例 6 处如此，0 处不同	usage		73	
+s2gov	word	map	犯冲	犯沖	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	犯冲	犯沖	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	犯冲	犯沖	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	幼冲	幼沖	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	幼冲	幼沖	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	晁冲之	晁沖之	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	晁冲之	晁沖之	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	晁冲之	晁沖之	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	元行冲	元行沖	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	元行冲	元行沖	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	元行冲	元行沖	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	脏气	臟氣	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	脏气	臟氣	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	脏气	臟氣	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	脏气	臓気	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	扎束	紮束	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	扎束	紮束	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	扎束	紮束	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	扎稳	紮穩	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2tw	word	map	扎稳	紮穩	no	教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2hk	word	map	扎稳	紮穩	no	香港法例 1 处如此，0 处不同	usage		73	
+s2gov	word	map	俱系	俱係	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2tw	word	map	俱系	俱係	no	教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2hk	word	map	俱系	俱係	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2gov	word	map	亦系	亦係	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	亦系	亦係	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	亦系	亦係	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	皆系	皆係	no	词义；当地没有数到，借教育部辞典行文 12 处如此，2 处不同	usage		73	
+s2tw	word	map	皆系	皆係	no	教育部辞典行文 12 处如此，2 处不同	usage		73	
+s2hk	word	map	皆系	皆係	no	词义；当地没有数到，借教育部辞典行文 12 处如此，2 处不同	usage		73	
+s2tw	word	map	如系	如係	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	犯罪系	犯罪係	no	词义；当地没有数到，借香港法例 4 处如此，0 处不同	usage		73	
+s2tw	word	map	犯罪系	犯罪係	no	词义；当地没有数到，借香港法例 4 处如此，0 处不同	usage		73	
+s2hk	word	map	犯罪系	犯罪係	no	香港法例 4 处如此，0 处不同	usage		73	
+s2gov	word	map	关联系数	關聯係數	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	关联系数	關聯係數	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	关联系数	關聯係數	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	关联系数	関聯係数	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	系固	繫固	no	词义；当地没有数到，借香港法例 23 处如此，1 处不同	usage		73	
+s2tw	word	map	系固	繫固	no	词义；当地没有数到，借香港法例 23 处如此，1 处不同	usage		73	
+s2hk	word	map	系固	繫固	no	香港法例 23 处如此，1 处不同	usage		73	
+s2jp	word	map	系固	繋固	no	词义；当地没有数到，借香港法例 23 处如此，1 处不同	usage		73	
+s2gov	word	map	系索	繫索	no	词义；当地没有数到，借香港法例 7 处如此，0 处不同	usage		73	
+s2tw	word	map	系索	繫索	no	词义；当地没有数到，借香港法例 7 处如此，0 处不同	usage		73	
+s2hk	word	map	系索	繫索	no	香港法例 7 处如此，0 处不同	usage		73	
+s2jp	word	map	系索	繋索	no	词义；当地没有数到，借香港法例 7 处如此，0 处不同	usage		73	
+s2gov	word	map	系绊	繫絆	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	系绊	繫絆	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	系绊	繫絆	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2jp	word	map	系绊	繋絆	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	悬系	懸繫	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	悬系	懸繫	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	悬系	懸繫	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	悬系	懸繋	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	一端系	一端繫	no	词义；当地没有数到，借教育部辞典行文 11 处如此，0 处不同	usage		73	
+s2tw	word	map	一端系	一端繫	no	教育部辞典行文 11 处如此，0 处不同	usage		73	
+s2hk	word	map	一端系	一端繫	no	词义；当地没有数到，借教育部辞典行文 11 处如此，0 处不同	usage		73	
+s2jp	word	map	一端系	一端繋	no	词义；当地没有数到，借教育部辞典行文 11 处如此，0 处不同	usage		73	
+s2gov	word	map	两端系	兩端繫	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	两端系	兩端繫	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	两端系	兩端繫	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	两端系	両端繋	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	系年要录	繫年要録	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	系年要录	繫年要錄	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	系年要录	繫年要錄	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	系年要录	繋年要録	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	诸子系年	諸子繫年	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	诸子系年	諸子繫年	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	诸子系年	諸子繫年	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	诸子系年	諸子繋年	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	互联系统	互聯系統	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	互联系统	互聯系統	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	互联系统	互聯系統	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	托给	託給	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	托给	託給	no	香港法例 13 处如此，0 处不同	usage		73	
+s2tw	word	map	托你	託你	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	托你	託你	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	央托	央託	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	附托	附託	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	附托	附託	no	香港法例 1 处如此，0 处不同	usage		73	
+s2tw	word	map	托收	託收	no	词义；当地没有数到，借香港法例 13 处如此，3 处不同	usage		73	
+s2tw	word	map	托予	託予	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	托予	託予	no	香港法例 14 处如此，0 处不同	usage		73	
+s2tw	word	map	归复信托	歸覆信託	no	词义；当地没有数到，借香港法例 3 处如此，0 处不同	usage		73	
+s2hk	word	map	归复信托	歸覆信託	no	香港法例 3 处如此，0 处不同	usage		73	
+s2tw	word	map	托古	託古	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	托古	託古	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	历志	曆志	no	词义；当地没有数到，借教育部辞典行文 85 处如此，0 处不同	usage		73	
+s2tw	word	map	历志	曆志	no	教育部辞典行文 85 处如此，0 处不同	usage		73	
+s2hk	word	map	历志	曆志	no	词义；当地没有数到，借教育部辞典行文 85 处如此，0 处不同	usage		73	
+s2jp	word	map	历志	暦志	no	词义；当地没有数到，借教育部辞典行文 85 处如此，0 处不同	usage		73	
+s2gov	word	map	历算	曆算	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2tw	word	map	历算	曆算	no	教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2hk	word	map	历算	曆算	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2jp	word	map	历算	暦算	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2gov	word	map	俄历	俄曆	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	俄历	俄曆	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	俄历	俄曆	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2jp	word	map	俄历	俄暦	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	回教历	回教曆	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	回教历	回教曆	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	回教历	回教曆	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	回教历	回教暦	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	张弘范	張弘範	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	张弘范	張弘範	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	张弘范	張弘範	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2jp	word	map	张弘范	張弘範	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	刘休范	劉休範	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	刘休范	劉休範	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	刘休范	劉休範	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	刘休范	劉休範	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	斗米	斗米	no	词义；当地没有数到，借教育部辞典行文 26 处如此，0 处不同	usage		73	
+s2tw	word	map	斗米	斗米	no	教育部辞典行文 26 处如此，0 处不同	usage		73	
+s2hk	word	map	斗米	斗米	no	词义；当地没有数到，借教育部辞典行文 26 处如此，0 处不同	usage		73	
+s2jp	word	map	斗米	斗米	no	词义；当地没有数到，借教育部辞典行文 26 处如此，0 处不同	usage		73	
+s2gov	word	map	斗粟	斗粟	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2tw	word	map	斗粟	斗粟	no	教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2hk	word	map	斗粟	斗粟	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2jp	word	map	斗粟	斗粟	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2gov	word	map	斗水	斗水	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	斗水	斗水	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	斗水	斗水	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	斗水	斗水	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	斗状	斗狀	no	词义；当地没有数到，借教育部辞典行文 18 处如此，0 处不同	usage		73	
+s2tw	word	map	斗状	斗狀	no	教育部辞典行文 18 处如此，0 处不同	usage		73	
+s2hk	word	map	斗状	斗狀	no	词义；当地没有数到，借教育部辞典行文 18 处如此，0 处不同	usage		73	
+s2jp	word	map	斗状	斗状	no	词义；当地没有数到，借教育部辞典行文 18 处如此，0 处不同	usage		73	
+s2gov	word	map	李斗	李斗	no	词义；当地没有数到，借教育部辞典行文 25 处如此，0 处不同	usage		73	
+s2tw	word	map	李斗	李斗	no	教育部辞典行文 25 处如此，0 处不同	usage		73	
+s2hk	word	map	李斗	李斗	no	词义；当地没有数到，借教育部辞典行文 25 处如此，0 处不同	usage		73	
+s2jp	word	map	李斗	李斗	no	词义；当地没有数到，借教育部辞典行文 25 处如此，0 处不同	usage		73	
+s2gov	word	map	卸斗	卸斗	no	词义；当地没有数到，借香港法例 4 处如此，0 处不同	usage		73	
+s2tw	word	map	卸斗	卸斗	no	词义；当地没有数到，借香港法例 4 处如此，0 处不同	usage		73	
+s2hk	word	map	卸斗	卸斗	no	香港法例 4 处如此，0 处不同	usage		73	
+s2jp	word	map	卸斗	卸斗	no	词义；当地没有数到，借香港法例 4 处如此，0 处不同	usage		73	
+s2gov	word	map	归里	歸里	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2tw	word	map	归里	歸里	no	教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2hk	word	map	归里	歸里	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2jp	word	map	归里	帰里	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2gov	word	map	帝里	帝里	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	帝里	帝里	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	帝里	帝里	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	帝里	帝里	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	伯里克	伯里克	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	伯里克	伯里克	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	伯里克	伯里克	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2jp	word	map	伯里克	伯里克	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	民居里	民居裏	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	民居里	民居裡	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	民居里	民居裏	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	民居里	民居裏	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	新居里	新居裏	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	新居里	新居裡	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	新居里	新居裏	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	新居里	新居裏	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	旧居里	舊居裏	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	旧居里	舊居裡	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	旧居里	舊居裏	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	旧居里	旧居裏	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	性格里	性格裏	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	性格里	性格裡	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	性格里	性格裏	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	性格里	性格裏	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	人格里	人格裏	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	人格里	人格裡	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	人格里	人格裏	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	人格里	人格裏	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	笔记本里	筆記本裏	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	笔记本里	筆記本裡	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	笔记本里	筆記本裏	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	笔记本里	筆記本裏	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	帐本里	帳本裏	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	帐本里	帳本裡	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	帐本里	帳本裏	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	帐本里	帳本裏	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	日记本里	日記本裏	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	日记本里	日記本裡	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	日记本里	日記本裏	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	日记本里	日記本裏	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	里人挤人	裏人擠人	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	里人挤人	裡人擠人	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	里人挤人	裏人擠人	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	里人挤人	裏人擠人	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	里人来人往	裏人來人往	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	里人来人往	裡人來人往	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	里人来人往	裏人來人往	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	里人来人往	裏人来人往	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	里人多	裏人多	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	里人多	裡人多	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	里人多	裏人多	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	里人多	裏人多	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	征辽	征遼	no	词义；当地没有数到，借教育部辞典行文 143 处如此，0 处不同	usage		73	
+s2tw	word	map	征辽	征遼	no	教育部辞典行文 143 处如此，0 处不同	usage		73	
+s2hk	word	map	征辽	征遼	no	词义；当地没有数到，借教育部辞典行文 143 处如此，0 处不同	usage		73	
+s2jp	word	map	征辽	征遼	no	词义；当地没有数到，借教育部辞典行文 143 处如此，0 处不同	usage		73	
+s2gov	word	map	征蜀	征蜀	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2tw	word	map	征蜀	征蜀	no	教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2hk	word	map	征蜀	征蜀	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2jp	word	map	征蜀	征蜀	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2gov	word	map	征虏	征虜	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2tw	word	map	征虏	征虜	no	教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2hk	word	map	征虏	征虜	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2jp	word	map	征虏	征虜	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2gov	word	map	征袍	征袍	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	征袍	征袍	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	征袍	征袍	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2jp	word	map	征袍	征袍	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	征匈奴	征匈奴	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	征匈奴	征匈奴	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	征匈奴	征匈奴	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	征匈奴	征匈奴	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	征埃	征埃	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	征埃	征埃	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	征埃	征埃	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2jp	word	map	征埃	征埃	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	征棹	征棹	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	征棹	征棹	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	征棹	征棹	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	征棹	征棹	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	征镇	征鎮	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	征镇	征鎮	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	征镇	征鎮	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	征镇	征鎮	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	胤征	胤征	no	词义；当地没有数到，借教育部辞典行文 11 处如此，0 处不同	usage		73	
+s2tw	word	map	胤征	胤征	no	教育部辞典行文 11 处如此，0 处不同	usage		73	
+s2hk	word	map	胤征	胤征	no	词义；当地没有数到，借教育部辞典行文 11 处如此，0 处不同	usage		73	
+s2jp	word	map	胤征	胤征	no	词义；当地没有数到，借教育部辞典行文 11 处如此，0 处不同	usage		73	
+s2gov	word	map	撰征	撰征	no	词义；当地没有数到，借教育部辞典行文 7 处如此，0 处不同	usage		73	
+s2tw	word	map	撰征	撰征	no	教育部辞典行文 7 处如此，0 处不同	usage		73	
+s2hk	word	map	撰征	撰征	no	词义；当地没有数到，借教育部辞典行文 7 处如此，0 处不同	usage		73	
+s2jp	word	map	撰征	撰征	no	词义；当地没有数到，借教育部辞典行文 7 处如此，0 处不同	usage		73	
+s2gov	word	map	海关征税	海關徵税	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	海关征税	海關徵稅	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	海关征税	海關徵税	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	海关征税	海関徵税	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	海关征收	海関徵収	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	陆采	陸采	no	词义；当地没有数到，借教育部辞典行文 40 处如此，0 处不同	usage		73	
+s2tw	word	map	陆采	陸采	no	教育部辞典行文 40 处如此，0 处不同	usage		73	
+s2hk	word	map	陆采	陸采	no	词义；当地没有数到，借教育部辞典行文 40 处如此，0 处不同	usage		73	
+s2jp	word	map	陆采	陸采	no	词义；当地没有数到，借教育部辞典行文 40 处如此，0 处不同	usage		73	
+s2gov	word	map	沈采	沈采	no	词义；当地没有数到，借教育部辞典行文 27 处如此，0 处不同	usage		73	
+s2tw	word	map	沈采	沈采	no	教育部辞典行文 27 处如此，0 处不同	usage		73	
+s2hk	word	map	沈采	沈采	no	词义；当地没有数到，借教育部辞典行文 27 处如此，0 处不同	usage		73	
+s2jp	word	map	沈采	沈采	no	词义；当地没有数到，借教育部辞典行文 27 处如此，0 处不同	usage		73	
+s2gov	word	map	言采其	言采其	no	词义；当地没有数到，借教育部辞典行文 7 处如此，0 处不同	usage		73	
+s2tw	word	map	言采其	言采其	no	教育部辞典行文 7 处如此，0 处不同	usage		73	
+s2hk	word	map	言采其	言采其	no	词义；当地没有数到，借教育部辞典行文 7 处如此，0 处不同	usage		73	
+s2jp	word	map	言采其	言采其	no	词义；当地没有数到，借教育部辞典行文 7 处如此，0 处不同	usage		73	
+s2gov	word	map	采葑采菲	采葑采菲	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	采葑采菲	采葑采菲	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	采葑采菲	采葑采菲	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	采葑采菲	采葑采菲	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	铺采摛文	鋪采摛文	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	铺采摛文	鋪采摛文	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	铺采摛文	鋪采摛文	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2jp	word	map	铺采摛文	舗采摛文	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	采饰	采飾	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	采饰	采飾	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	采饰	采飾	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	采饰	采飾	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	殊采	殊采	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	殊采	殊采	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	殊采	殊采	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	殊采	殊采	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	咸和淡	鹹和淡	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	咸和淡	鹹和淡	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	咸和淡	鹹和淡	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	咸和淡	鹹和淡	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	咸以	咸以	no	词义；当地没有数到，借教育部辞典行文 19 处如此，0 处不同	usage		73	
+s2tw	word	map	咸以	咸以	no	教育部辞典行文 19 处如此，0 处不同	usage		73	
+s2hk	word	map	咸以	咸以	no	词义；当地没有数到，借教育部辞典行文 19 处如此，0 处不同	usage		73	
+s2jp	word	map	咸以	咸以	no	词义；当地没有数到，借教育部辞典行文 19 处如此，0 处不同	usage		73	
+s2gov	word	map	咸知	咸知	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2tw	word	map	咸知	咸知	no	教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2hk	word	map	咸知	咸知	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2jp	word	map	咸知	咸知	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2gov	word	map	咸言	咸言	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	咸言	咸言	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	咸言	咸言	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	咸言	咸言	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	咸谓	咸謂	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	咸谓	咸謂	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	咸谓	咸謂	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2jp	word	map	咸谓	咸謂	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	咸怀	咸懷	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	咸怀	咸懷	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	咸怀	咸懷	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	咸怀	咸懐	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	咸推	咸推	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	咸推	咸推	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	咸推	咸推	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	咸推	咸推	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	咸秩	咸秩	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	咸秩	咸秩	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	咸秩	咸秩	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	咸秩	咸秩	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	咸资	咸資	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	咸资	咸資	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	咸资	咸資	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	咸资	咸資	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	咸闻	咸聞	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	咸闻	咸聞	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	咸闻	咸聞	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	咸闻	咸聞	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	咸韵	咸韻	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	咸韵	咸韻	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	咸韵	咸韻	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	咸韵	咸韻	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	咸惊	咸驚	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	咸惊	咸驚	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	咸惊	咸驚	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	咸惊	咸驚	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	咸慕	咸慕	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	咸慕	咸慕	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	咸慕	咸慕	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	咸慕	咸慕	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	咸卦	咸卦	no	词义；当地没有数到，借教育部辞典行文 7 处如此，0 处不同	usage		73	
+s2tw	word	map	咸卦	咸卦	no	教育部辞典行文 7 处如此，0 处不同	usage		73	
+s2hk	word	map	咸卦	咸卦	no	词义；当地没有数到，借教育部辞典行文 7 处如此，0 处不同	usage		73	
+s2jp	word	map	咸卦	咸卦	no	词义；当地没有数到，借教育部辞典行文 7 处如此，0 处不同	usage		73	
+s2gov	word	map	咸曰	咸曰	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	咸曰	咸曰	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	咸曰	咸曰	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2jp	word	map	咸曰	咸曰	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	咸服	咸服	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	咸服	咸服	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	咸服	咸服	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	咸服	咸服	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	李咸用	李咸用	no	词义；当地没有数到，借教育部辞典行文 28 处如此，0 处不同	usage		73	
+s2tw	word	map	李咸用	李咸用	no	教育部辞典行文 28 处如此，0 处不同	usage		73	
+s2hk	word	map	李咸用	李咸用	no	词义；当地没有数到，借教育部辞典行文 28 处如此，0 处不同	usage		73	
+s2jp	word	map	李咸用	李咸用	no	词义；当地没有数到，借教育部辞典行文 28 处如此，0 处不同	usage		73	
+s2gov	word	map	傅咸	傅咸	no	词义；当地没有数到，借教育部辞典行文 19 处如此，0 处不同	usage		73	
+s2tw	word	map	傅咸	傅咸	no	教育部辞典行文 19 处如此，0 处不同	usage		73	
+s2hk	word	map	傅咸	傅咸	no	词义；当地没有数到，借教育部辞典行文 19 处如此，0 处不同	usage		73	
+s2jp	word	map	傅咸	傅咸	no	词义；当地没有数到，借教育部辞典行文 19 处如此，0 处不同	usage		73	
+s2gov	word	map	咸宣	咸宣	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	咸宣	咸宣	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	咸宣	咸宣	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	咸宣	咸宣	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	咸若	咸若	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	咸若	咸若	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	咸若	咸若	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	咸若	咸若	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	咸尽	咸盡	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	咸尽	咸盡	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	咸尽	咸盡	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	咸尽	咸尽	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	士咸	士咸	no	词义；当地没有数到，借教育部辞典行文 7 处如此，0 处不同	usage		73	
+s2tw	word	map	士咸	士咸	no	教育部辞典行文 7 处如此，0 处不同	usage		73	
+s2hk	word	map	士咸	士咸	no	词义；当地没有数到，借教育部辞典行文 7 处如此，0 处不同	usage		73	
+s2jp	word	map	士咸	士咸	no	词义；当地没有数到，借教育部辞典行文 7 处如此，0 处不同	usage		73	
+s2gov	word	map	正末云	正末云	no	词义；当地没有数到，借教育部辞典行文 16 处如此，0 处不同	usage		73	
+s2tw	word	map	正末云	正末云	no	教育部辞典行文 16 处如此，0 处不同	usage		73	
+s2hk	word	map	正末云	正末云	no	词义；当地没有数到，借教育部辞典行文 16 处如此，0 处不同	usage		73	
+s2jp	word	map	正末云	正末云	no	词义；当地没有数到，借教育部辞典行文 16 处如此，0 处不同	usage		73	
+s2gov	word	map	旦云	旦云	no	词义；当地没有数到，借教育部辞典行文 13 处如此，0 处不同	usage		73	
+s2tw	word	map	旦云	旦云	no	教育部辞典行文 13 处如此，0 处不同	usage		73	
+s2hk	word	map	旦云	旦云	no	词义；当地没有数到，借教育部辞典行文 13 处如此，0 处不同	usage		73	
+s2jp	word	map	旦云	旦云	no	词义；当地没有数到，借教育部辞典行文 13 处如此，0 处不同	usage		73	
+s2gov	word	map	旦儿云	旦兒云	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	旦儿云	旦兒云	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	旦儿云	旦兒云	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	旦儿云	旦児云	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	卜儿云	卜兒云	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	卜儿云	卜兒云	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	卜儿云	卜兒云	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	卜儿云	卜児云	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	虽云	雖云	no	词义；当地没有数到，借教育部辞典行文 14 处如此，0 处不同	usage		73	
+s2tw	word	map	虽云	雖云	no	教育部辞典行文 14 处如此，0 处不同	usage		73	
+s2hk	word	map	虽云	雖云	no	词义；当地没有数到，借教育部辞典行文 14 处如此，0 处不同	usage		73	
+s2jp	word	map	虽云	雖云	no	词义；当地没有数到，借教育部辞典行文 14 处如此，0 处不同	usage		73	
+s2gov	word	map	孰云	孰云	no	词义；当地没有数到，借教育部辞典行文 10 处如此，0 处不同	usage		73	
+s2tw	word	map	孰云	孰云	no	教育部辞典行文 10 处如此，0 处不同	usage		73	
+s2hk	word	map	孰云	孰云	no	词义；当地没有数到，借教育部辞典行文 10 处如此，0 处不同	usage		73	
+s2jp	word	map	孰云	孰云	no	词义；当地没有数到，借教育部辞典行文 10 处如此，0 处不同	usage		73	
+s2gov	word	map	岂云	豈云	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	岂云	豈云	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	岂云	豈云	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2jp	word	map	岂云	豈云	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	俗云	俗云	no	词义；当地没有数到，借教育部辞典行文 7 处如此，0 处不同	usage		73	
+s2tw	word	map	俗云	俗云	no	教育部辞典行文 7 处如此，0 处不同	usage		73	
+s2hk	word	map	俗云	俗云	no	词义；当地没有数到，借教育部辞典行文 7 处如此，0 处不同	usage		73	
+s2jp	word	map	俗云	俗云	no	词义；当地没有数到，借教育部辞典行文 7 处如此，0 处不同	usage		73	
+s2gov	word	map	谁云	誰云	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	谁云	誰云	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	谁云	誰云	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	谁云	誰云	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	皆云	皆云	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2tw	word	map	皆云	皆云	no	教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2hk	word	map	皆云	皆云	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2jp	word	map	皆云	皆云	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2gov	word	map	谚云	諺云	no	词义；当地没有数到，借教育部辞典行文 19 处如此，0 处不同	usage		73	
+s2tw	word	map	谚云	諺云	no	教育部辞典行文 19 处如此，0 处不同	usage		73	
+s2hk	word	map	谚云	諺云	no	词义；当地没有数到，借教育部辞典行文 19 处如此，0 处不同	usage		73	
+s2jp	word	map	谚云	諺云	no	词义；当地没有数到，借教育部辞典行文 19 处如此，0 处不同	usage		73	
+s2gov	word	map	岁云暮	歲云暮	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2tw	word	map	岁云暮	歲云暮	no	教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2hk	word	map	岁云暮	歲云暮	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2jp	word	map	岁云暮	歳云暮	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2gov	word	map	曷云	曷云	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	曷云	曷云	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	曷云	曷云	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	曷云	曷云	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	余尝	余嘗	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2tw	word	map	余尝	余嘗	no	教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2hk	word	map	余尝	余嘗	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2gov	word	map	余既	余既	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2tw	word	map	余既	余既	no	教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2hk	word	map	余既	余既	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2gov	word	map	余读	余讀	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2tw	word	map	余读	余讀	no	教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2hk	word	map	余读	余讀	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2gov	word	map	余虽	余雖	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	余虽	余雖	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	余虽	余雖	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	余观	余觀	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	余观	余觀	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	余观	余觀	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	嗟余	嗟余	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2tw	word	map	嗟余	嗟余	no	教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2hk	word	map	嗟余	嗟余	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2gov	word	map	伊余	伊余	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	伊余	伊余	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	伊余	伊余	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	余玠	余玠	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	余玠	余玠	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	余玠	余玠	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	余靖	余靖	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	余靖	余靖	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	余靖	余靖	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	余继登	余繼登	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2tw	word	map	余继登	余繼登	no	教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2hk	word	map	余继登	余繼登	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2gov	word	map	余幼时	余幼時	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	余幼时	余幼時	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	余幼时	余幼時	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	余马兮	余馬兮	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	余马兮	余馬兮	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	余马兮	余馬兮	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	余心之	余心之	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	余心之	余心之	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	余心之	余心之	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	余小琴	余小琴	no	词义；当地没有数到，借教育部辞典行文 10 处如此，0 处不同	usage		73	
+s2tw	word	map	余小琴	余小琴	no	教育部辞典行文 10 处如此，0 处不同	usage		73	
+s2hk	word	map	余小琴	余小琴	no	词义；当地没有数到，借教育部辞典行文 10 处如此，0 处不同	usage		73	
+s2gov	word	map	段干	段干	no	词义；当地没有数到，借教育部辞典行文 11 处如此，0 处不同	usage		73	
+s2tw	word	map	段干	段干	no	教育部辞典行文 11 处如此，0 处不同	usage		73	
+s2hk	word	map	段干	段干	no	词义；当地没有数到，借教育部辞典行文 11 处如此，0 处不同	usage		73	
+s2jp	word	map	段干	段干	no	词义；当地没有数到，借教育部辞典行文 11 处如此，0 处不同	usage		73	
+s2gov	word	map	朱干	朱干	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	朱干	朱干	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	朱干	朱干	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2jp	word	map	朱干	朱干	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	干淳	乾淳	no	词义；当地没有数到，借教育部辞典行文 10 处如此，0 处不同	usage		73	
+s2tw	word	map	干淳	乾淳	no	教育部辞典行文 10 处如此，0 处不同	usage		73	
+s2hk	word	map	干淳	乾淳	no	词义；当地没有数到，借教育部辞典行文 10 处如此，0 处不同	usage		73	
+s2jp	word	map	干淳	乾淳	no	词义；当地没有数到，借教育部辞典行文 10 处如此，0 处不同	usage		73	
+s2gov	word	map	干侯	乾侯	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	干侯	乾侯	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	干侯	乾侯	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	干侯	乾侯	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	曝干	曝乾	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	曝干	曝乾	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	曝干	曝乾	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	曝干	曝乾	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	椰干	椰乾	no	词义；当地没有数到，借教育部辞典行文 3 处如此，1 处不同	usage		73	
+s2tw	word	map	椰干	椰乾	no	教育部辞典行文 3 处如此，1 处不同	usage		73	
+s2hk	word	map	椰干	椰乾	no	词义；当地没有数到，借教育部辞典行文 3 处如此，1 处不同	usage		73	
+s2jp	word	map	椰干	椰乾	no	词义；当地没有数到，借教育部辞典行文 3 处如此，1 处不同	usage		73	
+s2gov	word	map	炒干	炒乾	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	炒干	炒乾	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	炒干	炒乾	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	炒干	炒乾	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	他干的	他幹的	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	他干的	他幹的	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	他干的	他幹的	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	我干的	我幹的	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	我干的	我幹的	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2jp	word	map	我干的	我幹的	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	你干的	你幹的	no	教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2hk	word	map	你干的	你幹的	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2jp	word	map	你干的	你幹的	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2tw	word	map	她干的	她幹的	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	她干的	她幹的	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	她干的	她幹的	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	们干的	們幹的	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	们干的	們幹的	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	们干的	們幹的	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	刚干完	剛幹完	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	刚干完	剛幹完	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	刚干完	剛幹完	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	刚干完	剛幹完	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	天干完	天幹完	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	天干完	天幹完	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	天干完	天幹完	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	天干完	天幹完	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	第十一出	第十一齣	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	第十一出	第十一齣	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	第十一出	第十一齣	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	第十二出	第十二齣	no	词义；当地没有数到，借教育部辞典行文 1 处如此，1 处不同	usage		73	
+s2tw	word	map	第十二出	第十二齣	no	教育部辞典行文 1 处如此，1 处不同	usage		73	
+s2hk	word	map	第十二出	第十二齣	no	词义；当地没有数到，借教育部辞典行文 1 处如此，1 处不同	usage		73	
+s2gov	word	map	第十三出	第十三齣	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	第十三出	第十三齣	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	第十三出	第十三齣	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	第十四出	第十四齣	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	第十四出	第十四齣	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	第十四出	第十四齣	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	第十五出	第十五齣	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	第十五出	第十五齣	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	第十五出	第十五齣	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	第十六出	第十六齣	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	第十六出	第十六齣	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	第十六出	第十六齣	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	第十七出	第十七齣	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	第十七出	第十七齣	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	第十七出	第十七齣	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	第十八出	第十八齣	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	第十八出	第十八齣	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	第十八出	第十八齣	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	第十九出	第十九齣	no	词义；当地没有数到，借教育部辞典行文 2 处如此，1 处不同	usage		73	
+s2tw	word	map	第十九出	第十九齣	no	教育部辞典行文 2 处如此，1 处不同	usage		73	
+s2hk	word	map	第十九出	第十九齣	no	词义；当地没有数到，借教育部辞典行文 2 处如此，1 处不同	usage		73	
+s2gov	word	map	第二十出	第二十齣	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	第二十出	第二十齣	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	第二十出	第二十齣	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	第二十一出	第二十一齣	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	第二十一出	第二十一齣	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	第二十一出	第二十一齣	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	第二十二出	第二十二齣	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	第二十二出	第二十二齣	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	第二十二出	第二十二齣	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	第二十三出	第二十三齣	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	第二十三出	第二十三齣	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	第二十三出	第二十三齣	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	第二十四出	第二十四齣	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	第二十四出	第二十四齣	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	第二十四出	第二十四齣	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	第二十五出	第二十五齣	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	第二十五出	第二十五齣	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	第二十五出	第二十五齣	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	第二十六出	第二十六齣	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	第二十六出	第二十六齣	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	第二十六出	第二十六齣	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	第二十七出	第二十七齣	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	第二十七出	第二十七齣	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	第二十七出	第二十七齣	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	第二十八出	第二十八齣	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	第二十八出	第二十八齣	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	第二十八出	第二十八齣	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	第二十九出	第二十九齣	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	第二十九出	第二十九齣	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	第二十九出	第二十九齣	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	第三十出	第三十齣	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	第三十出	第三十齣	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	第三十出	第三十齣	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	第三十一出	第三十一齣	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	第三十一出	第三十一齣	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	第三十一出	第三十一齣	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	第三十二出	第三十二齣	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	第三十二出	第三十二齣	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	第三十二出	第三十二齣	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	第三十三出	第三十三齣	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	第三十三出	第三十三齣	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	第三十三出	第三十三齣	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	第三十四出	第三十四齣	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	第三十四出	第三十四齣	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	第三十四出	第三十四齣	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	第三十五出	第三十五齣	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	第三十五出	第三十五齣	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	第三十五出	第三十五齣	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	第三十六出	第三十六齣	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	第三十六出	第三十六齣	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	第三十六出	第三十六齣	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	第三十七出	第三十七齣	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	第三十七出	第三十七齣	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	第三十七出	第三十七齣	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	第三十八出	第三十八齣	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	第三十八出	第三十八齣	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	第三十八出	第三十八齣	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	第三十九出	第三十九齣	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	第三十九出	第三十九齣	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	第三十九出	第三十九齣	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	第四十出	第四十齣	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	第四十出	第四十齣	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	第四十出	第四十齣	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	第二一出	第二一齣	no	词义；当地没有数到，借教育部辞典行文 38 处如此，4 处不同	usage		73	
+s2tw	word	map	第二一出	第二一齣	no	教育部辞典行文 38 处如此，4 处不同	usage		73	
+s2hk	word	map	第二一出	第二一齣	no	词义；当地没有数到，借教育部辞典行文 38 处如此，4 处不同	usage		73	
+s2gov	word	map	第二二出	第二二齣	no	词义；当地没有数到，借教育部辞典行文 39 处如此，0 处不同	usage		73	
+s2tw	word	map	第二二出	第二二齣	no	教育部辞典行文 39 处如此，0 处不同	usage		73	
+s2hk	word	map	第二二出	第二二齣	no	词义；当地没有数到，借教育部辞典行文 39 处如此，0 处不同	usage		73	
+s2gov	word	map	第二三出	第二三齣	no	词义；当地没有数到，借教育部辞典行文 52 处如此，1 处不同	usage		73	
+s2tw	word	map	第二三出	第二三齣	no	教育部辞典行文 52 处如此，1 处不同	usage		73	
+s2hk	word	map	第二三出	第二三齣	no	词义；当地没有数到，借教育部辞典行文 52 处如此，1 处不同	usage		73	
+s2gov	word	map	第二四出	第二四齣	no	词义；当地没有数到，借教育部辞典行文 57 处如此，4 处不同	usage		73	
+s2tw	word	map	第二四出	第二四齣	no	教育部辞典行文 57 处如此，4 处不同	usage		73	
+s2hk	word	map	第二四出	第二四齣	no	词义；当地没有数到，借教育部辞典行文 57 处如此，4 处不同	usage		73	
+s2gov	word	map	第二五出	第二五齣	no	词义；当地没有数到，借教育部辞典行文 34 处如此，2 处不同	usage		73	
+s2tw	word	map	第二五出	第二五齣	no	教育部辞典行文 34 处如此，2 处不同	usage		73	
+s2hk	word	map	第二五出	第二五齣	no	词义；当地没有数到，借教育部辞典行文 34 处如此，2 处不同	usage		73	
+s2gov	word	map	第二六出	第二六齣	no	词义；当地没有数到，借教育部辞典行文 32 处如此，3 处不同	usage		73	
+s2tw	word	map	第二六出	第二六齣	no	教育部辞典行文 32 处如此，3 处不同	usage		73	
+s2hk	word	map	第二六出	第二六齣	no	词义；当地没有数到，借教育部辞典行文 32 处如此，3 处不同	usage		73	
+s2gov	word	map	第二七出	第二七齣	no	词义；当地没有数到，借教育部辞典行文 32 处如此，7 处不同	usage		73	
+s2tw	word	map	第二七出	第二七齣	no	教育部辞典行文 32 处如此，7 处不同	usage		73	
+s2hk	word	map	第二七出	第二七齣	no	词义；当地没有数到，借教育部辞典行文 32 处如此，7 处不同	usage		73	
+s2gov	word	map	第二八出	第二八齣	no	词义；当地没有数到，借教育部辞典行文 38 处如此，2 处不同	usage		73	
+s2tw	word	map	第二八出	第二八齣	no	教育部辞典行文 38 处如此，2 处不同	usage		73	
+s2hk	word	map	第二八出	第二八齣	no	词义；当地没有数到，借教育部辞典行文 38 处如此，2 处不同	usage		73	
+s2gov	word	map	第二九出	第二九齣	no	词义；当地没有数到，借教育部辞典行文 29 处如此，1 处不同	usage		73	
+s2tw	word	map	第二九出	第二九齣	no	教育部辞典行文 29 处如此，1 处不同	usage		73	
+s2hk	word	map	第二九出	第二九齣	no	词义；当地没有数到，借教育部辞典行文 29 处如此，1 处不同	usage		73	
+s2gov	word	map	第三一出	第三一齣	no	词义；当地没有数到，借教育部辞典行文 31 处如此，1 处不同	usage		73	
+s2tw	word	map	第三一出	第三一齣	no	教育部辞典行文 31 处如此，1 处不同	usage		73	
+s2hk	word	map	第三一出	第三一齣	no	词义；当地没有数到，借教育部辞典行文 31 处如此，1 处不同	usage		73	
+s2gov	word	map	第三二出	第三二齣	no	词义；当地没有数到，借教育部辞典行文 26 处如此，1 处不同	usage		73	
+s2tw	word	map	第三二出	第三二齣	no	教育部辞典行文 26 处如此，1 处不同	usage		73	
+s2hk	word	map	第三二出	第三二齣	no	词义；当地没有数到，借教育部辞典行文 26 处如此，1 处不同	usage		73	
+s2gov	word	map	第三三出	第三三齣	no	词义；当地没有数到，借教育部辞典行文 15 处如此，2 处不同	usage		73	
+s2tw	word	map	第三三出	第三三齣	no	教育部辞典行文 15 处如此，2 处不同	usage		73	
+s2hk	word	map	第三三出	第三三齣	no	词义；当地没有数到，借教育部辞典行文 15 处如此，2 处不同	usage		73	
+s2gov	word	map	第三四出	第三四齣	no	词义；当地没有数到，借教育部辞典行文 17 处如此，1 处不同	usage		73	
+s2tw	word	map	第三四出	第三四齣	no	教育部辞典行文 17 处如此，1 处不同	usage		73	
+s2hk	word	map	第三四出	第三四齣	no	词义；当地没有数到，借教育部辞典行文 17 处如此，1 处不同	usage		73	
+s2gov	word	map	第三五出	第三五齣	no	词义；当地没有数到，借教育部辞典行文 19 处如此，5 处不同	usage		73	
+s2tw	word	map	第三五出	第三五齣	no	教育部辞典行文 19 处如此，5 处不同	usage		73	
+s2hk	word	map	第三五出	第三五齣	no	词义；当地没有数到，借教育部辞典行文 19 处如此，5 处不同	usage		73	
+s2gov	word	map	第三六出	第三六齣	no	词义；当地没有数到，借教育部辞典行文 23 处如此，0 处不同	usage		73	
+s2tw	word	map	第三六出	第三六齣	no	教育部辞典行文 23 处如此，0 处不同	usage		73	
+s2hk	word	map	第三六出	第三六齣	no	词义；当地没有数到，借教育部辞典行文 23 处如此，0 处不同	usage		73	
+s2gov	word	map	第三七出	第三七齣	no	词义；当地没有数到，借教育部辞典行文 21 处如此，1 处不同	usage		73	
+s2tw	word	map	第三七出	第三七齣	no	教育部辞典行文 21 处如此，1 处不同	usage		73	
+s2hk	word	map	第三七出	第三七齣	no	词义；当地没有数到，借教育部辞典行文 21 处如此，1 处不同	usage		73	
+s2gov	word	map	第三八出	第三八齣	no	词义；当地没有数到，借教育部辞典行文 17 处如此，0 处不同	usage		73	
+s2tw	word	map	第三八出	第三八齣	no	教育部辞典行文 17 处如此，0 处不同	usage		73	
+s2hk	word	map	第三八出	第三八齣	no	词义；当地没有数到，借教育部辞典行文 17 处如此，0 处不同	usage		73	
+s2gov	word	map	第三九出	第三九齣	no	词义；当地没有数到，借教育部辞典行文 15 处如此，1 处不同	usage		73	
+s2tw	word	map	第三九出	第三九齣	no	教育部辞典行文 15 处如此，1 处不同	usage		73	
+s2hk	word	map	第三九出	第三九齣	no	词义；当地没有数到，借教育部辞典行文 15 处如此，1 处不同	usage		73	
+s2gov	word	map	第四九出	第四九齣	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	第四九出	第四九齣	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	第四九出	第四九齣	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	惟辟	惟辟	no	词义；当地没有数到，借教育部辞典行文 12 处如此，0 处不同	usage		73	
+s2tw	word	map	惟辟	惟辟	no	教育部辞典行文 12 处如此，0 处不同	usage		73	
+s2hk	word	map	惟辟	惟辟	no	词义；当地没有数到，借教育部辞典行文 12 处如此，0 处不同	usage		73	
+s2jp	word	map	惟辟	惟辟	no	词义；当地没有数到，借教育部辞典行文 12 处如此，0 处不同	usage		73	
+s2gov	word	map	荐辟	薦辟	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	荐辟	薦辟	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	荐辟	薦辟	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	荐辟	薦辟	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	辟支	辟支	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2tw	word	map	辟支	辟支	no	教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2hk	word	map	辟支	辟支	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2jp	word	map	辟支	辟支	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2gov	word	map	冒辟疆	冒辟疆	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	冒辟疆	冒辟疆	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	冒辟疆	冒辟疆	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	冒辟疆	冒辟疆	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	顾辟疆	顧辟疆	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	顾辟疆	顧辟疆	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	顾辟疆	顧辟疆	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2jp	word	map	顾辟疆	顧辟疆	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	连辟	連辟	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	连辟	連辟	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	连辟	連辟	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2jp	word	map	连辟	連辟	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	舍钱	捨錢	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2tw	word	map	舍钱	捨錢	no	教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2hk	word	map	舍钱	捨錢	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2jp	word	map	舍钱	捨銭	no	词义；当地没有数到，借教育部辞典行文 8 处如此，0 处不同	usage		73	
+s2tw	word	map	舍药	捨藥	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	舍药	捨藥	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	舍药	捨薬	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	舍财	捨財	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	舍财	捨財	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	舍财	捨財	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	舍财	捨財	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	舍死	捨死	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2tw	word	map	舍死	捨死	no	教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2hk	word	map	舍死	捨死	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2jp	word	map	舍死	捨死	no	词义；当地没有数到，借教育部辞典行文 6 处如此，0 处不同	usage		73	
+s2gov	word	map	游禽	游禽	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	游禽	游禽	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	游禽	游禽	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2jp	word	map	游禽	游禽	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	胡天游	胡天游	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	胡天游	胡天游	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	胡天游	胡天游	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	胡天游	胡天游	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	吊屈原	弔屈原	no	词义；当地没有数到，借教育部辞典行文 21 处如此，0 处不同	usage		73	
+s2tw	word	map	吊屈原	弔屈原	no	教育部辞典行文 21 处如此，0 处不同	usage		73	
+s2hk	word	map	吊屈原	弔屈原	no	词义；当地没有数到，借教育部辞典行文 21 处如此，0 处不同	usage		73	
+s2jp	word	map	吊屈原	弔屈原	no	词义；当地没有数到，借教育部辞典行文 21 处如此，0 处不同	usage		73	
+s2gov	word	map	吊魏武帝	弔魏武帝	no	词义；当地没有数到，借教育部辞典行文 18 处如此，0 处不同	usage		73	
+s2tw	word	map	吊魏武帝	弔魏武帝	no	教育部辞典行文 18 处如此，0 处不同	usage		73	
+s2hk	word	map	吊魏武帝	弔魏武帝	no	词义；当地没有数到，借教育部辞典行文 18 处如此，0 处不同	usage		73	
+s2jp	word	map	吊魏武帝	弔魏武帝	no	词义；当地没有数到，借教育部辞典行文 18 处如此，0 处不同	usage		73	
+s2gov	word	map	吊二世	弔二世	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	吊二世	弔二世	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	吊二世	弔二世	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	吊二世	弔二世	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	陶谷	陶穀	no	词义；当地没有数到，借教育部辞典行文 29 处如此，0 处不同	usage		73	
+s2tw	word	map	陶谷	陶穀	no	教育部辞典行文 29 处如此，0 处不同	usage		73	
+s2hk	word	map	陶谷	陶穀	no	词义；当地没有数到，借教育部辞典行文 29 处如此，0 处不同	usage		73	
+s2jp	word	map	陶谷	陶穀	no	词义；当地没有数到，借教育部辞典行文 29 处如此，0 处不同	usage		73	
+s2gov	word	map	谷气	穀氣	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	谷气	穀氣	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	谷气	穀氣	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	谷气	穀気	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	谷粟	穀粟	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	谷粟	穀粟	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	谷粟	穀粟	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	谷粟	穀粟	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	祈谷	祈穀	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	祈谷	祈穀	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	祈谷	祈穀	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	祈谷	祈穀	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	谷不熟	穀不熟	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	谷不熟	穀不熟	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	谷不熟	穀不熟	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	谷不熟	穀不熟	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	谷熟	穀熟	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	谷熟	穀熟	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	谷熟	穀熟	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	谷熟	穀熟	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	食谷	食穀	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2tw	word	map	食谷	食穀	no	教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2hk	word	map	食谷	食穀	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2jp	word	map	食谷	食穀	no	词义；当地没有数到，借教育部辞典行文 9 处如此，0 处不同	usage		73	
+s2gov	word	map	绝谷	絶穀	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	绝谷	絕穀	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	绝谷	絕穀	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2jp	word	map	绝谷	絶穀	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	树谷	樹穀	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	树谷	樹穀	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	树谷	樹穀	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	树谷	樹穀	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	以谷为主	以穀爲主	no	词义；当地没有数到，借香港法例 2 处如此，0 处不同	usage		73	
+s2tw	word	map	以谷为主	以穀為主	no	词义；当地没有数到，借香港法例 2 处如此，0 处不同	usage		73	
+s2hk	word	map	以谷为主	以穀為主	no	香港法例 2 处如此，0 处不同	usage		73	
+s2jp	word	map	以谷为主	以穀為主	no	词义；当地没有数到，借香港法例 2 处如此，0 处不同	usage		73	
+s2gov	word	map	喂饲	餵飼	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	喂饲	餵飼	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	喂饲	餵飼	no	香港法例 21 处如此，0 处不同	usage		73	
+s2jp	word	map	喂饲	餵飼	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	喂水	餵水	no	词义；当地没有数到，借香港法例 1 处如此，0 处不同	usage		73	
+s2tw	word	map	喂水	餵水	no	词义；当地没有数到，借香港法例 1 处如此，0 处不同	usage		73	
+s2hk	word	map	喂水	餵水	no	香港法例 1 处如此，0 处不同	usage		73	
+s2jp	word	map	喂水	餵水	no	词义；当地没有数到，借香港法例 1 处如此，0 处不同	usage		73	
+s2gov	word	map	恶唑	噁唑	no	词义；当地没有数到，借香港法例 8 处如此，0 处不同	usage		73	
+s2tw	word	map	恶唑	噁唑	no	词义；当地没有数到，借香港法例 8 处如此，0 处不同	usage		73	
+s2hk	word	map	恶唑	噁唑	no	香港法例 8 处如此，0 处不同	usage		73	
+s2jp	word	map	恶唑	噁唑	no	词义；当地没有数到，借香港法例 8 处如此，0 处不同	usage		73	
+s2gov	word	map	恶嗪	噁嗪	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	恶嗪	噁嗪	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	恶嗪	噁嗪	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	恶嗪	噁嗪	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	注有	註有	no	香港法例 138 处如此，2 处不同	usage		73	
+s2gov	word	map	计程表	計程錶	no	词义；当地没有数到，借香港法例 63 处如此，1 处不同	usage		73	
+s2tw	word	map	计程表	計程錶	no	词义；当地没有数到，借香港法例 63 处如此，1 处不同	usage		73	
+s2hk	word	map	计程表	計程錶	no	香港法例 63 处如此，1 处不同	usage		73	
+s2jp	word	map	计程表	計程錶	no	词义；当地没有数到，借香港法例 63 处如此，1 处不同	usage		73	
+s2hk	word	map	停车收费表	停車收費錶	no	香港法例 43 处如此，0 处不同	usage		73	
+s2hk	word	map	速度表	速度錶	no	香港法例 31 处如此，0 处不同	usage		73	
+s2hk	word	map	抄表	抄錶	no	香港法例 3 处如此，0 处不同	usage		73	
+s2tw	word	map	抄表	抄錶	no	词义；当地没有数到，借香港法例 3 处如此，0 处不同	usage		73	
+s2hk	word	map	气体表	氣體錶	no	香港法例 40 处如此，0 处不同	usage		73	
+s2hk	word	map	什脏	什臟	no	香港法例 97 处如此，0 处不同	usage		73	
+s2hk	word	map	杂脏	雜臟	no	香港法例 3 处如此，0 处不同	usage		73	
+s2hk	word	map	去脏的屠体	去臟的屠體	no	香港法例 40 处如此，0 处不同	usage		73	
+s2hk	word	map	义制	義製	no	香港法例 38 处如此，0 处不同	usage		73	
+s2hk	word	map	土注处	土註處	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	土注条例	土註條例	no	香港法例 16 处如此，0 处不同	usage		73	
+s2hk	word	map	见注	見註	no	香港法例 26 处如此，0 处不同	usage		73	
+s2hk	word	map	参阅注	參閲註	no	香港法例 3 处如此，0 处不同	usage		73	
+s2hk	word	map	注录	註錄	no	香港法例 4 处如此，0 处不同	usage		73	
+s2hk	word	map	徽志	徽誌	no	香港法例 2 处如此，0 处不同	usage		73	
+s2hk	word	map	咨委会	諮委會	no	香港法例 23 处如此，0 处不同	usage		73	
+s2tw	word	map	咨委会	諮委會	no	词义；当地没有数到，借香港法例 23 处如此，0 处不同	usage		73	
+s2hk	word	map	顶梁	頂樑	no	香港法例 4 处如此，0 处不同	usage		73	
+s2hk	word	map	侧梁	側樑	no	香港法例 3 处如此，0 处不同	usage		73	
+s2hk	word	map	地板梁	地板樑	no	香港法例 3 处如此，0 处不同	usage		73	
+s2hk	word	map	系定	繫定	no	香港法例 13 处如此，0 处不同	usage		73	
+s2hk	word	map	系稳物	繫穩物	no	香港法例 6 处如此，0 处不同	usage		73	
+s2hk	word	map	荡面	盪面	no	香港法例 8 处如此，0 处不同	usage		73	
+s2hk	word	map	复点	複點	no	香港法例 3 处如此，2 处不同	usage		73	
+s2hk	word	map	复修课	複修課	no	香港法例 4 处如此，0 处不同	usage		73	
+s2hk	word	map	召援钟	召援鐘	no	香港法例 10 处如此，0 处不同	usage		73	
+s2hk	word	map	钟号	鐘號	no	香港法例 3 处如此，0 处不同	usage		73	
+s2hk	word	map	里休憩处	里休憩處	no	香港法例 10 处如此，0 处不同	usage		73	
+s2hk	word	map	里休憩花园	里休憩花園	no	香港法例 2 处如此，0 处不同	usage		73	
+s2hk	word	map	里游乐场	里遊樂場	no	香港法例 3 处如此，0 处不同	usage		73	
+s2hk	word	map	里儿童游乐场	里兒童遊樂場	no	香港法例 2 处如此，0 处不同	usage		73	
+s2gov	word	map	般咸道	般咸道	no	词义；当地没有数到，借香港法例 2 处如此，0 处不同	usage		73	
+s2tw	word	map	般咸道	般咸道	no	词义；当地没有数到，借香港法例 2 处如此，0 处不同	usage		73	
+s2hk	word	map	般咸道	般咸道	no	香港法例 2 处如此，0 处不同	usage		73	
+s2jp	word	map	般咸道	般咸道	no	词义；当地没有数到，借香港法例 2 处如此，0 处不同	usage		73	
+s2gov	word	map	漆咸道	漆咸道	no	词义；当地没有数到，借香港法例 2 处如此，0 处不同	usage		73	
+s2tw	word	map	漆咸道	漆咸道	no	词义；当地没有数到，借香港法例 2 处如此，0 处不同	usage		73	
+s2hk	word	map	漆咸道	漆咸道	no	香港法例 2 处如此，0 处不同	usage		73	
+s2jp	word	map	漆咸道	漆咸道	no	词义；当地没有数到，借香港法例 2 处如此，0 处不同	usage		73	
+s2gov	word	map	嘉咸街	嘉咸街	no	词义；当地没有数到，借香港法例 6 处如此，0 处不同	usage		73	
+s2tw	word	map	嘉咸街	嘉咸街	no	词义；当地没有数到，借香港法例 6 处如此，0 处不同	usage		73	
+s2hk	word	map	嘉咸街	嘉咸街	no	香港法例 6 处如此，0 处不同	usage		73	
+s2jp	word	map	嘉咸街	嘉咸街	no	词义；当地没有数到，借香港法例 6 处如此，0 处不同	usage		73	
+s2hk	word	map	老人须	老人鬚	no	香港法例 3 处如此，0 处不同	usage		73	
+s2gov	word	map	明天后天	明天後天	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	明天后天	明天後天	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	明天后天	明天後天	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	明天后天	明天後天	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	解封后	解封後	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	解封后	解封後	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	解封后	解封後	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	解封后	解封後	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	首轮回合	首輪回合	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	首轮回合	首輪回合	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	首轮回合	首輪回合	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	两轮回合	兩輪回合	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	两轮回合	兩輪回合	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	两轮回合	兩輪回合	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	工致信	工致信	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	工致信	工致信	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	工致信	工致信	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	工致信	工致信	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	克核桃	克核桃	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	克核桃	克核桃	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	克核桃	克核桃	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	开吊车	開吊車	no	词义；当地没有数到，借香港法例 1 处如此，0 处不同	usage		73	
+s2tw	word	map	开吊车	開吊車	no	词义；当地没有数到，借香港法例 1 处如此，0 处不同	usage		73	
+s2hk	word	map	开吊车	開吊車	no	香港法例 1 处如此，0 处不同	usage		73	
+s2jp	word	map	开吊车	開吊車	no	词义；当地没有数到，借香港法例 1 处如此，0 处不同	usage		73	
+s2tw	word	map	资金链	資金鏈	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	资金链	資金鏈	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	资金链	資金鏈	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	不尽快	不儘快	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	不尽快	不儘快	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	不尽快	不儘快	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	不尽快	不儘快	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	高几倍	高幾倍	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	高几倍	高幾倍	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	高几倍	高幾倍	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	高几倍	高幾倍	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	别嘴硬	別嘴硬	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	别嘴硬	別嘴硬	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	别嘴硬	別嘴硬	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	别嘴硬	別嘴硬	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	家什么	家什麽	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	家什么	家什麼	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	家什么	家什麼	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	家俱乐部	家俱樂部	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	家俱乐部	家俱樂部	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	家俱乐部	家俱樂部	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	这家伙食	這傢伙食	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	局促成	局促成	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	向导师	向導師	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	向导师	向導師	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	向导师	向導師	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	向应急	向應急	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	向应急	向應急	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	向应急	向應急	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	向明天	向明天	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	向明天	向明天	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	向明天	向明天	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	亲子游	親子遊	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	亲子游	親子遊	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	亲子游	親子遊	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	亲子游	親子遊	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	游上海	遊上海	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	游上海	遊上海	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	游上海	遊上海	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	游上海	遊上海	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	禁烟花	禁煙花	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	借口袋	借口袋	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	借口袋	借口袋	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	借口袋	借口袋	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	借手机	借手機	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	借手机	借手機	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	借手机	借手機	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	借资金	借資金	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	借资金	借資金	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	借资金	借資金	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	借机器	借機器	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	借机器	借機器	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	借机器	借機器	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	合中国	合中國	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	合中国	合中國	no	香港法例 1 处如此，0 处不同	usage		73	
+s2gov	word	map	周会计	周會計	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	周会计	周會計	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	周会计	周會計	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	周会计	周会計	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	扎了一针	扎了一針	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	扎了一针	扎了一針	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	扎了一针	扎了一針	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2jp	word	map	扎了一针	扎了一針	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	会夸人	會誇人	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	会夸人	會誇人	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	会夸人	會誇人	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	会夸人	会誇人	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	资金表	資金表	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	资金表	資金表	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	资金表	資金表	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	停留须	停留須	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	停留须	停留須	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	停留须	停留須	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	停留须	停留須	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	铸制钱	鑄制錢	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	铸制钱	鑄制錢	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	铸制钱	鑄制錢	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	铸制钱	鋳制銭	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	双拼制	雙拼制	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	双拼制	雙拼制	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	双拼制	雙拼制	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	双拼制	双拼制	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	熔丝制板	熔絲制板	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	熔丝制板	熔絲制板	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	熔丝制板	熔絲制板	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	熔丝制板	熔糸制板	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	皆系狱	皆繫獄	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	皆系狱	皆繫獄	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	皆系狱	皆繫獄	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	皆系狱	皆繋獄	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	俱系狱	俱繫獄	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	俱系狱	俱繫獄	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	俱系狱	俱繫獄	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	俱系狱	俱繋獄	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	亦系狱	亦繫獄	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	亦系狱	亦繫獄	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	亦系狱	亦繫獄	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	亦系狱	亦繋獄	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	均系狱	均繫獄	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	均系狱	均繫獄	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	均系狱	均繫獄	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	均系狱	均繋獄	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	咸与维新	咸與維新	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	咸与维新	咸與維新	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	咸与维新	咸與維新	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	咸与维新	咸与維新	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	咸与惟新	咸與惟新	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	咸与惟新	咸與惟新	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	咸与惟新	咸與惟新	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2jp	word	map	咸与惟新	咸与惟新	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	天下咸服	天下咸服	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	天下咸服	天下咸服	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	天下咸服	天下咸服	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2jp	word	map	天下咸服	天下咸服	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	天下咸知	天下咸知	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	天下咸知	天下咸知	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	天下咸知	天下咸知	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	天下咸知	天下咸知	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	包咸曰	包咸曰	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	包咸曰	包咸曰	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	包咸曰	包咸曰	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2jp	word	map	包咸曰	包咸曰	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	包咸注	包咸注	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	包咸注	包咸注	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	包咸注	包咸注	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	包咸注	包咸注	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	咸以至	鹹以至	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	咸以至	鹹以至	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	咸以至	鹹以至	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	咸以至	鹹以至	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	咸以致	鹹以致	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	咸以致	鹹以致	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	咸以致	鹹以致	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	咸以致	鹹以致	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	吕范传	吕範傳	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	吕范传	呂範傳	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	吕范传	呂範傳	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	吕范传	呂範伝	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	冲牛斗	衝牛斗	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2tw	word	map	冲牛斗	衝牛斗	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2hk	word	map	冲牛斗	衝牛斗	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2jp	word	map	冲牛斗	衝牛斗	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	牛斗之间	牛斗之間	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	牛斗之间	牛斗之間	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	牛斗之间	牛斗之間	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	牛斗之间	牛斗之間	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	牛斗墟	牛斗墟	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	牛斗墟	牛斗墟	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	牛斗墟	牛斗墟	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	牛斗墟	牛斗墟	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	余观众	餘觀衆	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	余观众	餘觀眾	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	余观众	餘觀眾	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	余观众	餘観衆	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	人之云亡	人之云亡	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	人之云亡	人之云亡	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	人之云亡	人之云亡	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2jp	word	map	人之云亡	人之云亡	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	云胡不喜	云胡不喜	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2tw	word	map	云胡不喜	云胡不喜	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	云胡不喜	云胡不喜	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2jp	word	map	云胡不喜	云胡不喜	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	礼云礼云	禮云禮云	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	礼云礼云	禮云禮云	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	礼云礼云	禮云禮云	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2jp	word	map	礼云礼云	礼云礼云	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2gov	word	map	呈钟状	呈鐘狀	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	呈钟状	呈鐘狀	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	呈钟状	呈鐘狀	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	呈钟状	呈鐘状	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	钟状花	鐘狀花	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	钟状花	鐘狀花	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	钟状花	鐘狀花	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	钟状花	鐘状花	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	萼钟状	萼鐘狀	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2tw	word	map	萼钟状	萼鐘狀	no	教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2hk	word	map	萼钟状	萼鐘狀	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2jp	word	map	萼钟状	萼鐘状	no	词义；当地没有数到，借教育部辞典行文 1 处如此，0 处不同	usage		73	
+s2gov	word	map	冠钟状	冠鐘狀	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	冠钟状	冠鐘狀	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	冠钟状	冠鐘狀	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2jp	word	map	冠钟状	冠鐘状	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	待准土地用途	待准土地用途	no	香港法例 6 处如此，0 处不同	usage		73	
+s2gov	word	map	锅里面条	鍋裏麵條	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	锅里面条	鍋裡麵條	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	锅里面条	鍋裏麪條	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	锅里面条	鍋裏麺条	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	碗里面条	碗裏麵條	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	碗里面条	碗裡麵條	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	碗里面条	碗裏麪條	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	碗里面条	碗裏麺条	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	内脏乱差	内髒亂差	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	内脏乱差	內髒亂差	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	内脏乱差	內髒亂差	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	内脏乱差	内髒乱差	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	脏气球	髒氣球	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	脏气球	髒氣球	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	脏气球	髒氣球	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	脏气球	髒気球	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	犯冲动	犯衝動	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	犯冲动	犯衝動	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	犯冲动	犯衝動	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	犯冲动	犯衝動	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	草扎的	草紮的	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	草扎的	草紮的	no	教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2hk	word	map	草扎的	草紮的	no	词义；当地没有数到，借教育部辞典行文 2 处如此，0 处不同	usage		73	
+s2tw	word	map	胡同学	胡同學	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	胡同学	胡同學	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	向往来的	向往來的	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	向往来的	向往來的	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	向往来的	向往來的	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	向往来行人	向往來行人	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	向往来行人	向往來行人	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	向往来行人	向往來行人	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	向导师傅	嚮導師傅	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	向导师傅	嚮導師傅	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	向导师傅	嚮導師傅	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	向导师傅	嚮導師傅	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	长几十里	長幾十里	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	长几十里	長幾十里	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	长几十里	長幾十里	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	长几十里	長幾十里	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	长几十米	長幾十米	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	长几十米	長幾十米	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	长几十米	長幾十米	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	长几十米	長幾十米	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	不尽快活	不盡快活	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	不尽快活	不盡快活	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	不尽快活	不盡快活	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	不尽快活	不盡快活	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	虽云层	雖雲層	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	虽云层	雖雲層	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	虽云层	雖雲層	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	虽云层	雖雲層	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	虽云集	雖雲集	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	虽云集	雖雲集	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	虽云集	雖雲集	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	虽云集	雖雲集	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	虽云雾	雖雲霧	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	虽云雾	雖雲霧	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	虽云雾	雖雲霧	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	虽云雾	雖雲霧	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	皆云层	皆雲層	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	皆云层	皆雲層	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	皆云层	皆雲層	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	皆云层	皆雲層	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	皆云集	皆雲集	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	皆云集	皆雲集	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	皆云集	皆雲集	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	皆云集	皆雲集	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	皆云雾	皆雲霧	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	皆云雾	皆雲霧	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	皆云雾	皆雲霧	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	皆云雾	皆雲霧	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	皆云彩	皆雲彩	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	皆云彩	皆雲彩	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	皆云彩	皆雲彩	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	皆云彩	皆雲彩	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	旦云层	旦雲層	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	旦云层	旦雲層	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	旦云层	旦雲層	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	旦云层	旦雲層	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	旦云集	旦雲集	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	旦云集	旦雲集	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	旦云集	旦雲集	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	旦云集	旦雲集	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	旦云雾	旦雲霧	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	旦云雾	旦雲霧	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	旦云雾	旦雲霧	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	旦云雾	旦雲霧	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	谁云集	誰雲集	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	谁云集	誰雲集	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	谁云集	誰雲集	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	谁云集	誰雲集	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	虽云鬓	雖雲鬢	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	虽云鬓	雖雲鬢	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	虽云鬓	雖雲鬢	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	虽云鬓	雖雲鬢	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	舍药物	舍藥物	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	舍药物	舍藥物	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	舍药物	舍藥物	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	舍药物	舍薬物	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	皆系于	皆繫於	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	皆系于	皆繫於	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	皆系于	皆繫於	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	皆系于	皆繋於	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	俱系于	俱繫於	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	俱系于	俱繫於	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	俱系于	俱繫於	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	俱系于	俱繋於	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	洋面	洋面	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2tw	word	map	洋面	洋面	no	教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2hk	word	map	洋面	洋面	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2jp	word	map	洋面	洋面	no	词义；当地没有数到，借教育部辞典行文 5 处如此，0 处不同	usage		73	
+s2gov	word	map	西洋面点	西洋麵點	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	西洋面点	西洋麵點	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	西洋面点	西洋麪點	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	西洋面点	西洋麺点	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	西洋面包	西洋麵包	no	跨词的例外：保住原来的写法	usage		73	
+s2tw	word	map	西洋面包	西洋麵包	no	跨词的例外：保住原来的写法	usage		73	
+s2hk	word	map	西洋面包	西洋麪包	no	跨词的例外：保住原来的写法	usage		73	
+s2jp	word	map	西洋面包	西洋麺包	no	跨词的例外：保住原来的写法	usage		73	
+s2gov	word	map	该系属于	該系屬於	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	该系属于	該系屬於	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	该系属于	該系屬於	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	该系属于	該系属於	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	该系带队	該系帶隊	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	该系带队	該系帶隊	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	该系带队	該系帶隊	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	小船划过	小船划過	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	小船划过	小船划過	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	小船划过	小船划過	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	小船划过	小船划過	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	船划过	船划過	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	船划过	船划過	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	船划过	船划過	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	船划过	船划過	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	划过湖面	划過湖面	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	划过湖面	划過湖面	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	划过湖面	划過湖面	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	划过湖面	划過湖面	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	划一条船	划一條船	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	划一条船	划一條船	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	划一条船	划一條船	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	划一条船	划一条船	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	划一艘船	划一艘船	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	划一艘船	划一艘船	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	划一艘船	划一艘船	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	划一艘船	划一艘船	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	划一叶	划一葉	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	划一叶	划一葉	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	划一叶	划一葉	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	划一叶	划一葉	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	数只羊	數隻羊	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	数只羊	數隻羊	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	数只羊	數隻羊	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	数只羊	数隻羊	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	数只鸡	數隻鷄	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	数只鸡	數隻雞	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	数只鸡	數隻雞	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	数只鸡	数隻鶏	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	数只狗	數隻狗	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	数只狗	數隻狗	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	数只狗	數隻狗	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	数只狗	数隻狗	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	数只猫	數隻貓	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	数只猫	數隻貓	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	数只猫	數隻貓	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	数只猫	数隻猫	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	数只鸟	數隻鳥	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	数只鸟	數隻鳥	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	数只鸟	數隻鳥	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	数只鸟	数隻鳥	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	数只牛	數隻牛	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	数只牛	數隻牛	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	数只牛	數隻牛	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	数只牛	数隻牛	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	数只鸭	數隻鴨	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	数只鸭	數隻鴨	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	数只鸭	數隻鴨	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	数只鸭	数隻鴨	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	数只鹅	數隻鵝	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	数只鹅	數隻鵝	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	数只鹅	數隻鵝	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	数只鹅	数隻鵝	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	数只船	數隻船	no	词义；同类的词官方都如此	usage		73	
+s2tw	word	map	数只船	數隻船	no	词义；同类的词官方都如此	usage		73	
+s2hk	word	map	数只船	數隻船	no	词义；同类的词官方都如此	usage		73	
+s2jp	word	map	数只船	数隻船	no	词义；同类的词官方都如此	usage		73	
+s2tw	char	map	侄	姪	no	教育部《常用國字標準字體表》收「姪」；教育部辞典行文姪 265 处、侄 26 处	standard		73	
+t2tw	char	map	侄	姪	no	教育部《常用國字標準字體表》收「姪」；教育部辞典行文姪 265 处、侄 26 处	standard		73	
+s2hk	char	map	侄	姪	no	香港《常用字字形表》收「姪」；香港法例姪 10 处、侄 2 处	standard		73	
+t2hk	char	map	侄	姪	no	香港《常用字字形表》收「姪」；香港法例姪 10 处、侄 2 处	standard		73	
+s2tw	word	map	泄露	洩露	no	教育部辞典行文 35 处如此，4 处不同	usage		73	
+s2tw	word	map	外泄	外洩	no	教育部辞典行文 18 处如此，5 处不同	usage		73	
+s2tw	word	map	泄洪	洩洪	no	教育部辞典行文 12 处如此，2 处不同	usage		73	
+s2jp	word	map	回复	回復	no	日本法令 2439 次如此，0 次不同	usage		73	
+s2jp	word	map	预纳	予納	no	日本法令 316 次如此，0 次不同	usage		73	
+s2jp	word	map	养育里亲	養育里親	no	日本法令 49 次如此，0 次不同	usage		73	
+s2jp	word	map	养子缘组里亲	養子縁組里親	no	日本法令 73 次如此，0 次不同	usage		73	
+s2jp	word	map	里亲支援	里親支援	no	日本法令 52 次如此，0 次不同	usage		73	
+s2jp	word	map	专门里亲	専門里親	no	日本法令 15 次如此，0 次不同	usage		73	
+s2jp	word	map	保安系员	保安係員	no	日本法令 107 次如此，0 次不同	usage		73	
+s2jp	word	map	并用疗养费	併用療養費	no	日本法令 518 次如此，0 次不同	usage		73	
+s2jp	word	map	并给年金	併給年金	no	日本法令 287 次如此，0 次不同	usage		73	
+s2jp	word	map	并设型	併設型	no	日本法令 19 次如此，0 次不同	usage		73	
+s2jp	word	map	取付个所	取付箇所	no	日本法令 432 次如此，0 次不同	usage		73	
+s2jp	word	map	设置个所	設置箇所	no	日本法令 31 次如此，0 次不同	usage		73	
+s2jp	word	map	变更个所	変更箇所	no	日本法令 34 次如此，0 次不同	usage		73	
+t2gov	word	map	面向	面向	no	附件1：嚮 只用于引导、向往等义；面向 是朝着；和 s2gov 同一条	dictionary		73	

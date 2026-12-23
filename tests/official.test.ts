@@ -53,10 +53,39 @@ test('not where two other words meet, nor in old texts', () => {
 		['tw', '重新设计划分标准', '重新設計劃分標準'],
 		['jp', '建设计划分三期', '建設計画分三期'],
 		['tw', '建设计划分三期', '建設計畫分三期'],
-		['jp', '他划一条船', '他劃一条船'],
+		['jp', '他划一条船', '他划一条船'],
 		['jp', '疏通知远', '疏通知遠'],
 		['jp', '甲氏疏明乙氏撰', '甲氏疏明乙氏撰'],
 	]);
 	check('t', [['jp', '按地區劃分', '按地区劃分'], ['jp', '疏通知遠', '疏通知遠']]);
 	check('j', [['s', '画一枚を描く', '画一枚を描く']]);
+});
+
+// Decision 73: a character standing alone between words had only its default, and the default was wrong.
+test('a character standing alone is written by the word it belongs to', () => {
+	check('s', [
+		['tw', '药材要曝干', '藥材要曝乾'],
+		['hk', '药材要曝干', '藥材要曝乾'],
+		['tw', '花冠钟状', '花冠鐘狀'],
+		['tw', '他刚干完活', '他剛幹完活'],
+		['tw', '该系带队参加比赛', '該系帶隊參加比賽'],
+		['tw', '船队驶至洋面', '船隊駛至洋面'],
+		['tw', '他侄女怕消息外泄', '他姪女怕消息外洩'],
+		// Hong Kong law writes both, and 泄 stays as it is (decision 39).
+		['hk', '他侄女怕消息外泄', '他姪女怕消息外泄'],
+		['jp', '回复原状', '回復原状'],
+	]);
+	check('t', [['gov', '面向未來', '面向未來'], ['tw', '他的侄女', '他的姪女']]);
+});
+
+test('and not where the same characters belong to two words', () => {
+	check('s', [
+		['tw', '用来制止谣言', '用來制止謠言'],
+		['tw', '立刻制定方案', '立刻制定方案'],
+		['tw', '西洋面包', '西洋麵包'],
+		['tw', '第二十出版社', '第二十出版社'],
+		['tw', '虽云层很厚', '雖雲層很厚'],
+		['jp', '来回复制', '来回複製'],
+		['jp', '历史系长期招生', '歴史系長期招生'],
+	]);
 });
