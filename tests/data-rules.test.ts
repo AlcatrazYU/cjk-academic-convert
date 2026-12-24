@@ -8,6 +8,7 @@ import { Converter } from '../src/core/convert.ts';
 import { Tables } from '../src/core/tables.ts';
 import type { Target } from '../src/core/convert.ts';
 import { phraseOverrides } from '../scripts/check/phrase-overrides.ts';
+import { CORRECTIONS, parseRows, SHARED, sharedRows } from '../scripts/tables/rows.ts';
 import { readAs, readData, rowsFor } from './support/data.ts';
 import type { Direction } from './support/data.ts';
 
@@ -67,6 +68,18 @@ test('every word row of ours is what the whole pipeline writes for that word (de
 	}
 	assert.ok(checked > 1000, `${checked} word rows`);
 	assert.deepEqual(wrong, []);
+});
+
+test('a shared word is there once, for targets that have no row of their own for it (decision 82)', () => {
+	const shared = sharedRows(readData(SHARED));
+	const own = new Set(parseRows(readData(CORRECTIONS)).filter(r => r.layer === 'word').map(r => `${r.scheme} ${r.source}`));
+	const keys = shared.map(r => `${r.scheme} ${r.source}`);
+	assert.ok(shared.length > 1000, `${shared.length} shared rows`);
+	assert.deepEqual(keys.filter((k, i) => keys.indexOf(k) !== i || own.has(k)), []);
+	// Some target has the word itself, or there would be nothing to share.
+	const targets = new Map<string, number>();
+	for (const r of shared) targets.set(r.source, (targets.get(r.source) ?? 0) + 1);
+	assert.deepEqual([...targets].filter(([, n]) => n > 3).map(([word]) => word), []);
 });
 
 // The scheme whose first stage carries each set of character rows, and the stage after it.

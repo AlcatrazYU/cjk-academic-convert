@@ -5,7 +5,7 @@
 //
 // With --check nothing is written: exits non-zero where a table is not what the dictionaries and
 // corrections now give (tests/structure.test.ts does the same). Run it after a change to
-// corrections.tsv: every row that changes is a word some target writes otherwise, to be looked at.
+// corrections.tsv or shared.tsv: every row that changes is a word some target writes otherwise, to be looked at.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -22,7 +22,7 @@ import type { From, Read, Route, Source, Target } from './layers.ts';
 import { asCommon, asModern, japaneseForms } from './japanese.ts';
 import type { JapaneseForms } from './japanese.ts';
 import { ordinaryWords } from './ordinary.ts';
-import { CORRECTIONS, parseRows, rowsOf } from './rows.ts';
+import { ourRows, rowsOf } from './rows.ts';
 import type { Row } from './rows.ts';
 import { regionalPhrases, scriptTable } from './scripts.ts';
 import { foreignTo, rules } from './targets.ts';
@@ -189,7 +189,7 @@ ${words.map(line).join('\n')}
 
 // The tables and what is in them, by path.
 export function make(read: Read): Map<string, string> {
-	const corrections = parseRows(read(CORRECTIONS));
+	const corrections = ourRows(read);
 	const cues = new Cues(read(CUES));
 	const regional = regionalPhrases(read);
 	const layers = new Layers(path => (path === REGIONAL ? regional : read(path)), corrections);

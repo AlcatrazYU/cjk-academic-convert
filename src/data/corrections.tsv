@@ -2404,6 +2404,10 @@ s2jp	char	keep	沈	瀋	no	日文写地名「瀋陽」；路线按词写的「瀋
 s2jp	char	keep	昆	崑	no	日文写「崑崙」「崑曲」；路线按词写的「崑」照留，不写回「昆」（第 53 条）	usage		53	
 s2jp	char	keep	淀	澱	no	日文「澱」表示沉淀物（澱粉），「淀」多用于地名（淀川）；路线按词写的「澱」照留，不写回「淀」（第 53 条）	usage		53	
 s2jp	char	keep	怜	憐	no	日文「怜」是聪明（怜悧），可怜写「憐」（可憐、憐憫）；路线写的「憐」照留，不写回「怜」（第 54 条）	usage		54	
+s2jp	char	keep	系	繫	no	联系、维系：和「系」（系统）不是一个意思，不写回	usage		81	
+s2jp	char	keep	咽	嚥	no	吞咽写「嚥」，咽喉写「咽」，不写回	usage		81	
+s2jp	char	keep	蒙	濛	no	空濛、迷濛：和「蒙」不是一个意思，不写回	usage		81	
+s2jp	char	keep	蒙	懞	no	懞懂：和「蒙」不是一个意思，不写回	usage		81	
 s2jp	word	map	沉淀	沈殿	no	1956 年国語審議会《同音の漢字による書きかえ》：沈澱→沈殿（第 53 条）	standard		53	
 s2jp	word	map	沉淀出来	沈殿出來	no	1956 年国語審議会《同音の漢字による書きかえ》：沈澱→沈殿；OpenCC 的长词条也要管住（第 53 条）	standard		53	
 s2jp	word	map	沉淀剂	沈殿劑	no	1956 年国語審議会《同音の漢字による書きかえ》：沈澱→沈殿；OpenCC 的长词条也要管住（第 53 条）	standard		53	
@@ -4530,7 +4534,7 @@ s2tw	word	map	自制	自製 自制	yes	《重編國語辭典修訂本》两词�
 s2hk	word	map	自制	自製 自制	yes	《重編國語辭典修訂本》两词都收	dictionary	自製：自己制造；自制：克制自己	59	
 s2jp	word	map	自制	自製 自制	yes	《重編國語辭典修訂本》两词都收	dictionary	自製：自己制造；自制：克制自己	59	
 s2gov	word	map	冷面	冷麵 冷面	yes	《重編國語辭典修訂本》两词都收	dictionary	冷麵：面食；冷面：脸上没有表情	59	
-s2hk	word	map	冷面	冷麵 冷面	yes	《重編國語辭典修訂本》两词都收	dictionary	冷麵：面食；冷面：脸上没有表情	59	
+s2hk	word	map	冷面	冷麪 冷面	yes	《重編國語辭典修訂本》两词都收	dictionary	冷麪：面食；冷面：脸上没有表情	59	
 s2jp	word	map	冷面	冷麵 冷面	yes	《重編國語辭典修訂本》两词都收	dictionary	冷麵：面食；冷面：脸上没有表情	59	
 s2gov	word	map	干了	幹了 乾了	yes	辨析字典「干」：一对二简繁字；《國語辭典簡編本》「幹」「乾」义项不同	dictionary	幹了：做了；乾了：变干、喝干	59	
 s2tw	word	map	干了	幹了 乾了	yes	辨析字典「干」：一对二简繁字；《國語辭典簡編本》「幹」「乾」义项不同	dictionary	幹了：做了；乾了：变干、喝干	59	
@@ -6830,15 +6834,15 @@ s2hk	word	map	需要回带	需要回帶	no	前后两个词争一个字，按说�
 s2jp	word	map	需要回带	需要回帶	no	前后两个词争一个字，按说得通的那个词写	dictionary		59	
 s2gov	word	map	上面粉	上麵粉	no	前后两个词争一个字，按说得通的那个词写	dictionary		59	
 s2tw	word	map	上面粉	上麵粉	no	前后两个词争一个字，按说得通的那个词写	dictionary		59	
-s2hk	word	map	上面粉	上麵粉	no	前后两个词争一个字，按说得通的那个词写	dictionary		59	
+s2hk	word	map	上面粉	上麪粉	no	前后两个词争一个字，按说得通的那个词写	dictionary		59	
 s2jp	word	map	上面粉	上麵粉	no	前后两个词争一个字，按说得通的那个词写	dictionary		59	
 s2gov	word	map	上面条	上麵條	no	前后两个词争一个字，按说得通的那个词写	dictionary		59	
 s2tw	word	map	上面条	上麵條	no	前后两个词争一个字，按说得通的那个词写	dictionary		59	
-s2hk	word	map	上面条	上麵條	no	前后两个词争一个字，按说得通的那个词写	dictionary		59	
+s2hk	word	map	上面条	上麪條	no	前后两个词争一个字，按说得通的那个词写	dictionary		59	
 s2jp	word	map	上面条	上麵條	no	前后两个词争一个字，按说得通的那个词写	dictionary		59	
 s2gov	word	map	上面包	上麵包	no	前后两个词争一个字，按说得通的那个词写	dictionary		59	
 s2tw	word	map	上面包	上麵包	no	前后两个词争一个字，按说得通的那个词写	dictionary		59	
-s2hk	word	map	上面包	上麵包	no	前后两个词争一个字，按说得通的那个词写	dictionary		59	
+s2hk	word	map	上面包	上麪包	no	前后两个词争一个字，按说得通的那个词写	dictionary		59	
 s2jp	word	map	上面包	上麵包	no	前后两个词争一个字，按说得通的那个词写	dictionary		59	
 s2gov	word	map	没有云	没有雲	no	前后两个词争一个字，按说得通的那个词写	dictionary		59	
 s2tw	word	map	没有云	沒有雲	no	前后两个词争一个字，按说得通的那个词写	dictionary		59	
@@ -35539,9 +35543,9 @@ s2gov	word	map	一片姜	一片薑	no		usage		79
 s2tw	word	map	两片姜	兩片薑	no		usage		79	
 s2hk	word	map	两片姜	兩片薑	no		usage		79	
 s2gov	word	map	两片姜	兩片薑	no		usage		79	
-s2tw	word	map	几片姜	几片薑	no		usage		79	
-s2hk	word	map	几片姜	几片薑	no		usage		79	
-s2gov	word	map	几片姜	几片薑	no		usage		79	
+s2tw	word	map	几片姜	幾片薑	no		usage		82	
+s2hk	word	map	几片姜	幾片薑	no		usage		82	
+s2gov	word	map	几片姜	幾片薑	no		usage		82	
 s2tw	word	map	三片姜	三片薑	no		usage		79	
 s2hk	word	map	三片姜	三片薑	no		usage		79	
 s2gov	word	map	三片姜	三片薑	no		usage		79	
@@ -35551,9 +35555,9 @@ s2gov	word	map	一块姜	一塊薑	no		usage		79
 s2tw	word	map	两块姜	兩塊薑	no		usage		79	
 s2hk	word	map	两块姜	兩塊薑	no		usage		79	
 s2gov	word	map	两块姜	兩塊薑	no		usage		79	
-s2tw	word	map	几块姜	几塊薑	no		usage		79	
-s2hk	word	map	几块姜	几塊薑	no		usage		79	
-s2gov	word	map	几块姜	几塊薑	no		usage		79	
+s2tw	word	map	几块姜	幾塊薑	no		usage		82	
+s2hk	word	map	几块姜	幾塊薑	no		usage		82	
+s2gov	word	map	几块姜	幾塊薑	no		usage		82	
 s2tw	word	map	小块姜	小塊薑	no		usage		79	
 s2hk	word	map	小块姜	小塊薑	no		usage		79	
 s2gov	word	map	小块姜	小塊薑	no		usage		79	
@@ -38084,3 +38088,101 @@ s2tw	word	map	弟及制	弟及制	no	兄终弟及制，是制度	usage		79
 s2hk	word	map	弟及制	弟及制	no	兄终弟及制，是制度	usage		79	
 s2jp	word	map	弟及制	弟及制	no	兄终弟及制，是制度	usage		79	
 s2gov	word	map	弟及制	弟及制	no	兄终弟及制，是制度	usage		79	
+# Decision 80 (2026-12-24): words everyday sentences showed wrong, as official texts write them.
+s2tw	word	map	换发	換發	no	官方 換發5，后面接「型、色」的才是頭髮	usage		80	
+s2hk	word	map	换发	換發	no	官方 換發5，后面接「型、色」的才是頭髮	usage		80	
+s2jp	word	map	换发	換発	no	官方 換發5，后面接「型、色」的才是頭髮	usage		80	
+s2gov	word	map	换发	换發	no	官方 換發5，后面接「型、色」的才是頭髮	usage		80	
+s2tw	word	map	换发型	換髮型	no	头发	usage		80	
+s2hk	word	map	换发型	換髮型	no	头发	usage		80	
+s2jp	word	map	换发型	換髪型	no	头发	usage		80	
+s2gov	word	map	换发型	换髮型	no	头发	usage		80	
+s2tw	word	map	换发色	換髮色	no	头发	usage		80	
+s2hk	word	map	换发色	換髮色	no	头发	usage		80	
+s2jp	word	map	换发色	換髪色	no	头发	usage		80	
+s2gov	word	map	换发色	换髮色	no	头发	usage		80	
+s2tw	word	map	转台	轉臺	no	官方 轉臺2，日常 轉台1	usage		80	
+s2hk	word	map	转台	轉台	no	官方 轉臺2，日常 轉台1	usage		80	
+s2jp	word	map	转台	転台	no	官方 轉臺2，日常 轉台1	usage		80	
+s2gov	word	map	转台	轉臺	no	官方 轉臺2，日常 轉台1	usage		80	
+s2tw	word	map	烟斗	煙斗	no	官方 煙斗13 菸斗8，没有写「鬥」的	usage		80	
+s2hk	word	map	烟斗	煙斗	no	官方 煙斗13 菸斗8，没有写「鬥」的	usage		80	
+s2jp	word	map	烟斗	煙斗	no	官方 煙斗13 菸斗8，没有写「鬥」的	usage		80	
+s2gov	word	map	烟斗	煙斗	no	官方 煙斗13 菸斗8，没有写「鬥」的	usage		80	
+s2tw	word	map	断舍离	斷捨離	no	日常 斷捨離3	usage		80	
+s2hk	word	map	断舍离	斷捨離	no	日常 斷捨離3	usage		80	
+s2jp	word	map	断舍离	断捨離	no	日常 斷捨離3	usage		80	
+s2gov	word	map	断舍离	斷捨離	no	日常 斷捨離3	usage		80	
+s2tw	word	map	冲昏	沖昏	no	官方 沖昏2，日常 沖昏1	usage		80	
+s2hk	word	map	冲昏	沖昏	no	官方 沖昏2，日常 沖昏1	usage		80	
+s2jp	word	map	冲昏	沖昏	no	官方 沖昏2，日常 沖昏1	usage		80	
+s2gov	word	map	冲昏	冲昏	no	官方 沖昏2，日常 沖昏1	usage		80	
+s2tw	word	map	破表	破表	no	官方 破表1，日常 破表1	usage		80	
+s2hk	word	map	破表	破表	no	官方 破表1，日常 破表1	usage		80	
+s2jp	word	map	破表	破表	no	官方 破表1，日常 破表1	usage		80	
+s2tw	word	map	干柿	乾柿	no	官方 乾柿1，日常 乾柿1	usage		80	
+s2hk	word	map	干柿	乾柿	no	官方 乾柿1，日常 乾柿1	usage		80	
+s2jp	word	map	干柿	乾柿	no	官方 乾柿1，日常 乾柿1	usage		80	
+s2gov	word	map	干柿	乾柿	no	官方 乾柿1，日常 乾柿1	usage		80	
+s2tw	word	map	如律令制	如律令制	no	「如」后面是律令制度；「如律令」不能先成词	usage		80	
+s2hk	word	map	如律令制	如律令制	no	「如」后面是律令制度；「如律令」不能先成词	usage		80	
+s2jp	word	map	如律令制	如律令制	no	「如」后面是律令制度；「如律令」不能先成词	usage		80	
+s2gov	word	map	如律令制	如律令制	no	「如」后面是律令制度；「如律令」不能先成词	usage		80	
+s2tw	word	map	面还没煮	麵還沒煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2hk	word	map	面还没煮	麪還沒煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2gov	word	map	面还没煮	麵還没煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2jp	word	map	面还没煮	麺還没煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2tw	word	map	面没煮	麵沒煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2hk	word	map	面没煮	麪沒煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2gov	word	map	面没煮	麵没煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2jp	word	map	面没煮	麺没煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2tw	word	map	面还在煮	麵還在煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2hk	word	map	面还在煮	麪還在煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2gov	word	map	面还在煮	麵還在煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2jp	word	map	面还在煮	麺還在煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2tw	word	map	面已经煮	麵已經煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2hk	word	map	面已经煮	麪已經煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2gov	word	map	面已经煮	麵已經煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2jp	word	map	面已经煮	麺已経煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2tw	word	map	面刚煮	麵剛煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2hk	word	map	面刚煮	麪剛煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2gov	word	map	面刚煮	麵剛煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2jp	word	map	面刚煮	麺剛煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2tw	word	map	面快煮	麵快煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2hk	word	map	面快煮	麪快煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2gov	word	map	面快煮	麵快煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2jp	word	map	面快煮	麺快煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2tw	word	map	面都煮	麵都煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2hk	word	map	面都煮	麪都煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2gov	word	map	面都煮	麵都煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2jp	word	map	面都煮	麺都煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2tw	word	map	面要煮	麵要煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2hk	word	map	面要煮	麪要煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2gov	word	map	面要煮	麵要煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2jp	word	map	面要煮	麺要煮	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2tw	word	map	面煮好	麵煮好	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2hk	word	map	面煮好	麪煮好	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2gov	word	map	面煮好	麵煮好	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2jp	word	map	面煮好	麺煮好	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2tw	word	map	面煮熟	麵煮熟	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2hk	word	map	面煮熟	麪煮熟	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2gov	word	map	面煮熟	麵煮熟	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2jp	word	map	面煮熟	麺煮熟	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2tw	word	map	面煮烂	麵煮爛	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2hk	word	map	面煮烂	麪煮爛	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2gov	word	map	面煮烂	麵煮爛	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2jp	word	map	面煮烂	麺煮爛	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2tw	word	map	面煮软	麵煮軟	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2hk	word	map	面煮软	麪煮軟	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2gov	word	map	面煮软	麵煮軟	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2jp	word	map	面煮软	麺煮軟	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2tw	word	map	面还没下锅	麵還沒下鍋	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2hk	word	map	面还没下锅	麪還沒下鍋	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2gov	word	map	面还没下锅	麵還没下鍋	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2jp	word	map	面还没下锅	麺還没下鍋	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2tw	word	map	面下锅	麵下鍋	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2hk	word	map	面下锅	麪下鍋	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2gov	word	map	面下锅	麵下鍋	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2jp	word	map	面下锅	麺下鍋	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
+s2gov	word	map	老历史	老歷史	no	「老历」（舊曆）不能切断「历史」	usage		80	
+s2jp	word	map	连系	連系	no	日本法令写「系統連系」（电网）	usage		81	

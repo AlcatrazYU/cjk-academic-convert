@@ -11,7 +11,7 @@ import { Evidence } from '../src/core/evidence.ts';
 import { CUES } from '../src/core/tables.ts';
 import { Layers } from '../scripts/tables/layers.ts';
 import { parseDictionary, rareForms, reverseDictionary } from '../scripts/tables/opencc.ts';
-import { parseRows } from '../scripts/tables/rows.ts';
+import { parseRows, sharedRows } from '../scripts/tables/rows.ts';
 import { cellOf } from '../scripts/tables/words.ts';
 import { OpenCC } from '../scripts/opencc.ts';
 import { readData } from './support/data.ts';
@@ -98,6 +98,16 @@ test('what is asked: the doubt column decides, a fold row folds, remove rows dec
 test('corrections: a malformed row is refused', () => {
 	assert.throws(() => parseRows(HEADER + 'x\tchar\tswap\t甲\t乙\tno\n'), /swap/);
 	assert.throws(() => parseRows('a\tb\n'), /header/);
+});
+
+test('shared words: a word row for each target that has a form, and a malformed line is refused', () => {
+	assert.deepEqual(sharedRows('# note\nword\ttw\thk\n甲乙\t丙丁\n戊己\t\t庚辛\n').map(r => [r.scheme, r.layer, r.action, r.source, ...r.result, r.doubt]), [
+		['s2tw', 'word', 'map', '甲乙', '丙丁', false],
+		['s2hk', 'word', 'map', '戊己', '庚辛', false],
+	]);
+	assert.throws(() => sharedRows('甲乙\t丙丁\n'), /header/);
+	assert.throws(() => sharedRows('word\ttw\n甲乙\t丙\n'), /甲乙/);
+	assert.throws(() => sharedRows('word\ttw\n甲乙\n'), /甲乙/);
 });
 
 // OpenCC's own rules, for the comparison with it.

@@ -1,6 +1,6 @@
 # What settles a character of Simplified text for hk, where no word does, or a word written two ways (src/core/evidence.ts explains a pattern):
 # what it is, the form ('?': it may be either; '=': as the tables write it, for certain; a form and '?': likely, and still asked about), patterns, each with its weight as its last letter.
-# Counted by a program from official texts; not to be edited by hand (decision 79).
+# Counted by a program from official and everyday texts; not to be edited by hand (decision 79).
 准	=	衡_R _领养X 或_Q 的_Q 该_P _买N 何_N 理标_T _受O _特许S _获O
 制	製	加工_嫩肉f _的服R _的陶R 泡胶_R 乾_O 及_O 或_N 贋_N 可_M 料_M 所_K
 制	制	_^M
@@ -8,7 +8,7 @@
 发	髮	a个_叉X 曲_P
 只	隻	^a_宠物g 或猫_R 猫_以R 狗_N 猫_N
 只	只	~O
-周	週	^0_最低e ^0_最高e 去0_U _平均S _期间S _的O
+周	週	0_T _平均S _期间S _的O
 复	覆	叶尖_环^f 甲板_层X _压R _膜误R 予以_R _问Q
 复	複	循_播放X
 布	?	先发_软件f 先发_版Y 先发_的Y 部分_^X

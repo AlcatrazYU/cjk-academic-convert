@@ -54,7 +54,10 @@ export function surnames(rows: ReadonlyMap<string, Surname>, column: Column, w: 
 			w.places = [...w.places.filter(q => q.start !== i), { start: i, end: i + 1, source: c, choices: [...row.forms], kind: 'multiple' as const, folded: true, gloss: row.gloss }];
 			return;
 		}
-		const alone: Place | undefined = read(column, c).places.find(q => q.end === 1);
+		const single = read(column, c);
+		const alone: Place | undefined = single.places.find(q => q.end === 1);
+		// A name is not told by the rest of the sentence: as the tables write it (周先生每週: 周).
+		if (!row && w.basis[i] === 'beside' && alone?.choices.includes(out[i]!)) out[i] = single.out[0]!;
 		if (w.places.some(q => q.start <= i && i < q.end)) offer(row?.forms ?? alone?.choices ?? [], i);
 		else if (alone?.choices.includes(out[i]!)) w.places = [...w.places, { ...alone, start: i, end: i + 1, choices: unique([out[i]!, ...alone.choices]) }];
 	});

@@ -11,6 +11,10 @@
 // character is passed over, and figures joined to a letter or to more figures (B2, 5.7) are letters. The
 // pattern ~ alone is vernacular text, = the rest. With marks on both sides nothing stands beside it, and only
 // the first of these can tell.
+//
+// Where nothing beside it tells, the rest of the sentence may (面还没煮好: 煮). * and one or two
+// characters is a clue anywhere in the same sentence, ten characters each way at most, and * alone what a
+// form has to begin with; *~ is vernacular text. No clue decides by itself: those that are there are added up for each form.
 
 import { KEPT } from './detect.ts';
 import { isHan } from './han.ts';
@@ -71,6 +75,30 @@ export function patterns(src: readonly string[], start: number, end: number, ver
 	return out;
 }
 
+const FAR = 10;
+const STOP = /[\u3002\uff01\uff1f\uff1b!?;\n]/;
+
+// The clues in the rest of the sentence, each once.
+export function clues(src: readonly string[], start: number, end: number, vernacular: boolean): Set<string> {
+	const out = new Set<string>(vernacular ? ['*~'] : []);
+	const walk = (from: number, step: 1 | -1): void => {
+		let last = '';
+		for (let k = 0, at = from; k < FAR; k++, at += step) {
+			const c = src[at];
+			if (c === undefined || STOP.test(c)) return;
+			const han = isHan(c);
+			if (han) {
+				out.add(`*${c}`);
+				if (last) out.add(step < 0 ? `*${c}${last}` : `*${last}${c}`);
+			}
+			last = han ? c : '';
+		}
+	};
+	walk(start - 1, -1);
+	walk(end, 1);
+	return out;
+}
+
 // A verdict: the form, or null where whatever the tables write is certain. Evidence that fits both ways is
 // kept as OPEN: it is stronger than what is weaker, and settles nothing. Where the evidence is right too
 // seldom to be silent about it, sure is false: the form is written, and what the tables ask about is asked.
@@ -92,6 +120,8 @@ export class Evidence {
 	// Per character or word: its lines as they are in the file, until it is met.
 	private readonly lines = new Map<string, Array<readonly [form: string, patterns: string]>>();
 	private readonly lists = new Map<string, Map<string, Verdict>>();
+	// Per character or word: each form with its clues.
+	private readonly far = new Map<string, Array<readonly [form: string, clues: ReadonlyMap<string, number>]>>();
 
 	// Lines of a character, a form and patterns, each with its weight as its last letter.
 	constructor(text: string) {
@@ -121,6 +151,10 @@ export class Evidence {
 		for (const [written, text] of lines) {
 			const sure = written === OPEN || !written.endsWith(LIKELY);
 			const form = written === CERTAIN ? null : sure ? written : written.slice(0, -1);
+			if (text.startsWith('*')) {
+				this.far.set(c, [...(this.far.get(c) ?? []), [written, new Map(text.split(' ').map(p => [p.slice(0, -1), WEIGHTS.indexOf(p.at(-1)!)]))]]);
+				continue;
+			}
 			for (const p of text.split(' ')) list.set(p.slice(0, -1), { form, weight: WEIGHTS.indexOf(p.at(-1)!), sure });
 		}
 		this.lists.set(c, list);
@@ -136,7 +170,21 @@ export class Evidence {
 			const v = list.get(p);
 			if (v && (!best || v.weight > best.weight)) best = v;
 		}
-		return best?.form === OPEN ? null : best;
+		return best && best.form !== OPEN ? best : this.fromAfar(src, start, end, vernacular);
+	}
+
+	// What the rest of the sentence tells: likely, never certain.
+	private fromAfar(src: readonly string[], start: number, end: number, vernacular: boolean): Verdict | null {
+		const forms = this.far.get(src.slice(start, end).join(''));
+		if (!forms) return null;
+		const found = ['*', ...clues(src, start, end, vernacular)];
+		let best: Verdict | null = null;
+		for (const [form, weights] of forms) {
+			let weight = 0;
+			for (const p of found) weight += weights.get(p) ?? 0;
+			if (!best || weight > best.weight) best = { form, weight, sure: false };
+		}
+		return best;
 	}
 }
 

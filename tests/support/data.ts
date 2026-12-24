@@ -8,15 +8,15 @@ import { read } from '../../src/core/read.ts';
 import { Tables } from '../../src/core/tables.ts';
 import type { ReadData, Target } from '../../src/core/tables.ts';
 import { make } from '../../scripts/tables/make.ts';
-import { CORRECTIONS, parseRows, rowsOf } from '../../scripts/tables/rows.ts';
+import { ourRows, rowsOf } from '../../scripts/tables/rows.ts';
 import type { Row } from '../../scripts/tables/rows.ts';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 
 export const readData: ReadData = path => readFileSync(join(ROOT, path), 'utf8');
 
-/** The rows of src/data/corrections.tsv for a scheme ('a+b': b's after a's), for checks on the data itself. */
-export const rowsFor = (ids: string): Row[] => rowsOf((rows ??= parseRows(readData(CORRECTIONS))), ids);
+/** Our rows (corrections.tsv, then shared.tsv) for a scheme ('a+b': b's after a's), for checks on the data itself. */
+export const rowsFor = (ids: string): Row[] => rowsOf((rows ??= ourRows(readData)), ids);
 let rows: Row[] | undefined;
 
 /** The tables as they would be with other data: what `change` gives in place of a file's text. */

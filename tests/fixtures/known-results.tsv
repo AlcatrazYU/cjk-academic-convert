@@ -1,6 +1,6 @@
 # line	direction	trap or position	outcome	got want answer, or the choices
 asks.corpus:10	to-gov	trap 0	listed	冷麵 want 冷面
-asks.corpus:10	to-hk	trap 0	listed	冷麵 want 冷面
+asks.corpus:10	to-hk	trap 0	listed	冷麪 want 冷面
 asks.corpus:10	to-jp	trap 0	listed	冷麺 want 冷面
 asks.corpus:12	to-gov	trap 0	listed	髮卡 want 發卡
 asks.corpus:12	to-hk	trap 0	listed	髮卡 want 發卡

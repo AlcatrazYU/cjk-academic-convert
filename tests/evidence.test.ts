@@ -79,9 +79,9 @@ test('a near row of the corrections tells that a form is certain', () => {
 
 const files = Object.entries(EVIDENCE) as Array<[Target, string]>;
 
-test('a list holds each pattern once, two characters each way at most, and forms as long as what they write', () => {
+test('a list holds each pattern once, two characters each way at most or one or two of a clue, and forms as long as what they write', () => {
 	const thing = String.raw`[0a:^\p{Script=Han}]`;
-	const pattern = new RegExp(`^(?:[~=]|(?:${thing}{0,2}_${thing}{0,2}))[A-Zb-z]$`, 'u');
+	const pattern = new RegExp(`^(?:[~=]|(?:${thing}{0,2}_${thing}{0,2})|\\*(?:~|\\p{Script=Han}{0,2}))[A-Zb-z]$`, 'u');
 	for (const [target, path] of files) {
 		const seen = new Set<string>();
 		for (const line of readData(path).split('\n')) {
@@ -91,8 +91,10 @@ test('a list holds each pattern once, two characters each way at most, and forms
 			assert.ok(form === '?' || form === '=' || [...form!.replace(/\?$/, '')].length === [...word!].length, `${target} ${word} ${form}`);
 			for (const p of list!.split(' ')) {
 				assert.match(p, pattern, `${target} ${word}`);
-				assert.ok(!seen.has(`${word} ${p.slice(0, -1)}`), `${target} ${word} ${p}`);
-				seen.add(`${word} ${p.slice(0, -1)}`);
+				// A clue is added up for each form; what stands beside tells one.
+				const key = `${word} ${p.startsWith('*') ? form : ''} ${p.slice(0, -1)}`;
+				assert.ok(!seen.has(key), `${target} ${word} ${p}`);
+				seen.add(key);
 			}
 		}
 		assert.ok(seen.size > 100, target);

@@ -1,7 +1,9 @@
 // Our corrections (src/data/corrections.tsv; its header explains the columns). The kinds of row are
-// closed (decision 67): new knowledge is a row, not a new kind.
+// closed (decision 67): new knowledge is a row, not a new kind. After them, the words the targets share
+// (src/data/shared.tsv, a line a word): word rows like any other.
 
 export const CORRECTIONS = 'src/data/corrections.tsv';
+export const SHARED = 'src/data/shared.tsv';
 export const ACTIONS = ['default', 'add', 'remove', 'fold', 'map', 'keep', 'common', 'surname', 'general', 'oldform', 'only', 'near'] as const;
 export type Action = (typeof ACTIONS)[number];
 
@@ -30,6 +32,20 @@ export function parseRows(text: string): Row[] {
 		return { scheme, layer, action: action as Action, source, result: result.split(' '), doubt: doubt === 'yes', basis, level, gloss, decision };
 	});
 }
+
+export function sharedRows(text: string): Row[] {
+	const [header, ...lines] = text.split('\n').filter(line => line.trim() && !line.startsWith('#'));
+	const [word, ...targets] = (header ?? '').split('\t');
+	if (word !== 'word' || !targets.length) throw new Error('shared.tsv: unexpected header');
+	return lines.flatMap(line => {
+		const [source = '', ...cells] = line.split('\t');
+		if (!cells.some(c => c) || cells.length > targets.length || cells.some(c => c && [...c].length !== [...source].length)) throw new Error(`shared.tsv: ${line}`);
+		return cells.flatMap((result, k): Row[] => (result ? [{ scheme: `s2${targets[k]}`, layer: 'word', action: 'map', source, result: [result], doubt: false, basis: '', level: 'usage', gloss: '', decision: '82' }] : []));
+	});
+}
+
+// All of them, the corrections first.
+export const ourRows = (read: (path: string) => string): Row[] => [...parseRows(read(CORRECTIONS)), ...sharedRows(read(SHARED))];
 
 // The rows of a scheme, in file order; 'a+b' gives scheme b's after scheme a's.
 export const rowsOf = (rows: readonly Row[], ids: string): Row[] => ids.split('+').flatMap(id => rows.filter(r => r.scheme === id));
