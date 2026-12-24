@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { Converter } from '../src/core/convert.ts';
-import { AFTER_JAPANESE, CUES, EVIDENCE, ORDINARY, RULES, SCRIPTS, Tables, TARGETS, WORDS } from '../src/core/tables.ts';
+import { AFTER_JAPANESE, CUES, EVIDENCE, ORDINARY, REVIEW, RULES, SCRIPTS, Tables, TARGETS, WORDS } from '../src/core/tables.ts';
 import { dataFiles } from '../scripts/plugin-data.ts';
 import { make } from '../scripts/tables/make.ts';
 import { ACTIONS } from '../scripts/tables/rows.ts';
@@ -34,7 +34,7 @@ test('the kinds of correction row are closed: new knowledge is a row, not a new 
 });
 
 test('the plugin reads the tables and the cues, no dictionary and no correction', () => {
-	assert.deepEqual(dataFiles(readData), [...Object.values(WORDS), ...Object.values(EVIDENCE), ORDINARY, RULES, SCRIPTS, CUES].sort());
+	assert.deepEqual(dataFiles(readData), [...Object.values(WORDS), ...Object.values(EVIDENCE), ...Object.values(REVIEW), ORDINARY, RULES, SCRIPTS, CUES].sort());
 	assert.deepEqual([...code].filter(([path, text]) => path.startsWith('src/') && /third_party|corrections|scripts\/tables/.test(text)).map(([path]) => path), []);
 	// The paths are named in one place, and read there.
 	assert.deepEqual(core.filter(([, text]) => /src\/data|\bthis\.read\(/.test(text)).map(([path]) => path), ['src/core/tables.ts']);
@@ -44,6 +44,17 @@ test('no program names a Chinese character: they are data', () => {
 	const interfaceText = 'src/plugin/i18n.ts';
 	const found = [...code].filter(([path]) => path !== interfaceText).flatMap(([path, text]) => text.split('\n').filter(line => /[\p{Script=Han}\u3400-\u9fff]|\\u(?:[4-9][0-9a-f]{3}|3[4-9a-f][0-9a-f]{2})/iu.test(line)).map(line => `${path}: ${line.trim()}`));
 	assert.deepEqual(found, []);
+});
+
+test('converting never reads the lists to look over: they only say what to show afterwards (decision 87)', () => {
+	const lists = new Set<string>(Object.values(REVIEW));
+	const converter = new Converter(new Tables(path => {
+		assert.ok(!lists.has(path), path);
+		return readData(path);
+	}));
+	converter.useOwnWords([{ s: '周末', t: '周末', j: '周末', ask: true }]);
+	for (const target of TARGETS) for (const text of ['至于周末一代，他托人去问。', '他記著這件事。', '大学で学ぶ。']) converter.convertText(target, text);
+	assert.throws(() => converter.tables.review('tw'));
 });
 
 test('every list of cues is asked for', () => {

@@ -8,6 +8,7 @@ import { parseScriptTable } from './detect.ts';
 import type { Script, ScriptTable } from './detect.ts';
 import { Evidence, parseBeside } from './evidence.ts';
 import type { Column } from './read.ts';
+import { Review } from './review.ts';
 import { ZhuRule } from './rules/zhu.ts';
 import { Table } from './table.ts';
 
@@ -25,6 +26,8 @@ export const SCRIPTS = 'src/data/tables/scripts.tsv';
 export const CUES = 'src/data/cues.tsv';
 // What settles the characters of Simplified text no word settles, a file per target.
 export const EVIDENCE: Partial<Record<Target, string>> = { gov: 'src/data/evidence/gov.tsv', tw: 'src/data/evidence/tw.tsv', hk: 'src/data/evidence/hk.tsv', jp: 'src/data/evidence/jp.tsv' };
+// How often the words of a target are written wrong, a file per target.
+export const REVIEW: Partial<Record<Target, string>> = { gov: 'src/data/review/gov.tsv', tw: 'src/data/review/tw.tsv', hk: 'src/data/review/hk.tsv', jp: 'src/data/review/jp.tsv' };
 const WHOLE_WORD = '_*';
 // The Traditional table as Japanese text is read by it: a column of its own where it differs.
 export const AFTER_JAPANESE = 'j.';
@@ -67,7 +70,7 @@ export class Tables {
 	private readonly read: ReadData;
 	readonly cues: () => Cues;
 	readonly scripts: () => ScriptTable;
-	private readonly vocabulary: () => Vocabulary;
+	readonly vocabulary: () => Vocabulary;
 	private readonly rules: () => ReadonlyMap<string, readonly Rule[]>;
 	private readonly made = new Map<string, unknown>();
 
@@ -147,6 +150,12 @@ export class Tables {
 				agreed: this.chars(`${target} agreed`),
 			};
 		});
+	}
+
+	// What to look over in text written for a target; Simplified text has no list.
+	review(target: Target): Review | null {
+		const path = REVIEW[target];
+		return path ? this.once(`review ${target}`, () => new Review(this.read(path))) : null;
 	}
 
 	target(target: Target): TargetRules {

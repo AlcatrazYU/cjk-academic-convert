@@ -90,3 +90,90 @@
 	width: 8em;
 	font-family: var(--font-text);
 }
+
+/* The user's own words in the settings: three fields to a row, named above the first row. */
+.cjk-academic-convert-word {
+	align-items: flex-end;
+}
+
+.cjk-academic-convert-word .setting-item-info {
+	display: none;
+}
+
+.cjk-academic-convert-word .setting-item-control {
+	flex: 1 1 auto;
+	align-items: flex-end;
+}
+
+.cjk-academic-convert-word .extra-setting-button {
+	height: var(--input-height);
+}
+
+.cjk-academic-convert-form {
+	flex: 1 1 0;
+	min-width: 0;
+	text-align: start;
+}
+
+.cjk-academic-convert-form input {
+	width: 100%;
+	font-family: var(--font-text);
+}
+
+.cjk-academic-convert-form-name {
+	margin-bottom: var(--size-2-2);
+	padding-inline-start: var(--size-2-2);
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+/* Forms that do not line up: what is wrong, under the row. */
+.cjk-academic-convert-word.is-wrong {
+	flex-wrap: wrap;
+}
+
+.cjk-academic-convert-word.is-wrong .setting-item-info {
+	display: block;
+	order: 1;
+	flex: 1 0 100%;
+}
+
+.cjk-academic-convert-word.is-wrong .setting-item-description {
+	color: var(--text-error);
+}
+
+.cjk-academic-convert-asks {
+	flex: 0 0 auto;
+	text-align: end;
+}
+
+.cjk-academic-convert-asks .cjk-academic-convert-form-name {
+	padding-inline: 0 var(--size-2-2);
+}
+
+.cjk-academic-convert-asks .cjk-academic-convert-form-name.is-room {
+	height: 0;
+	margin: 0;
+	visibility: hidden;
+}
+
+/* The list to look over after a conversion: the same window, a line a word. */
+.cjk-academic-convert-intro {
+	margin-bottom: var(--size-4-2);
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.cjk-academic-convert-confirm.is-check .setting-item {
+	padding-block: var(--size-4-2);
+	align-items: center;
+}
+
+.cjk-academic-convert-confirm.is-check .setting-item-description:empty {
+	display: none;
+}
+
+/* The button for it, in the notice of a conversion. */
+.cjk-academic-convert-check {
+	margin-top: var(--size-4-2);
+}

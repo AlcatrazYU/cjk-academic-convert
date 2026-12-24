@@ -1,0 +1,168 @@
+// The list to look over, opened again (src/plugin/sheet.ts, decision 88): whatever happened to the note since, it
+// shows the words that are still there as they are now. Sentences invented.
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { Follow } from '../src/plugin/sheet.ts';
+import { Note } from './support/note.ts';
+
+test('opened again, the list is the one the notice offered, as often as one likes', () => {
+	const note = new Note('至于周末一代，他托人去问。');
+	const rows = note.convert('tw');
+	assert.equal(note.text, '至於週末一代，他託人去問。');
+	const list = note.list();
+	assert.equal(list.length, rows);
+	assert.ok(list.includes('週末/周末 1'), list.join(' '));
+	assert.deepEqual(note.list(), list);
+	assert.deepEqual(note.list('至於週末一代，他託人去問。'), list, 'the text just converted is still selected');
+});
+
+test('the note was edited: a word still there is listed where it is now, one that is gone is not', () => {
+	const note = new Note('至于周末一代，形制已经变了。\n\n大家说好，这个周末再看，周末见。\n\n关于这件事，他托人去问。');
+	note.convert('tw');
+	note.write(`新的一段，另外写的。\n\n${note.text}`);
+	note.replace('一代，', '那一代的器物，');
+	note.replace('，週末見', '');
+	assert.ok(note.list().includes('週末/周末 2'), note.list().join(' '));
+	note.pick('週末', '周末');
+	assert.equal(note.text, '新的一段，另外写的。\n\n至於周末那一代的器物，形制已經變了。\n\n大家說好，這個週末再看。\n\n關於這件事，他託人去問。');
+	note.replace('託人', '請人');
+	assert.ok(!note.list().some(l => l.includes('託')), note.list().join(' '));
+	note.replace('這個週末', '`這個週末`');
+	assert.ok(note.list().includes('周末/週末 1'), 'in code now: only the other is listed');
+});
+
+test('a paragraph was moved, split or joined: its words are found where they went', () => {
+	const [a, b, c] = ['至于周末一代，形制已经变了，后来的人不知道。', '大家说好，下个月再看这一件。', '关于这件事，他托人去问，还没有回音。'];
+	const note = new Note([a, b, c].join('\n\n'));
+	note.convert('tw');
+	const all = note.list().sort();
+	const [x, y, z] = note.text.split('\n\n') as [string, string, string];
+	for (const now of [[y, z, x], [z, x, y], [z, y, x], [x + y, z], [x.replace('，', '，\n\n'), y, z], [y, z.replace('去問', '去問一問'), '另外写的一段。', x.replace('一代', '那一代的器物')]]) {
+		note.write(now.join('\n\n'));
+		assert.deepEqual(note.list().sort(), all, note.text);
+		note.undo();
+	}
+});
+
+test('part of it was done, and undone: each word is in the form it has now', () => {
+	const note = new Note('周末一代，这个周末，周末见，他托人去问。');
+	note.convert('tw');
+	const all = note.list();
+	note.pick('週末', '周末');
+	assert.deepEqual(note.list().filter(l => l.includes('末')).sort(), ['周末/週末 1', '週末/周末 2']);
+	note.pick('週末', '周末', 1);
+	assert.equal(note.text, '周末一代，這個週末，周末見，他託人去問。');
+	note.undo();
+	assert.equal(note.text, '周末一代，這個週末，週末見，他託人去問。');
+	assert.deepEqual(note.list().filter(l => l.includes('末')).sort(), ['周末/週末 1', '週末/周末 2']);
+	note.undo();
+	assert.deepEqual(note.list(), all);
+});
+
+test('a form the user typed stays in the list as one more form', () => {
+	const note = new Note('这个周末再看。');
+	note.convert('tw');
+	note.pick('週末', '週沫');
+	assert.equal(note.text, '這個週沫再看。');
+	assert.deepEqual(note.list(), ['週沫/週末/周末 1']);
+});
+
+test('a paragraph that begins alike is put before it: the word stays with its own', () => {
+	const note = new Note('周末见面的人不多，后来都散了。\n\n另外一段。');
+	note.convert('tw');
+	note.write(`週末下雨，沒有出門，在家裡把舊書理了一遍。\n\n${note.text}`);
+	note.pick('週末', '周末');
+	assert.ok(note.text.includes('\n\n周末見面的人不多'), note.text);
+	assert.deepEqual(note.list().filter(l => l.includes('末')), ['周末/週末 1']);
+});
+
+test('the conversion was undone: nothing to look over, until it is done again', () => {
+	for (const source of ['周末一代的器物，这个周末再看。', '周末', '[[周末]]', '[[周末]] [[周末]]', '**周末**，见[[周末]]。']) {
+		const note = new Note(source);
+		note.convert('tw');
+		const written = note.text;
+		assert.ok(note.list().length);
+		note.undo();
+		assert.equal(note.text, source);
+		assert.deepEqual(note.list(), [], source);
+		note.write(written);
+		assert.ok(note.list().length);
+	}
+	const note = new Note('周末');
+	note.convert('tw');
+	note.pick('週末', '周末');
+	assert.deepEqual(note.list(), ['周末/週末 1'], 'chosen in the list, not undone');
+});
+
+test('several conversions of a note: all are listed, and what was converted twice by the last', () => {
+	const note = new Note('他記著這件事。\n\n这个周末再看。');
+	note.convert('s', '他記著這件事。');
+	note.convert('tw', '这个周末再看。');
+	assert.equal(note.text, '他记着这件事。\n\n這個週末再看。');
+	assert.deepEqual(note.list().sort(), ['着/著 1', '週末/周末 1']);
+	assert.deepEqual(note.list('這個週末再看。'), ['週末/周末 1']);
+	note.convert('tw', '他记着这件事。');
+	assert.ok(!note.list().some(l => l.startsWith('着')), note.list().join(' '));
+	note.undo();
+	assert.deepEqual(note.list().sort(), ['着/著 1', '週末/周末 1']);
+});
+
+test('a note converted a paragraph at a time keeps the list of each', () => {
+	const count = 40;
+	const note = new Note(Array.from({ length: count }, (_, i) => `第${'一二三四五六七八九十'[i % 10]!.repeat(1 + Math.floor(i / 10))}段，至于周末一代。`).join('\n\n'));
+	for (let i = 0; i < count; i++) note.convert('tw', note.text.split('\n\n')[i]);
+	assert.ok(note.list().includes(`週末/周末 ${count}`), note.list().join(' '));
+});
+
+test('text converted before, or written by hand: looked over when selected; Simplified text does not tell', () => {
+	const note = new Note('他把想法托給古人。\n\n他记着这件事。\n\n这个周末再看。');
+	assert.deepEqual(note.list(), []);
+	assert.deepEqual(note.list('他记着这件事。'), []);
+	assert.ok(note.simplified('他记着这件事。'));
+	assert.ok(note.list('他把想法托給古人。')[0]!.startsWith('托給/'));
+	note.pick('托給', '託給');
+	assert.equal(note.text.split('\n')[0], '他把想法託給古人。');
+	assert.ok(note.list()[0]!.startsWith('託給/托給'), note.list().join(' '));
+	note.convert('tw', '这个周末再看。');
+	note.write(`${note.text}想法托給古人。`);
+	assert.equal(note.list('這個週末再看。想法托給古人。').length, 2, 'the new sentence beside what was converted');
+	note.standard = 'hk';
+	assert.ok(!note.list().some(l => l.startsWith('託給')), 'looked over by a standard no longer chosen');
+	assert.ok(note.list().includes('週末/周末 1'));
+});
+
+test('a link without an alias gets one, and its word is found there after', () => {
+	const note = new Note('见[[子云]]和[[周末]]，这个人。');
+	note.convert('tw');
+	assert.equal(note.text, '見[[子云]]和[[周末|週末]]，這個人。');
+	assert.ok(note.list().some(l => l.startsWith('子云/子雲')), note.list().join(' '));
+	note.pick('子云', '子雲');
+	note.pick('週末', '周末');
+	assert.equal(note.text, '見[[子云|子雲]]和[[周末|周末]]，這個人。');
+	assert.ok(note.list().some(l => l.startsWith('子雲/子云')), note.list().join(' '));
+	note.pick('子雲', '子云');
+	assert.equal(note.text, '見[[子云|子云]]和[[周末|周末]]，這個人。');
+});
+
+test('words over marks and characters of two units keep their place', () => {
+	const note = new Note('𠮷說：这个**周**末再看，𠮷𠮷周末。');
+	note.convert('tw');
+	assert.equal(note.text, '𠮷說：這個**週**末再看，𠮷𠮷週末。');
+	const places = note.list().filter(l => l.includes('末'));
+	assert.equal(places.length, 2, note.list().join(' '));
+	note.pick('週**末', '周**末');
+	note.pick('週末', '周末');
+	assert.equal(note.text, '𠮷說：這個**周**末再看，𠮷𠮷周末。');
+	assert.equal(note.list().filter(l => l.includes('末')).length, 2);
+});
+
+test('a word is found by what stands around it, never in another word\'s place', () => {
+	const follow = new Follow('甲乙丙。\n\n甲乙丙。', '新。\n\n甲乙新丙。\n\n甲丁丙。');
+	assert.deepEqual(follow.word(0, 2, ['甲乙']), { from: 4, to: 6 });
+	assert.equal(follow.word(6, 9, ['甲乙丙', '甲戊丙']), null);
+	assert.deepEqual(follow.word(6, 9, ['甲乙丙', '甲丁丙']), { from: 11, to: 14 });
+	assert.deepEqual(follow.left([{ from: 0, to: 3 }]), [{ from: 4, to: 6 }, { from: 7, to: 8 }]);
+	assert.equal(new Follow('甲乙', '').word(0, 1, ['甲']), null);
+	assert.equal(new Follow('甲乙', '完全不同的话').word(0, 1, ['甲']), null);
+});

@@ -22,6 +22,7 @@ chinese	我的	自无無		62	not 自我的 無我的
 author-before	编 編 合 译 譯 原 撰			35	before 著, shows authorship (合著)
 author-has	有			35	after 著, shows authorship (他著有多部小說); before 著 and a writing word, too (有著錄)
 publisher	出版社 出版公司 書局 书局 印書館 印书馆 書店 书店 出版			35	in the clause after 著，shows authorship (王力著，商務印書館)
+publisher	校註 箋註 譯註 註釋 註解 編： 编： 編:《 編《 编《 編『 编『 校注 校點 校点 點校 点校 校釋 校释 校訂 校订 校譯 校译 箋注 笺注 箋釋 笺释 譯注 译注 注譯 注译 標點 标点 審訂 审订 主編 主编			86	so does who edited the book (甲著，乙校注)
 writing	書 书 說 说 述 譯 译 論 论 錄 录 録 稱 称			35	after 著, makes a word for writing (著書), unless a verb before takes 着 (抱著書包)
 writing-word-after	愁 有 關 关			35	after these 著書 and the like are words for writing after all (憂愁著書, 有著述, 相關著述)
 name-or-classical	有 沉 沈 樂 乐 張 张 燉 頤 颐 亮 朝 藏 蓋 盖 因 亂 乱 動 动 教 本 循 長 长 高 光 白 黑 紅 红 綠 绿 反 流 飛 飞 舉 举 美 衣 雕 刻 畫 画 閒 闲 閑 計 计 顧 顾 愁 暖 彎 弯 直 明 暗 平			63	take 着, and also end a name or stand before 著 in classical text (李樂著, 王朝著): they show 着 in vernacular text only

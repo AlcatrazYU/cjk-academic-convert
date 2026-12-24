@@ -46,9 +46,11 @@ export function scriptTable(layers: Layers, simplify: Column, rows: readonly Row
 	// The general standard's own forms that Simplified writes otherwise (麽: 么, 藴: 蕴) are no evidence
 	// of Simplified, nor are the forms the Taiwan or Hong Kong standard writes as Simplified does (群 for
 	// 羣, 床, 峰): 山峰下的羊群跑著 was read as Simplified. Some stay evidence (simplified-evidence in
-	// src/data/cues.tsv).
+	// src/data/cues.tsv). Nor are those Japanese writes for a variant, though they are no shinjitai (弑 for 弒, 携
+	// for 攜): classical text in Japanese forms was read as Simplified for one 弑 (decision 86).
 	const general = new Set([...layers.dictionary('third_party/terrytian/t2gov/TGCharacters.txt').values()].flatMap(v => [...v.join('')]));
 	const regional = new Set(['TWVariants', 'HKVariants'].flatMap(name => [...file(name).values()].flat()).filter(c => !cues.set('simplified-evidence').has(c)));
+	const japaneseToo = new Set([...japanese.modern.values()].flatMap(m => m.forms).filter(c => !jp.has(c)));
 	const t2s = new Table(simplify);
 	const own = rowsOf(rows, 't2s');
 	const beside = own.find(r => r.action === 'near' && r.source === zhu);
@@ -56,7 +58,7 @@ export function scriptTable(layers: Layers, simplify: Column, rows: readonly Row
 		simplified: simplified.join(''),
 		traditional: onlyKeys(file('TSCharacters')).join(''),
 		japanese: [...jp.keys()].filter(k => !used.has(k)).join(''),
-		shared: simplified.filter(c => regional.has(c) || (general.has(c) && t2s.write(c) !== c)).join(''),
+		shared: simplified.filter(c => regional.has(c) || japaneseToo.has(c) || (general.has(c) && t2s.write(c) !== c)).join(''),
 		'japanese-forms': [...jp.keys()].join(''),
 		'old-forms': [...new Set([...jp.values()].flat().filter(c => !jp.has(c)))].join(''),
 		'japanese-common': [...japanese.common].join(''),

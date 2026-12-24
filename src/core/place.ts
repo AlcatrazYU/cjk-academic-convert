@@ -5,8 +5,8 @@
 // 'multiple': more than one form is right for some meaning. 'overlap': the word taken runs into another
 // word that writes the shared characters differently. 'rare': where Traditional becomes Simplified, a
 // character whose Simplified form is in a CJK extension block, which common fonts may not show
-// (decision 59).
-export type PlaceKind = 'multiple' | 'overlap' | 'rare';
+// (decision 59). 'own': a word of the user's own they want to be asked about.
+export type PlaceKind = 'multiple' | 'overlap' | 'rare' | 'own';
 
 export interface Place {
 	start: number;

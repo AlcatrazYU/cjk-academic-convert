@@ -7,6 +7,8 @@ import { detectScripts, overallScript, scriptEvidence, writesZhu } from './detec
 import type { DetectUnit, Script, ScriptSets } from './detect.ts';
 import { isHan } from './han.ts';
 import { convertJoined } from './joined.ts';
+import { ownFormOf, OwnWords, ownWordFrom } from './own.ts';
+import type { OwnWord } from './own.ts';
 import { groupPlaces, InvariantError } from './place.ts';
 import type { DoubtRow, Place } from './place.ts';
 import { read } from './read.ts';
@@ -66,6 +68,7 @@ export class Converter {
 	readonly tables: Tables;
 	readonly unit: DetectUnit;
 	private readonly evidenceSets: () => ScriptSets;
+	private own: OwnWords | null = null;
 
 	constructor(tables: Tables, unit: DetectUnit = 'clause') {
 		this.tables = tables;
@@ -79,21 +82,74 @@ export class Converter {
 		return FALLBACK[target] !== 't' && writesZhu(this.evidenceSets(), this.tables.cues(), text) ? 't' : FALLBACK[target];
 	}
 
+	// The user's own words (decision 85), instead of those given before.
+	useOwnWords(words: readonly OwnWord[]): void {
+		this.own = words.length ? new OwnWords(this.tables, this.written, words) : null;
+	}
+
+	// Whether a word of the user's own had better be asked about at each place, for one of the targets.
+	betterAsked(word: OwnWord, targets: readonly Target[]): boolean {
+		const own = new OwnWords(this.tables, this.written, []);
+		return targets.some(target => own.betterAsked(word, target));
+	}
+
+	// A word of the user's own from the one form given, and that form in its script's characters.
+	ownWord(script: Script, text: string, standard: Target): OwnWord {
+		const form = ownFormOf(this.written, script, text, standard);
+		return ownWordFrom(this.written, script, form, standard);
+	}
+
+	// Text of one script as a target writes it.
+	private readonly written = (target: Target, script: Script, source: string): Written => {
+		const { tables } = this;
+		const src = [...source];
+		const column = src.some(isHan) ? tables.column(target, script) : null;
+		const w: Written = column ? read(column, source) : { src, out: [...src], basis: src.map(() => 'source'), places: [], words: [] };
+		if (column && script === 's') surnames(tables.target(target).surnames, column, w);
+		mixed(tables, target, script, source, w);
+		return w;
+	};
+
 	// Convert one stretch of plain text: pieces by script. `fallback` is the script assumed where
 	// nothing in the stretch decides it.
 	convertText(target: Target, text: string, offset = 0, fallback: Script = this.fallbackFor(target, text)): Piece[] {
-		const { tables } = this;
 		return detectScripts(this.evidenceSets(), text, fallback, this.unit).map(({ from, to, script }) => {
 			const source = text.slice(from, to);
-			const column = [...source].some(isHan) ? tables.column(target, script) : null;
-			const src = [...source];
-			const w: Written = column ? read(column, source) : { src, out: [...src], basis: src.map(() => 'source'), places: [] };
-			if (column && script === 's') surnames(tables.target(target).surnames, column, w);
-			mixed(tables, target, script, source, w);
+			const w = this.written(target, script, source);
+			if (target !== 's' || script !== 's') this.own?.write(target, script, source, w);
 			const output = w.out.join('');
 			checkInvariant(source, output);
 			return { from: offset + from, to: offset + to, source, output, script, converts: !(script === 's' && target === 's') && !(script === 'j' && target === 'jp'), places: w.places, basis: w.basis, wikilink: null };
 		});
+	}
+
+	// What to look over in text written for a target, as it stands: nothing is converted, the pieces hold the
+	// places and the forms they may have instead.
+	review(target: Target, text: string, segmentation: Segmentation): Piece[] {
+		const script: Script = target === 'jp' ? 'j' : 't';
+		const list = this.tables.review(target);
+		const column = this.tables.column(target, 's');
+		if (!list || !column) return [];
+		const gloss = (c: string): string => column.tables[0].get(c)?.places.map(p => p.gloss).find(Boolean) ?? '';
+		const look = (source: string): Piece => {
+			const chars = [...source];
+			const simplified = this.written('s', script, source).out;
+			const { words } = read(column, simplified.join(''));
+			const form = this.own?.standard(target, chars) ?? chars;
+			const own = this.own?.at(script, source, words) ?? new Set<number>();
+			const places = list.places(form, simplified, words, gloss).filter(p => !own.has(p.start)).map(p => {
+				const asWritten = (choice: string): string => [...choice].map((c, k) => (c === form[p.start + k] ? chars[p.start + k]! : c)).join('');
+				return { ...p, source: asWritten(p.source), choices: p.choices.map(asWritten) };
+			});
+			return { from: 0, to: source.length, source, output: source, script, converts: false, places, basis: chars.map(() => 'source' as const), wikilink: null };
+		};
+		const links = segmentation.ranges.flatMap(range => range.segments).flatMap(s => (s.kind === 'wikilink' ? [{ ...look(text.slice(s.from, s.to)), from: s.from, to: s.to, wikilink: { inTable: s.inTable } }] : []));
+		return [...segmentation.ranges.flatMap(range => convertJoined(text, range.segments, joined => [look(joined)])), ...links].sort((x, y) => x.from - y.from);
+	}
+
+	// The script most of a text is in, if its characters tell.
+	scriptOf(text: string): Script | null {
+		return overallScript(this.evidenceSets(), text);
 	}
 
 	// Convert the text segments of the selections, and the targets of wikilinks without an alias.

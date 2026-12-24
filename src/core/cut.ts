@@ -14,6 +14,8 @@ const TABLE_WORD = 125;
 const LONGER = 20;
 // How much more the cut that keeps a word must cost before the word gives way.
 const MARGIN = 15;
+// What a word of the user's own costs (src/core/own.ts): as much as one of the list that is not common.
+const OWN_WORD = 110;
 
 export class Vocabulary {
 	private readonly costs = new Map<string, number>();
@@ -34,6 +36,17 @@ export class Vocabulary {
 			}
 		}
 		this.longest = longest;
+	}
+
+	has(word: string): boolean {
+		return this.costs.has(word);
+	}
+
+	// Tells where a word of the user's own stands in a text: unless a word of the cut crosses its edge, or holds
+	// it (于谦 in 对于谦虚的人, 里 in 公里), and the cut with it costs more.
+	stands(chars: readonly string[]): (start: number, end: number) => boolean {
+		const cut = new Cut(chars, this.costs, this.longest);
+		return (start, end) => !cut.across(start, end).length || cut.with(start, end, OWN_WORD) <= cut.with(0, 0, 0);
 	}
 
 	// Tells which words of a table give way in a text.
@@ -125,6 +138,11 @@ class Cut {
 	// Whether the cut has the character in a word of two characters or more.
 	housed(i: number): boolean {
 		return this.to[i]! - this.from[i]! > 1;
+	}
+
+	// What the text costs with one word from start to end at a cost.
+	with(start: number, end: number, cost: number): number {
+		return this.before[start]! + cost + this.after[end]!;
 	}
 
 	// How much more the text costs with no word across the edges of the stretch, or with all of it in one.

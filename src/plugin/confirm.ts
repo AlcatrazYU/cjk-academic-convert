@@ -20,6 +20,10 @@ export interface ConfirmRequest {
 	pieces: Piece[];
 	questions: Question[];
 	direction: string;
+	/** The list to look over after a conversion, not what must be settled before one: a line a word. */
+	check?: boolean;
+	/** Called when the window has closed, whether anything was chosen or not. */
+	closed?: () => void;
 	/** Called once, on Convert, with the user's choices by piece and place index. */
 	convert: (choices: Map<Piece, Map<number, string>>) => void;
 }
@@ -50,13 +54,15 @@ export class ConfirmModal extends Modal {
 		this.request = request;
 		this.index = placeIndex(request.pieces);
 		this.modalEl.addClass('cjk-academic-convert-confirm');
-		this.setTitle(ui.modalTitle);
+		this.modalEl.toggleClass('is-check', !!request.check);
+		this.setTitle(request.check ? ui.checkTitle : ui.modalTitle);
+		if (request.check) this.contentEl.createDiv({ cls: 'cjk-academic-convert-intro', text: ui.checkIntro });
 		const body = this.contentEl.createDiv('cjk-academic-convert-body');
 		const group = new SettingGroup(body);
 		for (const question of request.questions) group.addSetting(setting => this.question(setting, question));
 		const footer = this.contentEl.createDiv('modal-button-container cjk-academic-convert-footer');
 		this.summaryEl = footer.createDiv('cjk-academic-convert-summary');
-		new ButtonComponent(footer).setButtonText(ui.convert).setCta().onClick(() => this.finish());
+		new ButtonComponent(footer).setButtonText(request.check ? ui.checkDone : ui.convert).setCta().onClick(() => this.finish());
 		// Enter converts, as the button does (an edit under way takes Enter for itself).
 		this.scope.register([], 'Enter', evt => {
 			if (evt.isComposing) return;
@@ -72,7 +78,8 @@ export class ConfirmModal extends Modal {
 		this.texts.clear();
 		// A row that opens adds the rows of its places, which this goes on to.
 		for (const row of this.rows) row();
-		this.summaryEl.setText(this.ui.summary(this.request.direction, changedCount(this.request.pieces, this.choices)));
+		const { check, questions, direction, pieces } = this.request;
+		this.summaryEl.setText(check ? this.ui.checkSummary(questions.length, this.chosen.size) : this.ui.summary(direction, changedCount(pieces, this.choices)));
 	}
 
 	private textOf(piece: Piece): string[] {
@@ -106,7 +113,7 @@ export class ConfirmModal extends Modal {
 		const meanings = glossMeanings(question.gloss);
 		const labels = new Map(choices.map(c => [c, meaningOf(c, choices, meanings)]));
 		const known = choices.map(c => [shownForm(c), labels.get(c)!] as const).filter(([, m]) => m);
-		setting.setDesc(known.length ? ui.reasonMeanings(known) : first.kind === 'overlap' ? ui.reasonWords : ui.reasonForms);
+		if (!this.request.check) setting.setDesc(first.kind === 'own' ? ui.reasonOwn : known.length ? ui.reasonMeanings(known) : first.kind === 'overlap' ? ui.reasonWords : ui.reasonForms);
 		const isOpen = places.length > 1 ? this.opener(setting, question, labels) : () => false;
 		this.row(setting, places, choices, labels, isOpen);
 	}
@@ -120,8 +127,9 @@ export class ConfirmModal extends Modal {
 		const arrow = line.createDiv('tree-item-icon collapse-icon');
 		setIcon(arrow, 'right-triangle');
 		const text = line.createSpan();
-		// Places written differently without asking: open, so that one row does not hide the others.
-		let open = this.common(places) === MIXED;
+		// Places written differently without asking, and a word the user asked to be asked about: open, so that
+		// one row does not hide the others.
+		let open = this.common(places) === MIXED || places[0]!.kind === 'own';
 		let each: Setting[] = [];
 		this.rows.push(() => {
 			// The rows are made the first time they are asked for.
@@ -245,5 +253,6 @@ export class ConfirmModal extends Modal {
 	onClose(): void {
 		this.endEdit?.(false);
 		this.contentEl.empty();
+		this.request.closed?.();
 	}
 }

@@ -37,8 +37,8 @@ const REACH = 8;
 
 // Why a character is written as it is: the text has it so and nothing changed it; the tables; what
 // stands beside it, a surname among that; the table of another script, for a character the target's text
-// cannot have, or for one its table lacks.
-export type Basis = 'source' | 'table' | 'beside' | 'surname' | 'foreign' | 'common';
+// cannot have, or for one its table lacks; the user's own words.
+export type Basis = 'source' | 'table' | 'beside' | 'surname' | 'foreign' | 'common' | 'own';
 
 // Text as it is written so far, by code point.
 export interface Written {
@@ -46,6 +46,8 @@ export interface Written {
 	out: string[];
 	basis: Basis[];
 	places: Place[];
+	// The words the tables took.
+	words: ReadonlyArray<{ start: number; end: number }>;
 }
 
 export function read(column: Column, source: string): Written {
@@ -162,5 +164,5 @@ export function read(column: Column, source: string): Written {
 		else if (astral(out[i]!) && !astral(c)) add(i, i + 1, [c], 'rare', true, '');
 	});
 	const covered = (p: Place): boolean => agreed.has(p.source) && places.some(q => q.start <= p.start && p.end <= q.end && q.end - q.start > 1);
-	return { src, out, basis, places: mergePlaces(agreed.size ? places.filter(p => !covered(p)) : places) };
+	return { src, out, basis, places: mergePlaces(agreed.size ? places.filter(p => !covered(p)) : places), words: taken.filter(t => t.end - t.start > 1) };
 }

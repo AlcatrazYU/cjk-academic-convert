@@ -26,6 +26,7 @@ export interface UiStrings {
 	reasonMeanings: (meanings: ReadonlyArray<readonly [form: string, meaning: string]>) => string;
 	reasonForms: string;
 	reasonWords: string;
+	reasonOwn: string;
 	// A text at several places: the row for all of them, and where they are not written alike.
 	places: (count: number, together: boolean) => string;
 	mixed: string;
@@ -33,6 +34,19 @@ export interface UiStrings {
 	edit: string;
 	typed: string;
 	typeHan: (count: number) => string;
+
+	// The list to look over after a conversion.
+	check: (rows: number) => string;
+	checkCommand: string;
+	checkTitle: string;
+	checkIntro: string;
+	checkSummary: (rows: number, changed: number) => string;
+	checkDone: string;
+	checkNone: string;
+	checkSimplified: string;
+	checkChanged: string;
+	checkSelect: string;
+	noEditor: string;
 
 	// Notices.
 	done: (direction: string, changed: number) => string;
@@ -54,6 +68,15 @@ export interface UiStrings {
 	// The settings page.
 	settingStandard: string;
 	settingStandardDesc: string;
+	// The user's own characters and words.
+	ownWords: string;
+	ownWordsDesc: string;
+	ownWordAdd: string;
+	ownForms: Record<Script, string>;
+	ownWordWrong: string;
+	// Written so at every place, or asked about.
+	ownAsk: string;
+	ownAsks: { always: string; ask: string };
 }
 
 const chars = (n: number): string => `${n} ${n === 1 ? 'character' : 'characters'}`;
@@ -81,11 +104,23 @@ const en: UiStrings = {
 	reasonMeanings: list => `Which meaning is meant here cannot be told: ${list.map(([f, m]) => `${f}: ${m}`).join('; ')}.`,
 	reasonForms: 'This can be written more than one way here, and which one cannot be told.',
 	reasonWords: 'With the characters around it, it makes different words, written differently.',
+	reasonOwn: 'You chose to be asked about this one in Your own characters and words.',
 	places: (n, together) => together ? `${n} places, changed together; open to choose each` : `${n} places`,
 	mixed: 'Mixed',
 	edit: 'Type your own',
 	typed: ' (typed)',
 	typeHan: n => `Type ${n} Chinese ${n === 1 ? 'character' : 'characters'}.`,
+	check: n => `Check ${n} ${n === 1 ? 'word' : 'words'}`,
+	checkCommand: 'Check characters',
+	checkTitle: 'Check characters',
+	checkIntro: 'These can be written more than one way. The most likely mistakes come first: change what is wrong and leave the rest.',
+	checkSummary: (rows, n) => `${rows} ${rows === 1 ? 'word' : 'words'} · ${n} ${n === 1 ? 'place' : 'places'} changed`,
+	checkDone: 'Done',
+	checkNone: 'Nothing to check here.',
+	checkSimplified: 'Nothing to check in this Simplified Chinese text. Simplified Chinese can only be checked where it was converted since Obsidian opened.',
+	checkChanged: 'The note has changed. Nothing was written. Open Check characters again.',
+	checkSelect: 'Nothing was converted in this note since Obsidian opened. To check other text, select it first.',
+	noEditor: 'Open a note in editing view first.',
 	done: (d, n) => `${d}: ${chars(n)} changed.`,
 	nothingToChange: d => `${d}: nothing to change.`,
 	alreadyTarget: t => `The selection is already ${t}: nothing to change.`,
@@ -102,6 +137,13 @@ const en: UiStrings = {
 	loading: 'Loading character tables…',
 	settingStandard: 'Traditional Chinese standard',
 	settingStandardDesc: 'The standard that Convert to Traditional Chinese follows.',
+	ownWords: 'Your own characters and words',
+	ownWordsDesc: 'Names, terms and characters you want written your way. Add one and type any of its three forms; the others are filled in and can be changed. They are written as you put them; choose Ask me for a word that is sometimes written the usual way.',
+	ownWordAdd: 'Add',
+	ownForms: { s: 'Simplified', t: 'Traditional', j: 'Japanese' },
+	ownWordWrong: 'The three forms must have the same number of characters. Not used until they do.',
+	ownAsk: 'When converting',
+	ownAsks: { always: 'Always', ask: 'Ask me' },
 };
 
 const zh: UiStrings = {
@@ -117,11 +159,23 @@ const zh: UiStrings = {
 	reasonMeanings: list => `看不出这里是哪个意思：${list.map(([f, m]) => `「${f}」是${m}`).join('，')}。`,
 	reasonForms: '这里有几种写法，看不出该写哪一个。',
 	reasonWords: '和前后的字能连成不同的词，写法不同。',
+	reasonOwn: '“自己的字词”里选了每次问。',
 	places: (n, together) => together ? `共 ${n} 处，一起改；点开可分别选` : `共 ${n} 处`,
 	mixed: '各处不同',
 	edit: '自己输入',
 	typed: '（自己输入）',
 	typeHan: n => `请输入 ${n} 个汉字。`,
+	check: n => `核对写法（${n} 个词）`,
+	checkCommand: '核对写法',
+	checkTitle: '核对写法',
+	checkIntro: '这些词有不止一种写法，最可能写错的排在前面。不对的改一下，对的不用管。',
+	checkSummary: (rows, n) => `${rows} 个词 · 改了 ${n} 处`,
+	checkDone: '完成',
+	checkNone: '没有要核对的写法。',
+	checkSimplified: '选中的简体文字没有要核对的。简体只能核对这次打开 Obsidian 以后转换的。',
+	checkChanged: '笔记已改动，没有写入。请再打开一次“核对写法”。',
+	checkSelect: '这次打开 Obsidian 以后，这篇笔记里没有转换过文字。要核对别的文字，请先选中。',
+	noEditor: '请先打开一篇笔记，并切换到编辑视图。',
 	done: (d, n) => `${d}：改动 ${n} 字。`,
 	nothingToChange: d => `${d}：无需改动。`,
 	alreadyTarget: t => `选中的文字已经是${t}，无需改动。`,
@@ -138,6 +192,13 @@ const zh: UiStrings = {
 	loading: '正在载入字表…',
 	settingStandard: '繁体标准',
 	settingStandardDesc: '“转为繁体”按这个标准写。',
+	ownWords: '自己的字词',
+	ownWordsDesc: '人名、术语、常用的字词，想怎么写就加在这里。三种写法填一种，另外两种会自动填好，不对就改。转换时照这里写；同一个词有时要按一般写法的，选“每次问我”。',
+	ownWordAdd: '添加',
+	ownForms: { s: '简体', t: '繁体', j: '日本新字体' },
+	ownWordWrong: '三种写法的字数要一样，改好以后才会用。',
+	ownAsk: '转换时',
+	ownAsks: { always: '总是这样写', ask: '每次问我' },
 };
 
 const ja: UiStrings = {
@@ -153,11 +214,23 @@ const ja: UiStrings = {
 	reasonMeanings: list => `ここでどの意味か判断できません：${list.map(([f, m]) => `「${f}」${m}`).join('、')}。`,
 	reasonForms: 'ここは複数の書き方があり、どれか判断できません。',
 	reasonWords: '前後の字と別の語にもなり、書き方が変わります。',
+	reasonOwn: '「自分の字と語」で毎回確認にした語です。',
 	places: (n, together) => together ? `${n} か所、まとめて変更。開くと個別に選べます` : `${n} か所`,
 	mixed: '個別に指定',
 	edit: '自分で入力',
 	typed: '（入力）',
 	typeHan: n => `漢字を ${n} 字入力してください。`,
+	check: n => `表記を見直す（${n} 語）`,
+	checkCommand: '表記を見直す',
+	checkTitle: '表記を見直す',
+	checkIntro: '書き方が二つ以上ある語です。間違いの多いものから並べています。違うものだけ直してください。',
+	checkSummary: (rows, n) => `${rows} 語・${n} か所を変更`,
+	checkDone: '完了',
+	checkNone: '見直す表記はありません。',
+	checkSimplified: '選択した簡体字の文章に見直す表記はありません。簡体字は、Obsidian を開いてから変換したものだけ見直せます。',
+	checkChanged: 'ノートが変更されたため、書き込みませんでした。もう一度「表記を見直す」を開いてください。',
+	checkSelect: 'Obsidian を開いてから、このノートでは変換していません。ほかの文章を見直すには、先に選択してください。',
+	noEditor: '先にノートを編集ビューで開いてください。',
 	done: (d, n) => `${d}：${n} 字を変更しました。`,
 	nothingToChange: d => `${d}：変更はありません。`,
 	alreadyTarget: t => `選択範囲はすでに${t}です。変更はありません。`,
@@ -174,6 +247,13 @@ const ja: UiStrings = {
 	loading: '字表を読み込み中…',
 	settingStandard: '繁体字の基準',
 	settingStandardDesc: '「繁体字に変換」で使う基準。',
+	ownWords: '自分の字と語',
+	ownWordsDesc: '人名、用語、よく使う字や語の書き方をここに登録します。三つの字体のうち一つを入力すると残りは自動で入り、直すこともできます。変換ではここに書いたとおりに書きます。普通の書き方にすることもある語は「毎回確認」を選んでください。',
+	ownWordAdd: '追加',
+	ownForms: { s: '簡体字', t: '繁体字', j: '新字体' },
+	ownWordWrong: '三つの書き方の字数をそろえてください。そろうまで使われません。',
+	ownAsk: '変換のとき',
+	ownAsks: { always: '常にこう書く', ask: '毎回確認' },
 };
 
 const ko: UiStrings = {
@@ -189,11 +269,23 @@ const ko: UiStrings = {
 	reasonMeanings: list => `여기서 어느 뜻인지 판단할 수 없습니다: ${list.map(([f, m]) => `${f}: ${m}`).join(', ')}.`,
 	reasonForms: '여기는 여러 가지로 쓸 수 있어 어느 것인지 판단할 수 없습니다.',
 	reasonWords: '앞뒤 글자와 다른 낱말이 되기도 해 쓰는 법이 달라집니다.',
+	reasonOwn: '‘내 글자와 낱말’에서 매번 묻기로 한 낱말입니다.',
 	places: (n, together) => together ? `${n}곳, 함께 변경. 펼치면 따로 선택할 수 있습니다` : `${n}곳`,
 	mixed: '서로 다름',
 	edit: '직접 입력',
 	typed: ' (입력)',
 	typeHan: n => `한자 ${n}자를 입력하세요.`,
+	check: n => `표기 점검(${n}개)`,
+	checkCommand: '표기 점검',
+	checkTitle: '표기 점검',
+	checkIntro: '쓰는 법이 둘 이상인 낱말입니다. 틀리기 쉬운 것부터 나옵니다. 틀린 것만 고치세요.',
+	checkSummary: (rows, n) => `낱말 ${rows}개 · ${n}곳 바꿈`,
+	checkDone: '완료',
+	checkNone: '점검할 표기가 없습니다.',
+	checkSimplified: '선택한 간체자 글에는 점검할 표기가 없습니다. 간체자는 Obsidian을 연 뒤 변환한 글만 점검할 수 있습니다.',
+	checkChanged: '노트가 바뀌어 쓰지 않았습니다. ‘표기 점검’을 다시 여세요.',
+	checkSelect: 'Obsidian을 연 뒤 이 노트에서 변환한 글이 없습니다. 다른 글을 점검하려면 먼저 선택하세요.',
+	noEditor: '먼저 노트를 편집 보기로 여세요.',
 	done: (d, n) => `${d}: ${n}자를 변경했습니다.`,
 	nothingToChange: d => `${d}: 변경할 글자가 없습니다.`,
 	alreadyTarget: t => `선택한 텍스트는 이미 ${t}입니다. 변경할 글자가 없습니다.`,
@@ -210,6 +302,13 @@ const ko: UiStrings = {
 	loading: '글자표를 불러오는 중…',
 	settingStandard: '번체자 기준',
 	settingStandardDesc: "'번체자로 변환'에 사용할 기준입니다.",
+	ownWords: '내 글자와 낱말',
+	ownWordsDesc: '인명, 용어, 자주 쓰는 글자와 낱말의 쓰는 법을 여기에 추가합니다. 세 가지 중 하나를 입력하면 나머지는 자동으로 채워지며 고칠 수 있습니다. 변환할 때 여기에 적은 대로 씁니다. 보통 쓰는 법으로 쓸 때도 있는 낱말은 ‘매번 묻기’를 고르세요.',
+	ownWordAdd: '추가',
+	ownForms: { s: '간체자', t: '번체자', j: '일본 신자체' },
+	ownWordWrong: '세 가지의 글자 수가 같아야 합니다. 같아질 때까지 사용하지 않습니다.',
+	ownAsk: '변환할 때',
+	ownAsks: { always: '항상 이렇게', ask: '매번 묻기' },
 };
 
 export function uiStrings(language: string): UiStrings {

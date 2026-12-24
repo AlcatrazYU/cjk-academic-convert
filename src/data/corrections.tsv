@@ -30706,7 +30706,6 @@ s2jp	word	map	刺斜里	刺斜裏	no	旧小说；不是地名斜里	usage		79
 s2gov	word	map	刺斜里	刺斜裏	no	旧小说；不是地名斜里	usage		79	
 s2tw	word	map	大冢宰	大冢宰	no	周代官名	usage		79	
 s2hk	word	map	大冢宰	大冢宰	no	周代官名	usage		79	
-s2jp	word	map	大冢宰	大塚宰	no	周代官名	usage		79	
 s2gov	word	map	大冢宰	大冢宰	no	周代官名	usage		79	
 s2tw	word	map	郁病	鬱病	no		usage		79	
 s2hk	word	map	郁病	鬱病	no		usage		79	
@@ -38318,3 +38317,324 @@ s2tw	word	map	饥歉	饑歉	no	官方文字 饑1:飢0	usage		83
 s2tw	word	map	黄曲	黃麴	no	官方文字 麴3:曲0	usage		83	
 s2tw	word	map	黑客松	黑客松	no	外来词，「松」只记音	usage		83	
 s2tw	word	map	𬪩郁	醲郁	no	官方文字 郁5:鬱0	usage		83	
+# Decision 86 (2026-12-24): words of philology, which no official text has
+s2gov	word	map	东周末年	東周末年	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2hk	word	map	东周末年	東周末年	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2jp	word	map	东周末年	東周末年	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2tw	word	map	东周末年	東周末年	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2gov	word	map	东周末叶	東周末葉	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2hk	word	map	东周末叶	東周末葉	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2jp	word	map	东周末叶	東周末葉	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2tw	word	map	东周末叶	東周末葉	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2gov	word	map	西周末年	西周末年	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2hk	word	map	西周末年	西周末年	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2jp	word	map	西周末年	西周末年	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2tw	word	map	西周末年	西周末年	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2gov	word	map	西周末叶	西周末葉	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2hk	word	map	西周末叶	西周末葉	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2jp	word	map	西周末叶	西周末葉	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2tw	word	map	西周末叶	西周末葉	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2gov	word	map	周末诸子	周末諸子	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2hk	word	map	周末诸子	周末諸子	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2jp	word	map	周末诸子	周末諸子	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2tw	word	map	周末诸子	周末諸子	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2gov	word	map	周末汉初	周末漢初	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2hk	word	map	周末汉初	周末漢初	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2jp	word	map	周末汉初	周末漢初	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2tw	word	map	周末汉初	周末漢初	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2gov	word	map	周末秦初	周末秦初	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2hk	word	map	周末秦初	周末秦初	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2jp	word	map	周末秦初	周末秦初	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2tw	word	map	周末秦初	周末秦初	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2gov	word	map	殷末周初	殷末周初	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2hk	word	map	殷末周初	殷末周初	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2jp	word	map	殷末周初	殷末周初	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2tw	word	map	殷末周初	殷末周初	no	周代的末年，不是星期；教育部辞典行文：周代末年写「周末」	usage		86	
+s2gov	word	map	字子云	字子雲	no	人的字（扬雄字子云），不是「说」；教育部辞典行文 2 处如此	usage		86	
+s2hk	word	map	字子云	字子雲	no	人的字（扬雄字子云），不是「说」；教育部辞典行文 2 处如此	usage		86	
+s2jp	word	map	字子云	字子雲	no	人的字（扬雄字子云），不是「说」；教育部辞典行文 2 处如此	usage		86	
+s2tw	word	map	字子云	字子雲	no	人的字（扬雄字子云），不是「说」；教育部辞典行文 2 处如此	usage		86	
+s2gov	word	map	制作礼乐	制作禮樂	no	创立礼乐，不是制造；教育部辞典行文如此	usage		86	
+s2hk	word	map	制作礼乐	制作禮樂	no	创立礼乐，不是制造；教育部辞典行文如此	usage		86	
+s2jp	word	map	制作礼乐	制作礼楽	no	创立礼乐，不是制造；教育部辞典行文如此	usage		86	
+s2tw	word	map	制作礼乐	制作禮樂	no	创立礼乐，不是制造；教育部辞典行文如此	usage		86	
+s2gov	word	map	公谷二传	公穀二傳	no	《公羊传》《穀梁传》并称	usage		86	
+s2hk	word	map	公谷二传	公穀二傳	no	《公羊传》《穀梁传》并称	usage		86	
+s2jp	word	map	公谷二传	公穀二伝	no	《公羊传》《穀梁传》并称	usage		86	
+s2tw	word	map	公谷二传	公穀二傳	no	《公羊传》《穀梁传》并称	usage		86	
+s2gov	word	map	公谷两传	公穀兩傳	no	《公羊传》《穀梁传》并称	usage		86	
+s2hk	word	map	公谷两传	公穀兩傳	no	《公羊传》《穀梁传》并称	usage		86	
+s2jp	word	map	公谷两传	公穀両伝	no	《公羊传》《穀梁传》并称	usage		86	
+s2tw	word	map	公谷两传	公穀兩傳	no	《公羊传》《穀梁传》并称	usage		86	
+s2gov	word	map	公谷二家	公穀二家	no	《公羊传》《穀梁传》并称	usage		86	
+s2hk	word	map	公谷二家	公穀二家	no	《公羊传》《穀梁传》并称	usage		86	
+s2jp	word	map	公谷二家	公穀二家	no	《公羊传》《穀梁传》并称	usage		86	
+s2tw	word	map	公谷二家	公穀二家	no	《公羊传》《穀梁传》并称	usage		86	
+s2gov	word	map	公谷两家	公穀兩家	no	《公羊传》《穀梁传》并称	usage		86	
+s2hk	word	map	公谷两家	公穀兩家	no	《公羊传》《穀梁传》并称	usage		86	
+s2jp	word	map	公谷两家	公穀両家	no	《公羊传》《穀梁传》并称	usage		86	
+s2tw	word	map	公谷两家	公穀兩家	no	《公羊传》《穀梁传》并称	usage		86	
+s2gov	word	map	《公》《谷》	《公》《穀》	no	《公羊传》《穀梁传》并称	usage		86	
+s2hk	word	map	《公》《谷》	《公》《穀》	no	《公羊传》《穀梁传》并称	usage		86	
+s2jp	word	map	《公》《谷》	《公》《穀》	no	《公羊传》《穀梁传》并称	usage		86	
+s2tw	word	map	《公》《谷》	《公》《穀》	no	《公羊传》《穀梁传》并称	usage		86	
+s2gov	word	map	《公》、《谷》	《公》、《穀》	no	《公羊传》《穀梁传》并称	usage		86	
+s2hk	word	map	《公》、《谷》	《公》、《穀》	no	《公羊传》《穀梁传》并称	usage		86	
+s2jp	word	map	《公》、《谷》	《公》、《穀》	no	《公羊传》《穀梁传》并称	usage		86	
+s2tw	word	map	《公》、《谷》	《公》、《穀》	no	《公羊传》《穀梁传》并称	usage		86	
+s2gov	word	map	『公』『谷』	『公』『穀』	no	《公羊传》《穀梁传》并称	usage		86	
+s2hk	word	map	『公』『谷』	『公』『穀』	no	《公羊传》《穀梁传》并称	usage		86	
+s2jp	word	map	『公』『谷』	『公』『穀』	no	《公羊传》《穀梁传》并称	usage		86	
+s2tw	word	map	『公』『谷』	『公』『穀』	no	《公羊传》《穀梁传》并称	usage		86	
+s2gov	word	map	『公』、『谷』	『公』、『穀』	no	《公羊传》《穀梁传》并称	usage		86	
+s2hk	word	map	『公』、『谷』	『公』、『穀』	no	《公羊传》《穀梁传》并称	usage		86	
+s2jp	word	map	『公』、『谷』	『公』、『穀』	no	《公羊传》《穀梁传》并称	usage		86	
+s2tw	word	map	『公』、『谷』	『公』、『穀』	no	《公羊传》《穀梁传》并称	usage		86	
+s2gov	word	map	「公」「谷」	「公」「穀」	no	《公羊传》《穀梁传》并称	usage		86	
+s2hk	word	map	「公」「谷」	「公」「穀」	no	《公羊传》《穀梁传》并称	usage		86	
+s2jp	word	map	「公」「谷」	「公」「穀」	no	《公羊传》《穀梁传》并称	usage		86	
+s2tw	word	map	「公」「谷」	「公」「穀」	no	《公羊传》《穀梁传》并称	usage		86	
+s2gov	word	map	「公」、「谷」	「公」、「穀」	no	《公羊传》《穀梁传》并称	usage		86	
+s2hk	word	map	「公」、「谷」	「公」、「穀」	no	《公羊传》《穀梁传》并称	usage		86	
+s2jp	word	map	「公」、「谷」	「公」、「穀」	no	《公羊传》《穀梁传》并称	usage		86	
+s2tw	word	map	「公」、「谷」	「公」、「穀」	no	《公羊传》《穀梁传》并称	usage		86	
+s2gov	word	map	〈公〉〈谷〉	〈公〉〈穀〉	no	《公羊传》《穀梁传》并称	usage		86	
+s2hk	word	map	〈公〉〈谷〉	〈公〉〈穀〉	no	《公羊传》《穀梁传》并称	usage		86	
+s2jp	word	map	〈公〉〈谷〉	〈公〉〈穀〉	no	《公羊传》《穀梁传》并称	usage		86	
+s2tw	word	map	〈公〉〈谷〉	〈公〉〈穀〉	no	《公羊传》《穀梁传》并称	usage		86	
+s2gov	word	map	〈公〉、〈谷〉	〈公〉、〈穀〉	no	《公羊传》《穀梁传》并称	usage		86	
+s2hk	word	map	〈公〉、〈谷〉	〈公〉、〈穀〉	no	《公羊传》《穀梁传》并称	usage		86	
+s2jp	word	map	〈公〉、〈谷〉	〈公〉、〈穀〉	no	《公羊传》《穀梁传》并称	usage		86	
+s2tw	word	map	〈公〉、〈谷〉	〈公〉、〈穀〉	no	《公羊传》《穀梁传》并称	usage		86	
+s2gov	word	map	托空言	託空言	no	托付、寄托于空话；教育部辞典行文「託空言」6 处、「托空言」2 处	usage		86	
+s2hk	word	map	托空言	託空言	no	托付、寄托于空话；教育部辞典行文「託空言」6 处、「托空言」2 处	usage		86	
+s2jp	word	map	托空言	託空言	no	托付、寄托于空话；教育部辞典行文「託空言」6 处、「托空言」2 处	usage		86	
+s2tw	word	map	托空言	託空言	no	托付、寄托于空话；教育部辞典行文「託空言」6 处、「托空言」2 处	usage		86	
+s2gov	word	map	托之空言	託之空言	no	托付、寄托于空话；教育部辞典行文「託空言」6 处、「托空言」2 处	usage		86	
+s2hk	word	map	托之空言	託之空言	no	托付、寄托于空话；教育部辞典行文「託空言」6 处、「托空言」2 处	usage		86	
+s2jp	word	map	托之空言	託之空言	no	托付、寄托于空话；教育部辞典行文「託空言」6 处、「托空言」2 处	usage		86	
+s2tw	word	map	托之空言	託之空言	no	托付、寄托于空话；教育部辞典行文「託空言」6 处、「托空言」2 处	usage		86	
+s2gov	word	map	托诸空言	託諸空言	no	托付、寄托于空话；教育部辞典行文「託空言」6 处、「托空言」2 处	usage		86	
+s2hk	word	map	托诸空言	託諸空言	no	托付、寄托于空话；教育部辞典行文「託空言」6 处、「托空言」2 处	usage		86	
+s2jp	word	map	托诸空言	託諸空言	no	托付、寄托于空话；教育部辞典行文「託空言」6 处、「托空言」2 处	usage		86	
+s2tw	word	map	托诸空言	託諸空言	no	托付、寄托于空话；教育部辞典行文「託空言」6 处、「托空言」2 处	usage		86	
+s2gov	word	map	托于空言	託於空言	no	托付、寄托于空话；教育部辞典行文「託空言」6 处、「托空言」2 处	usage		86	
+s2hk	word	map	托于空言	託於空言	no	托付、寄托于空话；教育部辞典行文「託空言」6 处、「托空言」2 处	usage		86	
+s2jp	word	map	托于空言	託於空言	no	托付、寄托于空话；教育部辞典行文「託空言」6 处、「托空言」2 处	usage		86	
+s2tw	word	map	托于空言	託於空言	no	托付、寄托于空话；教育部辞典行文「託空言」6 处、「托空言」2 处	usage		86	
+s2gov	word	map	游、夏之徒	游、夏之徒	no	子游、子夏，不是游玩	usage		86	
+s2hk	word	map	游、夏之徒	游、夏之徒	no	子游、子夏，不是游玩	usage		86	
+s2jp	word	map	游、夏之徒	游、夏之徒	no	子游、子夏，不是游玩	usage		86	
+s2tw	word	map	游、夏之徒	游、夏之徒	no	子游、子夏，不是游玩	usage		86	
+s2gov	word	map	游、夏之伦	游、夏之倫	no	子游、子夏，不是游玩	usage		86	
+s2hk	word	map	游、夏之伦	游、夏之倫	no	子游、子夏，不是游玩	usage		86	
+s2jp	word	map	游、夏之伦	游、夏之倫	no	子游、子夏，不是游玩	usage		86	
+s2tw	word	map	游、夏之伦	游、夏之倫	no	子游、子夏，不是游玩	usage		86	
+s2gov	word	map	游、夏之门	游、夏之門	no	子游、子夏，不是游玩	usage		86	
+s2hk	word	map	游、夏之门	游、夏之門	no	子游、子夏，不是游玩	usage		86	
+s2jp	word	map	游、夏之门	游、夏之門	no	子游、子夏，不是游玩	usage		86	
+s2tw	word	map	游、夏之门	游、夏之門	no	子游、子夏，不是游玩	usage		86	
+s2gov	word	map	游、夏之学	游、夏之學	no	子游、子夏，不是游玩	usage		86	
+s2hk	word	map	游、夏之学	游、夏之學	no	子游、子夏，不是游玩	usage		86	
+s2jp	word	map	游、夏之学	游、夏之学	no	子游、子夏，不是游玩	usage		86	
+s2tw	word	map	游、夏之学	游、夏之學	no	子游、子夏，不是游玩	usage		86	
+s2jp	word	map	冢宰	冢宰	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+t2jp	word	map	冢宰	冢宰	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+s2jp	word	map	大冢宰	大冢宰	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+t2jp	word	map	大冢宰	大冢宰	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+s2jp	word	map	小冢宰	小冢宰	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+t2jp	word	map	小冢宰	小冢宰	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+s2jp	word	map	冢子	冢子	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+t2jp	word	map	冢子	冢子	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+s2jp	word	map	冢君	冢君	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+t2jp	word	map	冢君	冢君	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+s2jp	word	map	冢妇	冢婦	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+t2jp	word	map	冢婦	冢婦	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+s2jp	word	map	冢嗣	冢嗣	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+t2jp	word	map	冢嗣	冢嗣	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+s2jp	word	map	冢卿	冢卿	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+t2jp	word	map	冢卿	冢卿	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+s2jp	word	map	冢土	冢土	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+t2jp	word	map	冢土	冢土	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+s2jp	word	map	冢人	冢人	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+t2jp	word	map	冢人	冢人	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+s2jp	word	map	冢臣	冢臣	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+t2jp	word	map	冢臣	冢臣	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+s2jp	word	map	冢适	冢適	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+t2jp	word	map	冢適	冢適	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+s2jp	word	map	方志	方志	no	书名、中国的地方志：日语写「志」（地方志、県志）；「誌」是日本自己的地誌、雑誌	usage		86	
+s2jp	word	map	方志学	方志学	no	书名、中国的地方志：日语写「志」（地方志、県志）；「誌」是日本自己的地誌、雑誌	usage		86	
+s2jp	word	map	人物志》	人物志》	no	书名、中国的地方志：日语写「志」（地方志、県志）；「誌」是日本自己的地誌、雑誌	usage		86	
+s2jp	word	map	人物志』	人物志』	no	书名、中国的地方志：日语写「志」（地方志、県志）；「誌」是日本自己的地誌、雑誌	usage		86	
+s2jp	word	map	县志》	県志》	no	书名、中国的地方志：日语写「志」（地方志、県志）；「誌」是日本自己的地誌、雑誌	usage		86	
+s2jp	word	map	县志』	県志』	no	书名、中国的地方志：日语写「志」（地方志、県志）；「誌」是日本自己的地誌、雑誌	usage		86	
+s2jp	word	map	地方志》	地方志》	no	书名、中国的地方志：日语写「志」（地方志、県志）；「誌」是日本自己的地誌、雑誌	usage		86	
+s2jp	word	map	地方志』	地方志』	no	书名、中国的地方志：日语写「志」（地方志、県志）；「誌」是日本自己的地誌、雑誌	usage		86	
+s2jp	word	map	水土志》	水土志》	no	书名、中国的地方志：日语写「志」（地方志、県志）；「誌」是日本自己的地誌、雑誌	usage		86	
+s2jp	word	map	水土志』	水土志』	no	书名、中国的地方志：日语写「志」（地方志、県志）；「誌」是日本自己的地誌、雑誌	usage		86	
+s2jp	word	map	一统志》	一統志》	no	书名、中国的地方志：日语写「志」（地方志、県志）；「誌」是日本自己的地誌、雑誌	usage		86	
+s2jp	word	map	一统志』	一統志』	no	书名、中国的地方志：日语写「志」（地方志、県志）；「誌」是日本自己的地誌、雑誌	usage		86	
+s2jp	word	map	风土志》	風土志》	no	书名、中国的地方志：日语写「志」（地方志、県志）；「誌」是日本自己的地誌、雑誌	usage		86	
+s2jp	word	map	风土志』	風土志』	no	书名、中国的地方志：日语写「志」（地方志、県志）；「誌」是日本自己的地誌、雑誌	usage		86	
+s2jp	word	map	风物志》	風物志》	no	书名、中国的地方志：日语写「志」（地方志、県志）；「誌」是日本自己的地誌、雑誌	usage		86	
+s2jp	word	map	风物志』	風物志』	no	书名、中国的地方志：日语写「志」（地方志、県志）；「誌」是日本自己的地誌、雑誌	usage		86	
+s2jp	word	map	日本国志》	日本国志》	no	书名、中国的地方志：日语写「志」（地方志、県志）；「誌」是日本自己的地誌、雑誌	usage		86	
+s2jp	word	map	日本国志』	日本国志』	no	书名、中国的地方志：日语写「志」（地方志、県志）；「誌」是日本自己的地誌、雑誌	usage		86	
+s2jp	word	map	《人物志	《人物志	no	书名、中国的地方志：日语写「志」（地方志、県志）；「誌」是日本自己的地誌、雑誌	usage		86	
+s2jp	word	map	『人物志	『人物志	no	书名、中国的地方志：日语写「志」（地方志、県志）；「誌」是日本自己的地誌、雑誌	usage		86	
+s2jp	word	map	卷上	巻上	no	书的上卷；照台湾、香港官方文字的写法（第 72 条）	usage		86	
+s2jp	word	map	卷上去	捲上去	no	上一行的例外：动作	usage		86	
+s2jp	word	map	卷上来	捲上来	no	上一行的例外：动作	usage		86	
+s2jp	word	map	卷上天	捲上天	no	上一行的例外：动作	usage		86	
+s2jp	word	map	卷上袖	捲上袖	no	上一行的例外：动作	usage		86	
+s2jp	word	map	卷上衣袖	捲上衣袖	no	上一行的例外：动作	usage		86	
+t2s	word	map	《乾》《坤》	《乾》《坤》	no	《易》的卦名，和「坤」并举	usage		86	
+t2gov	word	map	《乾》《坤》	《乾》《坤》	no	《易》的卦名，和「坤」并举	usage		86	
+t2s	word	map	《乾》、《坤》	《乾》、《坤》	no	《易》的卦名，和「坤」并举	usage		86	
+t2gov	word	map	《乾》、《坤》	《乾》、《坤》	no	《易》的卦名，和「坤」并举	usage		86	
+t2s	word	map	『乾』『坤』	『乾』『坤』	no	《易》的卦名，和「坤」并举	usage		86	
+t2gov	word	map	『乾』『坤』	『乾』『坤』	no	《易》的卦名，和「坤」并举	usage		86	
+t2s	word	map	『乾』、『坤』	『乾』、『坤』	no	《易》的卦名，和「坤」并举	usage		86	
+t2gov	word	map	『乾』、『坤』	『乾』、『坤』	no	《易》的卦名，和「坤」并举	usage		86	
+t2s	word	map	「乾」「坤」	「乾」「坤」	no	《易》的卦名，和「坤」并举	usage		86	
+t2gov	word	map	「乾」「坤」	「乾」「坤」	no	《易》的卦名，和「坤」并举	usage		86	
+t2s	word	map	「乾」、「坤」	「乾」、「坤」	no	《易》的卦名，和「坤」并举	usage		86	
+t2gov	word	map	「乾」、「坤」	「乾」、「坤」	no	《易》的卦名，和「坤」并举	usage		86	
+t2s	word	map	〈乾〉〈坤〉	〈乾〉〈坤〉	no	《易》的卦名，和「坤」并举	usage		86	
+t2gov	word	map	〈乾〉〈坤〉	〈乾〉〈坤〉	no	《易》的卦名，和「坤」并举	usage		86	
+t2s	word	map	〈乾〉、〈坤〉	〈乾〉、〈坤〉	no	《易》的卦名，和「坤」并举	usage		86	
+t2gov	word	map	〈乾〉、〈坤〉	〈乾〉、〈坤〉	no	《易》的卦名，和「坤」并举	usage		86	
+jp2jp	word	map	冢宰	冢宰	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+jp2jp	word	map	冢子	冢子	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+jp2jp	word	map	冢君	冢君	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+jp2jp	word	map	冢婦	冢婦	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+jp2jp	word	map	冢嗣	冢嗣	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+jp2jp	word	map	冢卿	冢卿	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+jp2jp	word	map	冢土	冢土	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+jp2jp	word	map	冢人	冢人	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+jp2jp	word	map	冢臣	冢臣	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+jp2jp	word	map	冢適	冢適	no	「冢」作大、嫡长讲（冢宰、冢子），不是坟：日语词照写「冢」	usage		86	
+t2s	word	map	乾、坤二	乾、坤二	no	《易》的卦名，和「坤」并举（不收光「乾、坤」：餅乾、坤包）	usage		86	
+t2s	word	map	乾、坤之	乾、坤之	no	《易》的卦名，和「坤」并举（不收光「乾、坤」：餅乾、坤包）	usage		86	
+t2s	word	map	乾、坤卦	乾、坤卦	no	《易》的卦名，和「坤」并举（不收光「乾、坤」：餅乾、坤包）	usage		86	
+t2s	word	map	乾、坤等	乾、坤等	no	《易》的卦名，和「坤」并举（不收光「乾、坤」：餅乾、坤包）	usage		86	
+t2s	word	map	乾、坤，	乾、坤，	no	《易》的卦名，和「坤」并举（不收光「乾、坤」：餅乾、坤包）	usage		86	
+t2s	word	map	乾、坤。	乾、坤。	no	《易》的卦名，和「坤」并举（不收光「乾、坤」：餅乾、坤包）	usage		86	
+t2s	word	map	乾、坤、	乾、坤、	no	《易》的卦名，和「坤」并举（不收光「乾、坤」：餅乾、坤包）	usage		86	
+t2s	word	map	乾、坤；	乾、坤；	no	《易》的卦名，和「坤」并举（不收光「乾、坤」：餅乾、坤包）	usage		86	
+t2s	word	map	乾、坤」	乾、坤」	no	《易》的卦名，和「坤」并举（不收光「乾、坤」：餅乾、坤包）	usage		86	
+t2s	word	map	乾、坤』	乾、坤』	no	《易》的卦名，和「坤」并举（不收光「乾、坤」：餅乾、坤包）	usage		86	
+t2gov	word	map	乾、坤二	乾、坤二	no	《易》的卦名，和「坤」并举（不收光「乾、坤」：餅乾、坤包）	usage		86	
+t2gov	word	map	乾、坤之	乾、坤之	no	《易》的卦名，和「坤」并举（不收光「乾、坤」：餅乾、坤包）	usage		86	
+t2gov	word	map	乾、坤卦	乾、坤卦	no	《易》的卦名，和「坤」并举（不收光「乾、坤」：餅乾、坤包）	usage		86	
+t2gov	word	map	乾、坤等	乾、坤等	no	《易》的卦名，和「坤」并举（不收光「乾、坤」：餅乾、坤包）	usage		86	
+t2gov	word	map	乾、坤，	乾、坤，	no	《易》的卦名，和「坤」并举（不收光「乾、坤」：餅乾、坤包）	usage		86	
+t2gov	word	map	乾、坤。	乾、坤。	no	《易》的卦名，和「坤」并举（不收光「乾、坤」：餅乾、坤包）	usage		86	
+t2gov	word	map	乾、坤、	乾、坤、	no	《易》的卦名，和「坤」并举（不收光「乾、坤」：餅乾、坤包）	usage		86	
+t2gov	word	map	乾、坤；	乾、坤；	no	《易》的卦名，和「坤」并举（不收光「乾、坤」：餅乾、坤包）	usage		86	
+t2gov	word	map	乾、坤」	乾、坤」	no	《易》的卦名，和「坤」并举（不收光「乾、坤」：餅乾、坤包）	usage		86	
+t2gov	word	map	乾、坤』	乾、坤』	no	《易》的卦名，和「坤」并举（不收光「乾、坤」：餅乾、坤包）	usage		86	
+t2s	word	map	乾、坤兩	乾、坤两	no	《易》的卦名，和「坤」并举	usage		86	
+t2s	word	map	乾、坤諸	乾、坤诸	no	《易》的卦名，和「坤」并举	usage		86	
+t2gov	word	map	乾、坤兩	乾、坤兩	no	《易》的卦名，和「坤」并举	usage		86	
+t2gov	word	map	乾、坤諸	乾、坤諸	no	《易》的卦名，和「坤」并举	usage		86	
+s2jp	word	map	卷上裤	捲上袴	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上岸	捲上岸	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	被卷上	被捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	翻卷上翘	翻捲上翹	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	袖子卷上	袖子捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	袖口卷上	袖口捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	裤腿卷上	袴腿捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	裤脚卷上	袴脚捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	裤管卷上	袴管捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	地图卷上	地図捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	被子卷上	被子捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	毯子卷上	毯子捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	地毯卷上	地毯捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	窗帘卷上	窓簾捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	帘子卷上	簾子捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	竹帘卷上	竹簾捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	珠帘卷上	珠簾捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	画轴卷上	画軸捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	舌头卷上	舌頭捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	海报卷上	海報捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	挂图卷上	掛図捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	旗子卷上	旗子捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	帐篷卷上	帳篷捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	瑜伽垫卷上	瑜伽墊捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上米饭	捲上米飯	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上米粉	捲上米粉	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上馅料	捲上餡料	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上珠帘	捲上珠簾	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上竹帘	捲上竹簾	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上窗帘	捲上窓簾	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上帘子	捲上簾子	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上糯米	捲上糯米	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上铺盖	捲上舗蓋	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上被子	捲上被子	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上毯子	捲上毯子	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上地毯	捲上地毯	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上画轴	捲上画軸	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上图纸	捲上図紙	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上一层	捲上一層	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上烟丝	捲上煙糸	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上烟叶	捲上煙葉	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上舌头	捲上舌頭	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上楼顶	捲上楼頂	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上半空	捲上半空	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上高空	捲上高空	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上沙滩	捲上沙灘	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上海滩	捲上海灘	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上旋涡	捲上旋渦	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上漩涡	捲上漩渦	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上火锅肉	捲上火鍋肉	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上生菜	捲上生菜	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上葱丝	捲上葱糸	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上黄瓜	捲上黄瓜	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上肉片	捲上肉片	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	卷上鸡蛋	捲上鶏蛋	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	把图卷上收	把図捲上収	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	把图卷上带	把図捲上帯	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	把图卷上放	把図捲上放	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	把图卷上拿	把図捲上拿	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	把图卷上存	把図捲上存	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	把图卷上装	把図捲上装	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	把信卷上收	把信捲上収	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	把信卷上带	把信捲上帯	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	把信卷上放	把信捲上放	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	把信卷上拿	把信捲上拿	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	把信卷上存	把信捲上存	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	把信卷上装	把信捲上装	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2tw	word	map	制作礼乐器	製作禮樂器	no	「制作礼乐」的例外：做东西	usage		86	
+s2hk	word	map	制作礼乐器	製作禮樂器	no	「制作礼乐」的例外：做东西	usage		86	
+s2gov	word	map	制作礼乐器	製作禮樂器	no	「制作礼乐」的例外：做东西	usage		86	
+s2jp	word	map	制作礼乐器	製作礼楽器	no	「制作礼乐」的例外：做东西	usage		86	
+s2tw	word	map	制作礼乐盒	製作禮樂盒	no	「制作礼乐」的例外：做东西	usage		86	
+s2hk	word	map	制作礼乐盒	製作禮樂盒	no	「制作礼乐」的例外：做东西	usage		86	
+s2gov	word	map	制作礼乐盒	製作禮樂盒	no	「制作礼乐」的例外：做东西	usage		86	
+s2jp	word	map	制作礼乐盒	製作礼楽盒	no	「制作礼乐」的例外：做东西	usage		86	
+s2jp	word	map	图纸卷上	図紙捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	报纸卷上	報紙捲上	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	把纸卷上收	把紙捲上収	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	把纸卷上带	把紙捲上帯	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	把纸卷上放	把紙捲上放	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	把纸卷上拿	把紙捲上拿	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	把纸卷上存	把紙捲上存	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+s2jp	word	map	把纸卷上装	把紙捲上装	no	「卷上」是上卷的例外：动作；台湾、香港已有的同一批（第 72、74 条）	usage		86	
+# Decision 86: characters Japanese text cannot write (JIS X 0213 has none of them), in the form of the same character it has.
+jp2jp	char	oldform	拋	抛	no	JIS X 0213 に「拋」は無く「抛」がある；Unihan は同じ字とする	standard		86	
+jp2jp	char	oldform	粵	粤	no	JIS X 0213 に「粵」は無く「粤」がある；Unihan は同じ字とする	standard		86	
+jp2jp	char	oldform	彞	彝	no	JIS X 0213 に「彞」は無く「彝」がある；Unihan は同じ字とする	standard		86	
+jp2jp	char	oldform	篡	簒	no	JIS X 0213 に「篡」は無く「簒」がある；Unihan は同じ字とする	standard		86	
+jp2jp	char	oldform	弒	弑	no	JIS X 0213 に「弒」は無く「弑」がある；Unihan は同じ字とする	standard		86	
+jp2jp	char	oldform	偷	偸	no	JIS X 0213 に「偷」は無く「偸」がある；Unihan は同じ字とする	standard		86	
+jp2jp	char	oldform	朵	朶	no	JIS X 0213 に「朵」は無く「朶」がある；Unihan は同じ字とする	standard		86	
+jp2jp	char	oldform	躲	躱	no	JIS X 0213 に「躲」は無く「躱」がある；Unihan は同じ字とする	standard		86	
+jp2jp	char	oldform	俞	兪	no	JIS X 0213 に「俞」は無く「兪」がある；Unihan は同じ字とする	standard		86	
+jp2jp	char	oldform	廄	厩	no	JIS X 0213 に「廄」は無く「厩」がある；Unihan は同じ字とする	standard		86	
+jp2jp	char	oldform	騈	駢	no	JIS X 0213 に「騈」は無く「駢」がある；Unihan は同じ字とする	standard		86	
+jp2jp	char	oldform	髡	髠	no	JIS X 0213 に「髡」は無く「髠」がある；Unihan は同じ字とする	standard		86	
+jp2jp	char	oldform	媯	嬀	no	JIS X 0213 に「媯」は無く「嬀」がある；Unihan は同じ字とする	standard		86	
+jp2jp	char	oldform	溈	潙	no	JIS X 0213 に「溈」は無く「潙」がある；Unihan は同じ字とする	standard		86	
+jp2jp	char	oldform	翱	翺	no	JIS X 0213 に「翱」は無く「翺」がある；Unihan は同じ字とする	standard		86	
+jp2jp	char	oldform	龎	龐	no	JIS X 0213 に「龎」は無く「龐」がある；Unihan は同じ字とする	standard		86

@@ -16,6 +16,7 @@ export function dataFiles(read: ReadData): string[] {
 	tables.cues();
 	tables.scripts();
 	for (const target of TARGETS) for (const script of ['s', 't', 'j'] as const) tables.column(target, script);
+	for (const target of TARGETS) tables.review(target);
 	return [...used].sort();
 }
 

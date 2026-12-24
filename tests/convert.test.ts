@@ -416,3 +416,17 @@ test('a variant written only in some words appears in no other word, written or 
 		}
 	}
 });
+
+test('words of philology in Traditional and Japanese text (decision 86)', () => {
+	const from = (script: 't' | 'j', target: 's' | 'jp', text: string): string => converter.convertText(target, text, 0, script).map(p => p.output).join('');
+	// A name, 著 and who edited the book; a verb and its 着 beside it stays.
+	assert.equal(from('t', 's', '李文著，張平校注'), '李文著，张平校注');
+	assert.equal(from('t', 's', '他沿著，主編跟著'), '他沿着，主编跟着');
+	assert.equal(from('t', 's', '《乾》《坤》兩卦，又說乾、坤二卦'), '《乾》《坤》两卦，又说乾、坤二卦');
+	assert.equal(from('t', 's', '餅乾、坤包'), '饼干、坤包');
+	// 冢 is great in 冢宰 and a tomb in 荒冢, for which Japanese writes 塚.
+	assert.equal(from('t', 'jp', '冢宰過荒冢'), '冢宰過荒塚');
+	assert.equal(from('j', 'jp', '冢宰'), '冢宰');
+	// Forms Japanese fonts and codes do not have.
+	assert.equal(from('t', 'jp', '拋棄、偷盜、弒君、篡位、花朵、俞樾'), '抛棄、偸盗、弑君、簒位、花朶、兪樾');
+});
