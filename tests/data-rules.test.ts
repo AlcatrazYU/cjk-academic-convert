@@ -8,7 +8,7 @@ import { Converter } from '../src/core/convert.ts';
 import { Tables } from '../src/core/tables.ts';
 import type { Target } from '../src/core/convert.ts';
 import { phraseOverrides } from '../scripts/check/phrase-overrides.ts';
-import { CORRECTIONS, parseRows, SHARED, sharedRows } from '../scripts/tables/rows.ts';
+import { CORRECTIONS, NAMES, parseRows, SHARED, sharedRows } from '../scripts/tables/rows.ts';
 import { readAs, readData, rowsFor } from './support/data.ts';
 import type { Direction } from './support/data.ts';
 
@@ -80,6 +80,16 @@ test('a shared word is there once, for targets that have no row of their own for
 	const targets = new Map<string, number>();
 	for (const r of shared) targets.set(r.source, (targets.get(r.source) ?? 0) + 1);
 	assert.deepEqual([...targets].filter(([, n]) => n > 3).map(([word]) => word), []);
+});
+
+test('a name is there once for a target, and is one name for all of them (decision 84)', () => {
+	const names = sharedRows(readData(NAMES), NAMES, '84');
+	const others = new Set([...parseRows(readData(CORRECTIONS)).filter(r => r.layer === 'word'), ...sharedRows(readData(SHARED))].map(r => `${r.scheme} ${r.source}`));
+	const keys = names.map(r => `${r.scheme} ${r.source}`);
+	assert.ok(names.length > 600, `${names.length} name rows`);
+	assert.deepEqual(keys.filter((k, i) => keys.indexOf(k) !== i || others.has(k)), []);
+	// Every target writes it, by its row here or by one of its own.
+	assert.deepEqual([...new Set(names.map(r => r.source))].flatMap(word => ['s2tw', 's2hk', 's2gov', 's2jp'].filter(s => !keys.includes(`${s} ${word}`) && !others.has(`${s} ${word}`)).map(s => `${s} ${word}`)), []);
 });
 
 // The scheme whose first stage carries each set of character rows, and the stage after it.

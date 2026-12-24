@@ -9213,7 +9213,6 @@ s2gov	word	map	米制品	米製品	no	词的边界借台湾、香港官方文字
 s2gov	word	map	米制成	米製成	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 9 处如此，无反例	usage		61	
 s2gov	word	map	精华	精華	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
 s2gov	word	map	糊里糊涂地	糊裏糊塗地	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
-s2gov	word	map	系于衡	系于衡	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
 s2gov	word	map	素日	素日	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
 s2gov	word	map	组织	組織	no	词的边界借台湾、香港官方文字：香港法例、《重編國語辭典修訂本》例句 20 处如此，无反例	usage		61	
 s2gov	word	map	组长	組長	no	词的边界借台湾、香港官方文字：和「处长」「有关」同类，无反例	usage		61	
@@ -10834,7 +10833,6 @@ s2hk	word	map	米制品	米製品	no	词的边界：香港法例、《重編國�
 s2hk	word	map	米制成	米製成	no	词的边界：香港法例、《重編國語辭典修訂本》例句 9 处如此，无反例	usage		61	
 s2hk	word	map	精华	精華	no	词的边界：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
 s2hk	word	map	糊里糊涂地	糊裏糊塗地	no	词的边界：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
-s2hk	word	map	系于衡	系于衡	no	词的边界：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
 s2hk	word	map	素日	素日	no	词的边界：香港法例、《重編國語辭典修訂本》例句 1 处如此，无反例	usage		61	
 s2hk	word	map	紧接	緊接	no	词的边界：香港法例、《重編國語辭典修訂本》例句 14 处如此，无反例	usage		61	
 s2hk	word	map	纳采取	納採取	no	词的边界：香港法例、《重編國語辭典修訂本》例句 2 处如此，无反例	usage		61	
@@ -14913,6 +14911,7 @@ s2tw	word	map	念叨	念叨	no	教育部辞典词条、行文 2 处如此，0 �
 s2tw	word	map	灵迹	靈跡	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
 s2tw	word	map	个旧	個舊	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
 s2tw	word	map	福生于微	福生於微	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
+s2tw	word	map	系于衡	系於衡	no	教育部辞典行文 1 处如此，0 处不同	dictionary		84	
 s2tw	word	map	哄传一时	哄傳一時	no	教育部辞典词条、行文 1 处如此，0 处不同	dictionary		72	
 s2tw	word	map	偏信则暗	偏信則暗	no	教育部辞典行文 2 处如此，0 处不同	usage		72	
 s2tw	word	map	鉴毛辨色	鑒毛辨色	no	教育部辞典词条、行文 3 处如此，0 处不同	dictionary		72	

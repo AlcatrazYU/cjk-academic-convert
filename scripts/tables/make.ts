@@ -5,7 +5,7 @@
 //
 // With --check nothing is written: exits non-zero where a table is not what the dictionaries and
 // corrections now give (tests/structure.test.ts does the same). Run it after a change to
-// corrections.tsv or shared.tsv: every row that changes is a word some target writes otherwise, to be looked at.
+// corrections.tsv, shared.tsv or names.tsv: every row that changes is a word some target writes otherwise, to be looked at.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
