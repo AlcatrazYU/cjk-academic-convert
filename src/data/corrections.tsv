@@ -267,7 +267,7 @@ s2gov	word	map	祝厘	祝厘	no	附件1 序号1448；TerryTian 用了附件1 以
 s2gov	word	map	米厘米突	米厘米突	no	附件1 序号1448；TerryTian 用了附件1 以外的写法（厘→釐）	standard		32	
 s2gov	word	map	彗泛画涂	彗泛畫塗	no	附件1 序号865；TerryTian 用了附件1 以外的写法（泛→氾）	standard		32	
 s2gov	word	map	荫庇	蔭庇	no	附件1 序号1420；TerryTian 用了附件1 以外的写法（荫→廕）	standard		32	
-s2gov	word	map	萨列里	薩列裏	no	附件1 序号721；TerryTian 用了附件1 以外的写法（里→裡）	standard		32	
+s2gov	word	map	萨列里	薩列里	no	附件1 序号721；TerryTian 用了附件1 以外的写法（里→裡）	standard		83	
 s2gov	word	map	范公偁	范公偁	no	附件1 无「偁」行；TerryTian 用了附件1 以外的写法（偁→稱）	standard		32	
 s2gov	word	map	柏辽兹	柏遼兹	no	附件1 无「兹」行；TerryTian 用了附件1 以外的写法（兹→茲）	standard		32	
 s2gov	word	map	潜丘札记	潛丘札記	no	附件1 序号3290；TerryTian 用了附件1 以外的写法（潜→潛）；这一行定的不是「潜」，按第 45 条写潜→潛（第 52 条核对）	standard		32	
@@ -285,9 +285,9 @@ s2gov	word	map	香熏	香熏	no	附件1 序号3119；TerryTian 用了附件1 以
 s2gov	word	map	香熏疗法	香熏療法	no	附件1 序号3119；TerryTian 用了附件1 以外的写法（熏→薰）	standard		32	
 s2gov	word	map	合中	合中	no	附件1 序号488；TerryTian 用了附件1 以外的写法（合→閣）	standard		32	
 s2gov	word	map	合儿	合兒	no	附件1 序号488；TerryTian 用了附件1 以外的写法（合→閣）	standard		32	
-s2gov	word	map	滴里嘟噜	滴裏嘟嚕	no	附件1 序号721；TerryTian 用了附件1 以外的写法（里→哩）	standard		32	
-s2gov	word	map	滴里搭拉	滴裏搭拉	no	附件1 序号721；TerryTian 用了附件1 以外的写法（里→哩）	standard		32	
-s2gov	word	map	滴里耷拉	滴裏耷拉	no	附件1 序号721；TerryTian 用了附件1 以外的写法（里→哩）	standard		32	
+s2gov	word	map	滴里嘟噜	滴里嘟嚕	no	附件1 序号721；TerryTian 用了附件1 以外的写法（里→哩）	standard		83	
+s2gov	word	map	滴里搭拉	滴里搭拉	no	附件1 序号721；TerryTian 用了附件1 以外的写法（里→哩）	standard		83	
+s2gov	word	map	滴里耷拉	滴里耷拉	no	附件1 序号721；TerryTian 用了附件1 以外的写法（里→哩）	standard		83	
 s2gov	word	map	富于想象	富於想象	no	附件1 无「象」行；TerryTian 用了附件1 以外的写法（象→像）；这一行定的不是「于」，按第 45 条写于→於（第 52 条核对）	standard		32	
 s2gov	word	map	想象	想象	no	附件1 无「象」行；TerryTian 用了附件1 以外的写法（象→像）	standard		32	
 s2gov	word	map	神魂荡飏	神魂蕩颺	no	附件1 序号6607；TerryTian 用了附件1 以外的写法（飏→揚）	standard		32	
@@ -1257,7 +1257,7 @@ s2gov	word	map	订制度假	訂製度假	no	公开错例的抢字：前一个词
 s2gov	word	map	程十发	程十髮	no	人名（画家），取头发义	usage		35	
 s2gov	word	map	凌云翰	凌雲翰	no	人名（元末明初诗人）	usage		35	
 s2gov	word	map	当当网	當當網	no	企业名	usage		35	
-s2gov	word	map	姜斋	姜齋	no	王夫之的号	usage		35	
+s2gov	word	map	姜斋	薑齋	no	王夫之的号	usage		83	
 s2gov	word	map	积累	積纍	no	辨析字典「累」词语举要（OCR 截断，按原表补）	dictionary		35	
 s2gov	word	map	倍赏累罚	倍賞纍罰	no	辨析字典「累」词语举要（OCR 截断，按原表补）	dictionary		35	
 s2gov	word	map	累教不改	纍教不改	no	辨析字典「累」词语举要（OCR 截断，按原表补）	dictionary		35	
@@ -3009,7 +3009,6 @@ t2gov	char	remove	崑	崑	no	《现代汉语规范字辨析字典》特例：异
 s2gov	word	general	并包	併包	no	简繁汉字辨析字典【正异词语举要】：并包→併包（第 45 条）	standard		45	
 s2gov	word	general	并处	併處	no	简繁汉字辨析字典【正异词语举要】：并处→併處（第 45 条）	standard		45	
 s2gov	word	general	并轨	併軌	no	简繁汉字辨析字典【正异词语举要】：并轨→併軌（第 45 条）	standard		45	
-s2gov	word	general	并校	併校	no	简繁汉字辨析字典【正异词语举要】：并校→併校（第 45 条）	standard		45	
 s2gov	word	general	并在一起	併在一起	no	简繁汉字辨析字典【正异词语举要】：并在一起→併在一起（第 45 条）	standard		45	
 s2gov	word	general	并力	並力	no	简繁汉字辨析字典【正异词语举要】：并力→並力（第 45 条）	standard		45	
 s2gov	word	general	孤凄	孤淒	no	简繁汉字辨析字典【正异词语举要】：孤凄→孤淒（第 45 条）	standard		45	
@@ -16663,13 +16662,13 @@ s2gov	word	map	复氧化物	複氧化物	no	词义；当地没有数到，借香
 s2tw	word	map	复氧化物	複氧化物	no	词义；当地没有数到，借香港法例 2 处如此，0 处不同	usage		73	
 s2hk	word	map	复氧化物	複氧化物	no	香港法例 2 处如此，0 处不同	usage		73	
 s2jp	word	map	复氧化物	複氧化物	no	词义；当地没有数到，借香港法例 2 处如此，0 处不同	usage		73	
-s2gov	word	map	来复诊	來複診	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	来复诊	來復診	no	词义；同类的词官方都如此	usage		83	
 s2tw	word	map	来复诊	來複診	no	词义；同类的词官方都如此	usage		73	
 s2gov	word	map	来复查	來複查	no	词义；同类的词官方都如此	usage		73	
 s2gov	word	map	来复试	來複試	no	词义；同类的词官方都如此	usage		73	
 s2tw	word	map	来复试	來複試	no	词义；同类的词官方都如此	usage		73	
 s2hk	word	map	来复试	來複試	no	词义；同类的词官方都如此	usage		73	
-s2gov	word	map	来复习	來複習	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	来复习	來復習	no	词义；同类的词官方都如此	usage		83	
 s2gov	word	map	显示复选	顯示複選	no	词义；同类的词官方都如此	usage		73	
 s2tw	word	map	显示复选	顯示複選	no	词义；同类的词官方都如此	usage		73	
 s2hk	word	map	显示复选	顯示複選	no	词义；同类的词官方都如此	usage		73	
@@ -16700,10 +16699,10 @@ s2gov	word	map	发苍苍	髮蒼蒼	no	词义；当地没有数到，借教育部
 s2tw	word	map	发苍苍	髮蒼蒼	no	教育部辞典行文 10 处如此，0 处不同	usage		73	
 s2hk	word	map	发苍苍	髮蒼蒼	no	词义；当地没有数到，借教育部辞典行文 10 处如此，0 处不同	usage		73	
 s2jp	word	map	发苍苍	髪蒼蒼	no	词义；当地没有数到，借教育部辞典行文 10 处如此，0 处不同	usage		73	
-s2gov	word	map	扎发	扎髮	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	扎发	紮髮	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		83	
 s2tw	word	map	扎发	紮髮	no	教育部辞典行文 3 处如此，0 处不同	usage		74	
-s2hk	word	map	扎发	扎髮	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
-s2jp	word	map	扎发	扎髪	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2hk	word	map	扎发	紮髮	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		83	
+s2jp	word	map	扎发	紮髪	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		83	
 s2gov	word	map	濯发	濯髮	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
 s2tw	word	map	濯发	濯髮	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
 s2hk	word	map	濯发	濯髮	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
@@ -16851,18 +16850,18 @@ s2gov	word	map	首批准备	首批準備	no	词义；同类的词官方都如此
 s2tw	word	map	首批准备	首批準備	no	词义；同类的词官方都如此	usage		73	
 s2hk	word	map	首批准备	首批準備	no	词义；同类的词官方都如此	usage		73	
 s2jp	word	map	首批准备	首批準備	no	词义；同类的词官方都如此	usage		73	
-s2gov	word	map	冲晒	沖曬	no	词义；当地没有数到，借香港法例 6 处如此，0 处不同	usage		73	
+s2gov	word	map	冲晒	衝曬	no	词义；当地没有数到，借香港法例 6 处如此，0 处不同	usage		83	
 s2tw	word	map	冲晒	沖晒	no	词义；当地没有数到，借香港法例 6 处如此，0 处不同	usage		73	
 s2hk	word	map	冲晒	沖曬	no	香港法例 6 处如此，0 处不同	usage		73	
-s2gov	word	map	犯冲	犯沖	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	犯冲	犯衝	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		83	
 s2tw	word	map	犯冲	犯沖	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
 s2hk	word	map	犯冲	犯沖	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
 s2tw	word	map	幼冲	幼沖	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
 s2hk	word	map	幼冲	幼沖	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
-s2gov	word	map	晁冲之	晁沖之	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
+s2gov	word	map	晁冲之	晁冲之	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		83	
 s2tw	word	map	晁冲之	晁沖之	no	教育部辞典行文 4 处如此，0 处不同	usage		73	
 s2hk	word	map	晁冲之	晁沖之	no	词义；当地没有数到，借教育部辞典行文 4 处如此，0 处不同	usage		73	
-s2gov	word	map	元行冲	元行沖	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
+s2gov	word	map	元行冲	元行冲	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		83	
 s2tw	word	map	元行冲	元行沖	no	教育部辞典行文 3 处如此，0 处不同	usage		73	
 s2hk	word	map	元行冲	元行沖	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
 s2gov	word	map	扎束	紮束	no	词义；当地没有数到，借教育部辞典行文 3 处如此，0 处不同	usage		73	
@@ -17433,7 +17432,7 @@ s2jp	word	map	计程表	計程錶	no	词义；当地没有数到，借香港法�
 s2hk	word	map	停车收费表	停車收費錶	no	香港法例 43 处如此，0 处不同	usage		73	
 s2hk	word	map	速度表	速度錶	no	香港法例 31 处如此，0 处不同	usage		73	
 s2hk	word	map	抄表	抄錶	no	香港法例 3 处如此，0 处不同	usage		73	
-s2tw	word	map	抄表	抄錶	no	词义；当地没有数到，借香港法例 3 处如此，0 处不同	usage		73	
+s2tw	word	map	抄表	抄表	no	词义；当地没有数到，借香港法例 3 处如此，0 处不同	usage		83	
 s2hk	word	map	什脏	什臟	no	香港法例 97 处如此，0 处不同	usage		73	
 s2hk	word	map	杂脏	雜臟	no	香港法例 3 处如此，0 处不同	usage		73	
 s2hk	word	map	去脏的屠体	去臟的屠體	no	香港法例 40 处如此，0 处不同	usage		73	
@@ -17505,7 +17504,7 @@ s2gov	word	map	高几倍	高幾倍	no	词义；同类的词官方都如此	usage
 s2tw	word	map	高几倍	高幾倍	no	词义；同类的词官方都如此	usage		73	
 s2hk	word	map	高几倍	高幾倍	no	词义；同类的词官方都如此	usage		73	
 s2jp	word	map	高几倍	高幾倍	no	词义；同类的词官方都如此	usage		73	
-s2gov	word	map	别嘴硬	別嘴硬	no	词义；同类的词官方都如此	usage		73	
+s2gov	word	map	别嘴硬	别嘴硬	no	词义；同类的词官方都如此	usage		83	
 s2tw	word	map	别嘴硬	別嘴硬	no	词义；同类的词官方都如此	usage		73	
 s2hk	word	map	别嘴硬	別嘴硬	no	词义；同类的词官方都如此	usage		73	
 s2jp	word	map	别嘴硬	別嘴硬	no	词义；同类的词官方都如此	usage		73	
@@ -20139,8 +20138,8 @@ s2tw	word	map	同一只股票	同一隻股票	no	量词；教育部辞典行文 
 s2hk	word	map	同一只股票	同一隻股票	no	借台湾官方文字：量词；教育部辞典行文 1 处如此	usage		74	
 s2jp	word	map	同一只股票	同一隻股票	no	借台湾官方文字：量词；教育部辞典行文 1 处如此	usage		74	
 s2tw	word	map	召并州	召并州	no	地名「并州」；教育部辞典行文 1 处如此	usage		74	
-s2hk	word	map	召并州	召並州	no	借台湾官方文字：地名「并州」；教育部辞典行文 1 处如此	usage		74	
-s2jp	word	map	召并州	召並州	no	借台湾官方文字：地名「并州」；教育部辞典行文 1 处如此	usage		74	
+s2hk	word	map	召并州	召并州	no	借台湾官方文字：地名「并州」；教育部辞典行文 1 处如此	usage		83	
+s2jp	word	map	召并州	召幷州	no	借台湾官方文字：地名「并州」；教育部辞典行文 1 处如此	usage		83	
 s2gov	word	map	释宝志	釋寶誌	no	借台湾官方文字：专名；教育部辞典行文各 1 处如此	usage		74	
 s2tw	word	map	释宝志	釋寶誌	no	专名；教育部辞典行文各 1 处如此	usage		74	
 s2hk	word	map	释宝志	釋寶誌	no	借台湾官方文字：专名；教育部辞典行文各 1 处如此	usage		74	
@@ -28397,9 +28396,6 @@ s2hk	word	map	下间久里	下間久里	no	ICU 词表（第三方日语词表）
 s2gov	word	map	不入斗	不入斗	no	ICU 词表（第三方日语词表）里的日语专名；和日文原样转过去一致	dictionary		79	
 s2tw	word	map	不入斗	不入斗	no	ICU 词表（第三方日语词表）里的日语专名；和日文原样转过去一致	dictionary		79	
 s2hk	word	map	不入斗	不入斗	no	ICU 词表（第三方日语词表）里的日语专名；和日文原样转过去一致	dictionary		79	
-s2gov	word	map	丑丑	丑丑	no	ICU 词表（第三方日语词表）里的日语专名；和日文原样转过去一致	dictionary		79	
-s2tw	word	map	丑丑	丑丑	no	ICU 词表（第三方日语词表）里的日语专名；和日文原样转过去一致	dictionary		79	
-s2hk	word	map	丑丑	丑丑	no	ICU 词表（第三方日语词表）里的日语专名；和日文原样转过去一致	dictionary		79	
 s2gov	word	map	丑之助	丑之助	no	ICU 词表（第三方日语词表）里的日语专名；和日文原样转过去一致	dictionary		79	
 s2tw	word	map	丑之助	丑之助	no	ICU 词表（第三方日语词表）里的日语专名；和日文原样转过去一致	dictionary		79	
 s2hk	word	map	丑之助	丑之助	no	ICU 词表（第三方日语词表）里的日语专名；和日文原样转过去一致	dictionary		79	
@@ -30622,21 +30618,17 @@ s2hk	word	map	谷种	穀種	no		usage		79
 s2jp	word	map	谷种	穀種	no		usage		79	
 s2gov	word	map	谷种	穀種	no		usage		79	
 s2tw	word	map	呼么喝六	呼么喝六	no		usage		79	
-s2hk	word	map	呼么喝六	呼麼喝六	no		usage		79	
-s2jp	word	map	呼么喝六	呼麼喝六	no		usage		79	
-s2gov	word	map	呼么喝六	呼麽喝六	no		usage		79	
+s2hk	word	map	呼么喝六	呼么喝六	no		usage		83	
+s2gov	word	map	呼么喝六	呼么喝六	no		usage		83	
 s2tw	word	map	么喝	么喝	no		usage		79	
-s2hk	word	map	么喝	麼喝	no		usage		79	
-s2jp	word	map	么喝	麼喝	no		usage		79	
-s2gov	word	map	么喝	麽喝	no		usage		79	
+s2hk	word	map	么喝	么喝	no		usage		83	
+s2gov	word	map	么喝	么喝	no		usage		83	
 s2tw	word	map	闲室	閑室	no	闲室元佶，日本僧人	usage		79	
 s2hk	word	map	闲室	閑室	no	闲室元佶，日本僧人	usage		79	
 s2jp	word	map	闲室	閑室	no	闲室元佶，日本僧人	usage		79	
 s2gov	word	map	闲室	閑室	no	闲室元佶，日本僧人	usage		79	
 s2tw	word	map	当宁而立	當宁而立	no	《礼记》的话	usage		79	
-s2hk	word	map	当宁而立	當寧而立	no	《礼记》的话	usage		79	
-s2jp	word	map	当宁而立	当寧而立	no	《礼记》的话	usage		79	
-s2gov	word	map	当宁而立	當寧而立	no	《礼记》的话	usage		79	
+s2gov	word	map	当宁而立	當宁而立	no	《礼记》的话	usage		83	
 s2tw	word	map	纸卷	紙捲	no	台湾官方 16:2	usage		79	
 s2hk	word	map	纸卷	紙捲	no	台湾官方 16:2	usage		79	
 s2gov	word	map	纸卷	紙捲	no	台湾官方 16:2	usage		79	
@@ -32311,17 +32303,17 @@ s2tw	word	map	里脊肉	裡脊肉	no		usage		79
 s2tw	word	map	牛里脊	牛裡脊	no		usage		79	
 s2tw	word	map	猪里脊	豬裡脊	no		usage		79	
 s2tw	word	map	回带	迴帶	no		usage		79	
-s2hk	word	map	里海	里海	no		usage		79	
-s2hk	word	map	里脊	里脊	no		usage		79	
-s2hk	word	map	里脊肉	里脊肉	no		usage		79	
-s2hk	word	map	牛里脊	牛里脊	no		usage		79	
-s2hk	word	map	牛里脊肉	牛里脊肉	no		usage		79	
-s2hk	word	map	猪里脊	豬里脊	no		usage		79	
-s2hk	word	map	猪里脊肉	豬里脊肉	no		usage		79	
+s2hk	word	map	里海	裏海	no		usage		83	
+s2hk	word	map	里脊	裏脊	no		usage		83	
+s2hk	word	map	里脊肉	裏脊肉	no		usage		83	
+s2hk	word	map	牛里脊	牛裏脊	no		usage		83	
+s2hk	word	map	牛里脊肉	牛裏脊肉	no		usage		83	
+s2hk	word	map	猪里脊	豬裏脊	no		usage		83	
+s2hk	word	map	猪里脊肉	豬裏脊肉	no		usage		83	
 s2hk	word	map	回带	回帶	no		usage		79	
-s2gov	word	map	里海	里海	no		usage		79	
-s2gov	word	map	里脊	里脊	no		usage		79	
-s2gov	word	map	里脊肉	里脊肉	no		usage		79	
+s2gov	word	map	里海	裏海	no		usage		83	
+s2gov	word	map	里脊	裏脊	no		usage		83	
+s2gov	word	map	里脊肉	裏脊肉	no		usage		83	
 s2tw	word	map	回归分析	迴歸分析	no		usage		79	
 s2tw	word	map	线性回归	線性迴歸	no		usage		79	
 s2tw	word	map	回归系数	迴歸係數	no		usage		79	
@@ -38185,4 +38177,145 @@ s2hk	word	map	面下锅	麪下鍋	no	学习文字里「面」后面接「煮、�
 s2gov	word	map	面下锅	麵下鍋	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
 s2jp	word	map	面下锅	麺下鍋	no	学习文字里「面」后面接「煮、下锅」的，都写「麵」	usage		80	
 s2gov	word	map	老历史	老歷史	no	「老历」（舊曆）不能切断「历史」	usage		80	
-s2jp	word	map	连系	連系	no	日本法令写「系統連系」（电网）	usage		81	
+s2jp	word	map	连系	連系	no	日本法令写「系統連系」（电网）	usage		81
+# Decision 83 (2026-12-24): words the targets did not agree on the sense of (senses.tsv), as the official texts of each write them.
+s2gov	word	map	一杆	一桿	no	辨析字典 桿4:杆2	usage		83	
+s2gov	word	map	中央	中央	no	常用词，免得后面的字切成「疗愈、央托」	usage		83	
+s2gov	word	map	乾面	乾麵	no	辨析字典 麵2:面0	usage		83	
+s2gov	word	map	分卷窗格	分卷窗格	no	「分卷」加「窗格」	usage		83	
+s2gov	word	map	刮去	刮去	no	辨析字典 刮1:颳0	usage		83	
+s2gov	word	map	医疗	醫療	no	常用词，免得后面的字切成「疗愈、央托」	usage		83	
+s2gov	word	map	古历史	古歷史	no	「古历」（舊曆）不能切断「历史」	usage		83	
+s2gov	word	map	喜舍弟	喜舍弟	no	「喜」加「舍弟」，不是「喜捨」	usage		83	
+s2gov	word	map	复査	復查	no	辨析字典 復1:複0	usage		83	
+s2gov	word	map	复诊	復診	no	辨析字典 復1:複0	usage		83	
+s2gov	word	map	央托	央託	no	辨析字典 託1:托1	usage		83	
+s2gov	word	map	干化妆	幹化妝	no	动词「干」加「化妆」，不是「乾化」	usage		83	
+s2gov	word	map	干化学	幹化學	no	动词「干」加「化学」，不是「乾化」	usage		83	
+s2gov	word	map	干化工	幹化工	no	动词「干」加「化工」，不是「乾化」	usage		83	
+s2gov	word	map	并校准	並校準	no	「并」加「校准」，不是合并学校	usage		83	
+s2gov	word	map	并校定	並校定	no	「并」加「校定」，不是合并学校	usage		83	
+s2gov	word	map	并校对	並校對	no	「并」加「校对」，不是合并学校	usage		83	
+s2gov	word	map	并校正	並校正	no	「并」加「校正」，不是合并学校	usage		83	
+s2gov	word	map	并校验	並校驗	no	「并」加「校验」，不是合并学校	usage		83	
+s2gov	word	map	托收	託收	no	辨析字典 託1:托1	usage		83	
+s2gov	word	map	折合	折合	no	辨析字典 折1:摺0	usage		83	
+s2gov	word	map	抵几	抵幾	no	「能抵几天」；作矮桌子讲的「抵几」极少见	usage		83	
+s2gov	word	map	挽幛	輓幛	no	辨析字典 輓1:挽1	usage		83	
+s2gov	word	map	撤点并校	撤點併校	no	辨析字典：并校↔併校（第 45 条）；单说「并校」多半是「并」加「校对、校验」	usage		83	
+s2gov	word	map	早上	早上	no	常用词，免得「早上冲咖啡」切成「上冲」	usage		83	
+s2gov	word	map	晚上	晚上	no	常用词，免得「早上冲咖啡」切成「上冲」	usage		83	
+s2gov	word	map	治疗	治療	no	常用词，免得后面的字切成「疗愈、央托」	usage		83	
+s2gov	word	map	照准	照准	no	辨析字典 准3:準1	usage		83	
+s2gov	word	map	理疗	理療	no	常用词，免得后面的字切成「疗愈、央托」	usage		83	
+s2gov	word	map	蒙蔽	蒙蔽	no	辨析字典 蒙2:矇0	usage		83	
+s2gov	word	map	诊疗	診療	no	常用词，免得后面的字切成「疗愈、央托」	usage		83	
+s2gov	word	map	院舍施行	院舍施行	no	「院舍」加「施行」	usage		83	
+s2gov	word	map	黑客松	黑客松	no	外来词，「松」只记音	usage		83	
+s2hk	word	map	中央	中央	no	常用词，免得后面的字切成「疗愈、央托」	usage		83	
+s2hk	word	map	乾面	乾麪	no	法例 麪1:面0	usage		83	
+s2hk	word	map	供托	供託	no	法例 託2:托0	usage		83	
+s2hk	word	map	准后	准後	no	法例 准159:準10	usage		83	
+s2hk	word	map	刮去	刮去	no	法例 刮1:颳0	usage		83	
+s2hk	word	map	制热	製熱	no	法例 製2:制1	usage		83	
+s2hk	word	map	制酒	製酒	no	法例 製2:制3	usage		83	
+s2hk	word	map	割制	割製	no	法例 製3:制0	usage		83	
+s2hk	word	map	医疗	醫療	no	常用词，免得后面的字切成「疗愈、央托」	usage		83	
+s2hk	word	map	压力表	壓力表	no	法例 表7:錶1	usage		83	
+s2hk	word	map	喜舍弟	喜舍弟	no	「喜」加「舍弟」，不是「喜捨」	usage		83	
+s2hk	word	map	地方志	地方志	no	法例 志2:誌0	usage		83	
+s2hk	word	map	复层	複層	no	法例 複1:復0	usage		83	
+s2hk	word	map	干化	乾化	no	法例 乾1:幹0	usage		83	
+s2hk	word	map	干化妆	幹化妝	no	动词「干」加「化妆」，不是「乾化」	usage		83	
+s2hk	word	map	干化学	幹化學	no	动词「干」加「化学」，不是「乾化」	usage		83	
+s2hk	word	map	干化工	幹化工	no	动词「干」加「化工」，不是「乾化」	usage		83	
+s2hk	word	map	广范	廣範	no	法例 範2:范0	usage		83	
+s2hk	word	map	托收	託收	no	法例 託20:托3	usage		83	
+s2hk	word	map	托送	託送	no	法例 託1:托0	usage		83	
+s2hk	word	map	折合	折合	no	法例 折1:摺9	usage		83	
+s2hk	word	map	方志	方志	no	法例 志2:誌0	usage		83	
+s2hk	word	map	早上	早上	no	常用词，免得「早上冲咖啡」切成「上冲」	usage		83	
+s2hk	word	map	晚上	晚上	no	常用词，免得「早上冲咖啡」切成「上冲」	usage		83	
+s2hk	word	map	治疗	治療	no	常用词，免得后面的字切成「疗愈、央托」	usage		83	
+s2hk	word	map	焙制	焙製	no	法例 製3:制1	usage		83	
+s2hk	word	map	照准	照准	no	法例 准11:準0	usage		83	
+s2hk	word	map	理疗	理療	no	常用词，免得后面的字切成「疗愈、央托」	usage		83	
+s2hk	word	map	糖制	糖製	no	法例 製3:制0	usage		83	
+s2hk	word	map	罪犯冲	罪犯衝	no	「罪犯」加「冲出」，不是「犯沖」	usage		83	
+s2hk	word	map	诊疗	診療	no	常用词，免得后面的字切成「疗愈、央托」	usage		83	
+s2hk	word	map	革制	革製	no	法例 製6:制0	usage		83	
+s2hk	word	map	预托	預託	no	法例 託17:托0	usage		83	
+s2hk	word	map	黑客松	黑客松	no	外来词，「松」只记音	usage		83	
+s2jp	word	map	中央	中央	no	常用词，免得后面的字切成「疗愈、央托」	usage		83	
+s2jp	word	map	医疗	医療	no	常用词，免得后面的字切成「疗愈、央托」	usage		83	
+s2jp	word	map	喜舍弟	喜舍弟	no	「喜」加「舍弟」，不是「喜捨」	usage		83	
+s2jp	word	map	干化妆	幹化粧	no	动词「干」加「化妆」，不是「乾化」	usage		83	
+s2jp	word	map	干化学	幹化学	no	动词「干」加「化学」，不是「乾化」	usage		83	
+s2jp	word	map	干化工	幹化工	no	动词「干」加「化工」，不是「乾化」	usage		83	
+s2jp	word	map	早上	早上	no	常用词，免得「早上冲咖啡」切成「上冲」	usage		83	
+s2jp	word	map	晚上	晩上	no	常用词，免得「早上冲咖啡」切成「上冲」	usage		83	
+s2jp	word	map	治疗	治療	no	常用词，免得后面的字切成「疗愈、央托」	usage		83	
+s2jp	word	map	理疗	理療	no	常用词，免得后面的字切成「疗愈、央托」	usage		83	
+s2jp	word	map	西冲	西沖	no	法令 沖1:衝0	usage		83	
+s2jp	word	map	诊疗	診療	no	常用词，免得后面的字切成「疗愈、央托」	usage		83	
+s2jp	word	map	黑客松	黒客松	no	外来词，「松」只记音	usage		83	
+s2tw	word	map	中央	中央	no	常用词，免得后面的字切成「疗愈、央托」	usage		83	
+s2tw	word	map	乾面	乾麵	no	官方文字 麵8:面0	usage		83	
+s2tw	word	map	修制	修製	no	官方文字 製2:制1	usage		83	
+s2tw	word	map	共御	共禦	no	官方文字 禦2:御0	usage		83	
+s2tw	word	map	准后	准後	no	官方文字 准7:準3	usage		83	
+s2tw	word	map	刮台风	颳颱風	no	官方文字 颳2:刮0	usage		83	
+s2tw	word	map	制帽	製帽	no	官方文字 製2:制0	usage		83	
+s2tw	word	map	制曲	製曲	no	官方文字 製3:制1	usage		83	
+s2tw	word	map	制果	製果	no	官方文字 製3:制1	usage		83	
+s2tw	word	map	制砖	製磚	no	官方文字 製5:制0	usage		83	
+s2tw	word	map	制酒	製酒	no	官方文字 製17:制1	usage		83	
+s2tw	word	map	医疗	醫療	no	常用词，免得后面的字切成「疗愈、央托」	usage		83	
+s2tw	word	map	卷儿	捲兒	no	官方文字 捲7:卷1	usage		83	
+s2tw	word	map	历学	曆學	no	官方文字 曆1:歷0	usage		83	
+s2tw	word	map	古历	古曆	no	官方文字 曆3:歷3	usage		83	
+s2tw	word	map	号钟	號鐘	no	官方文字 鐘2:鍾2	usage		83	
+s2tw	word	map	喜舍	喜捨	no	官方文字 捨4:舍2	usage		83	
+s2tw	word	map	喜舍弟	喜舍弟	no	「喜」加「舍弟」，不是「喜捨」	usage		83	
+s2tw	word	map	复层	複層	no	官方文字 複1:復0	usage		83	
+s2tw	word	map	复査	複查	no	官方文字 複5:復1	usage		83	
+s2tw	word	map	复衣	複衣	no	官方文字 複1:復0	usage		83	
+s2tw	word	map	复调	複調	no	官方文字 複1:復1	usage		83	
+s2tw	word	map	大饥	大饑	no	官方文字 饑9:飢2	usage		83	
+s2tw	word	map	干化	乾化	no	官方文字 乾2:幹0	usage		83	
+s2tw	word	map	干化妆	幹化妝	no	动词「干」加「化妆」，不是「乾化」	usage		83	
+s2tw	word	map	干化学	幹化學	no	动词「干」加「化学」，不是「乾化」	usage		83	
+s2tw	word	map	干化工	幹化工	no	动词「干」加「化工」，不是「乾化」	usage		83	
+s2tw	word	map	干潮	乾潮	no	官方文字 乾1:幹0	usage		83	
+s2tw	word	map	徽志	徽誌	no	官方文字 誌2:志0	usage		83	
+s2tw	word	map	拉制	拉製	no	官方文字 製3:制0	usage		83	
+s2tw	word	map	早上	早上	no	常用词，免得「早上冲咖啡」切成「上冲」	usage		83	
+s2tw	word	map	晚上	晚上	no	常用词，免得「早上冲咖啡」切成「上冲」	usage		83	
+s2tw	word	map	松爽	鬆爽	no	官方文字 鬆3:松0	usage		83	
+s2tw	word	map	松骨	鬆骨	no	官方文字 鬆2:松0	usage		83	
+s2tw	word	map	治疗	治療	no	常用词，免得后面的字切成「疗愈、央托」	usage		83	
+s2tw	word	map	淨发	淨髮	no	官方文字 髮3:發0	usage		83	
+s2tw	word	map	滴里嘟噜	滴里嘟嚕	no	官方文字 里3:哩0	usage		83	
+s2tw	word	map	滴里搭拉	滴里搭拉	no	官方文字 里1:哩0	usage		83	
+s2tw	word	map	煮干贝	煮干貝	no	「煮」加「干貝」（教育部辞典词头）	usage		83	
+s2tw	word	map	理疗	理療	no	常用词，免得后面的字切成「疗愈、央托」	usage		83	
+s2tw	word	map	私制	私製	no	官方文字 製1:制1	usage		83	
+s2tw	word	map	秋征	秋徵	no	官方文字 徵1:征0	usage		83	
+s2tw	word	map	米曲	米麴	no	官方文字 麴1:曲0	usage		83	
+s2tw	word	map	糖制	糖製	no	官方文字 製11:制0	usage		83	
+s2tw	word	map	系裙子	繫裙子	no	官方文字 繫1:系0	usage		83	
+s2tw	word	map	纺制	紡製	no	官方文字 製4:制0	usage		83	
+s2tw	word	map	绵制	綿製	no	官方文字 製1:制0	usage		83	
+s2tw	word	map	罪犯冲	罪犯衝	no	「罪犯」加「冲出」，不是「犯沖」	usage		83	
+s2tw	word	map	翻卷	翻捲	no	官方文字 捲3:卷0	usage		83	
+s2tw	word	map	被卷	被捲	no	官方文字 捲10:卷0	usage		83	
+s2tw	word	map	诊疗	診療	no	常用词，免得后面的字切成「疗愈、央托」	usage		83	
+s2tw	word	map	谨制	謹製	no	官方文字 製1:制0	usage		83	
+s2tw	word	map	负托	負託	no	官方文字 託2:托0	usage		83	
+s2tw	word	map	革制	革製	no	官方文字 製34:制1	usage		83	
+s2tw	word	map	风流别致	風流別致	no	官方文字 致2:緻0	usage		83	
+s2tw	word	map	饥岁	饑歲	no	官方文字 饑7:飢0	usage		83	
+s2tw	word	map	饥歉	饑歉	no	官方文字 饑1:飢0	usage		83	
+s2tw	word	map	黄曲	黃麴	no	官方文字 麴3:曲0	usage		83	
+s2tw	word	map	黑客松	黑客松	no	外来词，「松」只记音	usage		83	
+s2tw	word	map	𬪩郁	醲郁	no	官方文字 郁5:鬱0	usage		83	

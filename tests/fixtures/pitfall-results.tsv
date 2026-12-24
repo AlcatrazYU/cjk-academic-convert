@@ -10,14 +10,11 @@ s2t-annex.corpus:103	s2hk	trap 0	silent unoffered	朮 want 术
 s2t-annex.corpus:103	s2tw	trap 0	silent unoffered	朮 want 术
 s2t-annex.corpus:104	s2hk	trap 0	silent unoffered	朮 want 术
 s2t-annex.corpus:104	s2tw	trap 0	silent unoffered	朮 want 术
-s2t-annex.corpus:161	s2hk	trap 0	silent unoffered	發 want 髮
-s2t-annex.corpus:161	s2tw	trap 0	silent unoffered	發 want 髮
 s2t-annex.corpus:203	s2tw	trap 0	silent unoffered	畫 want 劃
 s2t-annex.corpus:252	s2hk	trap 0	silent unoffered	伙 want 夥
 s2t-annex.corpus:252	s2tw	trap 0	silent unoffered	伙 want 夥
 s2t-annex.corpus:349	s2tw	trap 0	silent unoffered	滷 want 鹵
 s2t-annex.corpus:352	s2gov	trap 0	folded	鹵 want 滷
-s2t-annex.corpus:360	s2hk	trap 0	silent unoffered	矇 want 蒙
 s2t-annex.corpus:372	s2gov	trap 0	silent unoffered	困 want 睏
 s2t-annex.corpus:372	s2hk	trap 0	silent unoffered	困 want 睏
 s2t-annex.corpus:372	s2tw	trap 0	silent unoffered	困 want 睏
@@ -29,8 +26,6 @@ s2t-annex.corpus:388	s2tw	trap 0	listed	餘 want 余
 s2t-annex.corpus:529	s2gov	trap 0	silent unoffered	舍 want 捨
 s2t-annex.corpus:529	s2hk	trap 0	silent unoffered	舍 want 捨
 s2t-annex.corpus:529	s2tw	trap 0	silent unoffered	舍 want 捨
-s2t-annex.corpus:543	s2hk	trap 0	folded	卷 want 捲
-s2t-annex.corpus:543	s2tw	trap 0	folded	卷 want 捲
 s2t-annex.corpus:560	s2hk	trap 0	silent unoffered	衚 want 胡
 s2t-annex.corpus:560	s2tw	trap 0	silent unoffered	衚 want 胡
 s2t-annex.corpus:65	s2hk	trap 0	listed	雲 want 云
@@ -39,7 +34,6 @@ s2t-annex.corpus:654	s2hk	trap 0	folded	須 want 鬚
 s2t-annex.corpus:654	s2tw	trap 0	folded	須 want 鬚
 s2t-annex.corpus:685	s2tw	trap 0	silent unoffered	致 want 緻
 s2t-annex.corpus:733	s2gov	trap 0	folded	塗 want 涂
-s2t-annex.corpus:794	s2hk	trap 0	silent unoffered	矇 want 蒙
 t2s-annex.corpus:135	t2s	trap 0	listed	着 want 著
 t2s-annex.corpus:19	t2s	trap 0	folded	专 want 耑
 t2s-annex.corpus:27	t2s	trap 0	folded	宁 want 甯

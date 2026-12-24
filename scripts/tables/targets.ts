@@ -46,8 +46,9 @@ export function foreignTo(target: Target, layers: Layers, rows: readonly Row[], 
 		}
 	}
 	// What our rows write, the target writes (Hong Kong line names keep 綫): a remove row's result is what
-	// it takes away, a near row's is the characters beside.
-	for (const r of rowsOf(rows, ids)) if (r.action !== 'remove' && r.action !== 'near') for (const c of r.result.join('')) foreign.delete(c);
+	// it takes away, a near row's is the characters beside. A shared word is no evidence: it says what a word of
+	// Simplified text means, not that the target knows the character (么喝 in Japanese left 那么 as it stood).
+	for (const r of rowsOf(rows, ids)) if (!r.shared && r.action !== 'remove' && r.action !== 'near') for (const c of r.result.join('')) foreign.delete(c);
 	return foreign;
 }
 

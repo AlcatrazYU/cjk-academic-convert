@@ -21,6 +21,8 @@ export interface Row {
 	level: string;
 	gloss: string;
 	decision: string;
+	// From shared.tsv: a sense taken over from the other targets, for Simplified text only.
+	shared?: true;
 }
 
 export function parseRows(text: string): Row[] {
@@ -40,7 +42,7 @@ export function sharedRows(text: string): Row[] {
 	return lines.flatMap(line => {
 		const [source = '', ...cells] = line.split('\t');
 		if (!cells.some(c => c) || cells.length > targets.length || cells.some(c => c && [...c].length !== [...source].length)) throw new Error(`shared.tsv: ${line}`);
-		return cells.flatMap((result, k): Row[] => (result ? [{ scheme: `s2${targets[k]}`, layer: 'word', action: 'map', source, result: [result], doubt: false, basis: '', level: 'usage', gloss: '', decision: '82' }] : []));
+		return cells.flatMap((result, k): Row[] => (result ? [{ scheme: `s2${targets[k]}`, layer: 'word', action: 'map', source, result: [result], doubt: false, basis: '', level: 'usage', gloss: '', decision: '82', shared: true }] : []));
 	});
 }
 
