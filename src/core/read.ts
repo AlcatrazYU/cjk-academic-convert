@@ -4,11 +4,10 @@
 
 import type { Cues } from './cues.ts';
 import type { Vocabulary } from './cut.ts';
+import type { Evidence } from './evidence.ts';
 import { isHan } from './han.ts';
 import { InvariantError, mergePlaces, unique } from './place.ts';
 import type { Place, PlaceKind } from './place.ts';
-import { settledBy } from './rules/beside.ts';
-import type { Neighbours } from './rules/beside.ts';
 import type { ZhuRule } from './rules/zhu.ts';
 import type { Table, TableRow, Taken } from './table.ts';
 
@@ -21,7 +20,9 @@ export interface Column {
 	// Ordinary words, where the text can be cut by them: Simplified.
 	vocabulary: Vocabulary | null;
 	pinned: ReadonlySet<string>;
-	near: ReadonlyMap<string, Neighbours>;
+	// What settles a character no word settles, and the words that are never asked about.
+	evidence: Evidence;
+	certain: ReadonlySet<string>;
 	zhu: ZhuRule | null;
 	cues: Cues;
 	rare: ReadonlyMap<string, readonly string[]>;
@@ -48,7 +49,7 @@ export interface Written {
 }
 
 export function read(column: Column, source: string): Written {
-	const { tables: [first, then], vocabulary, pinned, near, zhu, cues, rare, agreed } = column;
+	const { tables: [first, then], vocabulary, pinned, evidence, certain, zhu, cues, rare, agreed } = column;
 	const src = [...source];
 	// A compatibility ideograph is read as its unified character, unless the table has it.
 	const text = COMPATIBILITY.test(source) ? src.map(c => (COMPATIBILITY.test(c) && !first.get(c) ? c.normalize('NFC') : c)) : src;
@@ -85,21 +86,40 @@ export function read(column: Column, source: string): Written {
 			if (c === zhu.zhu) beside(i, zhu.at(source, at[i]!, out[i]!, spans, vernacular));
 		});
 	}
-	// A character older texts write otherwise, alone in vernacular text (他藉風力飛行: 借).
-	if (vernacular) for (const t of taken) {
-		const today = t.end - t.start === 1 ? near.get(src[t.start]!)?.today : null;
-		if (today) beside(t.start, today);
+	// What no word settles, what stands beside it does: a character alone, a word written two ways, a place
+	// a word leaves open.
+	const settled = new Set<number>();
+	const rewritten: Array<{ start: number; end: number; was: string }> = [];
+	const settle = (start: number, end: number): void => {
+		const verdict = evidence.at(text, start, end, vernacular);
+		if (!verdict) return;
+		if (verdict.sure) for (let i = start; i < end; i++) settled.add(i);
+		const was = out.slice(start, end).join('');
+		if (verdict.form === null || verdict.form === was) return;
+		[...verdict.form].forEach((c, k) => beside(start + k, c));
+		rewritten.push({ start, end, was });
+	};
+	for (const t of taken) {
+		settle(t.start, t.end);
+		for (const p of t.row?.places ?? []) if (p.asked && p.end - p.start < t.end - t.start) settle(t.start + p.start, t.start + p.end);
 	}
 
 	const places: Place[] = [];
 	const pin = (start: number, form: string): string => (pinned.size ? [...form].map((c, i) => (pinned.has(src[start + i]!) ? src[start + i]! : c)).join('') : form);
+	// Whether every character the choices write differently is settled.
+	const told = (start: number, choices: readonly string[]): boolean => {
+		const [first, ...others] = choices.map(f => [...f]);
+		return first!.every((c, k) => others.every(f => f[k] === c) || settled.has(start + k));
+	};
 	const add = (start: number, end: number, forms: readonly string[], kind: PlaceKind, folded: boolean, gloss: string): void => {
 		const choices = unique([out.slice(start, end).join(''), ...forms.map(f => pin(start, f))]).filter(f => [...f].length === end - start);
 		if (choices.length < 2) return;
 		const word = src.slice(start, end).join('');
-		places.push({ start, end, source: word, choices, kind, folded: folded || settledBy(near.get(word), src[start - 1], src[end], vernacular), gloss });
+		places.push({ start, end, source: word, choices, kind, folded: folded || certain.has(word) || told(start, choices), gloss });
 	};
 	for (const t of taken) for (const p of t.row?.places ?? []) add(t.start + p.start, t.start + p.end, p.forms, 'multiple', !p.asked, p.gloss);
+	// What the tables would write is offered wherever the evidence writes something else.
+	for (const { start, end, was } of rewritten) add(start, end, [was], 'multiple', true, '');
 	// A form the second table offers inside a word of the first stands for the whole word.
 	let k = 0;
 	for (const t of second ?? []) for (const p of t.row?.places ?? []) {

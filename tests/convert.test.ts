@@ -260,7 +260,7 @@ test('only places with two ordinary meanings are asked about (decision 59)', () 
 	const cases: Array<['gov' | 'tw' | 'hk' | 'jp' | 's', string, string[]]> = [
 		// Two meanings: asked, whichever is written.
 		['tw', '余以为不然', ['餘以為不然', '餘/余']],
-		['tw', '这个时间不准', ['這個時間不准', '不准/不準']],
+		['tw', '这个时间不准', ['這個時間不準']],
 		['gov', '才', ['纔', '纔/才']],
 		['s', '魯迅著', ['鲁迅着', '着/著']],
 		['tw', '仓库长300里', ['倉庫長300里', '0里/0裡']],

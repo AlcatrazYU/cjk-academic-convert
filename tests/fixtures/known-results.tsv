@@ -24,17 +24,9 @@ asks.corpus:32	to-hk	trap 0	listed	創制 want 創製
 asks.corpus:32	to-jp	trap 0	listed	創制 want 創製
 asks.corpus:32	to-tw	trap 0	listed	創制 want 創製
 asks.corpus:34	to-gov	trap 0	listed	編製 want 編制
-asks.corpus:37	to-gov	trap 0	listed	衹 want 隻
-asks.corpus:37	to-hk	trap 0	listed	只 want 隻
-asks.corpus:37	to-jp	trap 0	listed	只 want 隻
-asks.corpus:37	to-tw	trap 0	listed	只 want 隻
 asks.corpus:40	to-hk	trap 0	folded unoffered	蒙對 want 矇對
 asks.corpus:40	to-tw	trap 0	folded unoffered	蒙對 want 矇對
 asks.corpus:42	to-gov	trap 0	listed	幹枝 want 乾枝
-asks.corpus:6	to-gov	trap 0	listed	不准 want 不準
-asks.corpus:6	to-hk	trap 0	listed	不准 want 不準
-asks.corpus:6	to-jp	trap 0	listed	不准 want 不準
-asks.corpus:6	to-tw	trap 0	listed	不准 want 不準
 plain.corpus:11	to-gov	trap 0	silent unoffered	才 want 纔
 plain.corpus:13	to-gov	trap 1	silent unoffered	衝 want 沖
 plain.corpus:6	to-gov	trap 0	folded	面 want 麵

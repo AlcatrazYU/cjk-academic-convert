@@ -95,7 +95,9 @@ test('every character row takes effect in its stage (decision 50 (2))', () => {
 		checked++;
 		const st = STAGE[r.scheme]!;
 		const run = readAs(tables, st.id, r.source);
-		const want = r.result.map(x => after(st.next, x));
+		// A row that keeps a character of Japanese text (咲) keeps it through both stages.
+		const keeps = r.scheme.startsWith('jp') && r.action === 'map' && r.result[0] === r.source;
+		const want = keeps ? r.result : r.result.map(x => after(st.next, x));
 		const choices = new Set([run.output, ...run.places.flatMap(p => p.choices)]);
 		const place = run.places[0];
 		const ok =
@@ -162,6 +164,7 @@ test('every character row is written or offered through the whole pipeline (deci
 				if (basis === 'common' && got !== r.source) wrong.push(`${r.scheme} ${r.action} ${r.source} ${target}: ${got}`);
 				continue;
 			}
+			else if (r.scheme.startsWith('jp') && r.action === 'map' && r.result[0] === r.source) want = r.result;
 			else if ((r.action === 'map' || r.action === 'default') && STAGE[r.scheme]) want = [after(STAGE[r.scheme]!.next, r.result[0]!)];
 			else continue;
 			checked++;

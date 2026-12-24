@@ -6,9 +6,8 @@ import { Cues } from './cues.ts';
 import { Vocabulary } from './cut.ts';
 import { parseScriptTable } from './detect.ts';
 import type { Script, ScriptTable } from './detect.ts';
+import { Evidence, parseBeside } from './evidence.ts';
 import type { Column } from './read.ts';
-import { parseNear } from './rules/beside.ts';
-import type { Neighbours } from './rules/beside.ts';
 import { ZhuRule } from './rules/zhu.ts';
 import { Table } from './table.ts';
 
@@ -24,6 +23,9 @@ export const ORDINARY = 'src/data/tables/words.tsv';
 export const RULES = 'src/data/tables/rules.tsv';
 export const SCRIPTS = 'src/data/tables/scripts.tsv';
 export const CUES = 'src/data/cues.tsv';
+// What settles the characters of Simplified text no word settles, a file per target.
+export const EVIDENCE: Partial<Record<Target, string>> = { gov: 'src/data/evidence/gov.tsv', tw: 'src/data/evidence/tw.tsv', hk: 'src/data/evidence/hk.tsv', jp: 'src/data/evidence/jp.tsv' };
+const WHOLE_WORD = '_*';
 // The Traditional table as Japanese text is read by it: a column of its own where it differs.
 export const AFTER_JAPANESE = 'j.';
 export const NO_ROW = '-';
@@ -125,7 +127,10 @@ export class Tables {
 		return this.once(`column ${script} ${target}`, () => {
 			const id = `${script}>${target}`;
 			const cues = this.cues();
-			const near: ReadonlyMap<string, Neighbours> = parseNear(this.of(`${id} near`));
+			const own = script === 's' ? EVIDENCE[target] : undefined;
+			const evidence = new Evidence(own ? this.read(own) : '');
+			const beside = this.of(`${id} near`).filter(([, rule]) => rule !== WHOLE_WORD).map(([source, rule]) => [source, parseBeside(source, rule)] as const);
+			for (const [source, rule] of beside) evidence.settle(source, rule);
 			const words = (kind: string): ReadonlySet<string> => new Set(this.of(`${id} ${kind}`).map(([, w]) => w));
 			const zhu = script === 't' ? ZHU[target] : undefined;
 			return {
@@ -134,8 +139,9 @@ export class Tables {
 				target,
 				vocabulary: script === 's' ? this.vocabulary() : null,
 				pinned: this.chars(`${id} pinned`),
-				near,
-				zhu: zhu ? new ZhuRule(cues, near.get(cues.one('zhu')), { kept: words('zhu'), changed: words('zhe') }, zhu.writesZhu) : null,
+				evidence,
+				certain: new Set(this.of(`${id} near`).filter(([, rule]) => rule === WHOLE_WORD).map(([source]) => source)),
+				zhu: zhu ? new ZhuRule(cues, beside.find(([source]) => source === cues.one('zhu'))?.[1], { kept: words('zhu'), changed: words('zhe') }, zhu.writesZhu) : null,
 				cues,
 				rare: target === 's' && script !== 's' ? new Map(this.of('s rare').map(([c, forms]) => [c, forms.split(' ')])) : new Map(),
 				agreed: this.chars(`${target} agreed`),

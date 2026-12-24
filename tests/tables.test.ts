@@ -7,6 +7,7 @@ import { cellText, parseCell, Table } from '../src/core/table.ts';
 import { read } from '../src/core/read.ts';
 import type { Column } from '../src/core/read.ts';
 import { Cues } from '../src/core/cues.ts';
+import { Evidence } from '../src/core/evidence.ts';
 import { CUES } from '../src/core/tables.ts';
 import { Layers } from '../scripts/tables/layers.ts';
 import { parseDictionary, rareForms, reverseDictionary } from '../scripts/tables/opencc.ts';
@@ -48,7 +49,7 @@ test('a character description stays together', () => {
 	assert.equal(new Table([['木', '林']]).write('⿰木木木'), '⿰木木林');
 });
 
-const column = (...tables: [Table, Table?]): Column => ({ id: 'x', target: 'tw', tables, vocabulary: null, pinned: new Set(), near: new Map(), zhu: null, cues: new Cues(readData(CUES)), rare: new Map(), agreed: new Set() });
+const column = (...tables: [Table, Table?]): Column => ({ id: 'x', target: 'tw', tables, vocabulary: null, pinned: new Set(), evidence: new Evidence(''), certain: new Set(), zhu: null, cues: new Cues(readData(CUES)), rare: new Map(), agreed: new Set() });
 
 test('two words that share a character are listed where they write it differently, not where they agree', () => {
 	const t = new Table([['甲乙', '甲一'], ['乙丙', '二丙'], ['丙丁', '丙丁']]);

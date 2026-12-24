@@ -47,7 +47,8 @@ export function surnames(rows: ReadonlyMap<string, Surname>, column: Column, w: 
 			offer(row.forms, i);
 			return;
 		}
-		if (row?.forms.includes(out[i]!) && !w.places.some(q => q.start <= i && i < q.end && q.end - q.start > 1)) {
+		// What stands beside a character says less than that it is a surname.
+		if (row && (row.forms.includes(out[i]!) || w.basis[i] === 'beside') && !w.places.some(q => q.start <= i && i < q.end && q.end - q.start > 1)) {
 			out[i] = surname!;
 			w.basis[i] = 'surname';
 			w.places = [...w.places.filter(q => q.start !== i), { start: i, end: i + 1, source: c, choices: [...row.forms], kind: 'multiple' as const, folded: true, gloss: row.gloss }];

@@ -1,0 +1,70 @@
+# What settles a character of Simplified text for gov, where no word does, or a word written two ways (src/core/evidence.ts explains a pattern):
+# what it is, the form ('?': it may be either; '=': as the tables write it, for certain; a form and '?': likely, and still asked about), patterns, each with its weight as its last letter.
+# Counted by a program from official texts; not to be edited by hand (decision 79).
+丑	=	貌_O 之_O _的N
+云	雲	^a_碟^l ^a_碟g a_碟^g ^顾_^Z _碟^Z a_碟Z 的_^Z ^_从龙Y ^湘_X 的_U ^李_T 大_寺T 天之_T 湘_T _长S _之Q _卿Q _外Q _间Q 暮_Q _飞P 范_P 黄_P _上O _收O _的O _起O 与_O 以_O 山_O 朱_O 水_O 轻_O 逸_O _兴N _岩N _生N _而N _雷N 五_N 垂_N 片_N
+云	云	朱梅_传^g 科_^X ^或_U
+云	云?	^便_我能e ^自_良家e 亦何_及^e 若弗_来^e 北斗_^Y 杂当_^Y ^_是东X 为乐_^X 从珂_^X 令史_^X 何足_^X 宋江_^X 山助_^X 庆甫_^X 张千_^X
+云	雲?	^暮_收尽e ^范_传^e ^黄_城边e 史湘_来了e 若轻_之蔽e 衬以_雷纹e 起兮_飞扬e 里暮_平^e 雨急_飞^e 风动_兴^e ^大_寺Y 日暮_^Y ^水_楼X ^苏_卿X 与_齐^X 乃_长^X 史湘_^X 字_长^X 戴垂_^X 清_之流X 湘_听了X 素知_长X 遇孟_卿X 顾_侍御X _丫头S 在_上S _上的R _外悬R _外飘R _岩昙R _遮尽R 傅彩_R 暮_归R 被_遮R
+余	餘	^陔_丛考f ^敷_着一e 一襟_恨宫e 其闰_也^e 挥麈_话^e 公尺_^d 尺_^Z 览志_^Z ^_类推Y 公分_^Y ^_页自X 万里_^X 两旁_幅X 于姑_^X 后岁_^X 居岁_^X 黑甜_^X ^_皆W ^_者W 岁_^V ^岁_T 尺_T _粱肉S 无复_S 千_Q 万_P _财O 陈_O _传N _的N 下_N 寸_N
+余	余	^长_佩之e 郁邑_侘傺e ^_不能Y 矢贯_手Y ^_平生X ^_懋学X ^_遭世X ^自_为X 不知_之X 告_以不X 女嫉_之X 见请_赋X ^_谓T 告_以T _荩臣S _马于S 察_之S _之行R _吾水R 诮_之R 为_P _亦O _大O _家O _有O 见_N
+准	=	的_Q _没O 而_N 何_N
+出	齣	^这_大戏e 十五_^Y 一〇_X 十四_^X 二〇_U 四〇_U 三〇_T 十八_R 五〇_P
+制	製	不能_词^e 合欢_套^e 德国_的汽e 集录_^X 用来_U 和圣_T _弓的S 用以_S _兵器R _器之R _旗赐R _词者R 可为_R 可用_R 及_O 或_N 可_M 料_M 所_K
+制	制	乃可_S _^N
+历	曆	拉姆_的每e 拉姆_^X 赛迦_^X 越南_T 加拉_S 卢固_S 当国_S 拉地_S 拉特_S 米尔_S 那达_S _九月R 哥里_R 日本_R _生P
+历	?	_十二O
+只	隻	吕调_曲^f 渡船_^X _曲^T _宠物S
+后	后	^共_及世e 女为_^Y 帝窦_之X 立为_^X 者立_^X _听内R _失宠R _治阴R 与_共R 爱燕_R 夏_P
+后	後	^_T _^S _以R _所R
+咸	咸	九德_事^e 品物_融^e ^_称神X ^_置庙X _震怖R 人纪_R 莫不_R _有P
+咸	鹹	而味_涩^e 苦辣_R
+干	幹	^呼_小字e ^清_之士e 以借_者^e 张元_^c ^_端直X 有_局^X ^_高U 听见_S 这等_R
+干	乾	初阳_宿雨e 只是_转^e ^_看着X _凿度R _受了R _菊花R 一种_R
+干	干	河之_兮^e 不可_S 方_S _世主R
+并	併	^再_制成f
+征	征	^兵_大宛e 不相_也^e 洋艘_抚记e 絮念_徭^e 替爷_^Y ^_者上X ^不_于X 而_之^X 而上_^X 苦_恶战X 遂_之^X 指出_R _商N
+征	徵	^宋_舆^e ^_天下Y _天下T _君S 所_的S _的税R _鲁诸R _为Q 足_N
+志	誌	见闻_^Z
+托	託	足以_国也f 人中_找枪e 可以_六尺e 姨娘_我^e 比如_一个e 他_我转X _他带R _他的R _陛下R 以_心R _以O
+曲	麯	_糵O
+朴	樸	民自_^X 谓之_^X 民_而R _斋O
+系	係	^又_督抚e 俗传_出女e 君墓_铭^e ^_利用Y ^_后人X ^_综合X ^_针对X ^_将U _国父S _徽州R _绝于R 方法_R _本M
+系	系	九讽_述^e 九风_述^e 子_元素X 来藏_S 个子_R 和树_R 物区_R 的子_R 族_Q _部M _的L
+系	繫	^_一条X _天下S 后_氏S 用来_S _东西R _两臂R _领结R 以绳_R 的_弦R _印O 以_O
+胡	鬍	弗龙_带c 下小_S 鬓角_S 鸭尾_R
+谷	=	郑_S 函_O 鬼_O 同_O _的N 念碑_T
+辟	辟?	^_之是Y 而_之^Y 多_名士X 设属_^X _疑赦S _之心R _大将R _也N
+采	采	涉江_芙蓉f 人风_^X 官染_^X 上山_S 于以_R 刘_春R _秋O _𬞟O
+里	里	^幼_披底e ^臣_之美e 父去_所^e 路的_数^e 临安_钱X 乡举_选X 勒呼_山X 逾我_^X 邻为_^X ^_中V 新昌_S 哥失_R 至竹_R _河N
+钟	=	_会Q _子O 邓_传T
+面	麵	得无_餺飥e 成的_^Z 吸管_^X 宽条_^X 笔尖_^X 缎带_^X 卖_的R 或_制R
+须	鬚	上的_很长e 成卷_^Y ^_长四X ^_鬓皓X
+一只	一衹	_耳机S 使用_R 以_M
+不准	=	^_U 则_P _在Q _任O 定_N 且_M 可_M _吸烟V
+天后	天後	^a_到期g _到期U
+天后	?	^_过期X
+田里	田里	归_P
+编制	編制?	一种_^X 重新_^X 小型_S 户口_R 扩大_R 员_K
+一出	=	偏_A 刚_A 只_A 要_A _门A _手A _现A _国A _来A _去A _口A _生A _场A _面A _赛A _塞A _世A _海A _校A _厂A _院A _宫A _城A _境A _道A _声A _狱A _炉A _笼A _发A _办A _家A _车A _事A _厨A _房A _店A _站A _屋A _楼A _巷A _洞A _版A
+不准	=	并_A 也_A 都_A 绝_A 概_A 均_A _随A _进A _出A _学A _吸A _用A _入A _乘A _带A _张A _停A _抽A _喝A _吃A _说A _看A _拍A _打A _碰A _动A _走A _去A _来A _开A _使A _私A _擅A _拒A _离A _过A _百A _人A _他A _她A _你A _我A _参A _加A _外A _提A _把A _被A _与A _和A _再A _有A _阻A _允A
+丑	=	很_A 太_A 真_A 又_A 更_A 其_A 出_A 极_A 奇_A 家_A 遮_A _陋A _恶A _态A _闻A _化A _女A _男A _事A _行A _小A _八A
+云	=	白_A 乌_A 青_A 彩_A 祥_A 浮_A 风_A 烟_A 瑞_A 锦_A 穿_A 卷_A 冰_A 火_A 碎_A 闲_A 层_A 流_A 阴_A 飞_A 朵_A 高_A 星_A 薄_A 积_A 雨_A 朝_A 秋_A _层A _彩A _雾A _霞A _海A _端A _崖A _朵A _团A _气A _形A _带A _雨A _中A _南A _岗A _天A _影A _烟A _山A _梯A _锦A _集A _散A 为_A 被_A 和_A 看_A 像_A 如_A _和A _从A _由A _像A _课A _盘A _服A _存A _计A
+余	=	丈_A 里_A 年_A 月_A 日_A 岁_A 人_A 次_A 篇_A 卷_A 种_A 件_A 页_A 字_A 条_A 家_A 户_A 亩_A 斤_A 两_A 斗_A 石_A 升_A 倍_A 刻_A 时_A 之_A 其_A 存_A 剩_A 结_A 盈_A 多_A 业_A 课_A 公_A 有_A 富_A 残_A 劫_A 刑_A 茶_A 饭_A 百_A 十_A 元_A 吨_A 米_A 名_A 位_A 所_A 座_A 处_A 艘_A 匹_A 头_A 口_A _款A _额A _下A _数A _生A _力A _味A _地A _裕A _粮A _党A _孽A _悸A _温A _波A _晖A _辉A _韵A _音A _热A _暑A _滋A _皆A _类A _杭A _姚A _慈A _庆A _存A _留A _角A _弦A _割A _切A _蓄A _项A _烬A _毒A _威A
+准	=	神_A 奇_A 真_A 很_A 得_A 瞄_A 看_A 算_A 拿_A 捏_A _妈A _爸A _父A _母A _博A _物A _现A _矩A _星A
+咸	=	又_A 甜_A 可_A 味_A 很_A 太_A 口_A 偏_A 酸_A 苦_A 辣_A 微_A _淡A _味A _鲜A _涩A _甜A _酸A _粽A _蛋A _鱼A _菜A _肉A _水A _湖A _碱A _潮A
+天后	=	王_A 歌_A 坛_A _宫A _庙A _娘A _圣A _信A 为_A 為_A 封_A 称_A 稱_A 球_A 壇_A 乐_A _宮A _廟A
+尸	=	腐_A 死_A 验_A 殓_A 干_A 裸_A 浮_A 碎_A 男_A 女_A 陈_A 僵_A 收_A 分_A 藏_A 弃_A 停_A 行_A 走_A _体A _首A _骨A _身A _块A _检A _斑A _臭A _布A _魂A _变A
+干	=	你_A 我_A 她_A 谁_A 您_A 咱_A 们_A 想_A 要_A 敢_A 肯_A 该_A 别_A 去_A 就_A 苦_A 实_A 巧_A 大_A _嘛A _啥A _吗A _活A _掉A _过A _起A
+征	=	特_A 象_A 应_A 验_A 文_A 吉_A _验A _兆A _候A _引A _收A _税A _用A
+才	=	~A 后_A 前_A 年_A 岁_A 天_A 他_A 她_A 我_A 你_A 们_A 者_A 时_A 刻_A 晚_A 早_A 今_A 先_A _把A _被A _让A _使A _得A _肯A _会A _要A _是A _又A _可A _叫A _向A _从A _在A _对A _给A _去A _来A _回A _到A _出A _上A _下A _进A _完A _开A _决A _点A _赶A _逃A _追A _送A _收A _放A _改A _换A _写A _读A _看A _听A _说A _知A _想A _避A _免A _平A _安A _顺A _利A _两A _三A _几A _十A _刚A _终A _真A _算A _行A _好A _保A _梅A _姗A _醒A _退A _过A _没A _有A _了A _一A _不A _发A _觉A _起A
+才能	=	~A 须_A 必_A 后_A 时_A 下_A 力_A 你_A 我_A 他_A 她_A _懂A _用A _去A _来A _到A _知A _明A _算A _够A _见A _真A _当A _使A _让A _达A _超A _保A _持A _动A _触A _看A _得A _长A _立A _把A _被A _做A _完A _有A _解A _发A _进A _通A _实A _获A _避A _成A _取A
+斗	=	善_A 好_A 酣_A 战_A 争_A 决_A 械_A 殴_A 搏_A 奋_A 恶_A 勇_A _殴A _嘴A _智A _法A _狠A _气A _鸡A _牛A _志A _争A _胜A _败A _倒A _垮A _赢A _输A
+海里	=	一_A 二_A 三_A 四_A 五_A 六_A 七_A 八_A 九_A 十_A 百_A 千_A 万_A 零_A 两_A 几_A 数_A 每_A 0_A
+系	=	校_A 院_A 别_A 皖_A 烷_A 烯_A 炔_A 风_A 山_A 水_A 根_A 谱_A 派_A 体_A 直_A 奉_A 嫡_A 母_A 父_A 语_A 星_A 学_A 科_A _列A _统A _所A _主A
+编制	=	工_A 以_A 责_A 来_A _竹A _草A _藤A _年A _预A _计A _而A _各A _材A _课A _教A _程A _表A _报A _索A
+自制	=	私_A 外_A 亲_A _冰A _卡A _枪A _炸A _武A _蛋A _酱A _面A _糕A _点A _造A _品A _导A _火A _手A
+谷	=	山_A 峡_A 溪_A 河_A 深_A 幽_A 槽_A 沟_A 满_A 空_A 虚_A 地_A 热_A 大_A 高_A 川_A 洞_A 裂_A _中A _底A _口A _壑A _风A _地A _涧A _川A _溪A
+辟	=	新_A 开_A 屯_A 另_A 独_A _了A _出A _谣A _为A _成A _建A _地A _室A _设A
+钟	=	酒_A 茶_A 亩_A _嵘A _繇A _惺A _泰A _书A _期A _嗣A
+饥	=	充_A 忍_A 受_A 疗_A 拯_A 止_A _饿A _渴A _寒A _肠A _饱A _民A _色A _火A _餐A

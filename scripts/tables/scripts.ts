@@ -3,7 +3,7 @@
 
 import type { Cues } from '../../src/core/cues.ts';
 import { Table } from '../../src/core/table.ts';
-import { parseNear } from '../../src/core/rules/beside.ts';
+import { parseBeside } from '../../src/core/evidence.ts';
 import type { JapaneseForms } from './japanese.ts';
 import { OPENCC } from './layers.ts';
 import type { Layers, Read } from './layers.ts';
@@ -51,7 +51,7 @@ export function scriptTable(layers: Layers, simplify: Column, rows: readonly Row
 	const regional = new Set(['TWVariants', 'HKVariants'].flatMap(name => [...file(name).values()].flat()).filter(c => !cues.set('simplified-evidence').has(c)));
 	const t2s = new Table(simplify);
 	const own = rowsOf(rows, 't2s');
-	const near = parseNear(own.filter(r => r.action === 'near').map(r => [r.source, r.result[0]!, '']));
+	const beside = own.find(r => r.action === 'near' && r.source === zhu);
 	const sets: Record<string, string> = {
 		simplified: simplified.join(''),
 		traditional: onlyKeys(file('TSCharacters')).join(''),
@@ -60,7 +60,7 @@ export function scriptTable(layers: Layers, simplify: Column, rows: readonly Row
 		'japanese-forms': [...jp.keys()].join(''),
 		'old-forms': [...new Set([...jp.values()].flat().filter(c => !jp.has(c)))].join(''),
 		'japanese-common': [...japanese.common].join(''),
-		'zhe-verbs': [...(near.get(zhu)?.before ?? [])].join(''),
+		'zhe-verbs': [...(beside ? parseBeside(zhu, beside.result[0]!).before : [])].join(''),
 		'zhe-words': own.filter(r => r.layer === 'word' && r.action === 'map' && !r.doubt && r.source.includes(zhu) && !r.result[0]!.includes(zhu)).map(r => r.source).join(' '),
 	};
 	return Object.entries(sets).map(([name, value]) => `${name}\t${value}\n`).join('');

@@ -10,22 +10,22 @@
 
 import type { Cues } from '../cues.ts';
 import { KEPT } from '../detect.ts';
-import type { Neighbours } from './beside.ts';
+import type { Beside } from '../evidence.ts';
 
-const NONE: Neighbours = { before: new Set(), after: new Set(), vernacular: false, today: null };
+const NONE: Beside = { before: new Set(), after: new Set(), vernacular: false, today: null };
 
 export class ZhuRule {
 	readonly zhu: string;
 	readonly zhe: string;
 	private readonly cues: Cues;
-	private readonly near: Neighbours;
+	private readonly near: Beside;
 	// Our words that settle their own 著, whatever stands beside: 着 in 配合著 (合著 is writing
 	// together), 著 in 窮愁著書.
 	private readonly words: { kept: ReadonlySet<string>; changed: ReadonlySet<string> };
 	// Whether the target writes 著 where nothing beside it tells (李樂著 for Hong Kong and Japan).
 	private readonly writesZhu: boolean;
 
-	constructor(cues: Cues, near: Neighbours | undefined, words: { kept: ReadonlySet<string>; changed: ReadonlySet<string> }, writesZhu: boolean) {
+	constructor(cues: Cues, near: Beside | undefined, words: { kept: ReadonlySet<string>; changed: ReadonlySet<string> }, writesZhu: boolean) {
 		this.zhu = cues.one('zhu');
 		this.zhe = cues.one('zhe');
 		this.cues = cues;

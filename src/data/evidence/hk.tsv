@@ -1,0 +1,49 @@
+# What settles a character of Simplified text for hk, where no word does, or a word written two ways (src/core/evidence.ts explains a pattern):
+# what it is, the form ('?': it may be either; '=': as the tables write it, for certain; a form and '?': likely, and still asked about), patterns, each with its weight as its last letter.
+# Counted by a program from official texts; not to be edited by hand (decision 79).
+准	=	衡_R _领养X 或_Q 的_Q 该_P _买N 何_N 理标_T _受O _特许S _获O
+制	製	加工_嫩肉f _的服R _的陶R 泡胶_R 乾_O 及_O 或_N 贋_N 可_M 料_M 所_K
+制	制	_^M
+卷	捲	^细_短发h ^细_长发g 上快_按钮e 下快_按钮e ^细_中X 物料_裹X _侧发R
+发	髮	a个_叉X 曲_P
+只	隻	^a_宠物g 或猫_R 猫_以R 狗_N 猫_N
+只	只	~O
+周	週	^0_最低e ^0_最高e 去0_U _平均S _期间S _的O
+复	覆	叶尖_环^f 甲板_层X _压R _膜误R 予以_R _问Q
+复	複	循_播放X
+布	?	先发_软件f 先发_版Y 先发_的Y 部分_^X
+布	佈	先发_V
+杆	桿	^切_节拍e 操作_T
+汇	彙	编_该指Y
+注	註	已在_0中e 类_0U _所述R _日期R _于P 的_P _在O
+胡	鬍	羊排_和胡e 锚形_和胡e 鬓角_和胡e 羊排_^Z 锚形_^Y 鬓角_^Y 鸭尾_^Y 下小_^X 下小_和X
+表	錶	收费_车位f 检测_U _供应S 绕_喉S 主_R
+谷	=	爆_O _的O 碑_N 美地_S
+钟	鐘	乐_合成X 壁炉_^X 座枱_^X 壁炉_S 声慨_R 门_Q
+反复	反復	_乐句U
+周期	?	时间_^Y 月经_^Y 重复_太X
+周期	週期	重复_T 时间_S 月经_S
+标签	標簽	签或_牌^f 或_牌^Y 印或_牌X 签或_S
+标签	標籤	加上_S
+编制	編製	0年_的临e ^就_0年e 一年_的临e 乡村_的临e 乡村_的正e 年份_选民e 核后_的报e 0年_的b ^_一份Y 在_临时Y 在_有关Y 年_临时Y 年份_的Y 正在_的Y 界别_的Y 规则_的Y ^条_的X 人_申报X 况下_^X 分组_的X 在_功能X 在_正式X 的_而提X 计师_^X 选区_的X _一份V ^在_U ^就_U _选举U 册的_U 任在_T 在_该T 界别_T 的_^T _地区S _该登S 之前_S 分组_S 安排_S 年_S 记册_S 选区_S _和R _或发R _或向R _该列R _首份R 付或_R 处长_R 如此_R 所_的R 涉及_R 而_R 该项_R 为_Q 须_Q _及P 以_O
+一出	=	偏_A 刚_A 只_A 要_A _门A _手A _现A _国A _马A _来A _去A _口A _生A _场A _面A _赛A _塞A _世A _海A _校A _厂A _院A _宫A _城A _境A _道A _声A _狱A _炉A _笼A _发A _办A _家A _车A _事A _厨A _房A _店A _站A _屋A _楼A _巷A _洞A _版A
+不准	=	并_A 也_A 都_A 绝_A 概_A 均_A _随A _进A _出A _学A _在A _吸A _用A _入A _乘A _带A _张A _停A _抽A _喝A _吃A _说A _看A _拍A _打A _碰A _动A _走A _去A _来A _开A _使A _私A _擅A _任A _拒A _离A _过A _百A _人A _他A _她A _你A _我A _参A _加A _外A _提A _把A _被A _与A _和A _再A _有A _阻A _允A
+丑	=	貌_A 很_A 太_A 真_A 又_A 更_A 其_A 出_A 极_A 奇_A 家_A 遮_A _陋A _恶A _态A _闻A _化A _女A _男A _事A _行A _小A _八A
+云	=	白_A 乌_A 青_A 黄_A 彩_A 祥_A 浮_A 风_A 烟_A 瑞_A 锦_A 穿_A 片_A 卷_A 冰_A 火_A 碎_A 闲_A 层_A 流_A 阴_A 飞_A 朵_A 高_A 星_A 薄_A 积_A 雨_A 暮_A 朝_A 秋_A _层A _彩A _雾A _霞A _海A _端A _崖A _朵A _团A _气A _形A _带A _雨A _中A _南A _岗A _天A _影A _烟A _山A _梯A _锦A _集A _散A 的_A 为_A 被_A 和_A 与_A 看_A 像_A 如_A _和A _从A _由A _的A _像A _课A _盘A _服A _存A _计A
+余	=	尺_A 寸_A 丈_A 里_A 年_A 月_A 日_A 岁_A 人_A 次_A 篇_A 卷_A 种_A 件_A 页_A 字_A 条_A 家_A 户_A 亩_A 斤_A 两_A 斗_A 石_A 升_A 倍_A 刻_A 时_A 之_A 其_A 存_A 剩_A 结_A 盈_A 多_A 业_A 课_A 公_A 有_A 富_A 残_A 劫_A 刑_A 茶_A 饭_A 百_A 千_A 万_A 十_A 元_A 吨_A 米_A 名_A 位_A 所_A 座_A 处_A 艘_A 匹_A 头_A 口_A _款A _额A _下A _数A _生A _力A _味A _地A _裕A _粮A _党A _孽A _悸A _温A _波A _晖A _辉A _韵A _音A _热A _暑A _滋A _皆A _类A _杭A _姚A _慈A _庆A _存A _留A _角A _弦A _割A _切A _蓄A _项A _烬A _毒A _威A
+冲	=	往_A 向_A 直_A 前_A 俯_A 猛_A 飞_A 横_A _向A _过A _进A _出A _上A _入A _破A _锋A
+准	=	神_A 奇_A 真_A 很_A 得_A 瞄_A 看_A 算_A 拿_A 捏_A _没A _妈A _爸A _父A _母A _博A _物A _现A _矩A _星A
+占	=	侵_A 吞_A 抢_A 霸_A 独_A 强_A 仍_A 可_A 只_A 约_A 各_A 共_A _极A _空A _投A _有A _领A _守A _据A _用A _了A _总A _百A _全A _多A _大A _一A _第A _位A _上A _优A _去A _着A _比A
+咸	=	又_A 甜_A 可_A 味_A 很_A 太_A 口_A 偏_A 酸_A 苦_A 辣_A 微_A _淡A _味A _鲜A _涩A _甜A _酸A _粽A _蛋A _鱼A _菜A _肉A _水A _湖A _碱A _潮A
+天后	=	王_A 歌_A 坛_A _宫A _庙A _娘A _圣A _信A 为_A 為_A 封_A 称_A 稱_A 球_A 壇_A 乐_A _宮A _廟A
+尸	=	腐_A 死_A 验_A 殓_A 干_A 裸_A 浮_A 碎_A 男_A 女_A 陈_A 僵_A 收_A 分_A 藏_A 弃_A 停_A 行_A 走_A _体A _首A _骨A _身A _块A _检A _斑A _臭A _布A _魂A _变A
+干	=	你_A 我_A 她_A 谁_A 您_A 咱_A 们_A 想_A 要_A 敢_A 肯_A 该_A 别_A 去_A 就_A 苦_A 实_A 巧_A 大_A _嘛A _啥A _吗A _活A _掉A _过A _起A
+征	=	特_A 象_A 应_A 验_A 文_A 足_A 吉_A _验A _兆A _候A _引A _收A _税A _用A
+斗	=	善_A 好_A 酣_A 战_A 争_A 决_A 械_A 殴_A 搏_A 奋_A 恶_A 勇_A _殴A _嘴A _智A _法A _狠A _气A _鸡A _牛A _志A _争A _胜A _败A _倒A _垮A _赢A _输A
+海里	=	一_A 二_A 三_A 四_A 五_A 六_A 七_A 八_A 九_A 十_A 百_A 千_A 万_A 零_A 两_A 几_A 数_A 每_A 0_A
+系	=	族_A 校_A 院_A 别_A 皖_A 烷_A 烯_A 炔_A 风_A 山_A 水_A 根_A 谱_A 派_A 体_A 直_A 奉_A 嫡_A 母_A 父_A 语_A 星_A 学_A 科_A _列A _统A _所A _主A
+自制	=	私_A 外_A 亲_A _冰A _卡A _枪A _炸A _武A _蛋A _酱A _面A _糕A _点A _造A _品A _导A _火A _手A
+谷	=	山_A 峡_A 溪_A 河_A 深_A 幽_A 槽_A 沟_A 满_A 空_A 虚_A 地_A 热_A 大_A 高_A 川_A 洞_A 裂_A _中A _底A _口A _壑A _风A _地A _涧A _川A _溪A
+辟	=	新_A 开_A 屯_A 另_A 独_A _了A _出A _谣A _为A _成A _建A _地A _室A _设A
+钟	=	酒_A 茶_A 亩_A _会A _嵘A _繇A _惺A _泰A _书A _子A _期A _嗣A
+饥	=	充_A 受_A 疗_A 止_A _饿A _渴A _寒A _肠A _饱A _民A _色A _火A
