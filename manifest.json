@@ -1,9 +1,9 @@
 {
 	"id": "cjk-academic-convert",
 	"name": "CJK Academic Convert",
-	"version": "0.1.0",
+	"version": "1.0.0",
 	"minAppVersion": "1.13.0",
-	"description": "Convert selected text between Simplified Chinese, Traditional Chinese (Mainland China, Taiwan or Hong Kong standard) and Japanese shinjitai, asking only where the right character cannot be told.",
+	"description": "Convert text between Simplified Chinese, Traditional Chinese (Mainland China, Taiwan, Hong Kong or Macao), Japanese shinjitai and kyujitai, and Korean hanja, and review the characters that context leaves ambiguous.",
 	"author": "AlcatrazYU",
 	"authorUrl": "https://github.com/AlcatrazYU",
 	"isDesktopOnly": true
