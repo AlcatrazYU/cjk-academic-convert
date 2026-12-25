@@ -3,8 +3,9 @@
 	"name": "CJK Academic Convert",
 	"version": "1.0.0",
 	"minAppVersion": "1.13.0",
-	"description": "Convert text between Simplified Chinese, Traditional Chinese (Mainland China, Taiwan, Hong Kong or Macao), Japanese shinjitai and kyujitai, and Korean hanja, and review the characters that context leaves ambiguous.",
+	"description": "Convert Chinese characters in selected text between Simplified Chinese, Traditional Chinese (Mainland China, Taiwan, Hong Kong, Macao), Japanese kanji (shinjitai, kyujitai) and Korean hanja. Doubtful characters are listed for you to check.",
 	"author": "AlcatrazYU",
 	"authorUrl": "https://github.com/AlcatrazYU",
+	"fundingUrl": "https://ko-fi.com/alcatrazyu",
 	"isDesktopOnly": true
 }

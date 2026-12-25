@@ -2,7 +2,7 @@
   "name": "cjk-academic-convert",
   "version": "1.0.0",
   "private": true,
-  "description": "Convert text between Simplified Chinese, Traditional Chinese, Japanese kanji (new and old forms) and Korean hanja in Obsidian, following official character standards.",
+  "description": "Convert Chinese characters in selected text between Simplified Chinese, Traditional Chinese (Mainland China, Taiwan, Hong Kong, Macao), Japanese kanji (shinjitai, kyujitai) and Korean hanja. Doubtful characters are listed for you to check.",
   "author": "AlcatrazYU",
   "license": "MIT",
   "type": "module",

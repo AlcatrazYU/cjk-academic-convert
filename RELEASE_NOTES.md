@@ -2,17 +2,17 @@
 
 First release.
 
-CJK Academic Convert converts text in your notes between Simplified Chinese, Traditional Chinese, Japanese kanji (shinjitai and the older kyūjitai) and Korean hanja. Traditional Chinese follows the character standard you choose: Mainland China, Taiwan, Hong Kong or Macao.
+CJK Academic Convert converts Chinese characters in your notes between Simplified and Traditional. It also supports Japanese kanji (shinjitai and the older kyujitai) and Korean hanja.
 
-- Select a phrase, a few paragraphs or a whole note, and convert it from the right-click menu, the ribbon icon or the command palette. One undo reverts the conversion.
-- Every conversion is a command, and the settings say which of them the menus show; kyūjitai and Korean hanja are left out at first. Kana usage and hangul are not changed.
-- The source script is detected passage by passage, even when several scripts are mixed.
-- Only Chinese characters change, including those in link text and footnotes. Links to a converted heading in the selected text are updated with it. Other link targets, footnote markers, code, formulas, tags and properties stay as they are.
-- `Review characters` lists the cases the context leaves ambiguous, with the reason and what distinguishes the forms, followed by other words that may be wrong.
-- The `User dictionary` holds names and terms that need a fixed written form. Its entries take precedence over the built-in tables.
+- Convert a word, a few paragraphs or a whole note from the right-click menu, the ribbon icon or the command palette. One undo restores the original text.
+- Choose Traditional Chinese as written in Mainland China, Taiwan, Hong Kong or Macao. The plugin starts with Mainland China.
+- Where the context does not settle which character to use, the plugin writes the most likely one and lists the place under `Review characters`.
+- Names and terms in the `User dictionary` are always written your way.
+- Link addresses, footnote numbers, code, formulas, tags and properties stay as they are.
+- `Report a wrong conversion`, at the bottom of the settings, opens a short form in your browser. No sign-in is needed.
 - The interface is in English, Simplified Chinese, Japanese and Korean.
 
-The README describes the standards the plugin follows, where its word tables come from, and its known limits.
+Check every personal name after a conversion, and read your text through before you hand it in. The [README](https://github.com/AlcatrazYU/cjk-academic-convert#readme) explains which Traditional Chinese to choose, the standards the plugin follows and its known limits.
 
 ## Requirements
 

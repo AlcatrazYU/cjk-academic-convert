@@ -6,7 +6,7 @@ Thank you for helping. The most useful contribution is a report of a wrong conve
 
 [Open an issue](https://github.com/AlcatrazYU/cjk-academic-convert/issues) and say:
 
-- the sentence, as text rather than as a screenshot, and what you converted it to (for Traditional Chinese, also which standard: Mainland China, Taiwan or Hong Kong);
+- the sentence, as text rather than as a screenshot, and what you converted it to (for Traditional Chinese, also which standard: Mainland China, Taiwan, Hong Kong or Macao);
 - the form you got and the form you expected;
 - if you can, a dictionary, standard or publication that writes the word that way. Usage differs between regions and publishers, and a source settles most questions.
 
