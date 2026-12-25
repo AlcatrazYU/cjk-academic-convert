@@ -4,7 +4,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { segment } from '../src/core/segment.ts';
-import { Follow, piecesOf, type Found } from '../src/plugin/sheet.ts';
+import type { Range } from '../src/core/segment.ts';
+import { Follow, piecesOf, together, type Found, type Sheet } from '../src/plugin/sheet.ts';
 import { Note } from './support/note.ts';
 
 test('opened again, the list is the one the notice offered, as often as one likes', () => {
@@ -185,6 +186,17 @@ test('a word is found by what stands around it, never in another word\'s place',
 	assert.deepEqual(follow.left([{ from: 0, to: 3 }]), [{ from: 4, to: 6 }, { from: 7, to: 8 }]);
 	assert.equal(new Follow('甲乙', '').word(0, 1, ['甲']), null);
 	assert.equal(new Follow('甲乙', '完全不同的话').word(0, 1, ['甲']), null);
+});
+
+test('what was selected is found line by line, with what was written otherwise in it, and nothing beside it', () => {
+	const before = '# 松\n\n見[[#松]]，再見[[#松]]。\n尾。';
+	const now = '# 鬆\n\n先見[[#鬆]]，再見[[#松]]。\n尾。';
+	const text = (note: string, ranges: readonly Range[]): string[] => ranges.map(r => note.slice(r.from, r.to));
+	const selected = [{ from: 0, to: before.indexOf('，') }];
+	assert.deepEqual(text(before, new Follow(before, before).lines(selected)), ['# 松\n\n見[[#松]]']);
+	assert.deepEqual(text(now, new Follow(before, now).lines(selected)), ['# ', '見[[#鬆]]']);
+	const sheet = { target: 'tw', text: before, selected, ranges: [], words: [], changes: [], picked: false } as Sheet;
+	assert.deepEqual(text(now, together([sheet], now).selected), ['# ', '見[[#鬆]]']);
 });
 
 test('a very long note without any marks is listed in a moment (one piece holds it all)', () => {

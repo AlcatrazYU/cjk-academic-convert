@@ -64,15 +64,15 @@ export class Vocabulary {
 		const alone = (c: string): string => table.get(c)?.out[0] ?? c;
 		const gives = this.giving(table, chars, simplified);
 		return (start, end, row) => {
-			const changed = [...row.out.keys()].filter(i => row.out[i] !== alone(chars[start + i]!));
-			return changed.length > 0 && changed.every(i => alone(chars[start + i]!) === chars[start + i]) && gives(start, end, row);
+			const changed = [...row.out.keys()].filter(i => row.out[i] !== alone(chars[start + i]));
+			return changed.length > 0 && changed.every(i => alone(chars[start + i]) === chars[start + i]) && gives(start, end, row);
 		};
 	}
 
 	private giving(table: Table, chars: readonly string[], cutBy: () => readonly string[]): (start: number, end: number, row: TableRow) => boolean {
 		let made: Cut | null = null;
 		// Whether a character of a word is written otherwise in it than alone.
-		const otherwise = (row: TableRow, from: number, i: number): boolean => row.out[i - from] !== (table.get(chars[i]!)?.out[0] ?? chars[i]);
+		const otherwise = (row: TableRow, from: number, i: number): boolean => row.out[i - from] !== (table.get(chars[i])?.out[0] ?? chars[i]);
 		return (start, end, row) => {
 			const cut = (made ??= new Cut(cutBy(), this.costs, this.longest));
 			const across = cut.across(start, end);
@@ -82,7 +82,7 @@ export class Vocabulary {
 			// of the cut (制 in 体制|成为), or be left alone and safe so (后 in 国王|后来). Otherwise the word
 			// is better evidence than none: 青铜|制 keeps 铜制. A word that decides nothing (种稻) gives way to one that does (稻谷).
 			const gives = claimed.length
-				? claimed.some(i => across.some(([from, to]) => from <= i && i < to) || cut.housed(i)) || claimed.every(i => this.alone.has(chars[i]!))
+				? claimed.some(i => across.some(([from, to]) => from <= i && i < to) || cut.housed(i)) || claimed.every(i => this.alone.has(chars[i]))
 				: across.some(([from, to]) => {
 						const other = table.get(chars.slice(from, to).join(''));
 						return other !== null && [...other.out.keys()].some(i => otherwise(other, from, from + i));
@@ -112,7 +112,7 @@ class Cut {
 		for (let i = 0; i < size; i++) {
 			let word = '';
 			for (let k = 0; k < longest && i + k < size; k++) {
-				const cost = costs.get((word += chars[i + k]!));
+				const cost = costs.get((word += chars[i + k]));
 				if (cost !== undefined) this.costs[i * longest + k] = cost;
 				else if (k === 0) {
 					const han = isHan(word);
@@ -126,42 +126,42 @@ class Cut {
 		this.before[0] = this.after[size] = 0;
 		const back = new Int32Array(size + 1);
 		for (let i = 0; i < size; i++) this.words(i, (end, cost) => {
-			if (this.before[i]! + cost < this.before[end]!) {
-				this.before[end] = this.before[i]! + cost;
+			if (this.before[i] + cost < this.before[end]) {
+				this.before[end] = this.before[i] + cost;
 				back[end] = i;
 			}
 		});
 		for (let i = size - 1; i >= 0; i--) this.words(i, (end, cost) => {
-			this.after[i] = Math.min(this.after[i]!, cost + this.after[end]!);
+			this.after[i] = Math.min(this.after[i], cost + this.after[end]);
 		});
 		this.from = new Int32Array(size);
 		this.to = new Int32Array(size);
 		for (let end = size; end > 0; end = back[end]!) {
-			this.from.fill(back[end]!, back[end]!, end);
-			this.to.fill(end, back[end]!, end);
+			this.from.fill(back[end], back[end], end);
+			this.to.fill(end, back[end], end);
 		}
 	}
 
 	private words(start: number, each: (end: number, cost: number) => void): void {
 		for (let k = 0; k < this.longest && start + k < this.size; k++) {
-			const cost = this.costs[start * this.longest + k]!;
+			const cost = this.costs[start * this.longest + k];
 			if (cost < Infinity) each(start + k + 1, cost);
 		}
 	}
 
 	// The words of the cut that lie across an edge of the stretch, or hold all of it and more.
 	across(start: number, end: number): Array<readonly [from: number, to: number]> {
-		return [start, end - 1].map(i => [this.from[i]!, this.to[i]!] as const).filter(([from, to]) => from < start || to > end);
+		return [start, end - 1].map(i => [this.from[i], this.to[i]] as const).filter(([from, to]) => from < start || to > end);
 	}
 
 	// Whether the cut has the character in a word of two characters or more.
 	housed(i: number): boolean {
-		return this.to[i]! - this.from[i]! > 1;
+		return this.to[i] - this.from[i] > 1;
 	}
 
 	// What the text costs with one word from start to end at a cost.
 	with(start: number, end: number, cost: number): number {
-		return this.before[start]! + cost + this.after[end]!;
+		return this.before[start] + cost + this.after[end];
 	}
 
 	// How much more the text costs with no word across the edges of the stretch, or with all of it in one.
@@ -169,12 +169,12 @@ class Cut {
 		const within = new Float64Array(end - start + 1).fill(Infinity);
 		within[0] = 0;
 		for (let i = start; i < end; i++) this.words(i, (to, cost) => {
-			if (to <= end) within[to - start] = Math.min(within[to - start]!, within[i - start]! + cost);
+			if (to <= end) within[to - start] = Math.min(within[to - start], within[i - start] + cost);
 		});
-		let cost = this.before[start]! + Math.min(within[end - start]!, TABLE_WORD + LONGER * (end - start - 2)) + this.after[end]!;
+		let cost = this.before[start] + Math.min(within[end - start], TABLE_WORD + LONGER * (end - start - 2)) + this.after[end];
 		for (let i = Math.max(0, end - this.longest); i <= start; i++) this.words(i, (to, one) => {
-			if (to >= end) cost = Math.min(cost, this.before[i]! + one + this.after[to]!);
+			if (to >= end) cost = Math.min(cost, this.before[i] + one + this.after[to]);
 		});
-		return cost - this.before[this.size]!;
+		return cost - this.before[this.size];
 	}
 }

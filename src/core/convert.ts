@@ -151,7 +151,7 @@ export class Converter {
 	// nothing else tells it.
 	private isName(text: string): boolean {
 		const src = [...text];
-		if (src.length < 2 || src.length > 3 || !src.every(isHan) || !this.tables.cues().set('surname-alone').has(src[0]!)) return false;
+		if (src.length < 2 || src.length > 3 || !src.every(isHan) || !this.tables.cues().set('surname-alone').has(src[0])) return false;
 		return !this.tables.vocabulary().has(src.slice(0, 2).join('')) && !this.written('gov', 's', text).words.some(w => w.start === 0 && w.end === src.length);
 	}
 
@@ -159,7 +159,7 @@ export class Converter {
 	private readonly writtenName = (target: Target, script: Script, source: string): Written => {
 		if (script !== 's') return this.written(target, script, source);
 		const [mark] = this.tables.cues().set('surname-mark');
-		const w = this.written(target, script, mark! + source);
+		const w = this.written(target, script, mark + source);
 		return { ...w, src: w.src.slice(1), out: w.out.slice(1), basis: w.basis.slice(1), places: [], words: [] };
 	};
 
@@ -204,7 +204,7 @@ export class Converter {
 		}
 		const here = (text: string): string => this.written(target, 't', text).out.join('');
 		const list = this.meanings().of(derived.sense, told);
-		return new Map(forms.map((form, i) => [form, (list.get(told[i]!) ?? []).map((m): Meaning => {
+		return new Map(forms.map((form, i) => [form, (list.get(told[i]) ?? []).map((m): Meaning => {
 			if (m.kind === 'words') return { ...m, char: here(m.char), words: m.words.map(here) };
 			if (m.kind === 'usual') return { ...m, char: here(m.char), usual: here(m.usual) };
 			// What is official there is not said to be official here.
@@ -232,7 +232,7 @@ export class Converter {
 			const form = forms ? this.written(by, script, source).out : this.own?.standard(target, chars) ?? chars;
 			const own = this.own?.at(script, source, words) ?? new Set<number>();
 			const places = list.places(form, simplified, words).filter(p => !own.has(p.start)).map(p => {
-				const asWritten = (choice: string): string => [...choice].map((c, k) => (c === form[p.start + k] ? chars[p.start + k]! : forms?.usual(c) ?? c)).join('');
+				const asWritten = (choice: string): string => [...choice].map((c, k) => (c === form[p.start + k] ? chars[p.start + k] : forms?.usual(c) ?? c)).join('');
 				return { ...p, source: asWritten(p.source), choices: unique(p.choices.map(asWritten)) };
 			}).filter(p => p.choices.length > 1);
 			for (const p of first?.places(chars, simplified, words) ?? []) if (!own.has(p.start)) places.splice(0, places.length, ...places.filter(q => q.end <= p.start || q.start >= p.end), p);
@@ -256,7 +256,7 @@ export class Converter {
 		if (script !== 'j') return HANGUL.test(text) ? 'kr' : standard;
 		const src = [...text];
 		const [today, before] = (['jp', 'old'] as const).map(target => this.written(target, 'j', text).out.filter((c, i) => c !== src[i]).length);
-		return today! > before! ? 'old' : 'jp';
+		return today > before ? 'old' : 'jp';
 	}
 
 	// Text copied from a PDF file may have signs for parts of characters (U+2E80 to U+2FD5) where the characters
@@ -315,7 +315,7 @@ export function checkInvariant(source: string, output: string): void {
 	const b = [...output];
 	if (a.length !== b.length) throw new InvariantError(`${a.length} code points in, ${b.length} out`);
 	a.forEach((c, i) => {
-		if (c !== b[i] && !(isHan(c) && isHan(b[i]!))) throw new InvariantError(`non-Han character changed at ${i}`);
+		if (c !== b[i] && !(isHan(c) && isHan(b[i]))) throw new InvariantError(`non-Han character changed at ${i}`);
 	});
 }
 
@@ -353,7 +353,7 @@ function report(text: string, segmentation: Segmentation, pieces: readonly Piece
 function fits(place: Place, choice: string): boolean {
 	const a = [...place.source];
 	const b = [...choice];
-	return a.length === b.length && a.every((c, i) => (isHan(c) ? isHan(b[i]!) : c === b[i]));
+	return a.length === b.length && a.every((c, i) => (isHan(c) ? isHan(b[i]) : c === b[i]));
 }
 
 // What the user typed for a place in the confirmation window, instead of a choice: as many Han
@@ -363,7 +363,7 @@ export function typedChoice(place: Place, typed: string): string | null {
 	const src = [...place.source];
 	if (han.length !== src.filter(isHan).length || !han.every(isHan)) return null;
 	let k = 0;
-	return src.map(c => (isHan(c) ? han[k++]! : c)).join('');
+	return src.map(c => (isHan(c) ? han[k++] : c)).join('');
 }
 
 // The piece's text with the user's choice for each place (by index into piece.places; a missing
@@ -403,7 +403,7 @@ export function changesOf(piece: Piece, text: string): Change[] {
 	const written = [...text];
 	let from = piece.from;
 	[...piece.source].forEach((was, i) => {
-		const now = written[i]!;
+		const now = written[i];
 		const last = out.at(-1);
 		if (now !== was) {
 			if (last?.to === from) {

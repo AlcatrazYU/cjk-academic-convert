@@ -53,13 +53,13 @@ function common<T>(x: ArrayLike<T>, y: ArrayLike<T>, most: number): { out: Match
 		const reach = new Int32Array(2 * max + 3);
 		const trace: Int32Array[] = [];
 		// How far each diagonal k reached in fewer than d steps; `mid` is where diagonal 0 stands.
-		const down = (v: Int32Array, mid: number, d: number, k: number): boolean => k === -d || (k !== d && v[mid + k - 1]! < v[mid + k + 1]!);
+		const down = (v: Int32Array, mid: number, d: number, k: number): boolean => k === -d || (k !== d && v[mid + k - 1] < v[mid + k + 1]);
 		let found = -1;
 		for (let d = 0; d <= max && found < 0; d++) {
 			looked = d;
 			trace.push(reach.slice(mid - d - 1, mid + d + 2));
 			for (let k = -d; k <= d; k += 2) {
-				let i = down(reach, mid, d, k) ? reach[mid + k + 1]! : reach[mid + k - 1]! + 1;
+				let i = down(reach, mid, d, k) ? reach[mid + k + 1] : reach[mid + k - 1] + 1;
 				while (i < n && i - k < m && x[head + i] === y[head + i - k]) i++;
 				reach[mid + k] = i;
 				if (i >= n && i - k >= m) {
@@ -72,9 +72,9 @@ function common<T>(x: ArrayLike<T>, y: ArrayLike<T>, most: number): { out: Match
 		let i = n;
 		let k = n - m;
 		for (let d = found; d >= 0; d--) {
-			const v = trace[d]!;
+			const v = trace[d];
 			const step = d ? down(v, d + 1, d, k) : false;
-			const start = d ? (step ? v[d + 1 + k + 1]! : v[d + 1 + k - 1]! + 1) : 0;
+			const start = d ? (step ? v[d + 1 + k + 1] : v[d + 1 + k - 1] + 1) : 0;
 			if (i > start) between.push({ a: head + start, b: head + start - k, n: i - start });
 			if (!d) break;
 			i = step ? start : start - 1;
@@ -152,9 +152,9 @@ function alike(gone: readonly Line[], come: readonly Line[]): Array<[Line, Line]
 		const shared = new Map<number, number>();
 		for (const pair of pairs) for (const i of having.get(pair) ?? []) if (!taken.has(i)) shared.set(i, (shared.get(i) ?? 0) + 1);
 		const [best, n] = [...shared].reduce((x, y) => (y[1] > x[1] ? y : x), [-1, 0]);
-		if (best < 0 || n * 2 < Math.min(pairs.size, sizes[best]!)) return [];
+		if (best < 0 || n * 2 < Math.min(pairs.size, sizes[best])) return [];
 		taken.add(best);
-		return [[line, come[best]!] as [Line, Line]];
+		return [[line, come[best]] as [Line, Line]];
 	});
 }
 
@@ -186,10 +186,10 @@ export function matches(before: string, now: string, known: Known): Match[] {
 		let jAt = 0;
 		for (let { a: p, b: q, n } of found) {
 			while (n > 0) {
-				while (p > iAt + x[i]!.text.length) iAt += x[i++]!.text.length + 1;
-				while (q > jAt + y[j]!.text.length) jAt += y[j++]!.text.length + 1;
-				const size = Math.min(n, iAt + x[i]!.text.length - p, jAt + y[j]!.text.length - q);
-				if (size) cut.push({ a: x[i]!.at + p - iAt, b: y[j]!.at + q - jAt, n: size, x: i, y: j });
+				while (p > iAt + x[i].text.length) iAt += x[i++].text.length + 1;
+				while (q > jAt + y[j].text.length) jAt += y[j++].text.length + 1;
+				const size = Math.min(n, iAt + x[i].text.length - p, jAt + y[j].text.length - q);
+				if (size) cut.push({ a: x[i].at + p - iAt, b: y[j].at + q - jAt, n: size, x: i, y: j });
 				// The end of a line is skipped, with the line break it may be matched to.
 				const step = size || 1;
 				p += step;
@@ -209,7 +209,7 @@ export function matches(before: string, now: string, known: Known): Match[] {
 		}
 		return cut.filter(m => {
 			const n = shared.get(`${m.x} ${m.y}`)!;
-			return n * 2 >= Math.min(x[m.x]!.text.length, y[m.y]!.text.length) || n >= Math.max(most.get(`x${m.x}`)!, most.get(`y${m.y}`)!);
+			return n * 2 >= Math.min(x[m.x].text.length, y[m.y].text.length) || n >= Math.max(most.get(`x${m.x}`)!, most.get(`y${m.y}`)!);
 		});
 	};
 	const changed = (x: readonly Line[], y: readonly Line[]): void => {
@@ -217,7 +217,7 @@ export function matches(before: string, now: string, known: Known): Match[] {
 		// As many lines as before: most likely the same lines, each changed a little.
 		if (x.length === y.length) {
 			const spent = budget;
-			const found = x.flatMap((line, k) => stretch([line], [y[k]!]));
+			const found = x.flatMap((line, k) => stretch([line], [y[k]]));
 			if (mostly(found, x.reduce((n, l) => n + l.text.length, 0))) {
 				out.push(...found);
 				return;
@@ -234,7 +234,7 @@ export function matches(before: string, now: string, known: Known): Match[] {
 	let j = 0;
 	for (const m of [...stayed, { a: x.length, b: y.length, n: 0 }]) {
 		gaps.push([x.slice(i, m.a), y.slice(j, m.b)]);
-		for (let k = 0; k < m.n; k++) same(x[m.a + k]!, y[m.b + k]!);
+		for (let k = 0; k < m.n; k++) same(x[m.a + k], y[m.b + k]);
 		i = m.a + m.n;
 		j = m.b + m.n;
 	}
@@ -250,15 +250,15 @@ export function matches(before: string, now: string, known: Known): Match[] {
 		});
 	}
 	const gone = gaps.map(gap => gap[0].filter(line => line.text));
-	gaps.forEach(([, come], i) => changed(gone[i]!, come));
+	gaps.forEach(([, come], i) => changed(gone[i], come));
 	out.sort((x, y) => x.a - y.a);
 	// Lines mostly without a match on their side.
 	const without = (lines: readonly Line[], found: readonly Match[], side: 'a' | 'b'): Line[] => {
 		let i = 0;
 		return lines.filter(({ text, at }) => {
-			while (found[i] && found[i]![side] + found[i]!.n <= at) i++;
+			while (found[i] && found[i][side] + found[i].n <= at) i++;
 			let n = 0;
-			for (let k = i; found[k] && found[k]![side] < at + text.length; k++) n += found[k]!.n;
+			for (let k = i; found[k] && found[k][side] < at + text.length; k++) n += found[k].n;
 			return n * 2 < text.length;
 		});
 	};
@@ -286,7 +286,7 @@ export class Follow {
 		let high = this.matches.length;
 		while (low < high) {
 			const mid = (low + high) >> 1;
-			if (test(this.matches[mid]!)) high = mid;
+			if (test(this.matches[mid])) high = mid;
 			else low = mid + 1;
 		}
 		return low;
@@ -349,13 +349,26 @@ export class Follow {
 	left(ranges: readonly Range[]): Range[] {
 		const out: Range[] = [];
 		for (const { from, to } of ranges) {
-			for (let i = this.first(m => m.a + m.n > from); i < this.matches.length && this.matches[i]!.a < to; i++) {
-				const m = this.matches[i]!;
+			for (let i = this.first(m => m.a + m.n > from); i < this.matches.length && this.matches[i].a < to; i++) {
+				const m = this.matches[i];
 				const start = m.b + Math.max(from, m.a) - m.a;
 				out.push({ from: start, to: m.b + Math.min(to, m.a + m.n) - m.a });
 			}
 		}
 		return out;
+	}
+
+	// Ranges as they are now, one for each line: what was written otherwise inside a line is still in it.
+	lines(ranges: readonly Range[]): Range[] {
+		return ranges.flatMap(range => {
+			const out: Range[] = [];
+			for (const r of this.left([range]).sort((x, y) => x.from - y.from)) {
+				const last = out.at(-1);
+				if (last && !this.now.slice(last.to, r.from).includes('\n')) last.to = Math.max(last.to, r.to);
+				else out.push({ ...r });
+			}
+			return out;
+		});
 	}
 }
 
@@ -370,10 +383,11 @@ interface Word extends Range {
 	link: Range | null;
 }
 
-// A list: the text it was made from, the ranges it answers for, and its words.
+// A list: the text it was made from, what was selected then, the ranges it answers for, and its words.
 export interface Sheet {
 	target: Target;
 	text: string;
+	selected: readonly Range[];
 	ranges: Range[];
 	words: Word[];
 	// The characters a conversion wrote otherwise, to tell whether it was undone; none if nothing was converted.
@@ -387,8 +401,8 @@ function wordsOf(pieces: readonly Piece[]): Word[] {
 	const words = pieces.flatMap(piece => {
 		const at = offsets([...piece.source]).map(n => piece.from + n);
 		return piece.places.map((p: Place & Partial<Listed>): Word => ({
-			from: at[p.start]!,
-			to: at[p.end]!,
+			from: at[p.start],
+			to: at[p.end],
 			forms: p.choices,
 			kind: p.kind,
 			rate: p.rate ?? 0,
@@ -408,7 +422,7 @@ function wordsOf(pieces: readonly Piece[]): Word[] {
 export const undecided = (sheet: Sheet): boolean => sheet.words.some(w => w.undecided);
 
 // The list of a conversion just written; null if it answers for nothing.
-export function sheetOf(target: Target, text: string, pieces: readonly Piece[], { pieces: converted, moved }: Written): Sheet | null {
+export function sheetOf(target: Target, text: string, pieces: readonly Piece[], { pieces: converted, moved, ranges: selected }: Written): Sheet | null {
 	const words = wordsOf(pieces);
 	const ranges: Range[] = [];
 	const changes: Sheet['changes'] = [];
@@ -422,22 +436,22 @@ export function sheetOf(target: Target, text: string, pieces: readonly Piece[], 
 		else if (piece.places.some(p => !p.folded)) ranges.push(...words.filter(w => w.undecided && at <= w.from && w.to <= end).map(({ from, to }) => ({ from, to })));
 		else continue;
 		const inWord = (to: number): boolean => {
-			while (words[next] && words[next]!.to <= at) next++;
-			return !!words[next] && words[next]!.from < to;
+			while (words[next] && words[next].to <= at) next++;
+			return !!words[next] && words[next].from < to;
 		};
 		if (piece.wikilink) {
 			// What was added is the alias: without it, the bracket comes right after the target.
 			const from = start + (piece.wikilink.target ?? piece.source).length;
-			if (from < end) changes.push({ at: from, was: text[end]!, is: text.slice(from, end + 1), inWord: inWord(end) });
+			if (from < end) changes.push({ at: from, was: text[end], is: text.slice(from, end + 1), inWord: inWord(end) });
 			continue;
 		}
 		const source = [...piece.source];
 		[...piece.output].forEach((is, i) => {
-			if (is !== source[i]) changes.push({ at, was: source[i]!, is, inWord: inWord(at + is.length) });
+			if (is !== source[i]) changes.push({ at, was: source[i], is, inWord: inWord(at + is.length) });
 			at += is.length;
 		});
 	}
-	return ranges.length ? { target, text, ranges, words, changes, picked: false } : null;
+	return ranges.length ? { target, text, selected, ranges, words, changes, picked: false } : null;
 }
 
 // A list added to those of a note, the newest first.
@@ -474,10 +488,11 @@ function find({ from, to, forms, link }: Word, sheet: Sheet, follow: Follow, now
 	return form === undefined ? null : { from: at, to: at + form.length };
 }
 
-// What the lists of a note come to now: the words still there, in order, and what the lists answer for. Text
-// converted again belongs to the newer list; a conversion that was undone has none.
-export function together(sheets: readonly Sheet[], now: string): { words: Found[]; covered: Range[] } {
+// What the lists of a note come to now: the words still there, in order, what the lists answer for, and what was
+// selected for them. Text converted again belongs to the newer list; a conversion that was undone has none.
+export function together(sheets: readonly Sheet[], now: string): { words: Found[]; covered: Range[]; selected: Range[] } {
 	const words: Found[] = [];
+	const selected: Range[] = [];
 	let covered: Range[] = [];
 	const known: Known = new Map();
 	for (const sheet of sheets) {
@@ -502,17 +517,18 @@ export function together(sheets: readonly Sheet[], now: string): { words: Found[
 			return true;
 		});
 		words.push(...outside(standing, covered));
+		selected.push(...follow.lines(sheet.selected));
 		covered = [...covered, ...follow.left(sheet.ranges), ...standing].sort((x, y) => x.from - y.from);
 	}
-	return { words: words.sort((x, y) => x.from - y.from), covered };
+	return { words: words.sort((x, y) => x.from - y.from), covered, selected };
 }
 
 // The items that no range touches, both in order.
 function outside<T extends Range>(items: readonly T[], ranges: readonly Range[]): T[] {
 	let at = 0;
 	return items.filter(item => {
-		while (ranges[at] && ranges[at]!.to <= item.from) at++;
-		return !ranges[at] || !meet(item, ranges[at]!);
+		while (ranges[at] && ranges[at].to <= item.from) at++;
+		return !ranges[at] || !meet(item, ranges[at]);
 	});
 }
 
@@ -543,7 +559,7 @@ export function lookOver(sheets: readonly Sheet[], text: string, selected: reado
 	const target = converter.targetOf(ranges.map(r => text.slice(r.from, r.to)).join('\n'), standard);
 	if (target === 's') return { sheet: null, simplified: true };
 	const words = wordsOf(look(target)).filter(w => ranges.some(r => meet(w, r)));
-	return { sheet: words.length ? { target, text, ranges, words, changes: [], picked: false } : null, simplified: false };
+	return { sheet: words.length ? { target, text, selected, ranges, words, changes: [], picked: false } : null, simplified: false };
 }
 
 // The words as the window shows them and writes them: in the pieces of the note as it is now, each with the form
@@ -564,12 +580,12 @@ export function piecesOf(text: string, segmentation: Segmentation, words: readon
 		let piece: Piece | undefined;
 		if (last && last.from <= word.from && word.to <= last.to) piece = last;
 		else {
-			while (all[i] && all[i]!.to <= word.from) i++;
+			while (all[i] && all[i].to <= word.from) i++;
 			const first = all[i];
 			if (!first || first.from > word.from) continue;
 			// A word may cross from one piece to the next, over the marks of bold or italic text.
 			let end = i;
-			while (all[end] && all[end]!.to < word.to) end++;
+			while (all[end] && all[end].to < word.to) end++;
 			const until = all[end];
 			if (!until || until.from >= word.to) continue;
 			if (last && first.from < last.to) {
@@ -602,7 +618,7 @@ export function chosen(pieces: readonly Piece[], at: ReadonlyMap<Piece, readonly
 		const made = choices.get(piece);
 		if (!made?.size) continue;
 		for (const [index, form] of made) {
-			const { word, sheet } = at.get(piece)![index]!;
+			const { word, sheet } = at.get(piece)![index];
 			sheet.picked = true;
 			if (!word.forms.includes(form)) word.forms = [...word.forms, form];
 		}

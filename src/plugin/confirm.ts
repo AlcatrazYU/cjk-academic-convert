@@ -156,12 +156,12 @@ export class ConfirmModal extends Modal {
 	}
 
 	private current(place: Place): string {
-		return this.chosen.get(place) ?? place.choices[0]!;
+		return this.chosen.get(place) ?? place.choices[0];
 	}
 
 	/** The form the places are written in, or MIXED. */
 	private common(places: readonly Place[]): string {
-		const form = this.current(places[0]!);
+		const form = this.current(places[0]);
 		return places.every(p => this.current(p) === form) ? form : MIXED;
 	}
 
@@ -177,7 +177,7 @@ export class ConfirmModal extends Modal {
 	private question(setting: Setting, question: Question): void {
 		const ui = this.ui;
 		const { places, choices } = question;
-		const first = places[0]!;
+		const first = places[0];
 		const meanings = meaningsOf(question, this.request.meanings);
 		const labels = new Map(choices.map(c => [c, labelOf(ui.meaning, c, meanings.get(c) ?? [])]));
 		const known = tellsApart(meanings) ? choices.map(c => [shownForm(c), labels.get(c)!] as const).filter(([, m]) => m) : [];
@@ -193,7 +193,7 @@ export class ConfirmModal extends Modal {
 	 */
 	private opener(setting: Setting, { places, choices, undecided }: Question, labels: ReadonlyMap<string, string>): () => boolean {
 		// A word the user asked to be asked about is meant one way here and another there: open.
-		let open = places[0]!.kind === 'own';
+		let open = places[0].kind === 'own';
 		let each: Setting[] = [];
 		const fold = this.fold(setting.descEl, 'cjk-academic-convert-places', () => {
 			open = !open;
@@ -222,7 +222,7 @@ export class ConfirmModal extends Modal {
 	/** A row's text and controls, for one place or for several written at once (whose own rows may be open under it). */
 	private row(setting: Setting, places: readonly Place[], choices: readonly string[], labels: ReadonlyMap<string, string>, isOpen: () => boolean = () => false): void {
 		const ui = this.ui;
-		const first = places[0]!;
+		const first = places[0];
 		const at = this.index.get(first);
 		setting.nameEl.addClass('cjk-academic-convert-context');
 		let dropdown: DropdownComponent | null = null;
@@ -275,8 +275,8 @@ export class ConfirmModal extends Modal {
 			input.inputEl.remove();
 			dropdown.selectEl.show();
 			if (!keep || typed === before) return;
-			const form = typedChoice(places[0]!, typed);
-			if (form === null) new Notice(this.ui.typeHan([...places[0]!.source].filter(isHan).length));
+			const form = typedChoice(places[0], typed);
+			if (form === null) new Notice(this.ui.typeHan([...places[0].source].filter(isHan).length));
 			else this.choose(places, form);
 		};
 		this.endEdit = end;

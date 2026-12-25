@@ -28,7 +28,7 @@ export function tablesOf(text: string): (at: number) => boolean {
 		lines.forEach((line, i) => {
 			const to = from + line.length;
 			if (within !== null && (!body(line).trim() || OTHER.test(body(line)) || depth(line) !== within)) within = null;
-			if (i > 0 && divides(line) && lines[i - 1]!.trim()) within = depth(line);
+			if (i > 0 && divides(line) && lines[i - 1].trim()) within = depth(line);
 			if (within !== null || (line.includes('|') && divides(lines[i + 1]))) out.push({ from, to });
 			from = to + 1;
 		});
@@ -40,10 +40,10 @@ export function tablesOf(text: string): (at: number) => boolean {
 		let high = rows.length;
 		while (low < high) {
 			const mid = (low + high) >> 1;
-			if (rows[mid]!.to < at) low = mid + 1;
+			if (rows[mid].to < at) low = mid + 1;
 			else high = mid;
 		}
-		return low < rows.length && rows[low]!.from <= at;
+		return low < rows.length && rows[low].from <= at;
 	};
 }
 
@@ -59,7 +59,7 @@ export function labelsOf(text: string): { isName(from: number, to: number): bool
 			const close = text.indexOf(']', Math.max(to - 1, from));
 			const label = text.slice(open, close < 0 ? to : close);
 			if (/^[!^]/.test(label)) return true;
-			given ??= new Set([...text.matchAll(/^[ \t>]*\[([^\]\n]+)\]:[ \t]*\S/gm)].map(m => normal(m[1]!)));
+			given ??= new Set([...text.matchAll(/^[ \t>]*\[([^\]\n]+)\]:[ \t]*\S/gm)].map(m => normal(m[1])));
 			return given.has(normal(label));
 		},
 	};
@@ -78,8 +78,8 @@ export function identifiers(text: string, range: Range): Range[] {
 	const lines = text.slice(from, end < 0 ? text.length : end);
 	const out: Range[] = [];
 	const add = (at: number, length: number): void => void out.push({ from: from + at, to: from + at + length });
-	for (const m of lines.matchAll(FIELD)) add(m.index + m[1]!.length, m[2]!.length);
-	for (const m of lines.matchAll(FIELD_INSIDE)) add(m.index + 1, m[2]!.length);
+	for (const m of lines.matchAll(FIELD)) add(m.index + m[1].length, m[2].length);
+	for (const m of lines.matchAll(FIELD_INSIDE)) add(m.index + 1, m[2].length);
 	for (const m of lines.matchAll(KEY)) add(m.index, m[0].length);
 	for (const m of lines.matchAll(KEYS_INSIDE)) for (const k of m[0].matchAll(/(?<=[[\s;；-])@[^\s,;，；\]]+/gu)) add(m.index + k.index, k[0].length);
 	return out;

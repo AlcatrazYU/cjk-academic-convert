@@ -66,7 +66,7 @@ export function mixed(tables: Tables, target: Target, script: Script, source: st
 			out[i] = form;
 			w.basis[i] = 'common';
 		}
-		added.push({ start: i, end: i + 1, source: c, choices: out[i] === c ? [c, common.get(c)!] : [out[i]!, c], kind: 'multiple', folded: true, gloss: '' });
+		added.push({ start: i, end: i + 1, source: c, choices: out[i] === c ? [c, common.get(c)!] : [out[i], c], kind: 'multiple', folded: true, gloss: '' });
 	});
 	// What the other table offers over the characters it wrote comes along.
 	for (const [other, run] of runs) for (const p of run.places) {

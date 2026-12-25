@@ -29,11 +29,11 @@ type Words = Map<string, Array<readonly [word: readonly string[], form: readonly
 
 const addWord = (words: Words, from: string, to: string): void => {
 	const word = [...from];
-	words.set(word[0]!, [...(words.get(word[0]!) ?? []), [word, [...to]] as const].sort(([a], [b]) => b.length - a.length));
+	words.set(word[0], [...(words.get(word[0]) ?? []), [word, [...to]] as const].sort(([a], [b]) => b.length - a.length));
 };
 
 const wordAt = (words: Words, text: readonly string[], at: number): readonly [readonly string[], readonly string[]] | undefined =>
-	words.get(text[at]!)?.find(([word]) => word.every((c, k) => text[at + k] === c));
+	words.get(text[at])?.find(([word]) => word.every((c, k) => text[at + k] === c));
 
 export class Forms {
 	private readonly chars = new Map<string, readonly string[]>();
@@ -96,15 +96,15 @@ export class Forms {
 		return base.flatMap((c, i) => {
 			const rate = this.asked.get(c);
 			const forms = this.chars.get(c);
-			if (!rate || !forms?.includes(now[i]!) || told.has(i)) return [];
-			return [{ start: i, end: i + 1, source: now[i]!, choices: unique([now[i]!, ...forms]), kind: 'multiple' as const, folded: true, gloss: '', rate }];
+			if (!rate || !forms?.includes(now[i]) || told.has(i)) return [];
+			return [{ start: i, end: i + 1, source: now[i], choices: unique([now[i], ...forms]), kind: 'multiple' as const, folded: true, gloss: '', rate }];
 		});
 	}
 
 	// A character of the target read by, in the form this one has for it: the one the sense has, or the usual one.
 	private form(char: string, sense: string): string {
 		const forms = this.chars.get(char);
-		return !forms ? char : forms.includes(sense) ? sense : forms[0]!;
+		return !forms ? char : forms.includes(sense) ? sense : forms[0];
 	}
 
 	// Simplified text writes several characters as one: which it is in the words of this target, and, in Korean
@@ -114,10 +114,10 @@ export class Forms {
 		const korean = src.some(c => HANGUL.test(c));
 		const cuts = (start: number, end: number): boolean => words.some(w => w.start < end && w.end > start && !(w.start >= start && w.end <= end));
 		for (let from = 0; from < src.length; from++) {
-			if (!isHan(src[from]!)) continue;
+			if (!isHan(src[from])) continue;
 			let to = from + 1;
-			while (to < src.length && isHan(src[to]!)) to++;
-			const name = to - from === 3 && this.surnames.has(src[from]!);
+			while (to < src.length && isHan(src[to])) to++;
+			const name = to - from === 3 && this.surnames.has(src[from]);
 			for (let i = from; i < to; i++) {
 				const [own, near] = [wordAt(this.simplified, src, i), korean ? wordAt(this.beside, src, i) : undefined];
 				const found = near && near[0].length > (own?.[0].length ?? 0) ? near : own;
@@ -126,7 +126,7 @@ export class Forms {
 					i += found[0].length - 1;
 					continue;
 				}
-				const form = korean && this.stands.get(src[i]!)?.[i === from && /[0-9０-９]/.test(src[i - 1] ?? '') && this.stands.get(src[i]!)?.figure ? 'figure' : name && i > from ? 'name' : to - from === 1 ? 'lone' : i === from ? 'first' : i === to - 1 ? 'end' : 'mid'];
+				const form = korean && this.stands.get(src[i])?.[i === from && /[0-9０-９]/.test(src[i - 1] ?? '') && this.stands.get(src[i])?.figure ? 'figure' : name && i > from ? 'name' : to - from === 1 ? 'lone' : i === from ? 'first' : i === to - 1 ? 'end' : 'mid'];
 				if (form) yield { at: i, form: [form], word: false };
 			}
 			from = to;
@@ -140,12 +140,12 @@ export class Forms {
 		const { src } = by;
 		const korean = script === 't' && src.some(c => HANGUL.test(c));
 		const out = by.out.map((c, i) => {
-			const was = src[i]!;
+			const was = src[i];
 			if (!isHan(c) || (script !== 's' && this.kept.has(was))) return isHan(c) ? was : c;
 			const has = (script === 't' || was !== c) && script !== 's' && !!this.chars.get(c)?.includes(was);
-			return has && (korean || script === 'j' || !this.chars.get(c)!.includes(sense.out[i]!)) ? was : this.form(c, sense.out[i]!);
+			return has && (korean || script === 'j' || !this.chars.get(c)!.includes(sense.out[i])) ? was : this.form(c, sense.out[i]);
 		});
-		const basis = by.basis.map((b, i) => (sense.out[i] !== by.out[i] && (this.chars.get(by.out[i]!)?.length ?? 0) > 1 ? sense.basis[i]! : b));
+		const basis = by.basis.map((b, i) => (sense.out[i] !== by.out[i] && (this.chars.get(by.out[i])?.length ?? 0) > 1 ? sense.basis[i] : b));
 		const settled = new Set<number>();
 		if (!korean) for (const { at, form } of this.found(this.words, by.out)) {
 			form.forEach((c, k) => {
@@ -154,7 +154,7 @@ export class Forms {
 			});
 		}
 		// Chinese text has them where the target read by has the words of today: 奇蹟, not 奇跡.
-		const had = (at: number, c: string): boolean => c === out[at] || c === sense.out[at] || !!this.chars.get(sense.out[at]!)?.includes(c);
+		const had = (at: number, c: string): boolean => c === out[at] || c === sense.out[at] || !!this.chars.get(sense.out[at])?.includes(c);
 		if (script !== 'j') for (const { at, form } of this.found(this.then, by.out)) {
 			if (form.some((c, k) => settled.has(at + k) || !had(at + k, c))) continue;
 			form.forEach((c, k) => {
@@ -171,12 +171,12 @@ export class Forms {
 		}
 		const places: Place[] = [];
 		const add = (p: Place, char: (c: string, at: number) => string): void => {
-			const choices = unique([out.slice(p.start, p.end).join(''), ...p.choices.map(choice => [...choice].map((c, k) => (settled.has(p.start + k) ? out[p.start + k]! : char(c, p.start + k))).join(''))]);
+			const choices = unique([out.slice(p.start, p.end).join(''), ...p.choices.map(choice => [...choice].map((c, k) => (settled.has(p.start + k) ? out[p.start + k] : char(c, p.start + k))).join(''))]);
 			if (choices.length > 1 && !places.some(q => p.start < q.end && q.start < p.end)) places.push({ ...p, choices });
 		};
 		// What the target read by would ask, in these forms; and what the other asks of a character that has several here.
-		for (const p of by.places) add(p, (c, at) => (c === by.out[at] ? out[at]! : this.form(c, sense.out[at]!)));
-		for (const p of sense.places) add(p, (c, at) => (this.chars.get(by.out[at]!)?.includes(c) ? c : out[at]!));
+		for (const p of by.places) add(p, (c, at) => (c === by.out[at] ? out[at] : this.form(c, sense.out[at])));
+		for (const p of sense.places) add(p, (c, at) => (this.chars.get(by.out[at])?.includes(c) ? c : out[at]));
 		// Not in text that has older forms already: it is of the time, and has its words.
 		if (script === 'j' && src.every((c, i) => c === by.out[i])) for (const { at, form } of this.found(this.then, by.out)) {
 			const end = at + form.length;
@@ -184,9 +184,9 @@ export class Forms {
 		}
 		if (script === 's' && src.some(c => HANGUL.test(c))) src.forEach((c, i) => {
 			const [, forms] = this.unsure.get(c) ?? [];
-			if (forms && !settled.has(i) && !places.some(q => q.start <= i && q.end > i)) places.push({ start: i, end: i + 1, source: c, choices: unique([out[i]!, ...forms]), kind: 'multiple', folded: true, gloss: '' });
+			if (forms && !settled.has(i) && !places.some(q => q.start <= i && q.end > i)) places.push({ start: i, end: i + 1, source: c, choices: unique([out[i], ...forms]), kind: 'multiple', folded: true, gloss: '' });
 		});
-		for (const { rate: _, ...p } of this.doubts(by.out, out)) if (!places.some(q => p.start < q.end && q.start < p.end)) places.push({ ...p, source: src[p.start]! });
+		for (const { rate: _, ...p } of this.doubts(by.out, out)) if (!places.some(q => p.start < q.end && q.start < p.end)) places.push({ ...p, source: src[p.start] });
 		return { src, out, basis, places: places.sort((a, b) => a.start - b.start), words: by.words };
 	}
 }

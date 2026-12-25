@@ -210,7 +210,7 @@ c	jp	冝 宐 宜	宜
 c	tw,hk	冢 塚	
 c	gov	冢 塚	冢
 c	jp	冢 塚 塚 塚	塚
-c	jp	冤 冤	
+c	jp	冤 寃 冤 寃	
 c	jp	冬 冬	冬
 c	jp	冰 氷 𣲝	氷
 c	jp	况 况 况	
@@ -457,7 +457,6 @@ c	jp	宝 寚 寳 寶 寳	宝
 c	jp	実 實	実
 c	s	宴 讌	宴
 c	jp	宻 密	密
-c	jp	寃 寃	
 c	jp	寍 寧 寧 寧 寧	寧
 c	s	寘 置	置
 c	jp	寘 寘	
@@ -613,7 +612,7 @@ c	jp	成 成	成
 c	jp	戛 戛	
 c	jp	戦 戰	戦
 c	jp	戮 戮	
-c	jp	戯 戲	戯
+c	jp	戯 戱 戲	戯
 c	jp	戴 戴	戴
 c	jp	戶 戸	戸
 c	jp	戻 戾	戻
@@ -643,7 +642,7 @@ c	gov	挂 掛	挂
 c	hk,jp	挂 掛	掛
 c	jp	挟 挾	挟
 c	jp	挽 挽	挽
-c	jp	挿 插	挿
+c	jp	挿 插 揷	挿
 c	jp	捐 捐	
 c	jp	捜 搜 搜 𢯱 𢯱	捜
 c	jp	捨 捨	捨
@@ -687,6 +686,7 @@ c	jp	既 旣 既 旣	既
 c	jp	旧 舊	旧
 c	jp	旹 時	時
 c	jp	旺 暀	旺
+c	jp	昂 昻	昂
 c	jp	昇 曻	昇
 c	jp	明 朙	明
 c	jp	易 易	易
@@ -736,6 +736,7 @@ c	jp	林 林	林
 c	jp	果 菓	
 c	tw,hk,gov	果 菓	果
 c	jp	枢 樞	枢
+c	jp	枾 柿	柿
 c	jp	柏 栢	柏
 c	jp	查 査	査
 c	jp	柳 栁 桺 柳	柳

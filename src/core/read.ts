@@ -85,9 +85,9 @@ export function read(column: Column, source: string): Written {
 			offset += c.length;
 		}
 		at.push(offset);
-		const spans = taken.map(t => ({ from: at[t.start]!, to: at[t.end]! }));
+		const spans = taken.map(t => ({ from: at[t.start], to: at[t.end] }));
 		src.forEach((c, i) => {
-			if (c === zhu.zhu) beside(i, zhu.at(source, at[i]!, out[i]!, spans, vernacular));
+			if (c === zhu.zhu) beside(i, zhu.at(source, at[i], out[i], spans, vernacular));
 		});
 	}
 	// What no word settles, what stands beside it does: a character alone, a word written two ways, a place
@@ -109,11 +109,11 @@ export function read(column: Column, source: string): Written {
 	}
 
 	const places: Place[] = [];
-	const pin = (start: number, form: string): string => (pinned.size ? [...form].map((c, i) => (pinned.has(src[start + i]!) ? src[start + i]! : c)).join('') : form);
+	const pin = (start: number, form: string): string => (pinned.size ? [...form].map((c, i) => (pinned.has(src[start + i]) ? src[start + i] : c)).join('') : form);
 	// Whether every character the choices write differently is settled.
 	const told = (start: number, choices: readonly string[]): boolean => {
 		const [first, ...others] = choices.map(f => [...f]);
-		return first!.every((c, k) => others.every(f => f[k] === c) || settled.has(start + k));
+		return first.every((c, k) => others.every(f => f[k] === c) || settled.has(start + k));
 	};
 	const add = (start: number, end: number, forms: readonly string[], kind: PlaceKind, folded: boolean, gloss: string): void => {
 		const choices = unique([out.slice(start, end).join(''), ...forms.map(f => pin(start, f))]).filter(f => [...f].length === end - start);
@@ -128,11 +128,11 @@ export function read(column: Column, source: string): Written {
 	let k = 0;
 	for (const t of second ?? []) for (const p of t.row?.places ?? []) {
 		const [from, to] = [t.start + p.start, t.start + p.end];
-		while (taken[k]!.end <= from) k++;
+		while (taken[k].end <= from) k++;
 		let m = k;
-		while (taken[m]!.end < to) m++;
-		const start = taken[k]!.start;
-		const end = taken[m]!.end;
+		while (taken[m].end < to) m++;
+		const start = taken[k].start;
+		const end = taken[m].end;
 		add(start, end, p.forms.map(f => one.slice(start, from).join('') + f + one.slice(to, end).join('')), 'multiple', !p.asked, p.gloss);
 	}
 
@@ -145,7 +145,7 @@ export function read(column: Column, source: string): Written {
 			if (!other || !src.slice(t.end, other.end).some(isHan)) continue;
 			const shared = other.out.slice(0, t.end - i).join('');
 			const own = t.row.out.slice(i - t.start);
-			if (own.every((c, k) => c === other!.out[k] || agreed.has(src[i + k]!))) continue;
+			if (own.every((c, k) => c === other.out[k] || agreed.has(src[i + k]))) continue;
 			// Asked about only where the first word may well be the wrong one (decision 59): what it leaves
 			// before the character is a word of its own (不|复制, 这|只发生; stands-alone in src/data/cues.tsv),
 			// or the character begins many words (只 干 发, and 云 in 老子云|彩: said, or a cloud; begins-words).
@@ -163,7 +163,7 @@ export function read(column: Column, source: string): Written {
 	if (rare.size) src.forEach((c, i) => {
 		const forms = rare.get(c);
 		if (forms && out[i] === c) add(i, i + 1, forms, 'rare', true, '');
-		else if (astral(out[i]!) && !astral(c)) add(i, i + 1, [c], 'rare', true, '');
+		else if (astral(out[i]) && !astral(c)) add(i, i + 1, [c], 'rare', true, '');
 	});
 	const covered = (p: Place): boolean => agreed.has(p.source) && places.some(q => q.start <= p.start && p.end <= q.end && q.end - q.start > 1);
 	return { src, out, basis, places: mergePlaces(agreed.size ? places.filter(p => !covered(p)) : places), words: taken.filter(t => t.end - t.start > 1) };

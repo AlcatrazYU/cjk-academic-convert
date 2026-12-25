@@ -36,7 +36,7 @@ const TABLE_SETS = ['simplified', 'traditional', 'japanese', 'shared', 'japanese
 export function parseScriptTable(text: string): ScriptTable {
 	const rows = new Map(text.split('\n').filter(line => line && !line.startsWith('#')).map(line => line.split('\t') as [string, string]));
 	if (rows.size !== TABLE_SETS.length || TABLE_SETS.some(name => !rows.get(name))) throw new Error('scripts.tsv: unexpected sets');
-	const chars = (name: (typeof TABLE_SETS)[number]): Set<string> => new Set(rows.get(name)!);
+	const chars = (name: (typeof TABLE_SETS)[number]): Set<string> => new Set(rows.get(name));
 	return {
 		simplified: chars('simplified'),
 		traditional: chars('traditional'),
@@ -70,7 +70,7 @@ export function writesZhu(sets: ScriptSets, cues: Cues, text: string): boolean {
 	if (sets.zheWords.some(w => text.includes(w))) return true;
 	const before = cues.set('zhe-before');
 	const chars = [...text];
-	return chars.some((c, i) => c === zhu && i > 0 && (sets.zheVerbs.has(chars[i - 1]!) || before.has(chars[i - 1]!)));
+	return chars.some((c, i) => c === zhu && i > 0 && (sets.zheVerbs.has(chars[i - 1]) || before.has(chars[i - 1])));
 }
 
 // Hiragana and katakana, without the middle dot and the long vowel mark Chinese text also uses.
@@ -182,7 +182,7 @@ export function detectScripts(sets: ScriptSets, text: string, fallback: Script, 
 	const counts = lines.map(line => count(sets, line));
 	const quotes = counts.some(isJapanese);
 	const own = lines.map((line, i): Script | null => {
-		const c = counts[i]!;
+		const c = counts[i];
 		// Beside Japanese, a line of characters Japanese has too shows nothing (a heading of two characters; decision 112).
 		return isJapanese(c) ? 'j' : quotes && c.sx + c.tx === 0 && !sets.chinese.test(line) ? null : lean(c);
 	});
@@ -200,7 +200,7 @@ export function detectScripts(sets: ScriptSets, text: string, fallback: Script, 
 		const from = at;
 		const to = at + line.length;
 		at = to + 1;
-		const c = counts[index]!;
+		const c = counts[index];
 		if (quotes && own[index] === null && nearLine[index] === 'j' && c.sx + c.tx === 0) {
 			push(from, Math.min(at, text.length), 'j');
 			continue;
@@ -224,8 +224,8 @@ export function detectScripts(sets: ScriptSets, text: string, fallback: Script, 
 		// A clause in a Japanese piece is Japanese, and decides no other clause.
 		let next = 0;
 		const forced = clauses.map(cl => {
-			while (next < japanese.length && japanese[next]![1] < cl.to) next++;
-			return next < japanese.length && cl.from >= japanese[next]![0];
+			while (next < japanese.length && japanese[next][1] < cl.to) next++;
+			return next < japanese.length && cl.from >= japanese[next][0];
 		});
 		clauses.forEach((cl, i) => {
 			cl.script = forced[i] ? 'j' : lean(count(sets, text.slice(cl.from, cl.to)));
@@ -240,8 +240,8 @@ export function detectScripts(sets: ScriptSets, text: string, fallback: Script, 
 			for (let i = cl.from; i < cl.to; i++) if (text[i] === KEPT) pieces++;
 			return at;
 		});
-		const within = nearest(decided, i => `${piece[i]} ${clauses[i]!.quoted}`);
-		const across = nearest(decided, i => `${clauses[i]!.quoted}`);
+		const within = nearest(decided, i => `${piece[i]} ${clauses[i].quoted}`);
+		const across = nearest(decided, i => `${clauses[i].quoted}`);
 		clauses.forEach((cl, i) => {
 			cl.script ??= within[i] ?? across[i] ?? paragraph;
 		});
@@ -273,7 +273,7 @@ function japanesePieces(sets: ScriptSets, text: string, from: number, to: number
 		p.japanese ??= near[i] ?? lineJapanese;
 	});
 	const found = pieces.filter(p => p.japanese).flatMap(p => japaneseClauses(sets, text, p.from, p.to));
-	return found.length === 1 && found[0]![0] === from && found[0]![1] === to ? 'all' : found.reduce((n, [a, b]) => n + b - a, 0) === to - from ? 'all' : found;
+	return found.length === 1 && found[0][0] === from && found[0][1] === to ? 'all' : found.reduce((n, [a, b]) => n + b - a, 0) === to - from ? 'all' : found;
 }
 
 // The clauses of a Japanese piece that are Japanese: all of them, unless one shows it is Chinese. A
@@ -303,7 +303,7 @@ function japaneseClauses(sets: ScriptSets, text: string, from: number, to: numbe
 		return KANA.test(clause) || [...clause].some(c => sets.japanese.has(c)) ? true : simplified.size || traditional ? false : null;
 	});
 	if (!own.includes(false)) return [[from, to]];
-	const beside = nearest(own, i => `${clauses[i]!.quoted}`);
+	const beside = nearest(own, i => `${clauses[i].quoted}`);
 	const any = nearest(own);
 	return clauses.filter((_, i) => own[i] ?? beside[i] ?? any[i] ?? true).map(cl => [cl.from, cl.to]);
 }
@@ -315,7 +315,7 @@ function splitClauses(text: string, from: number, to: number): Array<{ from: num
 	let depth = 0;
 	let startDepth = 0;
 	for (let i = from; i < to; i++) {
-		const char = text[i]!;
+		const char = text[i];
 		if (OPEN_QUOTE.includes(char)) depth++;
 		else if (CLOSE_QUOTE.includes(char)) depth = Math.max(0, depth - 1);
 		if (CLAUSE_END.test(char)) {

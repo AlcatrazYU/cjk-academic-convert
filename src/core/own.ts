@@ -26,11 +26,19 @@ export type Convert = (target: Target, script: Script, text: string) => Written;
 // Whether two forms have a character for each other's.
 export function formsFit(one: string, other: string): boolean {
 	const [a, b] = [[...one], [...other]] as const;
-	return a.length === b.length && a.every((x, i) => (isHan(x) ? isHan(b[i]!) : x === b[i]));
+	return a.length === b.length && a.every((x, i) => (isHan(x) ? isHan(b[i]) : x === b[i]));
 }
 
 // Whether a word can be used: its forms fit, and there is something to convert.
 export const ownWordFits = ({ s, t, j, old, kr }: OwnWord): boolean => [...s].some(isHan) && [t, j, old || s, kr || s].every(form => formsFit(s, form));
+
+// A word as it counts: without the forms given for a target whose field is not shown, where they no longer fit the
+// others. The user cannot see what is wrong with those, so they are kept for when it is shown again, and left out here.
+export function ownWordShown(word: OwnWord, shown: Record<Extra, boolean>): OwnWord {
+	const counts = { ...word };
+	for (const extra of EXTRAS) if (!shown[extra] && !formsFit(word.t, word[extra] ?? word.t)) delete counts[extra];
+	return counts;
+}
 
 // What the plugin writes itself for the forms not given, from the one given.
 export function ownWordFrom(convert: Convert, script: Script, text: string, standard: Target): OwnWord {
@@ -85,7 +93,7 @@ export class OwnWords {
 					if (taken.has(form)) continue;
 					taken.add(form);
 					const chars = [...form];
-					by.set(chars[0]!, [...(by.get(chars[0]!) ?? []), [chars, word] as const].sort(([a], [b]) => b.length - a.length));
+					by.set(chars[0], [...(by.get(chars[0]) ?? []), [chars, word] as const].sort(([a], [b]) => b.length - a.length));
 				}
 			}
 			return by;
@@ -138,7 +146,7 @@ export class OwnWords {
 		const forms = this.forms(script);
 		let stands: ((start: number, end: number) => boolean) | null = null;
 		for (let i = 0; i < src.length; i++) {
-			for (const [form, word] of forms.get(src[i]!) ?? []) {
+			for (const [form, word] of forms.get(src[i]) ?? []) {
 				if (!form.every((c, k) => src[i + k] === c)) continue;
 				// Words are told apart in Simplified text: the list of ordinary words is.
 				stands ??= this.tables.vocabulary().stands(script === 's' ? src : this.convert('s', script, source).out);
@@ -164,7 +172,7 @@ export class OwnWords {
 		const asked: Place[] = [];
 		const mine = new Set<number>();
 		const put = (i: number, form: string): void => {
-			if (!isHan(src[i]!)) return;
+			if (!isHan(src[i])) return;
 			out[i] = form;
 			basis[i] = 'own';
 			mine.add(i);
@@ -184,7 +192,7 @@ export class OwnWords {
 		if (!mine.size) return;
 		// What the user wrote is not asked about.
 		w.places = w.places.flatMap(p => {
-			const choices = unique(p.choices.map(choice => [...choice].map((c, k) => (mine.has(p.start + k) ? out[p.start + k]! : c)).join('')));
+			const choices = unique(p.choices.map(choice => [...choice].map((c, k) => (mine.has(p.start + k) ? out[p.start + k] : c)).join('')));
 			return choices.length > 1 ? [{ ...p, choices }] : [];
 		});
 		// Unless they want to be: then of what the plugin asks itself, only what lies outside these.

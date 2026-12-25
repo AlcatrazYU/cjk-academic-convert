@@ -23,7 +23,7 @@ const FIGURE = /[0-9\uff10-\uff19]/;
 const LETTER = /[A-Za-z\uff21-\uff3a\uff41-\uff5a]/;
 const KANA = /[\u3041-\u3096\u30a1-\u30fa]/;
 const SPACE = /[ \u00a0\u2009\u202f]/;
-const JOINT = /[.:\/\uff0e\uff1a]/;
+const JOINT = /[.:/\uff0e\uff1a]/;
 const SPEECH = /[:\uff1a\u201c\u2018\u300c\u300e]/;
 const kind = (c: string | undefined): string => (c === undefined ? '^' : isHan(c) || KANA.test(c) ? c : FIGURE.test(c) ? '0' : LETTER.test(c) ? 'a' : SPEECH.test(c) ? ':' : '^');
 const mark = (k: string): boolean => k === '^' || k === ':';
@@ -46,8 +46,8 @@ export function side(src: readonly string[], i: number, step: 1 | -1, reach = 2)
 		}
 		if (run(k) && k === last) continue;
 		// Figures joined to a letter or to more figures are a name, not a number: B2, 5.7, 3:49.
-		if (step < 0 && run(last) && !SPACE.test(src[at + 1]!)) {
-			const joint = JOINT.test(src[at]!) && kind(src[at + 1]) === '0' && kind(src[at - 1]) === '0';
+		if (step < 0 && run(last) && !SPACE.test(src[at + 1])) {
+			const joint = JOINT.test(src[at]) && kind(src[at + 1]) === '0' && kind(src[at - 1]) === '0';
 			if (run(k) || joint) {
 				out[out.length - 1] = 'a';
 				continue;
@@ -63,7 +63,7 @@ export function side(src: readonly string[], i: number, step: 1 | -1, reach = 2)
 export function patterns(src: readonly string[], start: number, end: number, vernacular: boolean): string[] {
 	const before = side(src, start, -1);
 	const after = side(src, end - 1, 1);
-	const [b1, a1] = [before[0]!, after[0]!];
+	const [b1, a1] = [before[0], after[0]];
 	const b2 = before[1] === undefined ? null : before[1] + b1;
 	const a2 = after[1] === undefined ? null : a1 + after[1];
 	if (b1 === '^' && mark(a1)) return vernacular ? ['~'] : [];
@@ -114,7 +114,7 @@ const LIKELY = '?';
 const CERTAIN = '=';
 
 const WEIGHTS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZbcdefghijklmnopqrstuvwxyz';
-export const weightMark = (weight: number): string => WEIGHTS[Math.max(0, Math.min(WEIGHTS.length - 1, Math.round(weight)))]!;
+export const weightMark = (weight: number): string => WEIGHTS[Math.max(0, Math.min(WEIGHTS.length - 1, Math.round(weight)))];
 
 export class Evidence {
 	// Per character or word: its lines as they are in the file, until it is met.
@@ -201,5 +201,5 @@ export interface Beside {
 export function parseBeside(source: string, rule: string): Beside {
 	const m = /^([^_]*)_([^_]*)(_vernacular(?:=(.))?)?$/u.exec(rule);
 	if (!m) throw new Error(`near ${source}: ${rule}`);
-	return { before: new Set(m[1]!), after: new Set(m[2]!), vernacular: m[3] !== undefined, today: m[4] ?? null };
+	return { before: new Set(m[1]), after: new Set(m[2]), vernacular: m[3] !== undefined, today: m[4] ?? null };
 }

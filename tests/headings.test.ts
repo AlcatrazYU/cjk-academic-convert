@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Converter, edits } from '../src/core/convert.ts';
-import { followHeadings, joinLinks, withLinks } from '../src/core/headings.ts';
+import { canvasLinks, followHeadings, joinLinks, withLinks } from '../src/core/headings.ts';
 import { segment } from '../src/core/segment.ts';
 import type { Range, SyntaxNode } from '../src/core/segment.ts';
 import { Tables } from '../src/core/tables.ts';
@@ -130,4 +130,13 @@ test('another form chosen for the heading: its links follow, without the alias t
 	const alias = { from: 11, to: 11, insert: '|#週末' };
 	assert.equal(text.slice(8, 11), '#周末');
 	assert.equal(apply(text, joinLinks([heading, alias], links)), '# 週末\n\n[[#週末]] [[#週末|看]]');
+});
+
+test('the links of a canvas: on its cards, and of a note shown by a heading; not of code, and none of what is no canvas', () => {
+	const nodes = [
+		{ type: 'text', text: '看[[古代史#历史]]和[[古代史#发展|这里]]，[文](古代史.md#%E5%8E%86%E5%8F%B2)，[文](<古代史.md#近代 史>)，`[[古代史#历史]]`' },
+		{ type: 'file', file: '讲义/古代史.md', subpath: '#历史' }, { type: 'file', file: '图.png' }, { type: 'link', url: 'https://example.com' }, { type: 'group' },
+	];
+	assert.deepEqual(canvasLinks(JSON.stringify({ nodes, edges: [] })), ['古代史#历史', '古代史#发展', '古代史.md#历史', '古代史.md#近代 史', '讲义/古代史.md#历史']);
+	for (const text of ['', '{}', 'null', '[]', '{"nodes":{}}', '{"nodes":[null,1]}']) assert.deepEqual(canvasLinks(text), []);
 });

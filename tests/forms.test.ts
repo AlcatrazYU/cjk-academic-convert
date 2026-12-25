@@ -191,3 +191,16 @@ test('Macao writes the characters its gazette writes (decision 104)', () => {
 	assert.equal(new Set(words.map(([from]) => from)).size, words.length);
 	for (const [from, form] of words) assert.equal([...from!].length, [...form!].length, from);
 });
+
+test('the shapes of Korean and old books are written as each place writes them, and stay in Korean and in kyujitai (decision 117)', () => {
+	const korean = '寃罪와 奴隷, 窓門과 飮料, 揷畵를 說明한다.';
+	assert.equal(to('tw', korean), '冤罪와 奴隸, 窗門과 飲料, 插畫를 說明한다.');
+	assert.equal(to('mo', korean), to('tw', korean));
+	assert.equal(to('hk', korean), '冤罪와 奴隸, 窗門과 飲料, 插畫를 説明한다.');
+	assert.equal(to('jp', korean), '冤罪와 奴隷, 窓門과 飲料, 挿画를 説明한다.');
+	for (const target of ['kr', 'old'] as const) assert.equal(to(target, korean), korean);
+	assert.equal(to('s', '楕円の形です。'), '椭圆の形です。');
+	// Hong Kong's laws write 敎 and 勳 as well; 袴 is another word in Japanese clothes.
+	assert.equal(to('hk', '敎育과 勳章'), '敎育과 勳章');
+	assert.equal(to('tw', '白い袴の人。'), '白い袴の人。');
+});

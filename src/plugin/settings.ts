@@ -6,7 +6,7 @@
 import { PluginSettingTab, Scope } from 'obsidian';
 import type { App, Plugin, Setting, SettingDefinitionItem } from 'obsidian';
 import type { Converter } from '../core/convert.ts';
-import { EXTRAS, formsFit, ownWordFits } from '../core/own.ts';
+import { EXTRAS, ownWordFits, ownWordShown } from '../core/own.ts';
 import type { Extra, OwnWord } from '../core/own.ts';
 import { STANDARDS } from '../core/tables.ts';
 import type { Standard } from '../core/tables.ts';
@@ -249,14 +249,10 @@ export class ConvertSettingTab extends PluginSettingTab {
 		};
 		const show = (typing = true): void => {
 			const { menu } = this.host.settings;
-			for (const extra of EXTRAS) {
-				fields.get(extra)!.parentElement!.toggle(menu[extra]);
-				// Of a field that is not there, nothing is left that keeps the word from being used.
-				if (!menu[extra] && !formsFit(word.t, word[extra] ?? word.t)) delete word[extra];
-			}
+			for (const extra of EXTRAS) fields.get(extra)!.parentElement!.toggle(menu[extra]);
 			// Not over what is being typed.
 			fill(typing ? [...fields].find(([, input]) => input === input.doc.activeElement)?.[0] : undefined);
-			const wrong = FIELDS.some(field => word[field]) && !ownWordFits(word);
+			const wrong = FIELDS.some(field => word[field]) && !ownWordFits(ownWordShown(word, menu));
 			setting.setDesc(wrong ? ui.ownWordWrong : '');
 			setting.settingEl.toggleClass('is-wrong', wrong);
 		};
@@ -270,7 +266,7 @@ export class ConvertSettingTab extends PluginSettingTab {
 				const { settings } = this.host;
 				if (input.value.trim() === this.shown(word, field)) return;
 				this.type(this.converter, word, field, input.value.trim());
-				if (this.unsaid.has(word) && ownWordFits(word)) word.ask = this.converter.betterAsked(word, [settings.standard, 'jp']);
+				if (this.unsaid.has(word) && ownWordFits(ownWordShown(word, settings.menu))) word.ask = this.converter.betterAsked(word, [settings.standard, 'jp']);
 				fill(field);
 				await this.host.saveSettings();
 				if (activeDocument.activeElement !== input) show();
@@ -278,9 +274,11 @@ export class ConvertSettingTab extends PluginSettingTab {
 			let changed = Promise.resolve();
 			// Not while an input method is still composing.
 			input.addEventListener('input', event => {
-				if (!(event as InputEvent).isComposing) changed = change();
+				if (!(event).isComposing) changed = change();
 			});
-			input.addEventListener('compositionend', () => (changed = change()));
+			input.addEventListener('compositionend', () => {
+				changed = change();
+			});
 			// What was typed last may still wait for the tables.
 			input.addEventListener('blur', () => void changed.then(() => this.fillIn(word)).then(() => show()));
 		}
@@ -312,7 +310,7 @@ export class ConvertSettingTab extends PluginSettingTab {
 
 	/** A form was typed: the others follow it, where the user has not typed them. */
 	private type(converter: Converter, word: OwnWord, field: Field, value: string): void {
-		const { menu, standard } = this.host.settings;
+		const { standard } = this.host.settings;
 		// From here on the Traditional form is one of the standard chosen now.
 		word.t = converter.ownForm(standard, word);
 		word.standard = standard;
@@ -340,7 +338,6 @@ export class ConvertSettingTab extends PluginSettingTab {
 			// What the plugin writes anyway is not kept: it follows the Traditional form.
 			if (value && value !== converter.ownForm(field, word)) word[field] = value;
 		}
-		for (const extra of EXTRAS) if (!menu[extra] && !formsFit(word.t, word[extra] ?? word.t)) delete word[extra];
 		this.typed.set(word, typed.add(field));
 	}
 }

@@ -67,9 +67,9 @@ function targetsOf(text: string, nodes: readonly SyntaxNode[]): Target[] {
 		// An address may have a title after it: (#heading "title").
 		const whole = url ? text.slice(from, to).replace(/[ \t]+(?:"[^"]*"|'[^']*'|\([^()]*\))[ \t]*$/, '') : text.slice(from, to);
 		const target = /^([^#]*)(#[^]*)$/.exec(url ? whole.replace(/^<([^]*)>$/, '$1') : whole);
-		if (!target || (url && /^[a-z][a-z\d+.-]*:/i.test(target[1]!))) continue;
+		if (!target || (url && /^[a-z][a-z\d+.-]*:/i.test(target[1]))) continue;
 		const start = from + (url && whole.startsWith('<') ? 1 : 0);
-		out.push({ from: start, to: start + target[0].length, path: target[1]!, sub: target[2]!, url });
+		out.push({ from: start, to: start + target[0].length, path: target[1], sub: target[2], url });
 	}
 	return out;
 }
@@ -90,8 +90,8 @@ function resolve(headings: ReadonlyArray<{ level: number; plain: string }>, part
 	const found: number[] = [];
 	let level = 0;
 	for (let i = 0; i < headings.length && found.length < parts.length; i++) {
-		const h = headings[i]!;
-		if (h.level <= level || h.plain !== plain(parts[found.length]!)) continue;
+		const h = headings[i];
+		if (h.level <= level || h.plain !== plain(parts[found.length])) continue;
 		found.push(i);
 		level = h.level;
 	}
@@ -109,7 +109,7 @@ function renamed(part: string, heading: string, url: boolean): string {
 	let k = 0;
 	return units.map(unit => {
 		const was = url && unit.length > 1 && unit.startsWith('%') ? decoded(unit) : unit;
-		const now = [...was].map(c => (isHan(c) ? han[k++]! : c)).join('');
+		const now = [...was].map(c => (isHan(c) ? han[k++] : c)).join('');
 		return now === was ? unit : was === unit ? now : encodeURIComponent(now);
 	}).join('');
 }
@@ -138,11 +138,11 @@ export function followHeadings(text: string, nodes: readonly SyntaxNode[], chang
 	const sorted = [...changes].sort((x, y) => x.from - y.from || x.to - y.to);
 	const written = headings.map(h => after(text, h, sorted));
 	const was = headings.map(h => ({ level: h.level, plain: plain(text.slice(h.from, h.to)) }));
-	const now = headings.map((h, i) => ({ level: h.level, plain: plain(written[i]!) }));
+	const now = headings.map((h, i) => ({ level: h.level, plain: plain(written[i]) }));
 	const finds = (found: readonly number[], parts: readonly string[]): boolean => resolve(now, parts)?.at(-1) === found.at(-1);
 	const links: Change[] = [];
 	let lost = 0;
-	if (was.some((h, i) => h.plain !== now[i]!.plain)) {
+	if (was.some((h, i) => h.plain !== now[i].plain)) {
 		for (const link of targetsOf(text, nodes)) {
 			const read = link.url ? decoded : (s: string): string => s;
 			const found = resolve(was, partsOf(link.sub).map(read));
@@ -153,8 +153,8 @@ export function followHeadings(text: string, nodes: readonly SyntaxNode[], chang
 				let k = 0;
 				sub = link.sub.split('#').map(part => {
 					if (!part) return part;
-					const i = found[k++]!;
-					return was[i]!.plain === now[i]!.plain ? part : renamed(part, written[i]!, link.url);
+					const i = found[k++];
+					return was[i].plain === now[i].plain ? part : renamed(part, written[i], link.url);
 				}).join('#');
 				if (sub !== link.sub) links.push({ from: link.from, to: link.to, insert: link.path + sub });
 			}
@@ -195,4 +195,25 @@ export function withLinks(pieces: readonly Piece[], links: readonly Change[]): {
 export function joinLinks(changes: readonly Change[], links: readonly Change[]): Change[] {
 	const said = new Map(links.map(l => [l.to, l.insert]));
 	return [...changes.filter(c => c.from !== c.to || c.insert.replace(/^\\?\|/, '') !== said.get(c.from)), ...links].sort((x, y) => x.from - y.from || x.to - y.to);
+}
+
+/** The links of a canvas, on its cards and of the notes shown on it by a heading: Obsidian keeps no list of them. */
+export function canvasLinks(canvas: string): string[] {
+	let nodes: unknown;
+	try {
+		nodes = (JSON.parse(canvas) as { nodes?: unknown } | null)?.nodes;
+	}
+	catch {
+		return [];
+	}
+	const links: string[] = [];
+	for (const node of Array.isArray(nodes) ? nodes as unknown[] : []) {
+		const { file, subpath, text } = (node ?? {}) as Record<string, unknown>;
+		if (typeof file === 'string' && typeof subpath === 'string') links.push(file + subpath);
+		if (typeof text !== 'string') continue;
+		const written = text.replace(/(`+)[^`][\s\S]*?\1/g, '');
+		for (const [, link] of written.matchAll(/\[\[([^\]|\\]+)/g)) links.push(link);
+		for (const [, angled, link] of written.matchAll(/\]\((?:<([^>\n]+)>|([^()\s]+))/g)) links.push(decoded(angled ?? link));
+	}
+	return links;
 }

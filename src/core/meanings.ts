@@ -62,19 +62,19 @@ export class Meanings {
 	// lists do not have, such as one the user typed.
 	of(target: Target, forms: readonly string[]): Map<string, Meaning[]> {
 		const chars = forms.map(form => [...form].filter(isHan));
-		const at = chars[0]!.map((_, i) => i).filter(i => chars.some(c => c[i] !== chars[0]![i]));
+		const at = chars[0].map((_, i) => i).filter(i => chars.some(c => c[i] !== chars[0][i]));
 		return new Map(forms.map((form, k) => {
-			for (const [from, to] of spans(chars[k]!.length)) {
+			for (const [from, to] of spans(chars[k].length)) {
 				if (at.some(i => i < from || i >= to)) continue;
-				const [mine, ...others] = [chars[k]!, ...chars].map(c => c.slice(from, to).join(''));
-				const word = this.words.get(`${target}\t${mine!}`);
-				if (word && others.some(o => o !== mine && word.forms.has(o))) return [form, [said(word, mine!)]];
+				const [mine, ...others] = [chars[k], ...chars].map(c => c.slice(from, to).join(''));
+				const word = this.words.get(`${target}\t${mine}`);
+				if (word && others.some(o => o !== mine && word.forms.has(o))) return [form, [said(word, mine)]];
 			}
-			const each = at.flatMap(i => this.char(target, chars[k]![i]!, unique(chars.map(c => c[i]!))) ?? []);
+			const each = at.flatMap(i => this.char(target, chars[k][i], unique(chars.map(c => c[i]))) ?? []);
 			// Characters that are the same character are said once, and only if no other tells the form apart.
 			const telling = each.filter(m => 'char' in m);
 			if (telling.length || !each.length) return [form, unique(telling.map(m => m.char)).map(c => telling.find(m => m.char === c)!)];
-			return [form, [each.find(m => m.kind === 'same') ?? each[0]!]];
+			return [form, [each.find(m => m.kind === 'same') ?? each[0]]];
 		}));
 	}
 

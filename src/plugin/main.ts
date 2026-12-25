@@ -4,7 +4,7 @@
 // (confirm.ts, decision 89) opens by itself if there were places the converter could not settle; it can be
 // opened again any time, with the words that are wrong now and then (sheet.ts, decisions 87 and 88).
 
-import { getLanguage, MarkdownView, Menu, Notice, parseLinktext, Plugin } from 'obsidian';
+import { getLanguage, MarkdownView, Menu, Notice, Plugin } from 'obsidian';
 import type { EditorState } from '@codemirror/state';
 import type { EditorView } from '@codemirror/view';
 import type { Editor, MarkdownFileInfo } from 'obsidian';
@@ -14,6 +14,7 @@ import { followHeadings, holdsHeading, joinLinks, withLinks } from '../core/head
 import type { Followed } from '../core/headings.ts';
 import { InvariantError } from '../core/place.ts';
 import { countHan } from '../core/han.ts';
+import { ownWordShown } from '../core/own.ts';
 import { Tables } from '../core/tables.ts';
 import { segment } from '../core/segment.ts';
 import type { Range } from '../core/segment.ts';
@@ -26,6 +27,7 @@ import { ICON, registerIcon } from './icon.ts';
 import type { UiStrings } from './i18n.ts';
 import { changedCount, extensionForms, fromSimplified, ownWordsOf, rowsOf, sourceScripts, toLookOver } from './logic.ts';
 import type { Command, Written } from './logic.ts';
+import { LostLinks } from './lost.ts';
 import { ConvertSettingTab, settingsOf } from './settings.ts';
 import type { Settings, SettingsHost } from './settings.ts';
 import { chosen, holding, lookOver, piecesOf, sheetOf, together, undecided, withSheet } from './sheet.ts';
@@ -48,6 +50,7 @@ const MENU_SECTION = 'cjk-academic-convert';
 const CHECK_SECTION = `${MENU_SECTION}-check`;
 
 const CHECK_ICON = 'list-checks';
+const LOST_ICON = 'unlink';
 
 /** How long the notice stays that offers the list to look over, in milliseconds. */
 const OFFER = 15000;
@@ -83,6 +86,7 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 	private loaded: Converter | null = null;
 	/** The lists to look over of each note since Obsidian opened, the newest first. Never saved. */
 	private readonly sheets = new WeakMap<object, Sheet[]>();
+	private lost!: LostLinks;
 
 	async onload(): Promise<void> {
 		this.ui = uiStrings(getLanguage());
@@ -92,6 +96,8 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 			this.addCommand({ id, name: this.ui.command[key], icon: ICON, editorCallback: (editor, info) => void this.run(opened(editor, info), key) });
 		}
 		this.addCommand({ id: 'check-characters', name: this.ui.checkCommand, icon: CHECK_ICON, editorCallback: (editor, info) => void this.check(opened(editor, info)) });
+		this.lost = new LostLinks(this, () => this.ui);
+		this.addCommand({ id: 'show-broken-links', name: this.ui.lostCommand, icon: LOST_ICON, callback: () => void this.lost.show() });
 		const click = new MenuClick();
 		const watch = (of: Document): void => this.registerDomEvent(of, 'mousedown', event => click.down(event), { capture: true });
 		// Obsidian has no main window of its own yet while it starts.
@@ -103,6 +109,7 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 			const byClick = click.selected(editor);
 			if (selected) this.addConversions(menu, open, MENU_SECTION);
 			if (selected || this.sheets.has(open.note)) this.addCheck(menu, open, byClick ? 'note' : 'selection', CHECK_SECTION);
+			this.addLost(menu, CHECK_SECTION);
 		}));
 		this.addRibbonIcon(ICON, this.manifest.name, event => this.showMenu(event));
 		this.addSettingTab(new ConvertSettingTab(this.app, this));
@@ -123,6 +130,12 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 		menu.addItem(item => item.setSection(section).setTitle(this.ui.checkTitle).setIcon(CHECK_ICON).onClick(() => void this.check(open, of)));
 	}
 
+	/** Only while there are any: in every note, for they are corrected in others than the converted one. */
+	private addLost(menu: Menu, section = ''): void {
+		const { count } = this.lost;
+		if (count) menu.addItem(item => item.setSection(section).setTitle(this.ui.lostMenu(count)).setIcon(LOST_ICON).onClick(() => void this.lost.show()));
+	}
+
 	/** The ribbon icon's menu: the same items as the editor's, for the note being edited. */
 	private showMenu(event: MouseEvent): void {
 		const info = this.app.workspace.activeEditor;
@@ -136,6 +149,7 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 		this.addConversions(menu, open);
 		if (Object.values(this.settings.menu).includes(true)) menu.addSeparator();
 		this.addCheck(menu, open, 'selection');
+		this.addLost(menu);
 		menu.showAtMouseEvent(event);
 	}
 
@@ -209,14 +223,14 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 			return;
 		}
 		const text = state.doc.toString();
-		const nodes = syntaxNodes(state, ranges[0]!.from, ranges[ranges.length - 1]!.to);
+		const nodes = syntaxNodes(state, ranges[0].from, ranges[ranges.length - 1].to);
 		if (!nodes) {
 			new Notice(ui.failed(ui.notReady));
 			return;
 		}
 		let conversion: Conversion;
 		try {
-			converter.useOwnWords(this.settings.words);
+			converter.useOwnWords(this.settings.words.map(word => ownWordShown(word, this.settings.menu)));
 			conversion = converter.convert(target, text, segment(text, nodes, ranges));
 		}
 		catch (error) {
@@ -233,6 +247,7 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 		const ui = this.ui;
 		const ranges = selectedRanges(view.state);
 		const followed = headings ? this.follow(open, view.state, edits(conversion.pieces), link => ranges.some(r => r.from <= link.from && link.to <= r.to)) : null;
+		const before = view.state.doc.toString();
 		const { pieces, rest } = withLinks(conversion.pieces, followed?.links ?? []);
 		const changes = [...edits(pieces), ...rest];
 		const transaction = view.state.update(writing(changes));
@@ -253,7 +268,7 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 		if (kept.properties) lines.push(ui.keptProperties);
 		if (kept.unknown) lines.push(ui.keptUnknown(kept.unknown));
 		if (kept['partial-wikilink']) lines.push(ui.keptPartialLink(kept['partial-wikilink']));
-		if (followed) lines.push(...this.lost(open, followed));
+		if (followed) void this.lost.add(open.editor, open.info, before, followed);
 		if (!sheet?.words.length) new Notice(lines.join('\n'));
 		else if (undecided(sheet)) {
 			new Notice(lines.join('\n'));
@@ -266,24 +281,6 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 	private follow({ info }: Open, state: EditorState, changes: Change[], within: (link: Range) => boolean): Followed | null {
 		const nodes = changes.length ? syntaxNodes(state, 0, state.doc.length) : null;
 		return nodes && followHeadings(state.doc.toString(), nodes, changes, path => !!info.file && this.app.metadataCache.getFirstLinkpathDest(path, info.file.path) === info.file, within);
-	}
-
-	/** Says how many links have lost the heading they point to, and in which notes. */
-	private lost({ info: { file } }: Open, { lost, loses }: Followed): string[] {
-		const { metadataCache } = this.app;
-		const names = lost && file ? [file.basename] : [];
-		let count = lost;
-		for (const [path, to] of file ? Object.entries(metadataCache.resolvedLinks) : []) {
-			if (!to[file!.path] || path === file!.path) continue;
-			const cache = metadataCache.getCache(path);
-			const here = [...cache?.links ?? [], ...cache?.embeds ?? [], ...cache?.frontmatterLinks ?? []].filter(({ link }) => {
-				const { path: linkpath, subpath } = parseLinktext(link);
-				return loses(subpath) && metadataCache.getFirstLinkpathDest(linkpath, path) === file;
-			}).length;
-			if (here) names.push(path.replace(/^.*\//, '').replace(/\.md$/, ''));
-			count += here;
-		}
-		return count ? [this.ui.lostLinks(count, names)] : [];
 	}
 
 	private keep(note: object, sheet: Sheet): void {
@@ -301,7 +298,7 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 	/** The words to look over in ranges of a note written for a target; null if the parser does not get there. */
 	private look(state: EditorState, ranges: Range[], target: Target): Piece[] | null {
 		if (!this.loaded || !ranges.length) return [];
-		const nodes = syntaxNodes(state, ranges[0]!.from, ranges[ranges.length - 1]!.to);
+		const nodes = syntaxNodes(state, ranges[0].from, ranges[ranges.length - 1].to);
 		if (!nodes) return null;
 		const text = state.doc.toString();
 		return this.loaded.review(target, text, segment(text, nodes, ranges));
@@ -336,7 +333,7 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 					new Notice(ui.noHan);
 					return;
 				}
-				converter.useOwnWords(this.settings.words);
+				converter.useOwnWords(this.settings.words.map(word => ownWordShown(word, this.settings.menu)));
 				const found = lookOver(sheets, text, ranges, standard, converter, target => this.look(state, ranges, target) ?? unparsed(ui));
 				simplified = found.simplified;
 				if (found.sheet) {
@@ -348,7 +345,7 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 				new Notice(ui.checkSelect);
 				return;
 			}
-			const { words: standing, covered } = together(sheets, text);
+			const { words: standing, selected } = together(sheets, text);
 			const words = standing.filter(w => !selecting || ranges.some(r => r.from <= w.from && w.to <= r.to));
 			const nodes = words.length ? syntaxNodes(state, 0, state.doc.length) ?? unparsed(ui) : [];
 			const { pieces, at } = piecesOf(text, segment(text, nodes, [{ from: 0, to: text.length }]), words);
@@ -363,14 +360,11 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 					const now = viewOf(editor);
 					if (now?.state.doc.eq(state.doc) && stillOpen(open)) {
 						const made = chosen(pieces, at, choices);
-						// The links of the lines that were converted or selected.
-						const followed = holdsHeading(nodes) ? this.follow(open, state, made, link => {
-							const line = state.doc.lineAt(link.from);
-							return covered.some(r => r.from < line.to && line.from < r.to) || ranges.some(r => r.from <= link.from && link.to <= r.to);
-						}) : null;
+						// The links in what was selected, then or now.
+						const followed = holdsHeading(nodes) ? this.follow(open, state, made, link => [...selected, ...ranges].some(r => r.from <= link.from && link.to <= r.to)) : null;
 						now.dispatch(writing(joinLinks(made, followed?.links ?? [])));
 						lines.push(ui.checkWritten(changedCount(pieces, choices)));
-						if (followed) lines.push(...this.lost(open, followed));
+						if (followed) void this.lost.add(open.editor, open.info, state.doc.toString(), followed);
 					}
 					else lines.push(ui.checkChanged);
 				}

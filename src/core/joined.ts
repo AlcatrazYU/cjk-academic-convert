@@ -44,7 +44,7 @@ export function convertJoined(text: string, segments: readonly Segment[], conver
 	for (const p of convertText(joined)) {
 		const src = [...p.source];
 		const out = [...p.output];
-		const span = (k: number): number => seg[base + k]!;
+		const span = (k: number): number => seg[base + k];
 		// Runs of the piece within one segment, joined where a place crosses from one to the next.
 		const runs: Array<[number, number]> = [];
 		for (let k = 0; k < src.length; k++) {
@@ -56,13 +56,13 @@ export function convertJoined(text: string, segments: readonly Segment[], conver
 		for (const q of p.places) {
 			const hit = runs.filter(r => r[0] < q.end && q.start < r[1]);
 			if (hit.length < 2) continue;
-			const merged: [number, number] = [hit[0]![0], hit[hit.length - 1]![1]];
-			runs.splice(runs.indexOf(hit[0]!), hit.length, merged);
+			const merged: [number, number] = [hit[0][0], hit[hit.length - 1][1]];
+			runs.splice(runs.indexOf(hit[0]), hit.length, merged);
 		}
 		for (const [a, b] of runs) {
-			const from = at[base + a]!;
-			const last = at[base + b - 1]!;
-			const to = last + src[b - 1]!.length;
+			const from = at[base + a];
+			const last = at[base + b - 1];
+			const to = last + src[b - 1].length;
 			const source = text.slice(from, to);
 			// Code point m of the piece's source comes from code point k of the converted text, or is a mark.
 			const fromK = new Map<number, number>();
@@ -72,14 +72,14 @@ export function convertJoined(text: string, segments: readonly Segment[], conver
 				u += String.fromCodePoint(text.codePointAt(u)!).length;
 			}
 			const cps = [...source];
-			const write = (chars: readonly string[], k0: number) => cps.map((c, j) => (fromK.has(j) ? chars[fromK.get(j)! - k0]! : c)).join('');
+			const write = (chars: readonly string[], k0: number) => cps.map((c, j) => (fromK.has(j) ? chars[fromK.get(j)! - k0] : c)).join('');
 			const toM = new Map([...fromK].map(([j, k]) => [k, j]));
 			const places: Place[] = p.places
 				.filter(q => q.start >= a && q.end <= b)
 				.map(q => {
 					const start = toM.get(q.start)!;
 					const stop = toM.get(q.end - 1)! + 1;
-					const pick = (choice: string): string => cps.slice(start, stop).map((c, j) => (fromK.has(start + j) ? [...choice][fromK.get(start + j)! - q.start]! : c)).join('');
+					const pick = (choice: string): string => cps.slice(start, stop).map((c, j) => (fromK.has(start + j) ? [...choice][fromK.get(start + j)! - q.start] : c)).join('');
 					return { ...q, start, end: stop, source: pick(q.source), choices: q.choices.map(pick) };
 				});
 			pieces.push({
@@ -90,7 +90,7 @@ export function convertJoined(text: string, segments: readonly Segment[], conver
 				script: p.script,
 				converts: p.converts,
 				places,
-				basis: cps.map((_, j) => (fromK.has(j) ? p.basis[fromK.get(j)!]! : 'source')),
+				basis: cps.map((_, j) => (fromK.has(j) ? p.basis[fromK.get(j)!] : 'source')),
 				wikilink: null,
 			});
 		}

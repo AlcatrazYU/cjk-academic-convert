@@ -82,8 +82,12 @@ export interface UiStrings {
 	keptProperties: string;
 	keptUnknown: (count: number) => string;
 	keptPartialLink: (count: number) => string;
-	/** Links whose heading was converted and which were not selected, and the notes they are in. */
-	lostLinks: (count: number, notes: readonly string[]) => string;
+	/** Links whose heading was converted and which were not selected: the notice above the list of their notes, and what opens it again. */
+	lostLinks: (count: number) => string;
+	lostAgain: string;
+	lostNone: string;
+	lostMenu: (count: number) => string;
+	lostCommand: string;
 	notAligned: string;
 	// Obsidian had not read the whole note yet, in time.
 	notReady: string;
@@ -115,9 +119,6 @@ export interface UiStrings {
 }
 
 const chars = (n: number): string => `${n} ${n === 1 ? 'character' : 'characters'}`;
-
-// The first three of some names.
-const some = (names: readonly string[], comma: string): string => names.slice(0, 3).join(comma);
 
 const en: UiStrings = {
 	command: {
@@ -191,7 +192,11 @@ const en: UiStrings = {
 	keptProperties: 'Properties were not converted.',
 	keptUnknown: n => `${chars(n)} in unrecognized Markdown ${n === 1 ? 'was' : 'were'} not converted.`,
 	keptPartialLink: n => `${chars(n)} in partially selected internal links ${n === 1 ? 'was' : 'were'} not converted. Select the whole link to convert it.`,
-	lostLinks: (n, notes) => `${n} ${n === 1 ? 'link' : 'links'} to converted headings ${n === 1 ? 'was' : 'were'} not selected and no longer ${n === 1 ? 'works' : 'work'}. Update ${n === 1 ? 'it' : 'them'} by hand${notes.length ? ` in: ${some(notes, ', ')}${notes.length > 3 ? ' and other notes' : ''}` : ''}.`,
+	lostLinks: n => `${n} ${n === 1 ? 'link points' : 'links point'} to a converted heading and no longer ${n === 1 ? 'works' : 'work'}. Please correct ${n === 1 ? 'it' : 'them'} by hand. Click a note to open it.`,
+	lostAgain: 'To see this list again after closing it, right-click in a note and choose “Broken links”.',
+	lostNone: 'There are no broken links to converted headings.',
+	lostMenu: n => `Broken links (${n})`,
+	lostCommand: 'Show broken links',
 	notAligned: 'The conversion was stopped and your note was not changed. This is a fault in the plugin, not something you did. Please tell us which sentence it was: at the bottom of the plugin’s settings, “Report a wrong conversion”.',
 	notReady: 'Obsidian has not finished reading the note. Try again in a moment',
 	failed: e => `Conversion failed (${e}). The note was not changed.`,
@@ -222,13 +227,13 @@ const zh: UiStrings = {
 	scripts: { s: '简体', t: '繁体', j: '日文' },
 	targets: { s: '简体', gov: '繁体（中国大陆）', tw: '繁体（台湾）', hk: '繁体（香港）', mo: '繁体（澳门）', jp: '日本新字体', old: '日本旧字体', kr: '韩国汉字' },
 	direction: (sources, target) => `${sources.join('、')} → ${target}`,
-	askIntro: n => `有 ${n} 处，插件拿不准该用哪个字，先用了可能性较大的写法。请对照句子看一看，对的不用动，不对的改选。`,
-	askSummary: n => n ? `已改选 ${n} 处，关闭窗口时写入笔记` : '尚无改动',
-	askMore: (n, open) => `另有 ${n} 个词可能有误，${open ? '按出错可能性从高到低排列' : '可展开核对'}`,
-	askLeft: n => `还有 ${n} 处没有确认，保留了可能性较大的写法。以后想再看，点右键，选择“核对用字”。`,
+	askIntro: n => `有 ${n} 处从上下文判断不了该用哪个字，先用了可能性最大的写法。请检查一下，写错的可以换成别的写法。`,
+	askSummary: n => n ? `已修改 ${n} 处，关闭窗口后写入笔记` : '还没有修改',
+	askMore: (n, open) => `另外 ${n} 个词也可能有误，${open ? '越靠前越容易出错' : '点击展开'}`,
+	askLeft: n => `还有 ${n} 处没有确认，先保留插件选的写法。想再核对，点右键，选择“核对用字”。`,
 	reasonMeanings: list => `从上下文看不出是哪个意思：${list.map(([f, m]) => `“${f}”（${m}）`).join('；')}。`,
-	reasonForms: '这里可以有不同的写法，从上下文看不出该用哪种。',
-	reasonWords: '这几个字可以和前后的字组成不同的词，词不同，写法也不同。请按句子的意思选择。',
+	reasonForms: '这里有几种写法，从上下文看不出该用哪种。',
+	reasonWords: '这句话有不同的断法，断法不同，写法也不同。请按句子的意思选择。',
 	reasonOwn: '用户词表中已设为“每次确认”。',
 	meaning: {
 		official: '官方写法',
@@ -243,7 +248,7 @@ const zh: UiStrings = {
 		of: (char, text) => `${char}：${text}`,
 		and: '；',
 	},
-	places: (n, together) => together ? `共 ${n} 处，统一修改；展开可逐处选择` : `共 ${n} 处`,
+	places: (n, together) => together ? `共 ${n} 处，会一起修改；展开后可以逐处选择` : `共 ${n} 处`,
 	mixed: '各处不同',
 	edit: '手动输入',
 	typed: '（手动输入）',
@@ -251,47 +256,51 @@ const zh: UiStrings = {
 	check: n => `核对用字（${n} 个词）`,
 	checkCommand: '核对用字',
 	checkTitle: '核对用字',
-	checkIntro: '下面这些词有不止一种写法，最可能写错的排在前面。只改不对的，其余不用动。',
-	checkSummary: (rows, n) => `${rows} 个词 · ${n ? `已改选 ${n} 处，关闭窗口时写入笔记` : '尚无改动'}`,
+	checkIntro: '下面的词都有不止一种写法，越靠前越容易出错。只改写错的就可以。',
+	checkSummary: (rows, n) => `${rows} 个词 · ${n ? `已修改 ${n} 处，关闭窗口后写入笔记` : '还没有修改'}`,
 	checkDone: '完成',
 	checkWritten: n => `核对用字：已修改 ${n} 字。`,
 	checkNone: '没有需要核对的用字。',
 	checkSimplified: '选中的文字里没有可以核对的词。如果是简体，只能核对这次打开 Obsidian 之后用本插件转换的内容。',
-	checkChanged: '窗口开着的时候，笔记又有改动，刚才选的没有写进去。请重新打开“核对用字”。',
+	checkChanged: '窗口打开期间笔记有改动，刚才的修改没有写入。请重新打开“核对用字”。',
 	checkElsewhere: '请回到刚才转换的笔记，在编辑视图中运行“核对用字”。',
-	checkSelect: '这次打开 Obsidian 之后，还没有转换过这篇笔记里的文字。想核对已有的繁体或日文，请先选中。',
+	checkSelect: '这次打开 Obsidian 之后，还没有转换过这篇笔记里的文字。想核对其他文字，请先选中。',
 	checkFailed: e => `无法打开“核对用字”：${e}`,
 	noEditor: '请先在编辑视图中打开笔记。',
 	done: (d, n) => `${d}：已转换 ${n} 字。`,
 	nothingToChange: d => `${d}：无需转换。`,
 	alreadyTarget: t => `所选文字已是${t}，无需转换。`,
-	onlyKept: '所选汉字均位于代码、网址等不转换的内容中，未作转换。',
-	noSelection: '请先选中要转换的文字。如需转换整篇笔记，请先全选。',
+	onlyKept: '选中的汉字都在代码、网址等不转换的内容里，没有改动。',
+	noSelection: '请先选中要转换的文字。要转换整篇笔记，请先全选。',
 	noHan: '所选文字中没有汉字。',
 	extensionForms: (forms, count) => `转换结果含生僻字：${forms}${count > 5 ? ' 等' : ''}。部分字体可能无法显示。`,
 	keptProperties: '笔记属性未转换。',
-	keptUnknown: n => `${n} 字位于无法识别的 Markdown 结构中，未转换。`,
-	keptPartialLink: n => `${n} 字位于未完整选中的内部链接中，未转换。如需转换，请选中整个链接。`,
-	lostLinks: (n, notes) => `有 ${n} 个指向已转换标题的链接不在所选文字中，现已失效，需手动更新${notes.length ? `。所在笔记：${some(notes, '、')}${notes.length > 3 ? '等' : ''}` : ''}。`,
-	notAligned: '转换没有完成，笔记没有任何改动。这是插件的问题，不是你操作有误。请在插件设置最下方的“反馈转换错误”中，告诉我们是哪一句。',
+	keptUnknown: n => `有 ${n} 个字在无法识别的 Markdown 里，没有转换。`,
+	keptPartialLink: n => `有 ${n} 个字在没选完整的内部链接里，没有转换。要转换的话，请选中整个链接。`,
+	lostLinks: n => `有 ${n} 个链接指向转换过的标题，现在失效了，需要手动修改。点一下笔记名，就可以打开那篇笔记。`,
+	lostAgain: '关掉以后，如果想再看这个列表，可以在笔记里点右键，选择“失效的链接”。',
+	lostNone: '指向转换过的标题的链接，现在都没有失效。',
+	lostMenu: n => `失效的链接（${n} 个）`,
+	lostCommand: '查看失效的链接',
+	notAligned: '转换失败，笔记没有改动。这是插件的问题，请在插件设置最下方的“反馈转换错误”里告诉我们是哪一句。',
 	notReady: '笔记尚未读取完成，请稍后重试',
 	failed: e => `转换失败，笔记未改动：${e}`,
 	loading: '正在加载内置词表…',
 	settingStandard: '繁体标准',
-	settingStandardDesc: '文章交给哪里，就选哪里，例如投稿给台湾的刊物，就选“台湾”。各地写法不同：“因为”在中国大陆写“因爲”，在台湾、香港和澳门写“因為”。',
+	settingStandardDesc: '文章投到哪里、交到哪里，就选哪里的繁体，例如向台湾的期刊投稿，选“台湾”。各地写法不同：“因为”在中国大陆写“因爲”，在台湾、香港和澳门写“因為”。',
 	settingMenu: '菜单项',
-	settingMenuDesc: '在右键菜单和左侧功能区图标中显示。未勾选的仍可从命令面板使用。',
+	settingMenuDesc: '勾选的转换会显示在右键菜单和左侧功能区图标的菜单里，没勾选的仍可从命令面板使用。',
 	settingMenuCount: n => `已选 ${n} 项`,
 	conversions: { s: '简体', t: '繁体', jp: '日本新字体', old: '日本旧字体', kr: '韩国汉字' },
 	ownWords: '用户词表',
-	ownWordsDesc: '人名、地名、术语等需要固定写法的词，可以加在这里，转换时以这里为准。填写一种写法，其余的会自动补全，也可以自行修改。写法要看句子的词，请设为“每次确认”。在“菜单项”中勾选日本旧字体或韩国汉字后，这里会多出相应的一栏。',
+	ownWordsDesc: '人名、地名、术语可以加在这里，以后都按你的写法转换。填一种写法，其他的会自动补全，也可以自己改。要看上下文才知道怎么写的词，可以设为“每次确认”。在“菜单项”里勾选日本旧字体或韩国汉字后，这里会多出对应的一栏。',
 	ownWordAdd: '添加词条',
 	ownForms: { s: '简体', t: '繁体', j: '日本新字体', old: '日本旧字体', kr: '韩国汉字' },
-	ownWordWrong: '各种写法的字数要相同，标点、字母等不是汉字的部分也要一样。改好之前，这个词条不起作用。',
+	ownWordWrong: '各种写法的字数要一样，标点和字母也要一样。改好之前，这个词条不会生效。',
 	ownAsk: '转换时',
 	ownAsks: { always: '直接采用', ask: '每次确认' },
 	feedback: '反馈转换错误',
-	feedbackDesc: '发现哪个字转错了，请告诉我们。表单在浏览器中打开，不用登录；只附上插件版本和所选标准，不会带上笔记内容。',
+	feedbackDesc: '发现转错的字，欢迎反馈。点按钮会在浏览器里打开一张表单，不用登录。表单只附带插件版本和所选的繁体标准，不含笔记内容。',
 	feedbackOpen: '打开表单',
 	feedbackForm: 'https://tally.so/r/M15yOA',
 };
@@ -353,7 +362,11 @@ const ja: UiStrings = {
 	keptProperties: 'プロパティは変換していません。',
 	keptUnknown: n => `認識できない Markdown 構文内の ${n} 字は変換していません。`,
 	keptPartialLink: n => `一部だけ選択された内部リンク内の ${n} 字は変換していません。変換するには、リンク全体を選択してください。`,
-	lostLinks: (n, notes) => `変換した見出しへのリンクのうち、選択範囲外の ${n} 件がリンク切れになりました。手動で更新してください。${notes.length ? `該当ノート：${some(notes, '、')}${notes.length > 3 ? ' など' : ''}` : ''}`,
+	lostLinks: n => `変換した見出しへのリンクが ${n} 件、切れています。手動で直してください。ノート名をクリックすると、そのノートが開きます。`,
+	lostAgain: '閉じたあとでもう一度見るには、ノートで右クリックし、「リンク切れ」を選んでください。',
+	lostNone: '変換した見出しへのリンクに、切れているものはありません。',
+	lostMenu: n => `リンク切れ（${n} 件）`,
+	lostCommand: 'リンク切れを表示',
 	notAligned: '変換を中止しました。ノートは変わっていません。操作の誤りではなく、プラグインの不具合です。プラグインの設定のいちばん下にある「変換の誤りを報告」から、どの文で起きたかをお知らせください。',
 	notReady: 'ノートの読み込みが完了していません。しばらくしてからもう一度お試しください',
 	failed: e => `変換に失敗しました。ノートは変更されていません：${e}`,
@@ -434,7 +447,11 @@ const ko: UiStrings = {
 	keptProperties: '속성은 변환하지 않았습니다.',
 	keptUnknown: n => `인식할 수 없는 Markdown 구문에 있는 ${n}자는 변환하지 않았습니다.`,
 	keptPartialLink: n => `일부만 선택된 내부 링크에 있는 ${n}자는 변환하지 않았습니다. 변환하려면 링크 전체를 선택하세요.`,
-	lostLinks: (n, notes) => `변환한 제목을 가리키는 링크 중 선택 영역 밖의 ${n}개가 끊어졌습니다. 직접 수정하세요.${notes.length ? ` 해당 노트: ${some(notes, ', ')}${notes.length > 3 ? ' 등' : ''}` : ''}`,
+	lostLinks: n => `변환한 제목으로 연결된 링크 ${n}개가 끊어졌습니다. 직접 고쳐 주세요. 노트 이름을 클릭하면 그 노트가 열립니다.`,
+	lostAgain: '닫은 뒤에 다시 보려면 노트에서 마우스 오른쪽 버튼을 클릭하고 ‘끊어진 링크’를 선택하세요.',
+	lostNone: '변환한 제목으로 연결된 링크 가운데 끊어진 것은 없습니다.',
+	lostMenu: n => `끊어진 링크 (${n}개)`,
+	lostCommand: '끊어진 링크 보기',
 	notAligned: '변환을 중단했으며 노트는 바뀌지 않았습니다. 사용자의 잘못이 아니라 플러그인의 문제입니다. 플러그인 설정 맨 아래의 ‘변환 오류 알리기’에서 어느 문장인지 알려 주세요.',
 	notReady: 'Obsidian이 노트를 아직 다 읽지 못했습니다. 잠시 후 다시 시도하세요',
 	failed: e => `변환에 실패했습니다. 노트는 변경되지 않았습니다. 오류: ${e}`,

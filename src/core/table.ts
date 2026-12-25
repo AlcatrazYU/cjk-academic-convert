@@ -49,7 +49,7 @@ export function parseCell(word: string, cell: string): TableRow {
 		else {
 			const m = /^(\d+)-(\d+):([^?.]+)([?.])(.*)$/u.exec(part);
 			if (!m) throw new Error(`table: ${word} ${cell}`);
-			places.push({ start: Number(m[1]), end: Number(m[2]), forms: m[3]!.split('/'), asked: m[4] === '?', gloss: m[5]! });
+			places.push({ start: Number(m[1]), end: Number(m[2]), forms: m[3].split('/'), asked: m[4] === '?', gloss: m[5] });
 		}
 	}
 	return { ...row, places };
@@ -70,9 +70,9 @@ const operands = (c: string): number => {
 // Where the description that starts at i ends; i + 1 where none does.
 export function described(chars: readonly string[], i: number): number {
 	let end = i + 1;
-	for (let n = operands(chars[i]!); n > 0; n--) {
+	for (let n = operands(chars[i]); n > 0; n--) {
 		if (end >= chars.length) return i + 1;
-		if (!operands(chars[end]!)) end++;
+		if (!operands(chars[end])) end++;
 		else {
 			const inner = described(chars, end);
 			if (inner === end + 1) return i + 1;
@@ -104,7 +104,7 @@ export class Table {
 	*at(chars: readonly string[], i: number): Generator<{ end: number; row: TableRow }> {
 		let node: Node | undefined = this.root;
 		for (let end = i; end < chars.length; ) {
-			node = node.next?.get(chars[end++]!);
+			node = node.next?.get(chars[end++]);
 			if (!node) return;
 			if (node.row === null) continue;
 			if (typeof node.row === 'string') node.row = parseCell(chars.slice(i, end).join(''), node.row);
@@ -124,7 +124,7 @@ export class Table {
 		for (let i = 0; i < chars.length; ) {
 			let hit: { end: number; row: TableRow | null } = { end: 0, row: null };
 			for (const m of this.at(chars, i)) if (m.end - i < 2 || !givesWay?.(i, m.end, m.row)) hit = m;
-			if (hit.row?.yields && this.crossed(chars, i, hit.end)) hit = { end: i + 1, row: this.get(chars[i]!) };
+			if (hit.row?.yields && this.crossed(chars, i, hit.end)) hit = { end: i + 1, row: this.get(chars[i]) };
 			const end = hit.row ? hit.end : described(chars, i);
 			out.push({ start: i, end, row: hit.row });
 			i = end;

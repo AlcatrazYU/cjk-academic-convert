@@ -118,17 +118,17 @@ export function toLookOver(looked: readonly Piece[], written: Written): Piece[] 
 	const spans = (piece: Piece): number[] => offsets([...piece.source]).map(n => piece.from + n);
 	const words = looked.flatMap(piece => {
 		const at = spans(piece);
-		return piece.places.map(p => ({ from: at[p.start]!, to: at[p.end]! }));
+		return piece.places.map(p => ({ from: at[p.start], to: at[p.end] }));
 	}).sort((x, y) => x.from - y.from);
 	const covered = (from: number, to: number): boolean => {
 		let low = 0;
 		let high = words.length;
 		while (low < high) {
 			const mid = (low + high) >> 1;
-			if (words[mid]!.to > from) high = mid;
+			if (words[mid].to > from) high = mid;
 			else low = mid + 1;
 		}
-		return !!words[low] && words[low]!.from < to;
+		return !!words[low] && words[low].from < to;
 	};
 	const known = written.pieces.flatMap(piece => {
 		const { from, to, chars } = now(written, piece);
@@ -137,8 +137,8 @@ export function toLookOver(looked: readonly Piece[], written: Written): Piece[] 
 		const listed = (p: Place): boolean => piece.converts && p.kind !== 'rare' && (piece.script !== 's' || p.end - p.start > 1);
 		const places = piece.places.filter(p => !p.folded || listed(p)).flatMap((p): Array<Omit<Listed, 'target'>> => {
 			const form = chars.slice(p.start, p.end).join('');
-			const start = from + at[p.start]!;
-			const end = from + at[p.end]!;
+			const start = from + at[p.start];
+			const end = from + at[p.end];
 			const choices = [...new Set([form, ...p.choices])];
 			if (!p.folded) undecided.push({ from: start, to: end });
 			else if (covered(start, end)) {
@@ -151,7 +151,7 @@ export function toLookOver(looked: readonly Piece[], written: Written): Piece[] 
 	});
 	const rest = looked.map(piece => {
 		const at = spans(piece);
-		return { ...piece, places: piece.places.filter(p => !undecided.some(r => at[p.start]! < r.to && r.from < at[p.end]!)).map(p => ({ ...p, choices: [...new Set([...p.choices, ...others.get(`${at[p.start]} ${at[p.end]}`) ?? []])] })) };
+		return { ...piece, places: piece.places.filter(p => !undecided.some(r => at[p.start] < r.to && r.from < at[p.end])).map(p => ({ ...p, choices: [...new Set([...p.choices, ...others.get(`${at[p.start]} ${at[p.end]}`) ?? []])] })) };
 	});
 	return [...known, ...rest].filter(piece => piece.places.length).sort((x, y) => x.from - y.from);
 }
@@ -196,7 +196,7 @@ export function besideOf(note: string, piece: { from: number; to: number }): { b
 	const after = note.slice(piece.to, piece.to + BESIDE);
 	return {
 		before: read(before.slice(before.lastIndexOf('\n') + 1).replace(/!?\[(?:\[(?:[^\]|]*\|)?)?$/, '')),
-		after: read(after.split('\n', 1)[0]!.replace(/^(?:\]\([^()]*\)|\]\])/, '')),
+		after: read(after.split('\n', 1)[0].replace(/^(?:\]\([^()]*\)|\]\])/, '')),
 	};
 }
 
@@ -206,7 +206,7 @@ export function besideOf(note: string, piece: { from: number; to: number }): { b
 export function contextOf(out: readonly string[], place: Place, width = 10, beside = { before: '', after: '' }): { before: string; after: string; cutBefore: boolean; cutAfter: boolean } {
 	const line = (s: string[]): string => s.join('').replace(/\s*\n\s*/g, ' ');
 	let end = place.end;
-	while (end > place.start + 1 && !isHan(out[end - 1]!)) end--;
+	while (end > place.start + 1 && !isHan(out[end - 1])) end--;
 	const before = [...beside.before, ...out.slice(0, place.start)];
 	const after = [...out.slice(end), ...beside.after];
 	const to = place.end - end + width;
@@ -220,7 +220,7 @@ export function choicesByPiece(chosen: ReadonlyMap<Place, string>, index: Readon
 		const at = index.get(place);
 		if (!at) continue;
 		let m = out.get(at.piece);
-		if (!m) out.set(at.piece, (m = new Map()));
+		if (!m) out.set(at.piece, (m = new Map<number, string>()));
 		m.set(at.index, choice);
 	}
 	return out;
@@ -245,7 +245,7 @@ export function extensionForms(pieces: readonly Piece[]): string[] {
 	for (const p of pieces) {
 		const source = [...p.source];
 		[...p.output].forEach((c, i) => {
-			if (isHan(c) && c.length > 1 && source[i]!.length === 1) forms.add(c);
+			if (isHan(c) && c.length > 1 && source[i].length === 1) forms.add(c);
 		});
 	}
 	return [...forms];
@@ -285,7 +285,7 @@ export function ownWordsOf(saved: unknown): OwnWord[] {
 		if (!forms.some(Boolean)) return [];
 		const { ask, standard, ...rest } = word as { ask?: unknown; standard?: unknown } & Partial<Record<Extra, unknown>>;
 		const extras = EXTRAS.flatMap(key => (typeof rest[key] === 'string' && rest[key].trim() ? [[key, rest[key].trim()] as const] : []));
-		return [{ s: forms[0]!, t: forms[1]!, j: forms[2]!, ...Object.fromEntries(extras), ...(isStandard(standard) ? { standard } : {}), ...(typeof ask === 'boolean' ? { ask } : {}) }];
+		return [{ s: forms[0], t: forms[1], j: forms[2], ...Object.fromEntries(extras), ...(isStandard(standard) ? { standard } : {}), ...(typeof ask === 'boolean' ? { ask } : {}) }];
 	});
 }
 

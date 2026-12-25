@@ -116,7 +116,7 @@ export class Tables {
 	private rows(script: Script): { names: readonly string[]; rows: readonly (readonly string[])[] } {
 		return this.once(`rows ${script}`, () => {
 			const [header, ...rows] = lines(this.read(WORDS[script]));
-			return { names: header!.split('\t'), rows: rows.map(line => line.split('\t')) };
+			return { names: header.split('\t'), rows: rows.map(line => line.split('\t')) };
 		});
 	}
 
@@ -128,7 +128,7 @@ export class Tables {
 			const table = new Table([]);
 			for (const row of rows) {
 				const cell = row[other] || row[own];
-				if (cell && cell !== NO_ROW) table.set(row[0]!, cell);
+				if (cell && cell !== NO_ROW) table.set(row[0], cell);
 			}
 			return table;
 		});
@@ -140,7 +140,7 @@ export class Tables {
 		const simplified = lazy(() => chars.map(c => this.table('t', 's').get(c)?.out[0] ?? c));
 		const written = lazy(() => read(this.column(target, 's')!, simplified().join('')).out);
 		const crossed = this.vocabulary().strays(chars, this.table('t', target), simplified);
-		return (start, end, row) => crossed(start, end, row) && row.out.every((c, k) => c === chars[start + k] || written()[start + k] === chars[start + k] || this.table('t', target).get(chars[start + k]!)?.out[0] === c);
+		return (start, end, row) => crossed(start, end, row) && row.out.every((c, k) => c === chars[start + k] || written()[start + k] === chars[start + k] || this.table('t', target).get(chars[start + k])?.out[0] === c);
 	}
 
 	// How text of a script is written for a target; null where it is written so already.

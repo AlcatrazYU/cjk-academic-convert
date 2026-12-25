@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Converter } from '../src/core/convert.ts';
-import { ownWordFits } from '../src/core/own.ts';
+import { ownWordFits, ownWordShown } from '../src/core/own.ts';
 import type { OwnWord } from '../src/core/own.ts';
 import type { Script } from '../src/core/detect.ts';
 import { Tables, TARGETS } from '../src/core/tables.ts';
@@ -160,6 +160,15 @@ test('a word is written in the forms of kyujitai and hanja, unless the user give
 	// Forms that do not line up: the word is not used.
 	assert.ok(!ownWordFits({ ...fight, old: '鬭' }));
 	assert.equal(write([{ ...fight, old: '鬭' }], 'old', '战斗'), '戰鬪');
+});
+
+test('a form whose field is not shown does not keep the word from being used, and is not lost', () => {
+	const word: OwnWord = { ...own('教育部', '教育部', '教育部'), kr: '教育' };
+	const hidden = ownWordShown(word, { old: false, kr: false });
+	assert.ok(!ownWordFits(word) && ownWordFits(hidden));
+	assert.deepEqual([word.kr, hidden.kr], ['教育', undefined]);
+	assert.equal(ownWordShown(word, { old: false, kr: true }).kr, '教育');
+	assert.equal(ownWordShown({ ...word, kr: '敎育部' }, { old: false, kr: false }).kr, '敎育部');
 });
 
 test('a Traditional form follows the standard chosen, unless it is the user’s own', () => {
