@@ -68,7 +68,7 @@ export const ROUTES: Record<From, Partial<Record<Target, readonly Source[]>>> = 
 	j: { s: [JT('jp2t+jp2s')], gov: [JT('jp2t+jp2gov')], tw: [JT('jp2t')], hk: [JT('jp2t')] },
 };
 // What follows the Japanese columns.
-export const AFTER_JAPANESE: Partial<Record<Target, Source>> = { s: S('t2s'), gov: GOV('t2gov'), tw: TW('t2tw'), hk: HK('t2hk+jp2hk') };
+export const AFTER_JAPANESE: Partial<Record<Target, Source>> = { s: S('t2s'), gov: GOV('t2gov+jp2gov.after'), tw: TW('t2tw+jp2tw.after'), hk: HK('t2hk+jp2hk') };
 
 const listings = (rows: readonly Row[]): Map<string, Listing> => {
 	const map = new Map<string, Listing>();

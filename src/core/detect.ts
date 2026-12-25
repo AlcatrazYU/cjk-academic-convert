@@ -4,6 +4,7 @@
 // quotation in Simplified text never goes through Simplified to Traditional (方案 R6).
 
 import type { Cues } from './cues.ts';
+import { HANGUL } from './forms.ts';
 
 export type Script = 's' | 't' | 'j';
 
@@ -53,10 +54,12 @@ export function parseScriptTable(text: string): ScriptTable {
 // and the words Chinese sentences are made of and Japanese never has.
 export interface ScriptSets extends ScriptTable {
 	chinese: RegExp;
+	// Words only Japanese writes with characters Chinese has too (予約 弁当); beside hangul they are Korean (欠席이면).
+	japaneseWords: RegExp;
 }
 
 export function scriptEvidence(table: ScriptTable, cues: Cues): ScriptSets {
-	return { ...table, simplified: new Set([...table.simplified].filter(c => !table.shared.has(c))), chinese: cues.pattern('chinese') };
+	return { ...table, simplified: new Set([...table.simplified].filter(c => !table.shared.has(c))), chinese: cues.pattern('chinese'), japaneseWords: cues.pattern('japanese-word') };
 }
 
 // Whether text no character decides is Traditional after all: 著 after a verb (坐著, 睡不著), as
@@ -94,10 +97,12 @@ interface Counts {
 	tj: number;
 	sx: number;
 	tx: number;
+	// Whether it has a word only Japanese writes, and no word only Chinese sentences have.
+	word: boolean;
 }
 
 function count(sets: ScriptSets, text: string): Counts {
-	const c: Counts = { s: 0, t: 0, j: 0, kana: 0, han: 0, sj: 0, tj: 0, sx: 0, tx: 0 };
+	const c: Counts = { s: 0, t: 0, j: 0, kana: 0, han: 0, sj: 0, tj: 0, sx: 0, tx: 0, word: sets.japaneseWords.test(text) && !sets.chinese.test(text) && !HANGUL.test(text) };
 	for (const char of text) {
 		if (KANA.test(char)) c.kana++;
 		else if (HAN.test(char)) {
@@ -119,13 +124,20 @@ function count(sets: ScriptSets, text: string): Counts {
 // Kana decides. Without kana (titles, names, institutions; decision 42): Japanese-only forms
 // outnumber the forms only Chinese writes, counting neither the Simplified forms Japanese shares
 // (干渉内政: 内) nor the Traditional ones (東 書); or forms only Japanese writes together (東京大学:
-// 東 is not Simplified, 学 is not Traditional) with nothing only Chinese writes.
+// 東 is not Simplified, 学 is not Traditional), or a word only Japanese writes (予約; decision 112), with nothing
+// only Chinese writes.
 const isJapanese = (c: Counts): boolean =>
 	(c.kana > 0 && c.kana >= 0.05 * (c.kana + c.han)) ||
 	(c.j > 0 && c.j > c.sx + c.tx) ||
-	(c.sj > 0 && c.tj > 0 && c.sx + c.tx === 0);
+	((c.word || (c.sj > 0 && c.tj > 0)) && c.sx + c.tx === 0);
 
 const lean = (c: Counts): Script | null => (c.s > c.t ? 's' : c.t > c.s ? 't' : null);
+
+// Whether nothing in a text without kana shows it is Chinese and not Japanese: it is to be judged by what stands around it.
+export function maybeJapanese(sets: ScriptSets, text: string): boolean {
+	const c = count(sets, text);
+	return c.han > 0 && c.kana === 0 && c.sx + c.tx === 0 && !isJapanese(c) && !sets.chinese.test(text);
+}
 
 // The script of a whole selection, or null when nothing decides it.
 export function overallScript(sets: ScriptSets, text: string): Script | null {
@@ -167,9 +179,12 @@ export function detectScripts(sets: ScriptSets, text: string, fallback: Script, 
 	// decided, before it, else after it (a heading of two characters goes with the text under it,
 	// Japanese included), else with the whole text.
 	const lines = text.split('\n');
-	const own = lines.map((line): Script | null => {
-		const c = count(sets, line);
-		return isJapanese(c) ? 'j' : lean(c);
+	const counts = lines.map(line => count(sets, line));
+	const quotes = counts.some(isJapanese);
+	const own = lines.map((line, i): Script | null => {
+		const c = counts[i]!;
+		// Beside Japanese, a line of characters Japanese has too shows nothing (a heading of two characters; decision 112).
+		return isJapanese(c) ? 'j' : quotes && c.sx + c.tx === 0 && !sets.chinese.test(line) ? null : lean(c);
 	});
 	const nearLine = nearest(own);
 	const nearChinese = nearest(own.map(script => (script === 'j' ? null : script)));
@@ -185,7 +200,11 @@ export function detectScripts(sets: ScriptSets, text: string, fallback: Script, 
 		const from = at;
 		const to = at + line.length;
 		at = to + 1;
-		const c = count(sets, line);
+		const c = counts[index]!;
+		if (quotes && own[index] === null && nearLine[index] === 'j' && c.sx + c.tx === 0) {
+			push(from, Math.min(at, text.length), 'j');
+			continue;
+		}
 		// A line joined around kept Markdown is judged piece by piece (decision 51), as the pieces were
 		// before they were joined: a Japanese piece is Japanese; a piece with characters only Chinese
 		// writes is Chinese, whatever the line; the rest go with the nearest piece that is decided.

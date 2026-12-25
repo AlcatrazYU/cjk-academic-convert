@@ -6,6 +6,7 @@
 import { countHan } from './han.ts';
 import { isTableRow, roleOf } from './markdown-nodes.ts';
 import type { NodeRole } from './markdown-nodes.ts';
+import { identifiers, labelsOf, tablesOf } from './note-lines.ts';
 
 // One node of the syntax tree: [from, to, name], from < to.
 export type SyntaxNode = readonly [from: number, to: number, name: string];
@@ -37,7 +38,9 @@ export interface Segmentation {
 	unknownNames: string[];
 }
 
-const PRECEDENCE: Record<NodeRole, number> = {
+type Role = Exclude<NodeRole, 'label'>;
+
+const PRECEDENCE: Record<Role, number> = {
 	text: 0,
 	'wikilink-target': 1,
 	keep: 2,
@@ -49,7 +52,7 @@ interface Node {
 	from: number;
 	to: number;
 	name: string;
-	role: NodeRole;
+	role: Role;
 }
 
 // Segments for each range. Ranges must not overlap; empty ranges give no entry. Within a range the
@@ -62,14 +65,21 @@ export function segment(text: string, nodes: readonly SyntaxNode[], ranges: read
 	for (let i = 1; i < sorted.length; i++) {
 		if (sorted[i].from < sorted[i - 1].to) throw new Error('ranges overlap');
 	}
-	const all: Node[] = nodes.map(([from, to, name]) => ({ from, to, name, role: roleOf(name) }));
-	const tableRows = all.filter(n => isTableRow(n.name));
+	const labels = labelsOf(text);
+	const all: Node[] = nodes.map(([from, to, name]) => {
+		const role = roleOf(name);
+		return { from, to, name, role: role === 'label' ? (labels.isName(from, to) ? 'keep' : 'text') : role };
+	});
+	const named = all.filter(n => isTableRow(n.name));
+	const read = tablesOf(text);
+	const inTable = (n: Node): boolean => named.some(row => row.from <= n.from && row.to >= n.to) || read(n.from);
 	const unknown = new Set<string>();
 	const result: RangeSegments[] = [];
 	for (const range of sorted) {
-		const inside = all.filter(n => n.from < range.to && n.to > range.from);
+		const names = identifiers(text, range).map(r => ({ ...r, name: 'identifier', role: 'keep' as const }));
+		const inside = [...all, ...names].filter(n => n.from < range.to && n.to > range.from);
 		for (const n of inside) if (n.role === 'unknown') unknown.add(n.name);
-		result.push({ from: range.from, to: range.to, segments: segmentRange(range, inside, tableRows) });
+		result.push({ from: range.from, to: range.to, segments: segmentRange(range, inside, inTable) });
 	}
 	return { ranges: result, unknownNames: [...unknown].sort() };
 }
@@ -77,11 +87,11 @@ export function segment(text: string, nodes: readonly SyntaxNode[], ranges: read
 interface Piece {
 	from: number;
 	to: number;
-	role: NodeRole | 'none';
+	role: Role | 'none';
 	node?: Node;
 }
 
-function segmentRange(range: Range, nodes: Node[], tableRows: Node[]): Segment[] {
+function segmentRange(range: Range, nodes: Node[], inTable: (node: Node) => boolean): Segment[] {
 	// Cut the range at every node edge; each piece is then covered by the same nodes throughout.
 	const cuts = new Set([range.from, range.to]);
 	for (const n of nodes) {
@@ -121,17 +131,16 @@ function segmentRange(range: Range, nodes: Node[], tableRows: Node[]): Segment[]
 		i = j;
 	}
 	const segments: Segment[] = [];
-	for (const p of pieces) push(segments, segmentOf(p, whole, tableRows));
+	for (const p of pieces) push(segments, segmentOf(p, whole, inTable));
 	return segments;
 }
 
-function segmentOf(p: Piece, whole: Set<Node>, tableRows: Node[]): Segment {
+function segmentOf(p: Piece, whole: Set<Node>, inTable: (node: Node) => boolean): Segment {
 	const { from, to, role, node } = p;
 	if (role === 'none' || role === 'text') return { kind: 'text', from, to };
 	if (role === 'wikilink-target') {
 		if (!node || !whole.has(node)) return { kind: 'keep', from, to, reason: 'partial-wikilink' };
-		const inTable = tableRows.some(row => row.from <= node.from && row.to >= node.to);
-		return { kind: 'wikilink', from, to, inTable };
+		return { kind: 'wikilink', from, to, inTable: inTable(node) };
 	}
 	return { kind: 'keep', from, to, reason: role === 'keep' ? 'structure' : role };
 }

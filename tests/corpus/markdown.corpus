@@ -285,6 +285,130 @@ why: Extension and compatibility ideographs are text like any other Han characte
 --- md
 扩展区的𠀀字和兼容的﨑字。
 
+=== brackets
+why: Text in square brackets is the user's: countries and dynasties of authors, notes of a translator, words put into a quotation (decision 111).
+--- md
+[苏]某某：《书名》，[译者注]，他说：“[这些学者]认为如此。”
+- [韩]某某
+**[东汉]某某**
+
+[引用][]和[引用]是标签，[说明][]不是。
+
+[引用]: https://example.com
+--- expect
+[苏]某某：《书名》，[译者注]，他说：“[这些学者]认为如此。”
+- [韩]某某
+**[东汉]某某**
+
+[⟨引用⟩][]和[⟨引用⟩]是标签，[说明][]不是。
+
+[⟨引用⟩]: https://example.com
+
+=== list-lines
+why: What goes on with a list item is converted, whatever the indentation; code and formulas in it are not (decision 111).
+--- md
+- 第一行
+  接着的一行
+
+  第二段，有`代码字`。
+
+  > 列表里的引用
+
+  ```
+  代码块里的字
+  ```
+
+  $$
+  公式里的字
+  $$
+1. 第一项
+   接着的一行
+2. 第二项
+- [ ] 任务
+  接着的一行
+--- expect
+- 第一行
+  接着的一行
+
+  第二段，有`⟨代码字⟩`。
+
+  > 列表里的引用
+
+  ```
+  ⟨代码块里的字⟩
+  ```
+
+  $$
+  ⟨公式里的字⟩
+  $$
+1. 第一项
+   接着的一行
+2. 第二项
+- [ ] 任务
+  接着的一行
+
+=== tables-elsewhere
+why: Tables in callouts, quotes and lists, indented ones and ones without the bars at the ends are converted too (decision 111).
+--- md
+> [!note] 标题
+> | 列一 | 列二 |
+> |---|---|
+> | [[目标]] | 文字 |
+
+> | 列一 | 列二 |
+> |---|---|
+> | [[目标]] | 文字 |
+
+- 列表
+  | 列一 | 列二 |
+  |---|---|
+  | [[目标]] | 文字 |
+
+  | 列一 | 列二 |
+  |---|---|
+  | [[目标]] | 文字 |
+
+列一 | 列二
+--- | ---
+[[目标]] | 文字
+--- expect
+> [!note] 标题
+> | 列一 | 列二 |
+> |---|---|
+> | [[⟦目标⟧]] | 文字 |
+
+> | 列一 | 列二 |
+> |---|---|
+> | [[⟦目标⟧]] | 文字 |
+
+- 列表
+  | 列一 | 列二 |
+  |---|---|
+  | [[⟦目标⟧]] | 文字 |
+
+  | 列一 | 列二 |
+  |---|---|
+  | [[⟦目标⟧]] | 文字 |
+
+列一 | 列二
+--- | ---
+[[⟦目标⟧]] | 文字
+
+=== names-for-programs
+why: Names that other programs look for stay: Dataview fields and keys of citations (decision 111).
+--- md
+状态:: 已读
+- 作者:: 某人
+一本书 [评分:: 九分]，(页数:: 三百)
+
+见 @某人2020 和 [@某人2021, 第二页]。
+--- expect
+⟨状态⟩:: 已读
+- ⟨作者⟩:: 某人
+一本书 [⟨评分⟩:: 九分]，(⟨页数⟩:: 三百)
+
+见 @⟨某人⟩2020 和 [@⟨某人⟩2021, 第二页]。
+
 === sel-inside-link-text
 why: A selection inside link text converts only the selected characters.
 --- md

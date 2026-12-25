@@ -3,10 +3,9 @@
 // quotes with “ ” (「」 is for Traditional Chinese and Japanese). Traditional Chinese interfaces get
 // the Chinese text. The words shown beside a form are data, as the target writes them, whatever the language.
 
-import type { STANDARDS } from '../core/tables.ts';
+import type { Extra } from '../core/own.ts';
+import type { Standard } from '../core/tables.ts';
 import type { Command, Script, Target } from './logic.ts';
-
-export type Standard = (typeof STANDARDS)[number];
 
 export interface UiStrings {
 	// Commands (bindable to hotkeys) and the editor menu.
@@ -35,6 +34,7 @@ export interface UiStrings {
 	meaning: {
 		official: string;
 		dictionary: string;
+		common: string;
 		same: string;
 		surname: string;
 		name: string;
@@ -102,11 +102,16 @@ export interface UiStrings {
 	ownWords: string;
 	ownWordsDesc: string;
 	ownWordAdd: string;
-	ownForms: Record<Script, string>;
+	ownForms: Record<Script | Extra, string>;
 	ownWordWrong: string;
 	// Written so at every place, or asked about.
 	ownAsk: string;
 	ownAsks: { always: string; ask: string };
+	// The form in the browser for what was converted wrongly.
+	feedback: string;
+	feedbackDesc: string;
+	feedbackOpen: string;
+	feedbackForm: string;
 }
 
 const chars = (n: number): string => `${n} ${n === 1 ? 'character' : 'characters'}`;
@@ -136,17 +141,18 @@ const en: UiStrings = {
 		kr: 'Korean hanja',
 	},
 	direction: (sources, target) => `${sources.join(', ')} → ${target}`,
-	askIntro: n => `${n} ${n === 1 ? 'case needs' : 'cases need'} your decision. The more likely form was used for now; change it where needed.`,
+	askIntro: n => `The plugin was not sure about ${n} ${n === 1 ? 'place' : 'places'} and used the more likely form. Read each sentence and change only what is wrong.`,
 	askSummary: n => n ? `${n} ${n === 1 ? 'occurrence' : 'occurrences'} changed, written to the note when you close this window` : 'No changes',
 	askMore: (n, open) => `${n} other ${n === 1 ? 'word' : 'words'} ${open ? 'that may be wrong, most likely errors first' : 'may be wrong (expand to review)'}`,
-	askLeft: n => `${n} ${n === 1 ? 'case was' : 'cases were'} not confirmed. The more likely form was kept.`,
-	reasonMeanings: list => `The context does not determine which of these is meant: ${list.map(([f, m]) => `${f} (${m})`).join(', ')}.`,
-	reasonForms: 'More than one form is possible here, and the context does not determine which is right.',
-	reasonWords: 'This passage can be divided into words in more than one way, and the form depends on the division.',
+	askLeft: n => `${n} ${n === 1 ? 'place was' : 'places were'} left with the more likely form. To check later, right-click and choose “Review characters”.`,
+	reasonMeanings: list => `The sentence does not show which of these is meant: ${list.map(([f, m]) => `${f} (${m})`).join(', ')}.`,
+	reasonForms: 'More than one form is possible here, and the sentence does not show which is right.',
+	reasonWords: 'These characters can be read as different words, and each word is written differently. Choose the one that fits the sentence.',
 	reasonOwn: 'Set to “Ask each time” in the user dictionary.',
 	meaning: {
 		official: 'official form',
 		dictionary: 'used in dictionaries',
+		common: 'common form',
 		same: 'same meaning',
 		surname: 'surname',
 		name: 'given name',
@@ -169,7 +175,7 @@ const en: UiStrings = {
 	checkDone: 'Done',
 	checkWritten: n => `Review characters: ${chars(n)} changed.`,
 	checkNone: 'No characters to review.',
-	checkSimplified: 'Nothing to review in the selection. Simplified Chinese can be reviewed only if it was converted since you last opened Obsidian.',
+	checkSimplified: 'There is nothing to review in the selection. Simplified Chinese can be reviewed only if the plugin converted it since you last opened Obsidian.',
 	checkChanged: 'The note changed while the window was open, so your choices were not applied. Open “Review characters” again.',
 	checkElsewhere: 'Go back to the note you converted, in editing view, and run “Review characters” there.',
 	checkSelect: 'Nothing in this note has been converted since you last opened Obsidian. To review other text, select it first.',
@@ -186,23 +192,27 @@ const en: UiStrings = {
 	keptUnknown: n => `${chars(n)} in unrecognized Markdown ${n === 1 ? 'was' : 'were'} not converted.`,
 	keptPartialLink: n => `${chars(n)} in partially selected internal links ${n === 1 ? 'was' : 'were'} not converted. Select the whole link to convert it.`,
 	lostLinks: (n, notes) => `${n} ${n === 1 ? 'link' : 'links'} to converted headings ${n === 1 ? 'was' : 'were'} not selected and no longer ${n === 1 ? 'works' : 'work'}. Update ${n === 1 ? 'it' : 'them'} by hand${notes.length ? ` in: ${some(notes, ', ')}${notes.length > 3 ? ' and other notes' : ''}` : ''}.`,
-	notAligned: 'Conversion stopped because an internal check failed. The note was not changed. Please report this on GitHub.',
+	notAligned: 'The conversion was stopped and your note was not changed. This is a fault in the plugin, not something you did. Please tell us which sentence it was: at the bottom of the plugin’s settings, “Report a wrong conversion”.',
 	notReady: 'Obsidian has not finished reading the note. Try again in a moment',
 	failed: e => `Conversion failed (${e}). The note was not changed.`,
 	loading: 'Loading conversion tables…',
 	settingStandard: 'Traditional Chinese standard',
-	settingStandardDesc: 'The character standard used when converting to Traditional Chinese.',
+	settingStandardDesc: 'Choose the place your text is for, for example Taiwan for a journal in Taiwan. Forms differ from place to place: 因为 is 因爲 in Mainland China and 因為 in Taiwan, Hong Kong and Macao.',
 	settingMenu: 'Menu items',
 	settingMenuDesc: 'Shown in the right-click menu and the ribbon menu. The others remain available in the command palette.',
 	settingMenuCount: n => `${n} selected`,
 	conversions: { s: 'Simplified Chinese', t: 'Traditional Chinese', jp: 'Japanese shinjitai', old: 'Japanese kyujitai', kr: 'Korean hanja' },
 	ownWords: 'User dictionary',
-	ownWordsDesc: 'Names, terms and other words that need a fixed written form. Entries take precedence over the built-in tables. Enter one form; the other two are filled in automatically and can be edited. Choose “Ask each time” if the form depends on context.',
+	ownWordsDesc: 'Names, terms and other words that must always be written in one way. They come before the built-in tables. Enter one form and the others are filled in; you can change them. If the form depends on the sentence, choose “Ask each time”. Kyujitai and hanja have fields of their own once you tick them under “Menu items”.',
 	ownWordAdd: 'Add entry',
-	ownForms: { s: 'Simplified', t: 'Traditional', j: 'Japanese' },
-	ownWordWrong: 'The three forms must have the same number of Chinese characters, and any other characters must match. This entry is not in use.',
+	ownForms: { s: 'Simplified', t: 'Traditional', j: 'Shinjitai', old: 'Kyujitai', kr: 'Hanja' },
+	ownWordWrong: 'All forms must have the same number of Chinese characters, and letters, punctuation and anything else must be the same in each. This entry is not used until you correct it.',
 	ownAsk: 'When converting',
 	ownAsks: { always: 'Always apply', ask: 'Ask each time' },
+	feedback: 'Report a wrong conversion',
+	feedbackDesc: 'Tell us which word went wrong. The form opens in your browser and needs no account. Only the plugin version and the selected standard are attached, nothing from your notes.',
+	feedbackOpen: 'Open form',
+	feedbackForm: 'https://tally.so/r/dbPVQA',
 };
 
 const zh: UiStrings = {
@@ -212,18 +222,19 @@ const zh: UiStrings = {
 	scripts: { s: '简体', t: '繁体', j: '日文' },
 	targets: { s: '简体', gov: '繁体（中国大陆）', tw: '繁体（台湾）', hk: '繁体（香港）', mo: '繁体（澳门）', jp: '日本新字体', old: '日本旧字体', kr: '韩国汉字' },
 	direction: (sources, target) => `${sources.join('、')} → ${target}`,
-	askIntro: n => `有 ${n} 处无法确定用字，已暂取可能性较大的写法，请核对。`,
+	askIntro: n => `有 ${n} 处，插件拿不准该用哪个字，先用了可能性较大的写法。请对照句子看一看，对的不用动，不对的改选。`,
 	askSummary: n => n ? `已改选 ${n} 处，关闭窗口时写入笔记` : '尚无改动',
 	askMore: (n, open) => `另有 ${n} 个词可能有误，${open ? '按出错可能性从高到低排列' : '可展开核对'}`,
-	askLeft: n => `尚有 ${n} 处未确认，目前采用可能性较大的写法。`,
-	reasonMeanings: list => `上下文不足以判断字义：${list.map(([f, m]) => `“${f}”（${m}）`).join('；')}。`,
-	reasonForms: '此处有多种写法，上下文不足以判断。',
-	reasonWords: '此处可与前后文字组成不同的词，写法随之不同。',
+	askLeft: n => `还有 ${n} 处没有确认，保留了可能性较大的写法。以后想再看，点右键，选择“核对用字”。`,
+	reasonMeanings: list => `从上下文看不出是哪个意思：${list.map(([f, m]) => `“${f}”（${m}）`).join('；')}。`,
+	reasonForms: '这里可以有不同的写法，从上下文看不出该用哪种。',
+	reasonWords: '这几个字可以和前后的字组成不同的词，词不同，写法也不同。请按句子的意思选择。',
 	reasonOwn: '用户词表中已设为“每次确认”。',
 	meaning: {
 		official: '官方写法',
-		dictionary: '辞书写法',
-		same: '意义相同',
+		dictionary: '词典写法',
+		common: '通行写法',
+		same: '意思相同',
 		surname: '姓氏',
 		name: '人名',
 		rare: '罕用',
@@ -236,19 +247,19 @@ const zh: UiStrings = {
 	mixed: '各处不同',
 	edit: '手动输入',
 	typed: '（手动输入）',
-	typeHan: n => `请输入 ${n} 个汉字。`,
+	typeHan: n => `没有修改。请输入 ${n} 个汉字，与原来的字数相同。`,
 	check: n => `核对用字（${n} 个词）`,
 	checkCommand: '核对用字',
 	checkTitle: '核对用字',
-	checkIntro: '以下词语有多种写法，按出错可能性从高到低排列。只需修改有误之处，其余不必操作。',
+	checkIntro: '下面这些词有不止一种写法，最可能写错的排在前面。只改不对的，其余不用动。',
 	checkSummary: (rows, n) => `${rows} 个词 · ${n ? `已改选 ${n} 处，关闭窗口时写入笔记` : '尚无改动'}`,
 	checkDone: '完成',
 	checkWritten: n => `核对用字：已修改 ${n} 字。`,
 	checkNone: '没有需要核对的用字。',
-	checkSimplified: '所选文字中没有可核对的用字。简体文字须是本次启动 Obsidian 后由本插件转换的，才能核对。',
-	checkChanged: '窗口打开期间笔记内容有变，所做选择未写入。请重新打开“核对用字”。',
+	checkSimplified: '选中的文字里没有可以核对的词。如果是简体，只能核对这次打开 Obsidian 之后用本插件转换的内容。',
+	checkChanged: '窗口开着的时候，笔记又有改动，刚才选的没有写进去。请重新打开“核对用字”。',
 	checkElsewhere: '请回到刚才转换的笔记，在编辑视图中运行“核对用字”。',
-	checkSelect: '本次启动 Obsidian 后，尚未转换过此笔记中的文字。如需核对已有的繁体或日文，请先选中。',
+	checkSelect: '这次打开 Obsidian 之后，还没有转换过这篇笔记里的文字。想核对已有的繁体或日文，请先选中。',
 	checkFailed: e => `无法打开“核对用字”：${e}`,
 	noEditor: '请先在编辑视图中打开笔记。',
 	done: (d, n) => `${d}：已转换 ${n} 字。`,
@@ -262,23 +273,27 @@ const zh: UiStrings = {
 	keptUnknown: n => `${n} 字位于无法识别的 Markdown 结构中，未转换。`,
 	keptPartialLink: n => `${n} 字位于未完整选中的内部链接中，未转换。如需转换，请选中整个链接。`,
 	lostLinks: (n, notes) => `有 ${n} 个指向已转换标题的链接不在所选文字中，现已失效，需手动更新${notes.length ? `。所在笔记：${some(notes, '、')}${notes.length > 3 ? '等' : ''}` : ''}。`,
-	notAligned: '转换结果与原文无法逐字对应，已中止，笔记未改动。请在 GitHub 上反馈此问题。',
+	notAligned: '转换没有完成，笔记没有任何改动。这是插件的问题，不是你操作有误。请在插件设置最下方的“反馈转换错误”中，告诉我们是哪一句。',
 	notReady: '笔记尚未读取完成，请稍后重试',
 	failed: e => `转换失败，笔记未改动：${e}`,
 	loading: '正在加载内置词表…',
 	settingStandard: '繁体标准',
-	settingStandardDesc: '转换为繁体时依据的用字标准。',
+	settingStandardDesc: '文章交给哪里，就选哪里，例如投稿给台湾的刊物，就选“台湾”。各地写法不同：“因为”在中国大陆写“因爲”，在台湾、香港和澳门写“因為”。',
 	settingMenu: '菜单项',
 	settingMenuDesc: '在右键菜单和左侧功能区图标中显示。未勾选的仍可从命令面板使用。',
 	settingMenuCount: n => `已选 ${n} 项`,
 	conversions: { s: '简体', t: '繁体', jp: '日本新字体', old: '日本旧字体', kr: '韩国汉字' },
 	ownWords: '用户词表',
-	ownWordsDesc: '收录需要固定写法的人名、地名、术语等，优先于内置词表。填写任意一种写法，其余两种自动补全，也可自行修改。写法因上下文而异的词，可设为“每次确认”。',
+	ownWordsDesc: '人名、地名、术语等需要固定写法的词，可以加在这里，转换时以这里为准。填写一种写法，其余的会自动补全，也可以自行修改。写法要看句子的词，请设为“每次确认”。在“菜单项”中勾选日本旧字体或韩国汉字后，这里会多出相应的一栏。',
 	ownWordAdd: '添加词条',
-	ownForms: { s: '简体', t: '繁体', j: '日本新字体' },
-	ownWordWrong: '三种写法的字数须一致，非汉字字符也须相同。此词条尚未生效。',
+	ownForms: { s: '简体', t: '繁体', j: '日本新字体', old: '日本旧字体', kr: '韩国汉字' },
+	ownWordWrong: '各种写法的字数要相同，标点、字母等不是汉字的部分也要一样。改好之前，这个词条不起作用。',
 	ownAsk: '转换时',
 	ownAsks: { always: '直接采用', ask: '每次确认' },
+	feedback: '反馈转换错误',
+	feedbackDesc: '发现哪个字转错了，请告诉我们。表单在浏览器中打开，不用登录；只附上插件版本和所选标准，不会带上笔记内容。',
+	feedbackOpen: '打开表单',
+	feedbackForm: 'https://tally.so/r/M15yOA',
 };
 
 const ja: UiStrings = {
@@ -288,17 +303,18 @@ const ja: UiStrings = {
 	scripts: { s: '簡体字', t: '繁体字', j: '日本語' },
 	targets: { s: '簡体字', gov: '繁体字（中国大陸）', tw: '繁体字（台湾）', hk: '繁体字（香港）', mo: '繁体字（マカオ）', jp: '新字体', old: '旧字体', kr: '韓国の漢字' },
 	direction: (sources, target) => `${sources.join('・')} → ${target}`,
-	askIntro: n => `${n} か所の用字を確定できませんでした。可能性の高い表記で変換してありますので、ご確認ください。`,
+	askIntro: n => `${n} か所で、どの漢字を使うか決められませんでした。可能性の高い方で変換してあります。文を読んで、違っているものだけを直してください。`,
 	askSummary: n => n ? `変更：${n} か所（画面を閉じるとノートに反映されます）` : '変更なし',
 	askMore: (n, open) => `このほか、誤りの可能性がある語が ${n} 語あります${open ? '（可能性の高い順）' : '（展開して確認）'}`,
-	askLeft: n => `${n} か所が未確認です。可能性の高い表記のままになっています。`,
-	reasonMeanings: list => `文脈から意味を確定できません：${list.map(([f, m]) => `「${f}」（${m}）`).join('、')}。`,
-	reasonForms: '複数の表記が考えられ、文脈からは確定できません。',
-	reasonWords: '語の区切り方によって別の語になり、表記も異なります。文脈からは確定できません。',
+	askLeft: n => `${n} か所は未確認のため、可能性の高い表記のままにしました。後で確かめるには、右クリックして「用字を確認」を選んでください。`,
+	reasonMeanings: list => `前後の文からは、どちらの意味か判断できません：${list.map(([f, m]) => `「${f}」（${m}）`).join('、')}。`,
+	reasonForms: '複数の表記が考えられ、前後の文からは判断できません。',
+	reasonWords: '区切り方によって別の語になり、漢字も変わります。文の意味に合う方を選んでください。',
 	reasonOwn: 'ユーザー辞書で「毎回確認」に設定されています。',
 	meaning: {
 		official: '標準的な表記',
 		dictionary: '辞典の表記',
+		common: '一般的な表記',
 		same: '同義',
 		surname: '姓',
 		name: '人名',
@@ -312,7 +328,7 @@ const ja: UiStrings = {
 	mixed: '箇所ごとに異なる',
 	edit: '手動で入力',
 	typed: '（手動入力）',
-	typeHan: n => `漢字を ${n} 字入力してください。`,
+	typeHan: n => `変更していません。元と同じ ${n} 字の漢字を入力してください。`,
 	check: n => `用字を確認（${n} 語）`,
 	checkCommand: '用字を確認',
 	checkTitle: '用字を確認',
@@ -321,7 +337,7 @@ const ja: UiStrings = {
 	checkDone: '完了',
 	checkWritten: n => `用字を確認：${n} 字を変更しました。`,
 	checkNone: '確認が必要な用字はありません。',
-	checkSimplified: '選択した簡体字のテキストに、確認できる用字はありません。簡体字で確認できるのは、今回 Obsidian を起動してから変換したテキストだけです。',
+	checkSimplified: '選択した文章に、確認できる語はありません。簡体字の場合、確認できるのは、今回 Obsidian を起動してから変換した文章だけです。',
 	checkChanged: '画面を開いている間にノートの内容が変わったため、選択した表記は反映されませんでした。もう一度「用字を確認」を開いてください。',
 	checkElsewhere: '変換したノートに戻り、編集ビューで「用字を確認」を実行してください。',
 	checkSelect: '今回 Obsidian を起動してから、このノートで変換したテキストはありません。ほかのテキストを確認するには、先に選択してください。',
@@ -338,23 +354,27 @@ const ja: UiStrings = {
 	keptUnknown: n => `認識できない Markdown 構文内の ${n} 字は変換していません。`,
 	keptPartialLink: n => `一部だけ選択された内部リンク内の ${n} 字は変換していません。変換するには、リンク全体を選択してください。`,
 	lostLinks: (n, notes) => `変換した見出しへのリンクのうち、選択範囲外の ${n} 件がリンク切れになりました。手動で更新してください。${notes.length ? `該当ノート：${some(notes, '、')}${notes.length > 3 ? ' など' : ''}` : ''}`,
-	notAligned: '変換結果が原文と一字ずつ対応しないため、変換を中止しました。ノートは変更されていません。GitHub でお知らせいただけると助かります。',
+	notAligned: '変換を中止しました。ノートは変わっていません。操作の誤りではなく、プラグインの不具合です。プラグインの設定のいちばん下にある「変換の誤りを報告」から、どの文で起きたかをお知らせください。',
 	notReady: 'ノートの読み込みが完了していません。しばらくしてからもう一度お試しください',
 	failed: e => `変換に失敗しました。ノートは変更されていません：${e}`,
 	loading: '変換表を読み込んでいます…',
 	settingStandard: '繁体字の標準',
-	settingStandardDesc: '繁体字に変換するときに準拠する字体標準です。',
+	settingStandardDesc: '原稿の提出先や、引用する資料の出た地域に合わせて選びます。地域によって形が違い、たとえば「因为」は、中国大陸では「因爲」、台湾、香港、マカオでは「因為」と書きます。',
 	settingMenu: 'メニューの項目',
 	settingMenuDesc: '右クリックメニューとリボンのメニューに表示します。選択していない変換も、コマンドパレットから使えます。',
 	settingMenuCount: n => `${n} 件を選択中`,
 	conversions: { s: '簡体字', t: '繁体字', jp: '新字体', old: '旧字体', kr: '韓国の漢字' },
 	ownWords: 'ユーザー辞書',
-	ownWordsDesc: '人名、地名、専門用語など、表記を固定したい語を登録します。登録した語は、内蔵の変換表より優先されます。簡体字、繁体字、新字体のいずれかを入力すると、残りの二つは自動で補完されます。補完された表記は修正できます。文脈によって表記が変わる語は「毎回確認」に設定してください。',
+	ownWordsDesc: '人名、地名、専門用語など、表記を固定したい語を登録します。変換では、ここに登録した表記が優先されます。一つの表記を入力すると、残りは自動で補完され、あとから直すこともできます。文によって書き方が変わる語は「毎回確認」に設定してください。「メニューの項目」で旧字体や韓国の漢字を選ぶと、その欄が増えます。',
 	ownWordAdd: '語を追加',
-	ownForms: { s: '簡体字', t: '繁体字', j: '新字体' },
-	ownWordWrong: '三つの表記の文字数をそろえ、漢字以外の文字は同じにしてください。そろうまで、この語は変換に使われません。',
+	ownForms: { s: '簡体字', t: '繁体字', j: '新字体', old: '旧字体', kr: '韓国の漢字' },
+	ownWordWrong: '文字数をどの表記も同じにし、漢字以外の文字もそろえてください。直すまで、この語は変換に使われません。',
 	ownAsk: '変換時',
 	ownAsks: { always: '自動で適用', ask: '毎回確認' },
+	feedback: '変換の誤りを報告',
+	feedbackDesc: '誤って変換された語をお知らせください。フォームはブラウザで開き、ログインは不要です。添えられるのはプラグインのバージョンと選択中の標準だけで、ノートの内容は送られません。',
+	feedbackOpen: 'フォームを開く',
+	feedbackForm: 'https://tally.so/r/YjdyVd',
 };
 
 const ko: UiStrings = {
@@ -364,17 +384,18 @@ const ko: UiStrings = {
 	scripts: { s: '간체자', t: '번체자', j: '일본어' },
 	targets: { s: '간체자', gov: '번체자 (중국 대륙)', tw: '번체자 (대만)', hk: '번체자 (홍콩)', mo: '번체자 (마카오)', jp: '일본 신자체', old: '일본 구자체', kr: '한국 한자' },
 	direction: (sources, target) => `${sources.join(', ')} → ${target}`,
-	askIntro: n => `${n}곳은 문맥만으로 확정할 수 없어 가능성이 높은 표기를 적용했습니다. 확인해 주세요.`,
+	askIntro: n => `${n}곳은 어느 한자를 써야 할지 확실하지 않아 가능성이 높은 쪽을 썼습니다. 문장을 보고 틀린 것만 바꾸세요.`,
 	askSummary: n => n ? `${n}곳 변경됨 (창을 닫으면 노트에 반영됩니다)` : '변경 없음',
 	askMore: (n, open) => `그 밖에 오류일 수 있는 단어 ${n}개${open ? ' (가능성이 높은 순)' : ' (펼쳐서 확인)'}`,
-	askLeft: n => `${n}곳을 확인하지 않아 가능성이 높은 표기를 그대로 두었습니다.`,
+	askLeft: n => `확인하지 않은 ${n}곳은 가능성이 높은 표기로 두었습니다. 나중에 확인하려면 마우스 오른쪽 버튼을 클릭하고 ‘한자 표기 확인’을 고르세요.`,
 	reasonMeanings: list => `문맥만으로는 어느 뜻인지 판단할 수 없습니다: ${list.map(([f, m]) => `${f}(${m})`).join(', ')}.`,
 	reasonForms: '여러 표기가 가능하지만 문맥만으로는 판단할 수 없습니다.',
-	reasonWords: '앞뒤 글자와 어떻게 결합하느냐에 따라 다른 단어가 되며 표기도 달라집니다.',
+	reasonWords: '어디서 끊어 읽느냐에 따라 다른 단어가 되고 한자도 달라집니다. 문장의 뜻에 맞는 쪽을 고르세요.',
 	reasonOwn: '사용자 사전에서 ‘매번 확인’으로 설정한 단어입니다.',
 	meaning: {
 		official: '표준 표기',
 		dictionary: '사전 표기',
+		common: '통용 표기',
 		same: '같은 뜻',
 		surname: '성씨',
 		name: '인명',
@@ -388,7 +409,7 @@ const ko: UiStrings = {
 	mixed: '곳마다 다름',
 	edit: '직접 입력',
 	typed: ' (직접 입력)',
-	typeHan: n => `한자 ${n}자를 입력하세요.`,
+	typeHan: n => `변경하지 않았습니다. 원래와 같은 수의 한자 ${n}자를 입력하세요.`,
 	check: n => `한자 표기 확인 (단어 ${n}개)`,
 	checkCommand: '한자 표기 확인',
 	checkTitle: '한자 표기 확인',
@@ -397,7 +418,7 @@ const ko: UiStrings = {
 	checkDone: '완료',
 	checkWritten: n => `한자 표기 확인: ${n}자를 변경했습니다.`,
 	checkNone: '확인할 표기가 없습니다.',
-	checkSimplified: '선택한 간체자 텍스트에는 확인할 표기가 없습니다. 간체자 텍스트는 이번에 Obsidian을 실행한 뒤 변환한 것만 확인할 수 있습니다.',
+	checkSimplified: '선택한 텍스트에 확인할 단어가 없습니다. 간체자는 이번에 Obsidian을 실행한 뒤 변환한 텍스트만 확인할 수 있습니다.',
 	checkChanged: '창이 열려 있는 동안 노트 내용이 바뀌어 수정한 표기를 적용하지 않았습니다. ‘한자 표기 확인’을 다시 실행하세요.',
 	checkElsewhere: '변환한 노트로 돌아가 편집 화면에서 ‘한자 표기 확인’을 실행하세요.',
 	checkSelect: '이번에 Obsidian을 실행한 뒤 이 노트에서 변환한 텍스트가 없습니다. 다른 텍스트를 확인하려면 먼저 선택하세요.',
@@ -414,23 +435,27 @@ const ko: UiStrings = {
 	keptUnknown: n => `인식할 수 없는 Markdown 구문에 있는 ${n}자는 변환하지 않았습니다.`,
 	keptPartialLink: n => `일부만 선택된 내부 링크에 있는 ${n}자는 변환하지 않았습니다. 변환하려면 링크 전체를 선택하세요.`,
 	lostLinks: (n, notes) => `변환한 제목을 가리키는 링크 중 선택 영역 밖의 ${n}개가 끊어졌습니다. 직접 수정하세요.${notes.length ? ` 해당 노트: ${some(notes, ', ')}${notes.length > 3 ? ' 등' : ''}` : ''}`,
-	notAligned: '변환 결과가 원문과 한 글자씩 대응하지 않아 변환을 중단했습니다. 노트는 변경되지 않았습니다. GitHub에 알려 주세요.',
+	notAligned: '변환을 중단했으며 노트는 바뀌지 않았습니다. 사용자의 잘못이 아니라 플러그인의 문제입니다. 플러그인 설정 맨 아래의 ‘변환 오류 알리기’에서 어느 문장인지 알려 주세요.',
 	notReady: 'Obsidian이 노트를 아직 다 읽지 못했습니다. 잠시 후 다시 시도하세요',
 	failed: e => `변환에 실패했습니다. 노트는 변경되지 않았습니다. 오류: ${e}`,
 	loading: '변환 표를 불러오는 중…',
 	settingStandard: '번체자 표준',
-	settingStandardDesc: '번체자로 변환할 때 따르는 자형 표준입니다.',
+	settingStandardDesc: '원고를 낼 곳이나 자료가 나온 지역에 맞추어 고르세요. 지역마다 모양이 다릅니다. 예를 들어 ‘因为’는 중국 대륙에서 ‘因爲’, 대만, 홍콩, 마카오에서 ‘因為’로 씁니다.',
 	settingMenu: '메뉴 항목',
 	settingMenuDesc: '마우스 오른쪽 버튼 메뉴와 리본 메뉴에 표시합니다. 선택하지 않은 변환도 명령어 팔레트에서 사용할 수 있습니다.',
 	settingMenuCount: n => `${n}개 선택됨`,
 	conversions: { s: '간체자', t: '번체자', jp: '일본 신자체', old: '일본 구자체', kr: '한국 한자' },
 	ownWords: '사용자 사전',
-	ownWordsDesc: '인명, 지명, 전문 용어 등 표기를 고정할 단어를 등록합니다. 내장 변환 표보다 우선 적용됩니다. 세 가지 자형 중 하나를 입력하면 나머지는 자동으로 채워지며 수정할 수 있습니다. 문맥에 따라 표기가 달라지는 단어는 ‘매번 확인’으로 설정하세요.',
+	ownWordsDesc: '인명, 지명, 전문 용어처럼 표기를 고정할 단어를 등록합니다. 변환할 때 여기에 등록한 표기를 우선합니다. 한 가지 표기를 입력하면 나머지는 자동으로 채워지며, 고칠 수도 있습니다. 문장에 따라 표기가 달라지는 단어는 ‘매번 확인’으로 설정하세요. ‘메뉴 항목’에서 일본 구자체나 한국 한자를 선택하면 해당 칸이 추가됩니다.',
 	ownWordAdd: '단어 추가',
-	ownForms: { s: '간체자', t: '번체자', j: '일본 신자체' },
-	ownWordWrong: '세 자형의 글자 수를 같게 맞추고, 한자가 아닌 글자는 똑같이 입력해 주세요. 그 전까지 이 단어는 적용되지 않습니다.',
+	ownForms: { s: '간체자', t: '번체자', j: '일본 신자체', old: '일본 구자체', kr: '한국 한자' },
+	ownWordWrong: '모든 표기의 글자 수를 같게 하고, 한자가 아닌 글자도 똑같이 입력하세요. 고치기 전에는 이 단어가 적용되지 않습니다.',
 	ownAsk: '변환 시',
 	ownAsks: { always: '그대로 적용', ask: '매번 확인' },
+	feedback: '변환 오류 알리기',
+	feedbackDesc: '잘못 변환된 단어를 알려 주세요. 양식은 브라우저에서 열리며 로그인이 필요 없습니다. 플러그인 버전과 선택한 표준만 첨부되고 노트 내용은 전달되지 않습니다.',
+	feedbackOpen: '양식 열기',
+	feedbackForm: 'https://tally.so/r/laRZVW',
 };
 
 export function uiStrings(language: string): UiStrings {

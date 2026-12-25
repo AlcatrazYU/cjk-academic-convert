@@ -1,5 +1,5 @@
 # What the window says of a form (decision 90): made by a tool from the lists it was judged by, not by hand. Nothing here changes a conversion.
-# w: forms of one word that mean the same, for these targets, and the one official writing has, where that is known (or a dictionary).
+# w: forms of one word that mean the same, for these targets, and the one official writing has, where that is known (dictionary: one a dictionary has; common: the usual one, where the dictionary has the other).
 # c: the same for characters that are one character. e: a form, and ordinary words with it as Simplified text has them: the
 # window shows them as the target writes them, only those that come out with the form. @surname, @name: used as one; @rare: seldom used.
 kind	targets	forms	official or words	by
@@ -1684,8 +1684,11 @@ w	tw	一飛沖天 一飛衝天	一飛沖天
 w	gov	丁丁噹噹 丁丁當當	
 w	gov	丁噹 丁當	
 w	jp	丁鈴噹啷 丁鈴当啷	
+w	tw,hk,gov	七弦 七絃	
 w	jp	三周年 三週年	
 w	gov	三周年 三週年	三周年
+w	hk	三弦 三絃	
+w	tw,hk,jp	三杆 三桿	
 w	gov,jp	上周 上週	
 w	tw	上周 上週	上週
 w	gov	上檯面 上臺面	
@@ -1715,6 +1718,7 @@ w	jp	両出戯 両齣戯	両出戯
 w	jp	両周 両週	
 w	jp	両周年 両週年	
 w	jp	両撇胡 両撇鬍	
+w	jp	両杆 両桿	
 w	hk,gov,jp	並入 併入	
 w	tw	並入 併入	併入
 w	jp	並六国 併六国	
@@ -1763,16 +1767,21 @@ w	jp	中游 中遊
 w	tw,gov	中游 中遊	中游
 w	jp	丰采 豊采	
 w	tw	丰采 豐采	丰采
+w	jp	九煉成鋼 九錬成鋼	
+w	hk	九煉成鋼 九鍊成鋼	
+w	hk,gov	也克制 也剋制	
 w	jp	乱哄哄 乱鬨鬨	
 w	tw,gov,jp	乾咽 乾嚥	
 w	jp	乾貝 干貝	
 w	gov	乾貝 干貝	乾貝	dictionary
 w	tw	乾貝 干貝	干貝
-w	tw,gov	亂哄哄 亂鬨鬨	
+w	tw,hk,gov	亂哄哄 亂鬨鬨	
 w	tw,gov	二周 二週	
 w	jp	二周 二週	二週
+w	hk	二弦 二絃	
 w	jp	五周年 五週年	
 w	gov	五周年 五週年	五周年
+w	hk	五弦 五絃	
 w	jp	五百姻縁天注定 五百姻縁天註定	
 w	jp	五行生克 五行生剋	五行生克
 w	tw	交併 交并	
@@ -1783,15 +1792,19 @@ w	gov	人傑 人杰
 w	tw,jp	人傑 人杰	人傑
 w	jp	人物志 人物誌	
 w	tw,gov,jp	介係詞 介系詞	
+w	hk,gov	他克制 他剋制	
 w	gov,jp	付托 付託	
 w	tw	付托 付託	付託
 w	gov	仙游 仙遊	
 w	tw,jp	仙游 仙遊	仙遊
-w	gov	以柔克剛 以柔剋剛	以柔剋剛	dictionary
+w	gov	以柔克剛 以柔剋剛	以柔克剛	common
 w	jp	仮借 仮藉	仮借
 w	jp	仮托 仮託	
 w	tw,gov,jp	伏尸 伏屍	
 w	jp	伏尸流血 伏屍流血	
+w	hk	休慼 休戚	
+w	hk	休慼相關 休戚相關	
+w	hk	休慼與共 休戚與共	
 w	jp	会儘可能 会尽可能	
 w	jp	会儘快 会尽快	
 w	jp	佈劃 布劃	
@@ -1829,6 +1842,7 @@ w	jp	余波盪漾 余波蕩漾
 w	gov,jp	佚游 佚遊	
 w	tw	佚游 佚遊	佚遊
 w	tw,gov,jp	作准 作準	
+w	hk,gov	你克制 你剋制	
 w	tw	併力 并力	
 w	tw	併吞 并吞	併吞
 w	tw	併為一談 并為一談	
@@ -1855,9 +1869,11 @@ w	gov	俊游 俊遊
 w	tw,jp	俊游 俊遊	俊遊
 w	jp	保准 保準	
 w	gov	保准 保準	保準	dictionary
+w	hk,gov	保持克制 保持剋制	
 w	gov	信托 信託	
 w	tw,jp	信托 信託	信託
 w	tw,gov	個鐘表 個鐘錶	
+w	gov	倍賞累罰 倍賞纍罰	倍賞累罰	common
 w	jp	倚托 倚託	
 w	tw,gov	倚托 倚託	倚托
 w	tw	借以 藉以	
@@ -1939,13 +1955,13 @@ w	tw,gov,jp	備注 備註
 w	tw,gov,jp	備注欄 備註欄	
 w	tw,jp	傢什 家什	
 w	gov	傢什 家什	傢什	dictionary
+w	gov	傢伙 傢夥 家伙 家夥	傢夥	dictionary
 w	jp	傢伙 家伙	
 w	tw	傢伙 家伙 家夥	傢伙
 w	jp	傢伙座児 家伙座児	
 w	tw	傢俱 傢具 家俱 家具	家具
 w	hk,jp	傢俱 傢具 家具	家具
 w	gov	傢俱 家俱 家具	傢俱	dictionary
-w	gov	傢夥 家伙 家夥	傢夥	dictionary
 w	gov	傢私 家私	
 w	gov	傷痕累累 傷痕纍纍	
 w	tw,jp	傷痕累累 傷痕纍纍	傷痕累累
@@ -1956,6 +1972,7 @@ w	gov,jp	僵尸 僵屍 殭尸 殭屍
 w	tw	僵尸 僵屍 殭尸 殭屍	殭屍
 w	gov	儉朴 儉樸	
 w	tw	儉朴 儉樸	儉樸
+w	tw,hk,gov	儘儘 盡盡	
 w	jp	儘先 尽先	尽先
 w	jp	儘可 尽可	尽可
 w	tw,gov	儘可 盡可	
@@ -1985,6 +2002,7 @@ w	gov	儘速 盡速	儘速	dictionary
 w	hk	儘速 盡速	盡速
 w	jp	儘量 尽量	尽量
 w	tw,gov	儘量 盡量	
+w	hk	優哉游哉 優哉遊哉	
 w	jp	優哉游哉 優哉遊哉	優哉遊哉
 w	hk	優游 優遊	
 w	tw,gov	優游 優遊	優游
@@ -2001,7 +2019,7 @@ w	gov	充飢 充饑
 w	tw,jp	充飢 充饑	充飢
 w	jp	充飢画餅 充饑画餅	充飢画餅
 w	tw,gov	充飢畫餅 充饑畫餅	
-w	tw	先嘗 先嚐	
+w	tw,hk	先嘗 先嚐	
 w	tw,jp	光周期 光週期	
 w	gov	光周期 光週期	光周期
 w	hk	克制 剋制	
@@ -2009,25 +2027,27 @@ w	tw,jp	克制 剋制	克制
 w	gov	克制 剋制	剋制	dictionary
 w	jp	克剝 剋剝	克剝
 w	jp	克嗇 剋嗇	
-w	gov	克復 剋復	
+w	gov	克己 剋己	克己	common
 w	tw,jp	克復 剋復	克復
+w	gov	克復 剋復	克復	common
 w	jp	克扣 剋扣	
 w	tw	克扣 剋扣	剋扣
 w	gov	克扣 剋扣	剋扣	dictionary
-w	gov	克敵 剋敵	剋敵	dictionary
-w	gov	克敵制勝 剋敵制勝	
+w	gov	克敵 剋敵	克敵	common
+w	gov	克敵制勝 剋敵制勝	克敵制勝	common
 w	tw,gov	克日 剋日	
 w	jp	克日 剋日	克日
 w	jp	克星 剋星	克星
-w	gov	克服 剋服	
-w	gov	克服困難 剋服困難	
+w	gov	克服 剋服	克服	common
+w	gov	克服困難 剋服困難	克服困難	common
 w	jp	克期 剋期	克期
 w	jp	克核 剋核	克核
 w	jp	克死 剋死	克死
 w	jp	克薄 剋薄	克薄
 w	gov,jp	克裏奥爾語 克里奥爾語	
 w	tw	克裏奧爾語 克里奧爾語	克里奧爾語
-w	gov	克難 剋難	剋難	dictionary
+w	gov	克除 剋除	克除	common
+w	gov	克難 剋難	克難	common
 w	tw	內向 內嚮	內向
 w	gov	全愈 全癒	全愈
 w	jp	全愈 全癒	全癒
@@ -2036,6 +2056,7 @@ w	jp	全盤托出 全盤託出
 w	tw,gov	全盤托出 全盤託出	全盤托出
 w	tw,hk,gov	兩周 兩週	
 w	gov	兩周年 兩週年	兩周年
+w	tw,hk	兩杆 兩桿	
 w	tw,gov	兩頭白面 兩頭白麵	
 w	tw,gov	八周 八週	
 w	jp	八周 八週	八週
@@ -2044,6 +2065,7 @@ w	jp	八字胡鬚 八字鬍鬚
 w	tw,hk,gov,jp	公佈 公布	公布
 w	jp	六周年 六週年	
 w	gov	六周年 六週年	六周年
+w	tw,hk,gov	六弦 六絃	
 w	tw	六沖 六衝	
 w	jp	共游 共遊	共遊
 w	tw	兼併 兼并	兼併
@@ -2062,6 +2084,7 @@ w	gov	准備 準備	準備	dictionary
 w	gov	准定 準定	
 w	tw	准定 準定	准定
 w	jp	准定 準定	準定
+w	gov	准尉 準尉	准尉	common
 w	tw,gov,jp	准式 準式	
 w	gov,jp	准折 準折	
 w	tw	准折 準折	准折
@@ -2082,6 +2105,7 @@ w	jp	刑克 刑剋	刑克
 w	tw	刑克 刑剋	刑剋
 w	gov,jp	划一 劃一	
 w	tw	划一 劃一	劃一
+w	tw,hk,jp	初愈 初癒	
 w	tw,jp	別嘴 彆嘴	
 w	tw	別強 彆強	
 w	jp	別強 彆強	別強
@@ -2097,6 +2121,10 @@ w	gov	别緻 别致
 w	gov	别緻有趣 别致有趣	
 w	jp	刮胡刀 刮鬍刀	
 w	jp	刮胡子 刮鬍子	
+w	gov	制憲 製憲	制憲	common
+w	gov	制憲權 製憲權	制憲權	common
+w	tw,hk,gov	剪彩儀式 剪綵儀式	
+w	gov	力克 力剋	力克	common
 w	tw,gov,jp	功緻 功致	
 w	jp	動盪 動蕩	
 w	tw	動盪 動蕩	動盪
@@ -2132,14 +2160,17 @@ w	tw,jp	十周年 十週年
 w	gov	十周年 十週年	十周年
 w	gov,jp	十干 十幹	
 w	tw	十干 十幹	十干
+w	jp	千錘百煉 千錘百錬	
+w	hk	千錘百煉 千錘百鍊	
+w	tw,hk,gov,jp	半托 半託	
 w	gov	南游 南遊	
 w	tw,jp	南游 南遊	南遊
 w	gov,jp	博採 博采	
 w	tw	博採 博采	博採
 w	tw,gov,jp	印累綬若 印纍綬若	
-w	gov	危如累卵 危如纍卵	
-w	gov	危於累卵 危於纍卵	
+w	gov	危如累卵 危如纍卵	危如累卵	common
 w	tw,jp	危於累卵 危於纍卵	危於累卵
+w	gov	危於累卵 危於纍卵	危於累卵	common
 w	tw,gov	卷來 捲來	
 w	gov	卷入 捲入	
 w	tw	卷入 捲入	捲入
@@ -2218,6 +2249,7 @@ w	gov	受托 受託
 w	tw,hk,jp	受托 受託	受託
 w	jp	古今注 古今註	
 w	tw,gov	古今注 古今註	古今注
+w	tw,hk,gov	古弦 古絃	
 w	jp	叮叮噹噹 叮叮当当	
 w	jp	叮噹 叮当	
 w	jp	叮噹作響 叮当作響	
@@ -2236,6 +2268,8 @@ w	tw	吃飯傢伙 吃飯家伙	吃飯傢伙
 w	gov,jp	合折 合摺	
 w	tw	合折 合摺	合折
 w	gov	吉丁噹 吉丁當	
+w	tw,jp	吊杆 吊桿	
+w	hk	同休共慼 同休共戚	
 w	jp	同心並力 同心併力	
 w	tw,gov	同游 同遊	
 w	jp	同游 同遊	同遊
@@ -2246,6 +2280,7 @@ w	gov	向往 嚮往	嚮往	dictionary
 w	gov	向慕 嚮慕	
 w	jp	向慕 嚮慕	向慕
 w	tw	向慕 嚮慕	嚮慕
+w	hk	君子坦蕩蕩小人長慼慼 君子坦蕩蕩小人長戚戚	
 w	tw	吞併 吞并	吞併
 w	gov,jp	吞咽 吞嚥	
 w	tw	吞咽 吞嚥	吞嚥
@@ -2319,33 +2354,39 @@ w	tw,gov	周遭 週遭	周遭
 w	hk	周邊 週邊	周邊
 w	jp	命中注定 命中註定	
 w	tw,gov	命中注定 命中註定	命中注定
+w	tw,hk,gov	和弦 和絃	
 w	jp	咭叮噹 咭叮当	
 w	hk,gov,jp	咽下 嚥下	
 w	tw	咽下 嚥下	嚥下
 w	tw,gov,jp	咽唾 嚥唾	
+w	hk	哀慼 哀戚	
 w	jp	哀挽 哀輓	哀挽
 w	gov	品匯 品彙	
 w	tw,jp	品匯 品彙	品彙
 w	tw	品嘗 品嚐	
 w	jp	哄伝一時 鬨伝一時	
 w	tw,gov,jp	哄動 鬨動	
-w	tw,gov,jp	哄堂 鬨堂	
-w	jp	哄堂大笑 鬨堂大笑	
+w	tw,hk,gov,jp	哄堂 鬨堂	
+w	hk,jp	哄堂大笑 鬨堂大笑	
 w	tw,gov	哄堂大笑 鬨堂大笑	哄堂大笑
 w	tw,gov,jp	哄然 鬨然	
 w	tw,gov,jp	哄鬧 鬨鬧	
 w	jp	啷噹 啷当	
 w	tw,gov	喜捨 喜舍	
 w	jp	喜捨 喜舎	
+w	tw,hk,gov,jp	喜沖沖 喜衝衝	
 w	tw,gov,jp	喪尸 喪屍	
-w	tw	嘗了 嚐了	
-w	tw	嘗了一口 嚐了一口	
-w	tw	嘗出 嚐出	
+w	hk	單弦 單絃	
+w	tw,hk	嘗了 嚐了	
+w	tw,hk	嘗了一口 嚐了一口	
+w	tw,hk	嘗了鮮 嚐了鮮	
+w	tw,hk	嘗出 嚐出	
 w	tw	嘗到 嚐到	嚐到
-w	tw	嘗嘗 嚐嚐	
+w	tw,hk	嘗嘗 嚐嚐	
+w	tw,hk	嘗嘗鮮 嚐嚐鮮	
 w	tw	嘗盡 嚐盡	嚐盡
 w	tw	嘗藥 嚐藥	嘗藥
-w	hk	嘗鮮 嚐鮮	
+w	tw,hk	嘗鮮 嚐鮮	
 w	jp	嘱托 嘱託	嘱託
 w	tw,gov	噹啷 當啷	
 w	gov	噹噹丁丁 當當丁丁	
@@ -2370,6 +2411,7 @@ w	gov	團子 糰子	糰子	dictionary
 w	tw,jp	地志 地誌	
 w	gov	地志 地誌	地志
 w	jp	地方志 地方誌	
+w	gov	地沖壓 地衝壓	地衝壓	dictionary
 w	gov,jp	地瓜簽 地瓜籤	
 w	gov	坍檯 坍臺	
 w	tw	坍檯 坍臺	坍臺
@@ -2395,6 +2437,7 @@ w	jp	大老板 大老闆	大老板
 w	jp	大胡子 大鬍子	大胡子
 w	tw	大飢 大饑	
 w	gov	大飢 大饑	大饑	dictionary
+w	tw,hk	太陽升 太陽昇	
 w	tw,gov	夸人 誇人	
 w	jp	夸人 誇人	誇人
 w	tw,jp	夸夸其談 誇誇其談	誇誇其談
@@ -2407,6 +2450,7 @@ w	tw	夸詡 誇詡	誇詡
 w	tw,gov,jp	夸誕 誇誕	
 w	gov	夸飾 誇飾	
 w	tw,jp	夸飾 誇飾	誇飾
+w	tw,hk	奉公克己 奉公剋己	
 w	gov	女生外向 女生外嚮	
 w	jp	女生外向 女生外嚮	女生外向
 w	tw	女生外向 女生外嚮	女生外嚮
@@ -2439,16 +2483,17 @@ w	tw,jp	客游 客遊	客遊
 w	tw,hk,gov,jp	宣佈 宣布	宣布
 w	gov,jp	宦游 宦遊	
 w	tw	宦游 宦遊	宦遊
-w	tw,gov	宴游 宴遊	
+w	tw,hk,gov	宴游 宴遊	
 w	jp	宴游 宴遊	宴遊
 w	tw	家庭計劃 家庭計畫	家庭計畫
-w	gov	家累千金 家纍千金	
+w	gov	家累千金 家纍千金	家累千金	common
 w	gov	寄托 寄託	
 w	tw,jp	寄托 寄託	寄託
 w	jp	密折 密摺	
 w	jp	密緻 密致	
 w	tw	密緻 密致	密緻
 w	gov	密緻 密致	密緻	dictionary
+w	tw,hk,jp	寒波盪漾 寒波蕩漾	
 w	hk	寫字台 寫字枱	
 w	tw,gov,jp	射雕 射鵰	
 w	hk	對不准 對不準	
@@ -2539,6 +2584,18 @@ w	jp	干名採誉 干名采誉
 w	tw,gov	干名採譽 干名采譽	
 w	jp	広佈 広布	広布
 w	tw,gov	廣佈 廣布	廣布
+w	tw,hk,gov	弦動 絃動	
+w	tw,hk,gov	弦器 絃器	
+w	tw,hk,gov	弦斷 絃斷	
+w	hk	弦樂 絃樂	
+w	hk	弦樂團 絃樂團	
+w	tw,hk,gov	弦歌 絃歌	
+w	hk	弦琴 絃琴	
+w	tw,hk,gov	弦索 絃索	
+w	hk	弦線 絃線	
+w	tw,hk,gov	弦聲 絃聲	
+w	hk	弦軸 絃軸	
+w	tw,hk,gov	弦音 絃音	
 w	hk	彈珠台 彈珠枱	
 w	hk,gov,jp	彎折 彎摺	
 w	tw	彎折 彎摺	彎折
@@ -2601,14 +2658,17 @@ w	tw	復鹽 複鹽	複鹽
 w	gov	復鹽 複鹽	複鹽	dictionary
 w	gov,jp	循環反復 循環反覆	
 w	jp	心向往之 心嚮往之	心向往之
+w	hk	心弦 心絃	
+w	hk	心有慼慼 心有戚戚	
 w	jp	忍飢受渇 忍饑受渇	忍飢受渇
 w	jp	忍飢受餓 忍饑受餓	忍飢受餓
 w	gov,jp	志喜 誌喜	
 w	tw	志喜 誌喜	誌喜
 w	jp	志怪 誌怪	
 w	tw,gov	志怪 誌怪	志怪
+w	jp	怒気沖沖 怒気衝衝	
 w	tw	怒氣沖天 怒氣衝天	怒氣沖天
-w	tw	怒氣沖沖 怒氣衝衝	
+w	tw,hk,gov	怒氣沖沖 怒氣衝衝	
 w	tw	怒髮沖冠 怒髮衝冠	怒髮衝冠
 w	jp	怪裏怪気 怪里怪気	
 w	tw	怪裡怪氣 怪里怪氣	怪裡怪氣
@@ -2616,13 +2676,18 @@ w	gov	恆星周期 恆星週期
 w	jp	恒星周期 恒星週期	
 w	jp	恩威並用 恩威併用	
 w	jp	息交絶游 息交絶遊	息交絶遊
-w	jp	悠悠盪盪 悠悠蕩蕩	
+w	tw,hk,gov	悠哉游哉 悠哉遊哉	
+w	hk,jp	悠悠盪盪 悠悠蕩蕩	
 w	gov	悠游 悠遊	
 w	tw,jp	悠游 悠遊	悠遊
+w	tw,hk,jp	悠盪 悠蕩	
+w	hk	悲悲慼慼 悲悲戚戚	
+w	hk	悲慼 悲戚	
 w	jp	惄如調飢 惄如調饑	
 w	tw,jp	情係 情繫	
 w	gov	情係 情繫	情繫	dictionary
 w	jp	惨慼 惨戚	惨戚
+w	hk	愁慼慼 愁戚戚	
 w	hk	愈合 癒合	
 w	jp	愛困 愛睏	愛困
 w	tw,gov	愿朴 愿樸	
@@ -2634,7 +2699,9 @@ w	gov	慢游 慢遊
 w	tw,jp	慢游 慢遊	慢遊
 w	jp	慳吝苦克 慳吝苦剋	
 w	tw,gov,jp	慼容 戚容	戚容
+w	hk	慼慼 戚戚	
 w	tw,gov,jp	慼慼 戚戚	戚戚
+w	tw,hk,gov	慾求不滿 欲求不滿	
 w	tw,gov,jp	憂慼 憂戚	憂戚
 w	jp	憑借 憑藉	
 w	tw	憑借 憑藉	憑藉
@@ -2646,7 +2713,8 @@ w	gov	懔慄 懔栗
 w	gov	懞厚 蒙厚	懞厚	dictionary
 w	gov,jp	懞懂 蒙懂	
 w	tw	懞懂 蒙懂	懞懂
-w	gov	成千累萬 成千纍萬	
+w	tw,hk,gov	懸燈結彩 懸燈結綵	
+w	gov	成千累萬 成千纍萬	成千累萬	common
 w	jp	戦慄 戦栗	
 w	jp	戦戦慄慄 戦戦栗栗	
 w	gov	戰慄 戰栗	
@@ -2865,6 +2933,7 @@ w	tw	採集 采集	採集
 w	gov,jp	掣簽 掣籤	
 w	tw	掣簽 掣籤	掣籤
 w	hk	控制杆 控制桿	
+w	tw,hk,gov	推弦 推絃	
 w	gov,jp	推托 推託	
 w	tw	推托 推託	推託
 w	tw,jp	推托之詞 推託之詞	
@@ -2876,8 +2945,12 @@ w	tw,gov,jp	揮杆 揮桿
 w	jp	揺盪 揺蕩	
 w	tw	搖盪 搖蕩	搖盪
 w	tw,gov	搬斗 搬鬥	
+w	tw,hk,gov,jp	撐杆跳 撐桿跳	
+w	tw,hk,gov,jp	撐杆跳高 撐桿跳高	
 w	hk	撒佈 撒布	
+w	gov	撞府沖州 撞府衝州	撞府衝州	dictionary
 w	tw,gov	撞球台 撞球檯	
+w	hk	撥弦 撥絃	
 w	jp	播盪 播蕩	
 w	tw	播盪 播蕩	播蕩
 w	jp	撲冬 撲鼕	撲冬
@@ -2894,8 +2967,11 @@ w	tw	收尸 收屍	收屍
 w	hk	收獲 收穫	
 w	tw	收獲 收穫	收穫
 w	gov	收獲 收穫	收穫	dictionary
-w	gov	攻克 攻剋	攻剋	dictionary
-w	gov	攻無不克 攻無不剋	攻無不剋	dictionary
+w	tw,hk,gov	攸慼相關 攸戚相關	
+w	gov	攻克 攻剋	攻克	common
+w	gov	攻必克 攻必剋	攻必克	common
+w	gov	攻無不克 攻無不剋	攻無不克	common
+w	gov	攻而未克 攻而未剋	攻而未克	common
 w	gov,jp	敖游 敖遊	
 w	tw	敖游 敖遊	敖遊
 w	tw,hk,gov,jp	散佈 散布	散布
@@ -2907,14 +2983,16 @@ w	jp	数周 数週
 w	tw,gov	數周 數週	
 w	jp	斎慄 斎栗	
 w	jp	新聞周刊 新聞週刊	
+w	tw,hk,gov	斷弦 斷絃	
 w	tw	施捨 施舍	施捨
 w	gov	施捨 施舍	施捨	dictionary
 w	jp	施捨 施舎	
 w	tw,gov	旁注 旁註	
 w	hk,jp	旗杆 旗桿	
 w	tw,gov	旗杆 旗桿	旗杆
-w	gov	日積月累 日積月纍	
+w	gov	日積月累 日積月纍	日積月累	common
 w	jp	旧游 旧遊	旧遊
+w	tw,hk	旭日初升 旭日初昇	
 w	hk,gov	春卷 春捲	
 w	tw	春卷 春捲	春捲
 w	gov	春困 春睏	春睏	dictionary
@@ -2927,6 +3005,8 @@ w	tw	晃盪 晃蕩	晃蕩
 w	jp	普冬冬 普鼕鼕	普冬冬
 w	hk,gov,jp	景緻 景致	
 w	tw	景緻 景致	景致
+w	jp	暦正 歴正	
+w	tw,hk,gov	曆正 歷正	
 w	jp	曠若発矇 曠若発蒙	
 w	tw,gov	曠若發矇 曠若發蒙	
 w	hk	曲菌 麴菌	
@@ -2967,7 +3047,8 @@ w	gov,jp	杠鈴 槓鈴
 w	tw	杠鈴 槓鈴	槓鈴
 w	tw,gov	東游 東遊	
 w	jp	東游 東遊	東遊
-w	gov	柔能克剛 柔能剋剛	柔能剋剛	dictionary
+w	gov	柔能克剛 柔能剋剛	柔能克剛	common
+w	hk	查詢台 查詢枱	
 w	tw,gov	查詢檯 查詢臺	
 w	gov,jp	校准 校準	
 w	tw,hk	校准 校準	校準
@@ -2990,6 +3071,7 @@ w	tw,gov	機檯 機臺
 w	tw	橫尸 橫屍	
 w	hk	橫杆 橫桿	
 w	tw	橫沖直撞 橫衝直撞	橫衝直撞
+w	tw	檯子 臺子	
 w	tw,gov	檯布 臺布	
 w	tw,gov	檯鐘 臺鐘	
 w	hk	櫃台 櫃枱	
@@ -2998,6 +3080,7 @@ w	hk	欄杆 欄桿	欄杆
 w	gov	欺矇 欺蒙	
 w	tw	欺矇 欺蒙	欺矇
 w	jp	欺矇 欺蒙	欺蒙
+w	tw,hk	步步高升 步步高昇	
 w	jp	歪擺佈 歪擺布	
 w	gov	歪擺佈 歪擺布	歪擺布
 w	gov	歸向 歸嚮	
@@ -3013,7 +3096,7 @@ w	tw,gov	民風淳朴 民風淳樸
 w	tw	氣沖牛斗 氣衝牛斗	氣沖牛斗
 w	tw,jp	水准 水準	水準
 w	gov	水准 水準	水準	dictionary
-w	tw,jp	水波盪漾 水波蕩漾	
+w	tw,hk,jp	水波盪漾 水波蕩漾	
 w	jp	水秋千 水鞦韆	水秋千
 w	gov	水表 水錶	
 w	tw,jp	水表 水錶	水表
@@ -3028,15 +3111,23 @@ w	jp	沈殿 沈澱	沈殿
 w	jp	沈殿物 沈澱物	沈殿物
 w	jp	沖克 沖剋	沖克
 w	tw	沖勁 衝勁	衝勁
+w	gov	沖壓 衝壓	衝壓	dictionary
+w	gov	沖壓機 衝壓機	衝壓機	dictionary
 w	tw	沖天 衝天	沖天
 w	tw	沖州撞府 衝州撞府	衝州撞府
+w	gov	沖床 衝床	衝床	dictionary
+w	gov	沖床工 衝床工	衝床工	dictionary
 w	tw	沖撞 衝撞	衝撞
 w	tw	沖擊 衝擊	
+w	jp	沖昏頭脳 衝昏頭脳	
+w	tw,hk,gov	沖昏頭腦 衝昏頭腦	
+w	gov	沖模 衝模	衝模	dictionary
 w	tw	沖殺 衝殺	衝殺
 w	tw	沖決 衝決	
 w	tw	沖浪 衝浪	衝浪
 w	tw	沖犯 衝犯	
 w	tw	沖破 衝破	衝破
+w	gov	沖空機 衝空機	衝空機	dictionary
 w	tw	沖鋒 衝鋒	衝鋒
 w	tw	沖霄 衝霄	沖霄
 w	jp	没做擺佈 没做擺布	
@@ -3048,8 +3139,9 @@ w	tw,jp	治愈 治癒	治癒
 w	tw	沿門托缽 沿門託缽	
 w	jp	沿門托鉢 沿門託鉢	
 w	gov	沿門托鉢 沿門託鉢	沿門托鉢
-w	jp	波光盪漾 波光蕩漾	
-w	tw,jp	波盪 波蕩	
+w	tw	泄了氣 洩了氣	
+w	hk,jp	波光盪漾 波光蕩漾	
+w	tw,hk,jp	波盪 波蕩	
 w	gov,jp	注冊 註冊	
 w	jp	注冊単 註冊単	
 w	jp	注冊商標 註冊商標	
@@ -3078,11 +3170,12 @@ w	tw,gov	注釋 註釋	注釋
 w	gov,jp	注銷 註銷	
 w	tw	注銷 註銷	註銷
 w	hk	洗手台 洗手枱	
-w	tw,gov	洗手台 洗手檯	
+w	tw,gov	洗手台 洗手檯 洗手臺	
 w	jp	洞見症結 洞見癥結	洞見症結
 w	gov	洪鍾 洪鐘	
 w	tw,jp	洪鍾 洪鐘	洪鐘
 w	jp	活飢荒 活饑荒	活飢荒
+w	tw,hk,gov,jp	浪沖 浪衝	
 w	gov	浪游 浪遊	
 w	tw,jp	浪游 浪遊	浪遊
 w	jp	浪蝶游蜂 浪蝶遊蜂	
@@ -3114,6 +3207,7 @@ w	jp	游刃 遊刃	遊刃
 w	jp	游刃有余 遊刃有余	遊刃有余
 w	tw,gov	游刃有餘 遊刃有餘	
 w	jp	游勇 遊勇	遊勇
+w	tw,hk,gov	游動 遊動	
 w	jp	游嘴光棍 遊嘴光棍	
 w	tw,gov	游園 遊園	
 w	jp	游園 遊園	遊園
@@ -3263,10 +3357,10 @@ w	jp	満佈 満布	満布
 w	tw	溯游 溯遊	
 w	gov	溯游 溯遊	溯游
 w	tw,gov,jp	滅尸 滅屍	
-w	jp	滌瑕盪垢 滌瑕蕩垢	
-w	jp	滌瑕盪穢 滌瑕蕩穢	
-w	tw,jp	滌盪 滌蕩	
-w	jp	滌穢盪瑕 滌穢蕩瑕	
+w	hk,jp	滌瑕盪垢 滌瑕蕩垢	
+w	hk,jp	滌瑕盪穢 滌瑕蕩穢	
+w	tw,hk,jp	滌盪 滌蕩	
+w	hk,jp	滌穢盪瑕 滌穢蕩瑕	
 w	gov	滴哩嘟嚕 滴里嘟嚕	
 w	gov	滴哩搭拉 滴里搭拉	
 w	hk	滷蛋 鹵蛋	鹵蛋
@@ -3300,7 +3394,7 @@ w	tw,jp	無業游民 無業遊民	無業遊民
 w	gov	無法克制 無法剋制	
 w	hk	煎蛋卷 煎蛋捲	
 w	jp	照准 照準	
-w	jp	熱鬧哄哄 熱鬧鬨鬨	
+w	hk,jp	熱鬧哄哄 熱鬧鬨鬨	
 w	hk	燈台 燈檯	燈台
 w	tw	燈檯 燈臺	燈臺
 w	gov	燈檯 燈臺	燈臺	dictionary
@@ -3317,6 +3411,8 @@ w	gov	珠帘 珠簾
 w	tw,jp	珠帘 珠簾	珠簾
 w	gov,jp	球杆 球桿	
 w	tw	球杆 球桿	球桿
+w	hk	琴弦 琴絃	
+w	hk	琴斷朱弦 琴斷朱絃	
 w	tw,jp	環顧四周 環顧四週	
 w	gov	環顧四周 環顧四週	環顧四周
 w	hk,jp	生命周期 生命週期	
@@ -3337,7 +3433,7 @@ w	tw	畫餅充飢 畫餅充饑	畫餅充饑
 w	tw,gov	當周 當週	
 w	gov	疲困 疲睏	
 w	tw,jp	疲困 疲睏	疲困
-w	tw,jp	病後初愈 病後初癒	
+w	tw,hk,jp	病後初愈 病後初癒	
 w	gov	病後初愈 病後初癒	病後初愈
 w	gov	病愈 病癒	
 w	tw,jp	病愈 病癒	病癒
@@ -3359,22 +3455,28 @@ w	tw,gov	發矇 發蒙
 w	tw	發霉 發黴	發霉
 w	jp	白胡 白鬍	白胡
 w	jp	皺折 皺摺	
+w	tw,hk,jp	盪到 蕩到	
+w	tw	盪垢滌汙 蕩垢滌汙	
+w	jp	盪垢滌汚 蕩垢滌汚	
+w	hk	盪垢滌污 蕩垢滌污	
 w	hk,jp	盪平 蕩平	
 w	tw	盪平 蕩平	蕩平
 w	jp	盪心 蕩心	
 w	tw	盪心 蕩心	蕩心
-w	jp	盪悠悠 蕩悠悠	
+w	hk,jp	盪悠悠 蕩悠悠	
 w	tw,jp	盪滌 蕩滌	
-w	tw,jp	盪漾 蕩漾	
+w	tw,hk,jp	盪漾 蕩漾	
+w	tw,hk,jp	盪漾出 蕩漾出	
 w	jp	盪盪 蕩蕩	
 w	tw	盪盪 蕩蕩	蕩蕩
-w	jp	盪盪悠悠 蕩蕩悠悠	
+w	hk,jp	盪盪悠悠 蕩蕩悠悠	
 w	jp	盪秋千 盪鞦韆	
 w	jp	盪舟 蕩舟	
 w	tw	盪舟 蕩舟	盪舟
 w	jp	盪船 蕩船	
 w	jp	盪覆 蕩覆	
 w	tw	盪覆 蕩覆	蕩覆
+w	tw,hk,gov,jp	直沖斗牛 直衝斗牛	
 w	gov,jp	相並 相併	
 w	tw	相並 相併 相并	相併
 w	jp	相克 相剋	相克
@@ -3391,6 +3493,7 @@ w	gov	矇昧無知 蒙昧無知
 w	tw,jp	矇昧無知 蒙昧無知	蒙昧無知
 w	tw,gov	矇混 蒙混	
 w	jp	矇混 蒙混	蒙混
+w	tw,hk,gov	矇眼 蒙眼	
 w	jp	矇瞍 蒙瞍	
 w	jp	矇矓 蒙矓	
 w	jp	矇聵 蒙聵	
@@ -3405,24 +3508,29 @@ w	gov	矜夸 矜誇	矜誇	dictionary
 w	tw,hk,gov,jp	短須 短鬚	
 w	gov,jp	碑志 碑誌	
 w	tw	碑志 碑誌	碑誌
+w	tw,hk,jp	碧波盪漾 碧波蕩漾	
 w	gov	碼表 碼錶	
 w	gov	示復 示覆	
 w	jp	神托 神託	
 w	jp	神揺魂盪 神揺魂蕩	
+w	hk	神搖魂盪 神搖魂蕩	
 w	gov	神游 神遊	
 w	tw,jp	神游 神遊	神遊
 w	jp	神魂揺盪 神魂揺蕩	
-w	jp	神魂盪漾 神魂蕩漾	
+w	hk,jp	神魂盪漾 神魂蕩漾	
+w	tw,hk,jp	神魂盪颺 神魂蕩颺	
 w	tw,gov	秋千 鞦韆	
 w	jp	秋千 鞦韆	秋千
 w	jp	秒表 秒錶	秒表
 w	gov,jp	秤杆 秤桿	
 w	tw	秤杆 秤桿	秤桿
+w	hk,gov,jp	稀裏糊塗 稀里糊塗	
+w	tw	稀裡糊塗 稀里糊塗	
 w	gov	稟復 稟覆	
 w	gov,jp	穀風 谷風	
 w	tw	穀風 谷風	谷風
 w	jp	積穀防飢 積穀防饑	積穀防飢
-w	gov	積累 積纍	
+w	gov	積累 積纍	積累	common
 w	hk,jp	空盪 空蕩	
 w	tw	空盪 空蕩	空蕩
 w	tw,jp	空盪盪 空蕩蕩	
@@ -3448,6 +3556,7 @@ w	tw	筆緻 筆致	筆致
 w	gov,jp	答復 答覆	
 w	tw	答復 答覆	答覆
 w	tw,gov,jp	算准 算準	
+w	hk	管弦 管絃	
 w	tw,gov	範式 范式	
 w	jp	範式 范式	範式
 w	gov	範文 范文	
@@ -3485,31 +3594,35 @@ w	tw	系詞 繫詞	系詞
 w	jp	紅胡子 紅鬍子	紅胡子
 w	tw	素朴 素樸	
 w	gov	素朴 素樸	素樸	dictionary
-w	gov	累世 纍世	
-w	gov	累代 纍代	
-w	gov	累加 纍加	
-w	gov	累卵 纍卵	
+w	gov	累世 纍世	累世	common
+w	gov	累代 纍代	累代	common
+w	gov	累加 纍加	累加	common
+w	gov	累卵 纍卵	累卵	common
 w	tw,gov	累囚 纍囚	
 w	jp	累囚 纍囚	累囚
 w	tw,gov	累堆 纍堆	
 w	jp	累堆 纍堆	累堆
-w	gov	累年 纍年	
-w	gov	累日 纍日	
-w	gov	累月 纍月	
-w	gov	累次 纍次	
-w	gov	累歲 纍歲	
-w	gov	累犯 纍犯	
+w	gov	累年 纍年	累年	common
+w	gov	累建功勛 纍建功勛	累建功勛	common
+w	gov	累教不改 纍教不改	累教不改	common
+w	gov	累日 纍日	累日	common
+w	gov	累月 纍月	累月	common
+w	gov	累次 纍次	累次	common
+w	gov	累歲 纍歲	累歲	common
+w	gov	累減 纍減	
+w	gov	累犯 纍犯	累犯	common
 w	jp	累瓦結縄 纍瓦結縄	累瓦結縄
 w	tw,gov	累瓦結繩 纍瓦結繩	
-w	gov	累積 纍積	
+w	gov	累積 纍積	累積	common
 w	gov	累累 纍纍	
 w	tw,gov,jp	累紲 纍紲	
 w	tw,gov	累臣 纍臣	
 w	jp	累臣 纍臣	累臣
-w	gov	累計 纍計	
-w	gov	累贅 纍贅	
-w	gov	累進 纍進	
-w	gov	累遷 纍遷	
+w	gov	累計 纍計	累計	common
+w	gov	累贅 纍贅	累贅	common
+w	gov	累退 纍退	累退	common
+w	gov	累進 纍進	累進	common
+w	gov	累遷 纍遷	累遷	common
 w	jp	終身有托 終身有託	
 w	tw,gov	終身有托 終身有託	終身有托
 w	jp	経折 経摺	
@@ -3517,6 +3630,7 @@ w	jp	結托 結託
 w	tw,gov	結托 結託	結托
 w	jp	絡腮胡 絡腮鬍	
 w	jp	絡腮胡子 絡腮鬍子	
+w	tw,hk,gov	絲弦 絲絃	
 w	gov	綉帘 綉簾	
 w	hk,gov	經折 經摺	
 w	tw	經折 經摺	經摺
@@ -3530,11 +3644,13 @@ w	jp	縮影微巻 縮影微捲
 w	jp	縮慄 縮栗	
 w	tw	總檯 總臺	
 w	tw,jp	繡帘 繡簾	繡簾
+w	hk	續弦 續絃	
 w	jp	翻巻 翻捲	
 w	tw,gov	老板 老闆	
 w	jp	老板 老闆	老板
 w	jp	老板娘 老闆娘	老板娘
 w	tw,gov,jp	老雕 老鵰	
+w	tw,hk,gov	聽弦 聽絃	
 w	jp	肉松 肉鬆	
 w	tw	肉松 肉鬆	肉鬆
 w	gov	肉松 肉鬆	肉鬆	dictionary
@@ -3638,6 +3754,7 @@ w	gov	西游記 西遊記
 w	tw,jp	西游記 西遊記	西遊記
 w	gov,jp	西裏爾 西里爾	
 w	tw	西裏爾 西里爾	西里爾
+w	hk,gov	要克制 要剋制	
 w	tw,gov,jp	見復 見覆	
 w	tw	計劃 計畫	
 w	tw	計劃性 計畫性	
@@ -3659,6 +3776,7 @@ w	hk	試驗台 試驗枱
 w	tw,gov,jp	詳注 詳註	
 w	hk,gov,jp	誣蔑 誣衊	
 w	tw	誣蔑 誣衊	誣衊
+w	tw,hk,gov	調弦 調絃	
 w	gov,jp	請托 請託	
 w	tw	請托 請託	請託
 w	tw,jp	豆腐乾 豆腐干	
@@ -3703,6 +3821,7 @@ w	gov	辟爲 闢爲
 w	tw	辟謠 闢謠	闢謠
 w	jp	辟謡 闢謡	
 w	gov	辟謡 闢謡	闢謡	dictionary
+w	gov	近朱者赤 近硃者赤	近朱者赤	common
 w	tw,gov	返朴 返樸	
 w	tw	迴盪 迴蕩	
 w	tw	迴腸盪氣 迴腸蕩氣	迴腸蕩氣
@@ -3710,11 +3829,13 @@ w	tw	逍遙游 逍遙遊	逍遙遊
 w	gov,jp	逍遥游 逍遥遊	
 w	tw,gov,jp	這周 這週	
 w	tw	通盤計劃 通盤計畫	
+w	gov	連克 連剋	連克	common
 w	hk	連杆 連桿	
 w	jp	連系 連繫	
 w	jp	連鬚胡子 連鬚鬍子	
 w	tw,gov,jp	逸緻 逸致	
-w	tw,gov	遊戲機台 遊戲機檯	
+w	hk	遊戲機台 遊戲機枱	
+w	tw,gov	遊戲機台 遊戲機檯 遊戲機臺	
 w	tw,jp	運行一周 運行一週	
 w	gov	運行一周 運行一週	運行一周
 w	jp	過傢伙 過家伙	
@@ -3742,8 +3863,9 @@ w	jp	鉄板注脚 鉄板註脚
 w	jp	銀糸巻 銀糸捲	
 w	gov	銀絲卷 銀絲捲	
 w	jp	銀行存折 銀行存摺	
-w	gov	銖積寸累 銖積寸纍	
+w	gov	銖積寸累 銖積寸纍	銖積寸累	common
 w	tw	錦胡同 錦衚衕	錦衚衕
+w	tw,jp	錨杆 錨桿	
 w	gov	鍥而不捨 鍥而不舍	
 w	tw	鍥而不捨 鍥而不舍	鍥而不捨
 w	jp	鍥而不捨 鍥而不舎	
@@ -3761,6 +3883,7 @@ w	tw	閑游 閒遊	閒遊
 w	jp	閑蕩 閒盪	
 w	tw	閒盪 閒蕩	閒蕩
 w	jp	関注 関註	
+w	tw,jp	閥杆 閥桿	
 w	jp	闖盪 闖蕩	
 w	tw	闖盪 闖蕩	闖蕩
 w	tw,gov	關注 關註	關注
@@ -3805,12 +3928,14 @@ w	jp	電脳周辺設備 電脳週辺設備
 w	tw,gov	電腦周邊設備 電腦週邊設備	電腦周邊設備
 w	jp	震盪 震蕩	
 w	tw	震盪 震蕩	震盪
+w	tw,gov,jp	霉乾菜 黴乾菜	
 w	tw	霉菌 黴菌	黴菌
 w	tw,gov,jp	露尸 露屍	
 w	tw,gov,jp	鞭尸 鞭屍	
 w	gov	鞭辟入裏 鞭闢入裏	鞭闢入裏	dictionary
 w	jp	響叮噹 響叮当	
 w	jp	響噹噹 響当当	響当当
+w	tw,hk,gov	響弦 響絃	
 w	gov,jp	須眉 鬚眉	
 w	tw	須眉 鬚眉	鬚眉
 w	jp	須髪 鬚髪	
@@ -3820,6 +3945,7 @@ w	tw,gov,jp	須髯 鬚髯
 w	tw,gov,jp	頰須 頰鬚	
 w	gov	題簽 題籤	題籤	dictionary
 w	gov,jp	顢裏顢頇 顢里顢頇	
+w	gov	顯著標志 顯著標誌	
 w	tw,gov	風卷 風捲	
 w	gov	風卷殘雲 風捲殘雲	
 w	tw	風卷殘雲 風捲殘雲	風捲殘雲
@@ -3875,7 +4001,9 @@ w	tw	飽嘗 飽嚐	飽嚐
 w	gov	飽漢不知餓漢飢 飽漢不知餓漢饑	
 w	jp	飽漢不知餓漢飢 飽漢不知餓漢饑	飽漢不知餓漢飢
 w	tw	餅乾 餅干	餅乾
+w	hk	餘波盪漾 餘波蕩漾	
 w	tw	餘波盪漾 餘波蕩漾	餘波盪漾
+w	tw,hk,gov,jp	馬扎 馬紮	
 w	gov,jp	馬革裹尸 馬革裹屍	
 w	tw	馬革裹尸 馬革裹屍	馬革裹屍
 w	gov,jp	駐扎 駐紮	
@@ -3886,7 +4014,7 @@ w	jp	験尸 験屍
 w	gov	驗尸 驗屍	
 w	tw	驗尸 驗屍	驗屍
 w	jp	鬚胡 鬚鬍	
-w	jp	鬧哄哄 鬧鬨鬨	
+w	hk,jp	鬧哄哄 鬧鬨鬨	
 w	gov,jp	鬧飢荒 鬧饑荒	
 w	tw	鬧飢荒 鬧饑荒	鬧饑荒
 w	tw,jp	魚游 魚遊	
@@ -3907,7 +4035,11 @@ w	jp	麺団 麺糰
 w	jp	麻団 麻糰	麻団
 w	tw	麻團 麻糰	麻團
 w	gov	麻團 麻糰	麻糰	dictionary
+w	tw,hk	黃岩區 黃巖區	
+w	tw,hk	黃岩島 黃巖島	
 w	tw	黃鍾 黃鐘	黃鐘
+w	gov	黄岩區 黄巖區	
+w	gov	黄岩島 黄巖島	
 w	jp	黄金存折 黄金存摺	
 w	hk	鼠曲草 鼠麴草	
 w	gov	齊心並力 齊心併力	

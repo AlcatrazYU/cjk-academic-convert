@@ -94,7 +94,8 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 		this.addCommand({ id: 'check-characters', name: this.ui.checkCommand, icon: CHECK_ICON, editorCallback: (editor, info) => void this.check(opened(editor, info)) });
 		const click = new MenuClick();
 		const watch = (of: Document): void => this.registerDomEvent(of, 'mousedown', event => click.down(event), { capture: true });
-		watch(document);
+		// Obsidian has no main window of its own yet while it starts.
+		this.app.workspace.onLayoutReady(() => watch(this.app.workspace.rootSplit.doc));
 		this.registerEvent(this.app.workspace.on('window-open', ({ doc }) => watch(doc)));
 		this.registerEvent(this.app.workspace.on('editor-menu', (menu, editor, info) => {
 			const open = opened(editor, info);
@@ -160,8 +161,7 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 		if (!this.converter) {
 			const notice = new Notice(this.ui.loading, 0);
 			// Let the notice show before the tables are built.
-			await new Promise(resolve => window.setTimeout(resolve, 30));
-			this.converter = bundledData().then(read => new Converter(new Tables(read)));
+			this.converter = new Promise(resolve => window.setTimeout(resolve, 30)).then(bundledData).then(read => new Converter(new Tables(read)));
 			this.converter.then(converter => {
 				this.loaded = converter;
 				notice.hide();

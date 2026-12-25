@@ -10,8 +10,11 @@ import { groupPlaces, unique } from '../core/place.ts';
 import type { Place } from '../core/place.ts';
 import type { Doubt } from '../core/review.ts';
 import { isHan } from '../core/han.ts';
-import type { OwnWord } from '../core/own.ts';
+import { EXTRAS } from '../core/own.ts';
+import type { Extra, OwnWord } from '../core/own.ts';
 import type { Range } from '../core/segment.ts';
+import { STANDARDS } from '../core/tables.ts';
+import type { Standard } from '../core/tables.ts';
 import type { UiStrings } from './i18n.ts';
 
 export type { Script, Target };
@@ -159,7 +162,7 @@ export function meaningsOf({ choices, targets }: Question, of: (target: Target, 
 	const [first, ...others] = targets.map(target => of(target, choices));
 	return new Map([...first ?? []].map(([choice, list]) => {
 		const agree = others.every(o => o.get(choice)?.[0]?.kind === list[0]?.kind);
-		return [choice, agree || !list.some(m => m.kind === 'official' || m.kind === 'dictionary') ? list : [{ kind: 'same' }]];
+		return [choice, agree || !list.some(m => ['official', 'dictionary', 'common'].includes(m.kind)) ? list : [{ kind: 'same' }]];
 	}));
 }
 
@@ -272,13 +275,17 @@ export function menuOf(data: unknown): Record<Command, boolean> {
 	return { s: shown('s'), t: shown('t'), jp: shown('jp'), old: shown('old'), kr: shown('kr') };
 }
 
-// The user's words as saved, whatever was saved: three strings each, without the empty ones.
+export const isStandard = (value: unknown): value is Standard => typeof value === 'string' && (STANDARDS as readonly string[]).includes(value);
+
+// The user's words as saved, whatever was saved: three strings each, and what else the user gave.
 export function ownWordsOf(saved: unknown): OwnWord[] {
 	if (!Array.isArray(saved)) return [];
 	return saved.flatMap((word: unknown) => {
 		const forms = SCRIPTS.map(form => (word as Partial<Record<Script, unknown>> | null)?.[form]).map(f => (typeof f === 'string' ? f.trim() : ''));
-		const ask = (word as { ask?: unknown } | null)?.ask;
-		return forms.some(Boolean) ? [{ s: forms[0]!, t: forms[1]!, j: forms[2]!, ...(typeof ask === 'boolean' ? { ask } : {}) }] : [];
+		if (!forms.some(Boolean)) return [];
+		const { ask, standard, ...rest } = word as { ask?: unknown; standard?: unknown } & Partial<Record<Extra, unknown>>;
+		const extras = EXTRAS.flatMap(key => (typeof rest[key] === 'string' && rest[key].trim() ? [[key, rest[key].trim()] as const] : []));
+		return [{ s: forms[0]!, t: forms[1]!, j: forms[2]!, ...Object.fromEntries(extras), ...(isStandard(standard) ? { standard } : {}), ...(typeof ask === 'boolean' ? { ask } : {}) }];
 	});
 }
 

@@ -6,7 +6,7 @@ list	words	not-before	not-after	decision	note
 zhu	著			35	the character the authorship rule is about, as Traditional text writes it
 zhe	着			35	the particle
 zhe-before	不 得			34	before 著 these show the particle too (睡不著), when the script is guessed
-surname-title	先生 女士 小姐 太太 夫人 老师 老師 教授 博士 同学 同學 师傅 師傅 师父 師父 医生 醫生 医师 醫師 大夫 律师 律師 经理 經理 总经理 總經理 老板 老闆 董事长 董事長 总裁 總裁 主任 局长 局長 处长 處長 科长 科長 厅长 廳長 院长 院長 校长 校長 所长 所長 社长 社長 会长 會長 市长 市長 县长 縣長 省长 省長 镇长 鎮長 村长 村長 队长 隊長 班长 班長 将军 將軍 教练 教練 编辑 編輯 记者 記者 导演 導演 护士 護士 工程师 工程師 秘书 秘書 祕書 助理 同志 阿姨 叔叔 伯伯 爷爷 爺爺 奶奶 大哥 大姐 大爷 大爺 大妈 大媽 大叔 大娘 氏 某			44	after a character, shows it is a surname; 主席 委员 书记 often follow 党, so they are left out
+surname-title	先生 女士 小姐 太太 夫人 老师 老師 教授 博士 同学 同學 师傅 師傅 师父 師父 医生 醫生 医师 醫師 大夫 律师 律師 经理 經理 总经理 總經理 老板 老闆 董事长 董事長 总裁 總裁 主任 局长 局長 处长 處長 科长 科長 厅长 廳長 院长 院長 校长 校長 所长 所長 社长 社長 会长 會長 市长 市長 县长 縣長 省长 省長 镇长 鎮長 村长 村長 队长 隊長 班长 班長 将军 將軍 教练 教練 编辑 編輯 记者 記者 导演 導演 护士 護士 工程师 工程師 秘书 秘書 祕書 助理 同志 阿姨 叔叔 伯伯 爷爷 爺爺 奶奶 大哥 大姐 大爷 大爺 大妈 大媽 大叔 大娘 氏			44	after a character, shows it is a surname; 主席 委员 书记 often follow 党, so they are left out
 surname-title	部长 部長		期大时時久年远遠达達得住驻駐会會于於	74	干部|长期, not 干|部长
 surname-title	姓	种	名氏	44	涂姓, not 姓名 or 姓氏; nor 种姓 (caste)
 surname-title	哥	丑么云党只台后咸夸干征斗种尸岳里松冲	伦本德斯	98	于哥, not 于哥伦比亚; not after a character that is seldom a surname there (干哥, 后妈 are words)
@@ -20,7 +20,9 @@ surname-title	总监 總監 总编 總編	丑么云党只台后咸夸干征斗�
 surname-title	导 導	丑么云党只台后咸夸干征斗种尸岳里松冲	致师師弹彈体體入向论論言航游遊轨軌线線电電管出读讀火热熱盲	98	as above: 导
 surname-title	工	涂丑么云党只台后咸夸干征斗种尸岳里松冲	作业業厂廠程地人商会會具艺藝学學序农農资資期部读讀匠时時件整伤傷党黨兵	98	as above: 工
 surname-title	队 隊	丑么云党只台后咸夸干征斗种尸岳里松冲	伍列员員友形长長	98	as above: 队
+surname-title	某		年月日时時地处處种種些个個项項大公医醫学學店县縣省市村镇鎮乡鄉国國家次一方段程部高中周街路区區人	110	于某, not 于某年 于某地
 surname-mark	姓	百		44	before a character, shows it is a surname (姓涂), not in 百姓
+surname-not	改姓后 复姓后 易姓后 赐姓后 冠姓后 更姓后 换姓后 变姓后 同姓后 异姓后 外姓后 本姓后 两姓后			114	after one changed the surname, not one called 后
 surname-before	的 和 与 與 跟 及 请 請 问 問 叫 找 是 给 給 让 讓 被 把			44	a surname may stand after these; after another character it is not read as one (这种老师, 对于老师)
 vernacular	的 了 这 這 们 們 嗎 吗 呢 吧 很 什麼 什么 沒有 没有			59	words only vernacular Chinese uses: a stretch with one of them is not classical
 chinese	你 您 她 吧 呢 啊 很 哪 怎 这 吗 嗎 们 們 么 麼 种			62	words Chinese sentences are made of and Japanese never has; 這 is left out: older Japanese writes 這入る
@@ -34,6 +36,12 @@ chinese	吃		驚音水緊逆紧惊	97	not 吃驚 吃音 吃水 吃緊
 chinese	我在 他在		レル一二三上下	62	
 chinese	他的	利自		62	not 利他的 自他的
 chinese	我的	自无無		62	not 自我的 無我的
+japanese-word	予約 予定 予想 予算 予防 予報 予測 予告 予選 予備 予感 予言 予知 予習 予期 予見 予兆 予断 予後 予稿 予行演習 予察 予審 予科 予熱 予価 予覚 予診 予納 予震 予讃	给給赋賦授不准準许許寄可得应應特请請即再均并並亦茲兹惠免		112	words Japanese writes with characters that are others in Chinese: enough to tell a text without kana, where nothing in it is only Chinese
+japanese-word	猶予 伊予 芸能 芸人 学芸員 学芸会 学芸大 手芸 工芸 民芸 園芸 陶芸 演芸 武芸 技芸 芸者 芸名 芸術 芸大 芸当 芸道 芸風 芸談 芸妓 芸事 芸州 芸予 遊芸 六芸 書芸 表芸 裏芸 多芸 話芸 無芸 曲芸 農芸 大道芸 安芸 文芸誌 文芸部 文芸評 文芸復興 文芸作 文芸欄 文芸家 文芸界			112	not 文芸 alone, a given name in Chinese too
+japanese-word	弁当 弁護 弁論 弁明 弁解 弁償 弁済 弁理 弁別 弁証 弁財 弁天 弁慶 弁膜 弁士 弁務 弁舌 弁疏 花弁 代弁 答弁 雄弁 熱弁 詭弁 抗弁 強弁 多弁 駄弁 活弁 合弁 自弁 思弁 勘弁 安全弁 腰弁 明弁 論弁 入声弁 訥弁 口弁 達弁 能弁 僧帽弁 動脈弁 三尖弁 房室弁 半月弁 離弁 逆止弁 排気弁 吸気弁 調節弁 減圧弁 関西弁 大阪弁 京都弁 東京弁 東北弁 広島弁 博多弁 名古屋弁 津軽弁			112	not 弁言 馬弁 武弁
+japanese-word	欠如 欠乏 欠席 欠陥 欠員 欠番 欠格 欠落 欠航 欠勤 欠講 欠片 補欠 出欠 不可欠 間欠 無欠 欠食 残欠 病欠 欠場 欠便 欠字 欠本 欠礼 欠課 欠配 酸欠		债債钱錢款	112	
+japanese-word	欠点	还還多少只就你他她我	儿兒钱錢什甚	112	
+japanese-word	空缶 汽缶 石油缶 茶缶 製缶 缶詰 区画整理 区画割 企画 画期 昆虫採 殺虫 爬虫類 虫歯 虫眼鏡 台帳 舞台裏 余韻 余談 余計 余興 余儀 余熱 余話 余録 余剰 余裕 余暇 剰余 疎通 疎外 疎開 疎遠 過疎 頚 涜 篭 潅 麹 賎 掻 々			112	
 author-before	编 編 合 译 譯 原 撰			35	before 著, shows authorship (合著)
 author-has	有			35	after 著, shows authorship (他著有多部小說); before 著 and a writing word, too (有著錄)
 publisher	出版社 出版公司 書局 书局 印書館 印书馆 書店 书店 出版			35	in the clause after 著，shows authorship (王力著，商務印書館)
@@ -45,7 +53,7 @@ stands-alone	不 是 别 別 这 這 那 被 敢 没 沒 未 也 就 都 还 還
 begins-words	只 干 发 云			59	begin many words (老子云|彩: said, or a cloud): the place is asked about
 simplified-evidence	么 秘			55	show Simplified text though the Taiwan or Hong Kong table writes them: 么 is Simplified for 麼, and Taiwan's own standard writes 祕
 alone	后 并 于 尽 别 个 几 里 须 回 了 发 向 党 局 厂 致 合 家 表 和 曲 修 欲 胡 御			71	standing alone these are nearly always written the usual way: a word that claims one may give way for it (国王|后|来, but 青铜|制 keeps 铜制)
-not-a-word	里加 海里 出前 里外 里拉 了一 有一 我的 你的 他的 她的 它的			71	in ICU's list of words, but far more often two (在窗口里|加载, 海|里, 演出|前)
+not-a-word	里加 海里 出前 里外 里拉 了一 有一 我的 你的 他的 她的 它的 道里 安里 麻里 洲里 和里 华里 居里 角里 路里 龙里 乐里 庆里 本里 姓后 夏后 风后 群后 美后 川后		71, 114	in ICU's list of words, but far more often two (在窗口里|加载, 海|里, 演出|前, 楼道|里)	in ICU's list of words, but far more often two (在窗口里|加载, 海|里, 演出|前)
 also-a-word	一并 烟斗 里肌肉 干面粉 制面粉 素日 稷下 专一 表面积 表面张力 表面层 候选人 植物人 负责人 参选 签立 签收 乡长 兄长 关长 军长 分会长 列车长 副会长 副局长 副市长 副部长 副院长 区长 厅长 司长 园长 处长 委员会 委员长 室长 护士长 检察长 理事长 秘书长 站长 署长 营长 董事长 连长 馆长 学长 事务长 墙角 照相机 款额 私下 配对 紧接 导电 分家 土法 加压 水表 白发 黑发 银发 秀发 短发 乱发 留发 握发 削发 落发 须发 合同制 会员制 股份制 代理制 保甲制 里甲制 行省制 学分制 责任制 承包制 聘任制 科举制 郡县制 分封制 井田制 总统制 内阁制 议会制 双轨制 配给制 供给制 工资制 终身制 导师制 学徒制 谷歌 矿长 面料 成绩表 汇总表 统计表 登记表 申请表 进度表 排行表 调查表 评分表 对照表 一览表 明细表 分类表 数据表 计划表 工资表 考勤表 财务表 预算表 负债表 利润表 价目表 价格表 课程表 时刻表 时间表 年代表 大事表 元素表 名单表 报名表 签到表 值班表 排班表 总表 行程表 甘特图表 参数表 记录表 登录表 推荐表 履历表 简历表 体检表 问卷表 信息表 资料表 数值表 函数表 对数表 音节表 声母表 韵母表 字母表 字表 词汇表 生词表 目录表 清单表 索引表 关系表 比较表 意见表 反馈表 评价表 考核表 审批表 流程表 任务表 安排表 名次表 积分表 得分表 价位表 税率表 汇率表 利率表 周期表 公历年			71	not in ICU's list, or too rare there
 numeral	〇 零 一 二 两 三 四 五 六 七 八 九 十 百 千 万 亿			71	a word that ends in two of these is a number, no evidence of where a word ends (三|十里)
 particle-end	了 着 过 得 的			71	after one character these are words of their own (做|了)
@@ -65,3 +73,17 @@ surname-nick-begins	去 走 跑 来	丑么云党只台后咸夸干征斗种尸�
 surname-nick-begins	想 听 看 拿 站 坐 躺 吃 喝 睡 写 买 送 回	丑么云党只台后咸夸干征斗种尸岳里松冲	象像定力阈觉台水归声板者护台	107	as above
 surname-nick-begins	认为 以为 知道 喜欢 愿意 同意 答应 决定 打算 准备 负责 主持 参加 介绍 建议 提议 提醒 解释 今天 昨天 明天 后来 刚才 刚刚 刚来 正在 正要 已经 马上 立刻 一听 一看 一边 一直 从来 经常 总是 特别 非常 真的 最近	丑么云党只台后咸夸干征斗种尸岳里松冲	系值的	107	as above
 surname-nick-begins	是我 是他 是她 是你 是个 是老 是班 是同 是新 是从 在家 在学校 在我 在他 在她 在旁 在办 在门 在电 被老 被人 被我 被他 被她 被你 被叫 让我 让他 让她 让你 让大 给我 给他 给她 给你 给大家 给老	丑么云党只台后咸夸干征斗种尸岳里松冲		107	as above; not 小于被试数, 小于给定值
+surname-alone	于 余 范 钟 涂 郁 游 朴			109	the first character of a word given on its own (the user dictionary) shows a name: 于国强; those that are mostly surnames there
+name-role	主编 副主编 总主编 编者 编著 合编 作者 著者 译者 编译 校译 校对 审校 审定 点校 整理 责编 编辑 记者 撰稿 撰文 执笔 采访 摄影 导师 老师 讲师 教授 博士 院士 主讲 主持 学者 通讯员 主任 主席 组长 队长 班长 负责人 联系人 发言人 主讲人 讲者 报告人 演讲者 姓名 笔名 本名 原名			110	before a colon and a name in full: 主编：于国强
+name-person	被告人 被告 原告 患者 病人 上诉人 被上诉人 申请人 被申请人 申诉人 执行人 被害人 受害人 被害者 受害者 证人 死者 伤者 嫌疑人 嫌犯 当事人 第三人 代表人 代理人 监护人 继承人 辩护人 负责人 男子 女子 村民 居民 司机 市民 员工 学生 老师 之子 之女 之妻 之夫 丈夫 妻子 儿子 女儿 父亲 母亲			110	before a name with its given name left out: 被告人于某
+name-some	某			110	stands for a given name: 于某, 于某某
+name-not-some	年 月 日 时 地 处 种 些 个 项 大 公 医 学 店 县 省 市 村 镇 乡 国 家 次 一 方 段 程 部 高 中 周 街 路 区 人			110	after 某 or 某某, shows it is a place, a time or a thing: 于某某年
+name-does	认为 指出 提出 主编 编著 合编 编译 译注 校注 校译 选编 编写 撰写 所说 所言 所著 所撰 教授 博士 先生 女士 老师 院士 研究员 副教授			110	after a name in full: 于国强认为
+name-does-last	著 译 编 撰			110	the same, before a mark: 于国强著。
+name-sex	男 女			110	after a name in full and a comma: 于海涛，男
+name-not	上 中 下 内 外 前 后 末 首 初 年 月 日 时 间 里 处 地 此 是 文 书 章 节 会 者 国 省 市 县 校 院 人			110	a word that ends in one of these is a place or a time, no given name: 于书末指出
+name-before	如 据 和 与 及 而			110	a name in full may stand after these, before what a person says (如于建嵘所说), unless the two are a word (由于)
+surname-common	王 李 张 刘 陈 杨 赵 黄 周 吴 徐 孙 胡 朱 高 林 何 郭 马 罗 梁 宋 郑 谢 韩 唐 冯 董 萧 程 曹 袁 邓 许 傅 沈 曾 彭 吕 苏 卢 蒋 蔡 贾 丁 魏 薛 叶 阎 潘 杜 戴 夏 汪 田 任 姜 方 石 姚 谭 廖 邹 熊 金 陆 郝 孔 白 崔 康 毛 邱 秦 江 史 顾 侯 邵 孟 龙 万 段 雷 钱 汤 尹 黎 易 常 武 乔 贺 赖 龚 文			110	a name of two or three characters that begins with one of these, beside it in a list, shows a list of names: 张三、于海涛、李四
+name-title	著 编 译 等 主编 编著 合著 合编 选编 等著 等编 等译 编译 译注 校注 点校 校点 整理			110	between the names of a work's authors and its title: 于沛主编：《
+name-not-first	该 其 此 本 各 每 同 另 是 所 在 有 无 不 未 已 与 之 第			110	a word that begins with one of these is no given name: 于该款所说
+radical	⺟母 ⺠民 ⺎兀 ⺒巳 ⺓幺 ⺝月 ⺩王 ⺪疋 ⺬示 ⺶羊 ⺻聿 ⺽臼 ⻁虎 ⻄西 ⻅见 ⻆角 ⻉贝 ⻋车 ⻑長 ⻓长 ⻔门 ⻘青 ⻙韦 ⻚页 ⻛风 ⻜飞 ⻝食 ⻢马 ⻣骨 ⻤鬼 ⻥鱼 ⻦鸟 ⻧卤 ⻨麦 ⻩黄 ⻪黾 ⻫斉 ⻬齐 ⻭歯 ⻮齿 ⻯竜 ⻰龙 ⻱龜 ⻲亀 ⻳龟			111	the sign for a part of characters that PDF files give for the character itself, and the character (Unicode, CJK Radicals Supplement; the Kangxi Radicals are read by NFKC)

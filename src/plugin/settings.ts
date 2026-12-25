@@ -1,16 +1,18 @@
 // The settings page, from the whole to the exceptions: the conversions the menus show (decision 101), the
 // standard "Convert to Traditional Chinese" follows (decisions 9 and 40), and the user dictionary (decision
-// 85), last because it grows. In a group and a list, as Obsidian lists settings from 1.13 (as
+// 85), which grows; under it, where to say that something was converted wrongly (decision 108). In groups and a list, as Obsidian lists settings from 1.13 (as
 // onenote-ferry's page does).
 
 import { PluginSettingTab, Scope } from 'obsidian';
 import type { App, Plugin, Setting, SettingDefinitionItem } from 'obsidian';
 import type { Converter } from '../core/convert.ts';
-import { ownWordFits } from '../core/own.ts';
-import type { OwnWord } from '../core/own.ts';
+import { EXTRAS, formsFit, ownWordFits } from '../core/own.ts';
+import type { Extra, OwnWord } from '../core/own.ts';
 import { STANDARDS } from '../core/tables.ts';
-import type { Standard, UiStrings } from './i18n.ts';
-import { CONVERSIONS, followed, menuOf, ownWordsOf } from './logic.ts';
+import type { Standard } from '../core/tables.ts';
+import { feedbackUrl } from './feedback.ts';
+import type { UiStrings } from './i18n.ts';
+import { CONVERSIONS, followed, isStandard, menuOf, ownWordsOf } from './logic.ts';
 import type { Command, Script } from './logic.ts';
 
 export interface Settings {
@@ -19,9 +21,11 @@ export interface Settings {
 	words: OwnWord[];
 }
 
+// A word's fields, in the order of the conversions. Kyujitai and hanja have theirs where the menus show them.
+type Field = Script | Extra;
 const FORMS: readonly Script[] = ['s', 't', 'j'];
-
-const isStandard = (value: unknown): value is Standard => typeof value === 'string' && (STANDARDS as readonly string[]).includes(value);
+const FIELDS: readonly Field[] = [...FORMS, ...EXTRAS];
+const isExtra = (field: Field): field is Extra => (EXTRAS as readonly Field[]).includes(field);
 
 /** The settings as saved, whatever was saved. */
 export function settingsOf(data: unknown): Settings {
@@ -39,7 +43,14 @@ export interface SettingsHost extends Plugin {
 export class ConvertSettingTab extends PluginSettingTab {
 	private readonly host: SettingsHost;
 	// The forms the user typed, by word, while the page is open: they are not filled in again.
-	private readonly typed = new WeakMap<OwnWord, Set<Script>>();
+	private readonly typed = new WeakMap<OwnWord, Set<Field>>();
+	// How to show each word's row again, once the converter is there or a setting above has changed.
+	private readonly shows = new WeakMap<OwnWord, (typing?: boolean) => void>();
+	// The words whose first form was typed as kyujitai or hanja: the others grow with it.
+	private readonly grown = new WeakSet<OwnWord>();
+	// What a field held before the user emptied it, while they have typed nothing else there.
+	private readonly emptied = new WeakMap<OwnWord, { field: Field; was: string }>();
+	private converter: Converter | null = null;
 	// Obsidian tells rows apart by their names.
 	private readonly names = new WeakMap<OwnWord, string>();
 	private rows = 0;
@@ -90,6 +101,22 @@ export class ConvertSettingTab extends PluginSettingTab {
 					this.update();
 				},
 			},
+			{
+				type: 'group',
+				items: [
+					{
+						name: ui.feedback,
+						desc: ui.feedbackDesc,
+						render: setting => {
+							setting.addButton(button =>
+								button.setButtonText(ui.feedbackOpen).onClick(() => {
+									window.open(feedbackUrl(ui.feedbackForm, this.host.manifest.version, this.host.settings.standard));
+								}),
+							);
+						},
+					},
+				],
+			},
 		];
 	}
 
@@ -100,7 +127,28 @@ export class ConvertSettingTab extends PluginSettingTab {
 	async setControlValue(key: string, value: unknown): Promise<void> {
 		if (key !== 'standard' || !isStandard(value)) return;
 		this.host.settings.standard = value;
+		this.showWords();
 		await this.host.saveSettings();
+	}
+
+	/** Every word again: its fields are those of the conversions selected, its Traditional form that of the standard. */
+	private showWords(typing = false): void {
+		for (const word of this.host.settings.words) this.shows.get(word)?.(typing);
+	}
+
+	/** What a field of a word shows: what the user gave, or else what the plugin writes. */
+	private shown(word: OwnWord, field: Field): string {
+		const { menu, standard } = this.host.settings;
+		if (field === 's' || field === 'j') return word[field];
+		const given = word[field] ?? '';
+		if (!word.t || (field === 't' ? (word.standard ?? standard) === standard : given || !menu[field])) return given;
+		if (this.converter) return this.converter.ownForm(field === 't' ? standard : field, word);
+		void this.host.loadConverter().then(converter => {
+			if (this.converter) return;
+			this.converter = converter;
+			this.showWords(true);
+		});
+		return given;
 	}
 
 	/**
@@ -126,6 +174,7 @@ export class ConvertSettingTab extends PluginSettingTab {
 			box.addEventListener('change', () => {
 				settings.menu[key] = box.checked;
 				count();
+				this.showWords();
 				void this.host.saveSettings();
 			});
 		}
@@ -184,45 +233,56 @@ export class ConvertSettingTab extends PluginSettingTab {
 	}
 
 	/**
-	 * A word: a field for each script, named above the first row. The first one typed fills in the
+	 * A word: a field for each form, named above the first row. The first one typed fills in the
 	 * others, which can be put right.
 	 */
 	private wordRow(setting: Setting, word: OwnWord, first: boolean): void {
 		const { ui } = this.host;
 		setting.setName('').setClass('cjk-academic-convert-word');
-		const fields = new Map<Script, HTMLInputElement>();
-		const show = (): void => {
-			for (const [form, input] of fields) if (input.value !== word[form]) input.value = word[form];
-			const wrong = FORMS.every(form => word[form]) && !ownWordFits(word);
-			setting.setDesc(wrong ? ui.ownWordWrong : '');
-			setting.settingEl.toggleClass('is-wrong', wrong);
+		const fields = new Map<Field, HTMLInputElement>();
+		const fill = (but?: Field): void => {
+			for (const [field, input] of fields) {
+				const value = this.shown(word, field);
+				if (field !== but && input.value !== value) input.value = value;
+			}
 			asks.value = String(!!word.ask);
 		};
-		for (const form of FORMS) {
-			const field = setting.controlEl.createEl('label', { cls: 'cjk-academic-convert-form' });
-			if (first) field.createDiv({ cls: 'cjk-academic-convert-form-name', text: ui.ownForms[form] });
-			const input = field.createEl('input', { type: 'text', value: word[form], attr: { 'aria-label': ui.ownForms[form], spellcheck: 'false' } });
-			fields.set(form, input);
+		const show = (typing = true): void => {
+			const { menu } = this.host.settings;
+			for (const extra of EXTRAS) {
+				fields.get(extra)!.parentElement!.toggle(menu[extra]);
+				// Of a field that is not there, nothing is left that keeps the word from being used.
+				if (!menu[extra] && !formsFit(word.t, word[extra] ?? word.t)) delete word[extra];
+			}
+			// Not over what is being typed.
+			fill(typing ? [...fields].find(([, input]) => input === input.doc.activeElement)?.[0] : undefined);
+			const wrong = FIELDS.some(field => word[field]) && !ownWordFits(word);
+			setting.setDesc(wrong ? ui.ownWordWrong : '');
+			setting.settingEl.toggleClass('is-wrong', wrong);
+		};
+		for (const field of FIELDS) {
+			const label = setting.controlEl.createEl('label', { cls: 'cjk-academic-convert-form' });
+			if (first) label.createDiv({ cls: 'cjk-academic-convert-form-name', text: ui.ownForms[field] });
+			const input = label.createEl('input', { type: 'text', attr: { 'aria-label': ui.ownForms[field], spellcheck: 'false' } });
+			fields.set(field, input);
 			const change = async (): Promise<void> => {
-				const converter = await this.host.loadConverter();
-				const old = word[form];
-				const typed = input.value.trim();
-				if (typed === old) return;
-				this.typed.set(word, new Set([...(this.typed.get(word) ?? []), form]));
-				const from = (value: string): OwnWord => converter.ownWord(form, value, this.host.settings.standard);
-				Object.assign(word, followed(word, form, from(old), from(typed), this.typed.get(word)!));
-				for (const [other, box] of fields) if (other !== form) box.value = word[other];
-				if (this.unsaid.has(word) && ownWordFits(word)) word.ask = converter.betterAsked(word, [this.host.settings.standard, 'jp']);
-				asks.value = String(!!word.ask);
+				this.converter ??= await this.host.loadConverter();
+				const { settings } = this.host;
+				if (input.value.trim() === this.shown(word, field)) return;
+				this.type(this.converter, word, field, input.value.trim());
+				if (this.unsaid.has(word) && ownWordFits(word)) word.ask = this.converter.betterAsked(word, [settings.standard, 'jp']);
+				fill(field);
 				await this.host.saveSettings();
 				if (activeDocument.activeElement !== input) show();
 			};
+			let changed = Promise.resolve();
 			// Not while an input method is still composing.
 			input.addEventListener('input', event => {
-				if (!(event as InputEvent).isComposing) void change();
+				if (!(event as InputEvent).isComposing) changed = change();
 			});
-			input.addEventListener('compositionend', () => void change());
-			input.addEventListener('blur', show);
+			input.addEventListener('compositionend', () => (changed = change()));
+			// What was typed last may still wait for the tables.
+			input.addEventListener('blur', () => void changed.then(() => this.fillIn(word)).then(() => show()));
 		}
 		// Written so at every place, or asked about.
 		const field = setting.controlEl.createEl('label', { cls: 'cjk-academic-convert-asks' });
@@ -235,6 +295,52 @@ export class ConvertSettingTab extends PluginSettingTab {
 			this.unsaid.delete(word);
 			void this.host.saveSettings();
 		});
+		this.shows.set(word, show);
 		show();
+	}
+
+	/** A form left empty is what the plugin writes for the first of the others. */
+	private async fillIn(word: OwnWord): Promise<void> {
+		const given = FORMS.find(form => word[form]);
+		const missing = FORMS.filter(form => !word[form]);
+		if (!given || !missing.length || !this.converter) return;
+		const made = this.converter.ownWord(given, word[given], this.host.settings.standard);
+		for (const form of missing) word[form] = made[form];
+		this.emptied.delete(word);
+		await this.host.saveSettings();
+	}
+
+	/** A form was typed: the others follow it, where the user has not typed them. */
+	private type(converter: Converter, word: OwnWord, field: Field, value: string): void {
+		const { menu, standard } = this.host.settings;
+		// From here on the Traditional form is one of the standard chosen now.
+		word.t = converter.ownForm(standard, word);
+		word.standard = standard;
+		const typed = this.typed.get(word) ?? new Set();
+		const emptied = this.emptied.get(word);
+		const was = emptied?.field === field ? emptied.was : (word[field] ?? '');
+		this.emptied.delete(word);
+		// Emptied: the others stay until something else is typed there; left so, it is filled in again.
+		if (!value && !isExtra(field)) {
+			this.emptied.set(word, { field, was });
+			typed.delete(field);
+			word[field] = '';
+			return;
+		}
+		const from = (form: Script, text: string): OwnWord => converter.ownWord(form, text, standard);
+		const write = (now: OwnWord): void => FORMS.forEach(form => (word[form] = now[form]));
+		const scripts = new Set(FORMS.filter(form => typed.has(form) || form === field));
+		if (!isExtra(field)) {
+			this.grown.delete(word);
+			write(followed(word, field, from(field, was), from(field, value), scripts));
+		} else {
+			if (FORMS.every(form => !word[form])) this.grown.add(word);
+			if (this.grown.has(word)) write(from('t', value));
+			delete word[field];
+			// What the plugin writes anyway is not kept: it follows the Traditional form.
+			if (value && value !== converter.ownForm(field, word)) word[field] = value;
+		}
+		for (const extra of EXTRAS) if (!menu[extra] && !formsFit(word.t, word[extra] ?? word.t)) delete word[extra];
+		this.typed.set(word, typed.add(field));
 	}
 }

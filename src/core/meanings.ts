@@ -7,8 +7,9 @@ import { unique } from './place.ts';
 import type { Target } from './tables.ts';
 
 export type Meaning =
-	// The same in meaning as another form given; official or dictionary: the one official writing, or a dictionary, has.
-	| { kind: 'official' | 'dictionary' | 'same' }
+	// The same in meaning as another form given; official or dictionary: the one official writing, or a dictionary, has;
+	// common: the usual one, where the dictionary has the other (decision 113).
+	| { kind: 'official' | 'dictionary' | 'common' | 'same' }
 	// Ordinary words with the character.
 	| { kind: 'words'; char: string; words: readonly string[] }
 	// The target writes such words with another character.
@@ -25,10 +26,10 @@ const SHOWN = 2;
 interface Same {
 	forms: ReadonlySet<string>;
 	official: string;
-	dictionary: boolean;
+	by: string;
 }
 
-const said = (same: Same, form: string): Meaning => ({ kind: same.official !== form ? 'same' : same.dictionary ? 'dictionary' : 'official' });
+const said = (same: Same, form: string): Meaning => ({ kind: same.by === 'common' ? (same.official === form ? 'common' : 'dictionary') : same.official !== form ? 'same' : same.by === 'dictionary' ? 'dictionary' : 'official' });
 
 // A text of so many characters whole, then without a word before or after it, the longest first: a phrase is said to
 // mean the same where the word in it that differs does. One character more can be of another word, and is not left out.
@@ -49,7 +50,7 @@ export class Meanings {
 			if (!line || line.startsWith('#')) continue;
 			const [kind, targets = '', forms = '', last = '', by = ''] = line.split('\t');
 			if (kind === 'kind') continue;
-			const same: Same = { forms: new Set(forms.split(' ')), official: last, dictionary: by === 'dictionary' };
+			const same: Same = { forms: new Set(forms.split(' ')), official: last, by };
 			for (const target of targets.split(',')) {
 				if (kind === 'e') this.examples.set(`${target}\t${forms}`, last.split(' '));
 				else for (const form of same.forms) (kind === 'c' ? this.chars : this.words).set(`${target}\t${form}`, same);

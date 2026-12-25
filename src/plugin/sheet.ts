@@ -573,7 +573,9 @@ export function piecesOf(text: string, segmentation: Segmentation, words: readon
 			const until = all[end];
 			if (!until || until.from >= word.to) continue;
 			if (last && first.from < last.to) {
-				piece = Object.assign(last, { ...bare(text.slice(last.from, until.to)), from: last.from, to: until.to, places: last.places });
+				({ source: last.source, output: last.output, basis: last.basis, converts: last.converts, wikilink: last.wikilink } = bare(text.slice(last.from, until.to)));
+				last.to = until.to;
+				piece = last;
 			}
 			else {
 				piece = first === until ? first : { ...bare(text.slice(first.from, until.to)), from: first.from, to: until.to };

@@ -10,7 +10,9 @@
 // (PROJECT.md decision 20). tests/fixtures/markdown-nodes.json records the names Obsidian gives
 // the reference corpus; re-record it after an Obsidian update.
 
-export type NodeRole = 'text' | 'keep' | 'properties' | 'wikilink-target' | 'unknown';
+// 'label' is text in square brackets with no address after it: the user's text ("[ed. note]"), unless the note
+// gives it an address or it is a name for a program (src/core/segment.ts, labelRole).
+export type NodeRole = 'text' | 'keep' | 'label' | 'properties' | 'wikilink-target' | 'unknown';
 
 // Syntax, code, maths, addresses and identifiers: never converted. Every class that starts with
 // 'formatting' (Markdown punctuation, callout types, list markers) is also kept.
@@ -33,7 +35,6 @@ const KEEP = new Set([
 	'hashtag',
 	'attribute',
 	'meta', // task box
-	'hmd-barelink', // footnote and reference labels
 	'hmd-footnote-url',
 	'hmd-footnote-url-title',
 	'hmd-table-sep',
@@ -71,6 +72,7 @@ const TEXT = new Set([
 	'list-N',
 	'HyperMD-list-line',
 	'HyperMD-list-line-N',
+	'HyperMD-list-line-nobullet', // a line that goes on with a list item
 	'HyperMD-task-line',
 	'HyperMD-table-N',
 	'HyperMD-table-row',
@@ -82,6 +84,10 @@ const TEXT = new Set([
 	'hmd-escape-char',
 ]);
 
+const LABEL = new Set(['hmd-barelink', 'hmd-barelink2']);
+// The labels of footnotes, and of the lines that give a label its address.
+const FOOTNOTE = new Set(['footref', 'hmd-footnote', 'hmd-footnote2']);
+
 // The classes of a node name; a trailing level number becomes '-N' ('header-2' is 'header-N').
 export function classesOf(name: string): string[] {
 	return name.split('_').filter(Boolean).map(c => c.replace(/-\d+$/, '-N'));
@@ -89,8 +95,12 @@ export function classesOf(name: string): string[] {
 
 export function roleOf(name: string): NodeRole {
 	const classes = classesOf(name);
-	if (classes.includes('hmd-frontmatter')) return 'properties';
+	if (classes.includes('hmd-frontmatter') || classes.includes('HyperMD-frontmatter')) return 'properties';
 	if (classes.some(c => c.startsWith('formatting') || KEEP.has(c))) return 'keep';
+	if (classes.some(c => LABEL.has(c))) {
+		if (classes.some(c => FOOTNOTE.has(c))) return 'keep';
+		return classes.every(c => LABEL.has(c) || TEXT.has(c)) ? 'label' : 'unknown';
+	}
 	if (classes.includes('hmd-internal-link')) {
 		const rest = classes.filter(c => c !== 'hmd-internal-link' && c !== 'link-alias');
 		if (!rest.every(c => TEXT.has(c))) return 'unknown';
@@ -99,7 +109,8 @@ export function roleOf(name: string): NodeRole {
 	return classes.every(c => TEXT.has(c)) ? 'text' : 'unknown';
 }
 
-// True when the node is a table row line; a wikilink alias written there escapes its '|'.
+// True when the node is a table row line; a wikilink alias written there escapes its '|'. Obsidian does not name the
+// rows of a table in a quote, a callout or a list, nor all rows of others: src/core/note-lines.ts finds those.
 export function isTableRow(name: string): boolean {
 	return classesOf(name).includes('HyperMD-table-row');
 }

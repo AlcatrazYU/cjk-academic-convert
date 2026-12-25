@@ -8,16 +8,19 @@ import { parseScriptTable } from './detect.ts';
 import type { Script, ScriptTable } from './detect.ts';
 import { Evidence, parseBeside } from './evidence.ts';
 import { DERIVED, Forms } from './forms.ts';
+import { read } from './read.ts';
 import type { Column } from './read.ts';
 import { Review } from './review.ts';
 import { ZhuRule } from './rules/zhu.ts';
 import { Table } from './table.ts';
+import type { TableRow } from './table.ts';
 
 // What the user converts to: Simplified, Traditional by a standard, Japanese shinjitai; or, written from one of
 // these in other forms (src/core/forms.ts), Japanese kyujitai and Korean hanja.
 export type Target = 's' | 'gov' | 'tw' | 'hk' | 'mo' | 'jp' | 'old' | 'kr';
 // The standards of Traditional Chinese the user can choose from, in the order of the settings.
 export const STANDARDS = ['gov', 'tw', 'hk', 'mo'] as const satisfies readonly Target[];
+export type Standard = (typeof STANDARDS)[number];
 // The targets with a column in the tables.
 export const TARGETS: readonly Target[] = ['s', 'gov', 'tw', 'hk', 'jp'];
 
@@ -85,7 +88,7 @@ export class Tables {
 		this.read = read;
 		this.cues = lazy(() => new Cues(read(CUES)));
 		this.scripts = lazy(() => parseScriptTable(read(SCRIPTS)));
-		this.vocabulary = lazy(() => new Vocabulary(read(ORDINARY), this.cues().set('alone')));
+		this.vocabulary = lazy(() => new Vocabulary(read(ORDINARY), this.cues().set('alone'), this.cues().set('not-a-word')));
 		this.rules = lazy(() => {
 			const rules = new Map<string, Rule[]>();
 			for (const line of lines(read(RULES)).slice(1)) {
@@ -131,6 +134,15 @@ export class Tables {
 		});
 	}
 
+	// Traditional text: which words for a stray Simplified character give way (decision 110). Those that an ordinary
+	// word crosses, where the text read as Simplified has the character as it stands.
+	private strays(target: Target, chars: readonly string[]): (start: number, end: number, row: TableRow) => boolean {
+		const simplified = lazy(() => chars.map(c => this.table('t', 's').get(c)?.out[0] ?? c));
+		const written = lazy(() => read(this.column(target, 's')!, simplified().join('')).out);
+		const crossed = this.vocabulary().strays(chars, this.table('t', target), simplified);
+		return (start, end, row) => crossed(start, end, row) && row.out.every((c, k) => c === chars[start + k] || written()[start + k] === chars[start + k] || this.table('t', target).get(chars[start + k]!)?.out[0] === c);
+	}
+
 	// How text of a script is written for a target; null where it is written so already.
 	column(target: Target, script: Script): Column | null {
 		if (target === 's' && script === 's') return null;
@@ -148,6 +160,7 @@ export class Tables {
 				tables: script === 'j' && target !== 'jp' ? [this.table('j', target), this.table('t', target, true)] : [this.table(script, target)],
 				target,
 				vocabulary: script === 's' ? this.vocabulary() : null,
+				strays: script === 't' && target !== 's' ? chars => this.strays(target, chars) : null,
 				pinned: this.chars(`${id} pinned`),
 				evidence,
 				certain: new Set(this.of(`${id} near`).filter(([, rule]) => rule === WHOLE_WORD).map(([source]) => source)),

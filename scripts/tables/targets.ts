@@ -16,7 +16,7 @@ import type { JapaneseForms } from './japanese.ts';
 export type Rule = [whose: string, kind: string, key: string, value: string, gloss: string];
 
 // The dictionaries whose output is written in each target, and our rows for it: a character they write
-// is never foreign to that target (the general standard writes 冲, Japanese 芦). `words`: its own
+// is never foreign to that target (the general standard writes 群, Japanese 芦). `words`: its own
 // Traditional phrases (decision 43). `standard`: the rows and table of its own standard, which rewrites
 // some Traditional forms (Simplified 它 for 牠, Taiwan 裡 for 裏): what it changes is foreign as well.
 const FORMS: Record<Target, { values: readonly string[]; keys?: readonly string[]; words: readonly string[]; rows: string; standard: string | null }> = {
@@ -49,6 +49,12 @@ export function foreignTo(target: Target, layers: Layers, rows: readonly Row[], 
 	// it takes away, a near row's is the characters beside. A shared word is no evidence: it says what a word of
 	// Simplified text means, not that the target knows the character (么喝 in Japanese left 那么 as it stood).
 	for (const r of rowsOf(rows, ids)) if (!r.shared && r.action !== 'remove' && r.action !== 'near') for (const c of r.result.join('')) foreign.delete(c);
+	// A character the dictionaries wrote and our rows replaced in every word, the target no longer writes, though a
+	// word may still offer it (冲 for the general standard: 衝 沖, decision 113; not 苧, written in 苧麻).
+	if (target !== 's') {
+		const written = [...layers.route(ROUTES.s[target]!).layers[0]!.forms.values()].map(f => f[0]!);
+		for (const r of rowsOf(rows, `s2${target}`)) if (r.layer === 'char' && r.action === 'default' && !written.some(f => f.includes(r.source))) foreign.add(r.source);
+	}
 	return foreign;
 }
 

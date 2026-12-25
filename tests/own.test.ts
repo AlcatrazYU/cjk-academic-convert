@@ -86,7 +86,10 @@ test('a word of forms that do not line up is not used', () => {
 
 test('the forms not given are what the plugin writes, and a character its script lacks is put right', () => {
 	converter.useOwnWords([]);
-	assert.deepEqual(converter.ownWord('s', '于国强', 'tw'), own('于国强', '於國強', '於国強'));
+	// On its own a surname and one or two characters are taken for a name, unless they are a word.
+	assert.deepEqual(converter.ownWord('s', '于国强', 'tw'), YU);
+	assert.deepEqual(converter.ownWord('s', '钟启群', 'tw'), own('钟启群', '鍾啟群', '鍾啓群'));
+	for (const [s, t] of [['余数', '餘數'], ['于是', '於是'], ['钟表店', '鐘錶店'], ['涂料厂', '塗料廠'], ['郁金香', '鬱金香'], ['范围内', '範圍內'], ['云计算', '雲計算']] as const) assert.equal(converter.ownWord('s', s, 'tw').t, t);
 	assert.deepEqual(converter.ownWord('t', '于国强', 'tw'), YU);
 	assert.deepEqual(converter.ownWord('t', '丁裏', 'tw'), own('丁里', '丁裏', '丁裏'));
 	assert.deepEqual(converter.ownWord('j', '沢田', 'tw'), own('泽田', '澤田', '沢田'));
@@ -97,7 +100,7 @@ test('a form follows the one being typed until the user types it', () => {
 	const type = (word: OwnWord, form: Script, value: string, typed: Script[]): OwnWord => followed(word, form, converter.ownWord(form, word[form], 'tw'), converter.ownWord(form, value, 'tw'), new Set([...typed, form]));
 	let word = own('', '', '');
 	for (const s of ['于', '于国', '于国强']) word = type(word, 's', s, []);
-	assert.deepEqual(word, own('于国强', '於國強', '於国強'));
+	assert.deepEqual(word, YU);
 	for (const t of ['國強', '于國強']) word = type(word, 't', t, ['s']);
 	assert.deepEqual(word, YU);
 });
@@ -139,4 +142,36 @@ test('a word everyone uses that the plugin writes as another word had better be 
 
 test('the choice to be asked is saved with the word; anything else saved there is not', () => {
 	assert.deepEqual(ownWordsOf([{ s: '周末', t: '周末', j: '周末', ask: true }, { s: '里', t: '裏', j: '裏', ask: 'yes' }]), [{ s: '周末', t: '周末', j: '周末', ask: true }, { s: '里', t: '裏', j: '裏' }]);
+	const given = { ...own('教育', '教育', '教育'), kr: '教育', standard: 'tw' } as const;
+	assert.deepEqual(ownWordsOf([{ ...given, old: ' ', jp: 'x' }, { ...given, kr: 5, standard: 'sg' }]), [given, own('教育', '教育', '教育')]);
+});
+
+test('a word is written in the forms of kyujitai and hanja, unless the user gives it others', () => {
+	const words = (extra: Partial<OwnWord>): OwnWord[] => [{ ...own('教育', '教育', '教育'), ...extra }];
+	assert.equal(write(words({}), 'kr', '教育与宗教'), '敎育與宗敎');
+	assert.equal(write(words({ kr: '教育' }), 'kr', '教育与宗教'), '教育與宗敎');
+	assert.equal(write(words({ kr: '教育' }), 'old', '教育与宗教'), '敎育與宗敎');
+	assert.equal(write([{ ...own('教', '教', '教'), kr: '教' }], 'kr', '教育与宗教'), '教育與宗教');
+	const fight = { ...own('战斗', '戰鬥', '戦闘'), old: '戰鬭' };
+	assert.equal(write([fight], 'old', '战斗与斗争'), '戰鬭與鬪爭');
+	// Text that has these forms already is known too, and stays.
+	assert.equal(write([fight], 'old', '戰鬭與鬪爭', 't'), '戰鬭與鬪爭');
+	assert.equal(write([{ ...own('于谦', '于謙', '于謙') }], 's', '于謙과 宗敎', 't'), '于谦과 宗教');
+	// Forms that do not line up: the word is not used.
+	assert.ok(!ownWordFits({ ...fight, old: '鬭' }));
+	assert.equal(write([{ ...fight, old: '鬭' }], 'old', '战斗'), '戰鬪');
+});
+
+test('a Traditional form follows the standard chosen, unless it is the user’s own', () => {
+	const given = (t: string, standard: OwnWord['standard'] & string): OwnWord => ({ ...converter.ownWord('t', t, standard), standard });
+	const min = given('于爲民', 'gov');
+	assert.deepEqual((['gov', 'tw', 'hk', 'mo'] as const).map(target => write([min], target, '作者于为民来了')), ['作者于爲民來了', '作者于為民來了', '作者于為民來了', '作者于為民來了']);
+	assert.equal(converter.ownForm('tw', min), '于為民');
+	assert.deepEqual((['gov', 'tw', 'hk'] as const).map(target => converter.ownForm(target, given('鍾啟羣', 'hk'))), ['鍾啓群', '鍾啟群', '鍾啟羣']);
+	// 裏 is the usual form in Hong Kong: for Taiwan 裡. Given for Taiwan it is a choice, and stays.
+	assert.equal(write([given('裏', 'hk')], 'tw', '这里'), '這裡');
+	assert.equal(write([given('裏', 'tw')], 'tw', '这里'), '這裏');
+	assert.equal(write([given('裏', 'tw')], 'hk', '这里'), '這裏');
+	// Saved before the standard was: as it is.
+	assert.equal(write([own('于为民', '于爲民', '于為民')], 'tw', '作者于为民来了'), '作者于爲民來了');
 });

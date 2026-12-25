@@ -41,12 +41,18 @@ export class Review {
 		if (word) return word.rate < LISTED ? null : word;
 		const others: string[] = [];
 		let rate = 0;
-		source.forEach((c, i) => {
-			const char = this.chars.get(`${c}\t${form[i]!}`);
-			if (!char) return;
-			rate = Math.max(rate, char.rate);
-			for (const other of char.others) others.push(form.map((f, k) => (k === i ? other : f)).join(''));
-		});
+		// A shorter word in it that was measured goes by that measure (克制 in 他克制), the rest by its characters.
+		for (let i = 0; i < source.length; ) {
+			let end = source.length;
+			let found: Entry | undefined;
+			for (; end > i && !found; end--) found = (end > i + 1 ? this.words : this.chars).get(`${source.slice(i, end).join('')}\t${form.slice(i, end).join('')}`);
+			const to = found ? end + 1 : i + 1;
+			if (found) {
+				rate = Math.max(rate, found.rate);
+				for (const other of found.others) others.push([...form.slice(0, i), other, ...form.slice(to)].join(''));
+			}
+			i = to;
+		}
 		return rate < LISTED || !others.length ? null : { rate, others: others.slice(0, MOST - 1) };
 	}
 

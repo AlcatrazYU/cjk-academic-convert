@@ -114,6 +114,30 @@ test('detection over text joined around kept Markdown judges each piece as befor
 	assert.deepEqual(scripts('这是我写的批注|：其人本居於此，而後遷於西鄉。'), ['这是我写的批注|=s', '：其人本居於此，而後遷於西鄉。=t']);
 });
 
+test('a Japanese word selected alone, with no kana to tell it by, is read as Japanese (decision 112)', () => {
+	const to = (target: Target, text: string): string => converter.convertText(target, text).map(p => p.output).join('');
+	for (const [target, cases] of Object.entries({
+		tw: [['予約', '預約'], ['花弁', '花瓣'], ['芸人', '藝人'], ['欠点', '缺點'], ['文芸復興', '文藝復興']],
+		s: [['予約', '预约'], ['欠点', '缺点']],
+		old: [['予約', '豫約'], ['猶予', '猶豫'], ['建筑', '建築'], ['今年的谷物收成很好。', '今年的\ufa54物收成很好。']],
+		kr: [['予定', '豫定'], ['谷物의 价格이 올랐다.', '穀物의 價格이 올랐다.']],
+	}) as Array<[Target, string[][]]>) for (const [text, want] of cases) assert.equal(to(target, text!), want, `${text} to ${target}`);
+	// Chinese writes these too: they are read as Chinese.
+	assert.equal(to('s', '授予學位'), '授予学位');
+	assert.equal(to('tw', '可予批准。'), '可予批准。');
+});
+
+test('what is selected inside a Japanese note is Japanese, though it shows nothing itself (decision 112)', () => {
+	const in_ = (note: string, part: string, target: Target): string => {
+		const from = note.indexOf(part);
+		const selected = { ranges: [{ from, to: from + part.length, segments: [{ kind: 'text' as const, from, to: from + part.length }] }], unknownNames: [] };
+		return converter.convert(target, note, selected).pieces.map(p => p.output).join('');
+	};
+	assert.equal(in_('明日の舞台はとても楽しみです。', '舞台', 'old'), '舞臺');
+	assert.equal(in_('これからの余暇の過ごし方を考える。', '余暇', 'tw'), '餘暇');
+	assert.equal(in_('余先生明天到这里来。', '余先生', 'tw'), '余先生');
+});
+
 test('the Chinese part of a line that quotes Japanese is converted, though the line counts as Japanese (decision 98)', () => {
 	const line = '「ありがとう」以后，他才回家。';
 	const selected = { ranges: [{ from: 0, to: line.length, segments: [{ kind: 'text' as const, from: 0, to: line.length }] }], unknownNames: [] };

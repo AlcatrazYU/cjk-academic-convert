@@ -64,7 +64,8 @@ function targetsOf(text: string, nodes: readonly SyntaxNode[]): Target[] {
 	}
 	const out: Target[] = [];
 	for (const { from, to, url } of found) {
-		const whole = text.slice(from, to);
+		// An address may have a title after it: (#heading "title").
+		const whole = url ? text.slice(from, to).replace(/[ \t]+(?:"[^"]*"|'[^']*'|\([^()]*\))[ \t]*$/, '') : text.slice(from, to);
 		const target = /^([^#]*)(#[^]*)$/.exec(url ? whole.replace(/^<([^]*)>$/, '$1') : whole);
 		if (!target || (url && /^[a-z][a-z\d+.-]*:/i.test(target[1]!))) continue;
 		const start = from + (url && whole.startsWith('<') ? 1 : 0);

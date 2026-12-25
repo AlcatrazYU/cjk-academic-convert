@@ -49,6 +49,8 @@
 	font-family: var(--font-text);
 	min-width: 0;
 	text-overflow: ellipsis;
+	/* Its width is rounded, and a text that just fits would lose its last character. */
+	text-indent: -1px;
 }
 
 /* A text at several places: under its row, how many, with Obsidian's arrow to open them (OneNote
@@ -105,7 +107,7 @@
 	font-family: var(--font-text);
 }
 
-/* The user's own words in the settings: three fields to a row, named above the first row. */
+/* The user's own words in the settings: three to five fields to a row, named above the first row. */
 .cjk-academic-convert-word {
 	align-items: flex-end;
 }
@@ -139,6 +141,17 @@
 	padding-inline-start: var(--size-2-2);
 	color: var(--text-muted);
 	font-size: var(--font-ui-smaller);
+}
+
+/* Room for a name of three characters in each of five fields. */
+@media (max-width: 800px) {
+	.cjk-academic-convert-word .setting-item-control {
+		gap: var(--size-2-2);
+	}
+
+	.cjk-academic-convert-form input {
+		padding-inline: var(--size-2-2);
+	}
 }
 
 /* Forms that do not line up: what is wrong, under the row. */

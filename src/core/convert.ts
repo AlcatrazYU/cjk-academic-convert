@@ -3,7 +3,7 @@
 // Nothing here writes: the result says what to replace, and the editor layer writes it in one
 // transaction after the user has confirmed.
 
-import { detectScripts, overallScript, scriptEvidence, writesZhu } from './detect.ts';
+import { detectScripts, maybeJapanese, overallScript, scriptEvidence, writesZhu } from './detect.ts';
 import type { DetectUnit, Script, ScriptSets } from './detect.ts';
 import { DERIVED, HANGUL } from './forms.ts';
 import { isHan } from './han.ts';
@@ -24,6 +24,9 @@ import { lazy } from './tables.ts';
 import type { Tables, Target } from './tables.ts';
 
 export type { Target } from './tables.ts';
+
+// How far around a selection to look for what tells its script.
+const AROUND = 2000;
 
 // Where nothing in the text tells the script, assume the one the user is converting from.
 const FALLBACK: Record<Target, Script> = { s: 't', gov: 's', tw: 's', hk: 's', mo: 's', jp: 's', old: 'j', kr: 't' };
@@ -95,7 +98,30 @@ export class Converter {
 	// The script of text no character decides: the target's usual source; but 著 where only Traditional
 	// text writes it (坐著) is Traditional.
 	private fallbackFor(target: Target, text: string): Script {
+		if (DERIVED[target] && FALLBACK[target] !== 's' && this.hasSimplifiedWord(target, text)) return 's';
 		return FALLBACK[target] !== 't' && writesZhu(this.evidenceSets(), this.tables.cues(), text) ? 't' : FALLBACK[target];
+	}
+
+	// Whether a text no character decides has a word only Simplified Chinese writes so (建筑 谷物), or one only Chinese
+	// sentences have (decision 112). For kyujitai it is to be a word that Japanese writes otherwise.
+	private hasSimplifiedWord(target: Target, text: string): boolean {
+		if (this.evidenceSets().chinese.test(text)) return true;
+		const { src, out, places, words } = this.written('tw', 's', text);
+		return words.some(({ start, end }) => {
+			const word = src.slice(start, end).join('');
+			return out.slice(start, end).join('') !== word && this.tables.vocabulary().has(word) && !places.some(p => !p.folded && p.start < end && start < p.end) && (target === 'kr' ? ['hk'] as const : ['hk', 'gov', 'jp'] as const).every(other => this.written(other, 's', word).out.join('') !== word);
+		});
+	}
+
+	// Whether selected text that does not show its script stands in Japanese (decision 112): 予定 in これからの予定は.
+	private inJapanese(note: string, segments: ReadonlyArray<{ from: number; to: number }>): boolean {
+		const first = segments[0];
+		const last = segments.at(-1);
+		if (!first || !last || !maybeJapanese(this.evidenceSets(), segments.map(s => note.slice(s.from, s.to)).join('\n'))) return false;
+		const from = note.lastIndexOf('\n', Math.max(0, first.from - AROUND)) + 1;
+		const end = note.indexOf('\n', last.to + AROUND);
+		const spans = detectScripts(this.evidenceSets(), note.slice(from, end < 0 ? note.length : end), 's', this.unit).filter(s => s.script !== 'j');
+		return !segments.some(s => spans.some(p => p.from + from < s.to && s.from < p.to + from));
 	}
 
 	// The user's own words (decision 85), instead of those given before.
@@ -109,11 +135,33 @@ export class Converter {
 		return targets.some(target => own.betterAsked(word, target));
 	}
 
+	// A word of the user's own as a target writes it.
+	ownForm(target: Target, word: OwnWord): string {
+		return new OwnWords(this.tables, this.written, []).formOf(target, word);
+	}
+
 	// A word of the user's own from the one form given, and that form in its script's characters.
 	ownWord(script: Script, text: string, standard: Target): OwnWord {
 		const form = ownFormOf(this.written, script, text, standard);
-		return ownWordFrom(this.written, script, form, standard);
+		return ownWordFrom(script === 's' && this.isName(form) ? this.writtenName : this.written, script, form, standard);
 	}
+
+	// Whether a word given on its own is taken for a name (于国强): two or three characters, a surname first, and no
+	// word the tables have nor the beginning of an ordinary one (范围内). In a sentence more is asked for; here
+	// nothing else tells it.
+	private isName(text: string): boolean {
+		const src = [...text];
+		if (src.length < 2 || src.length > 3 || !src.every(isHan) || !this.tables.cues().set('surname-alone').has(src[0]!)) return false;
+		return !this.tables.vocabulary().has(src.slice(0, 2).join('')) && !this.written('gov', 's', text).words.some(w => w.start === 0 && w.end === src.length);
+	}
+
+	// A name as a target writes it: as after the character that says a surname follows.
+	private readonly writtenName = (target: Target, script: Script, source: string): Written => {
+		if (script !== 's') return this.written(target, script, source);
+		const [mark] = this.tables.cues().set('surname-mark');
+		const w = this.written(target, script, mark! + source);
+		return { ...w, src: w.src.slice(1), out: w.out.slice(1), basis: w.basis.slice(1), places: [], words: [] };
+	};
 
 	// Text of one script as a target writes it.
 	private readonly written = (target: Target, script: Script, source: string): Written => {
@@ -129,9 +177,10 @@ export class Converter {
 	};
 
 	// Convert one stretch of plain text: pieces by script. `fallback` is the script assumed where
-	// nothing in the stretch decides it.
-	convertText(target: Target, text: string, offset = 0, fallback: Script = this.fallbackFor(target, text)): Piece[] {
-		return detectScripts(this.evidenceSets(), text, fallback, this.unit, this.fallbackFor(target, text)).map(({ from, to, script }) => {
+	// nothing in the stretch decides it; `known` the script, where that is settled.
+	convertText(target: Target, text: string, offset = 0, fallback: Script = this.fallbackFor(target, text), known?: Script): Piece[] {
+		const spans = known ? [{ from: 0, to: text.length, script: known }] : detectScripts(this.evidenceSets(), text, fallback, this.unit, this.fallbackFor(target, text));
+		return spans.map(({ from, to, script }) => {
 			const source = text.slice(from, to);
 			const w = this.written(target, script, source);
 			if (target !== 's' || script !== 's') this.own?.write(target, script, source, w);
@@ -210,17 +259,27 @@ export class Converter {
 		return today! > before! ? 'old' : 'jp';
 	}
 
+	// Text copied from a PDF file may have signs for parts of characters (U+2E80 to U+2FD5) where the characters
+	// themselves belong, which look the same: it is read, and written, with the characters (decision 111).
+	private readonly characters = lazy(() => new Map([...this.tables.cues().set('radical')].map(pair => [...pair] as [string, string])));
+
+	private withCharacters(text: string): string {
+		return text.replace(/[\u2e80-\u2fd5]/g, c => this.characters().get(c) ?? (c >= '\u2f00' ? c.normalize('NFKC') : c));
+	}
+
 	// Convert the text segments of the selections, and the targets of wikilinks without an alias.
-	convert(target: Target, text: string, segmentation: Segmentation): Conversion {
+	convert(target: Target, note: string, segmentation: Segmentation): Conversion {
+		const text = this.withCharacters(note);
 		const segments = segmentation.ranges.flatMap(r => r.segments).filter(s => s.kind !== 'keep');
 		const all = segments.map(s => text.slice(s.from, s.to)).join('\n');
 		const fallback = overallScript(this.evidenceSets(), all) ?? this.fallbackFor(target, segments.map(s => text.slice(s.from, s.to)).join(''));
+		const known = this.inJapanese(text, segments) ? 'j' : undefined;
 		const pieces: Piece[] = [];
 		for (const range of segmentation.ranges) {
-			pieces.push(...convertJoined(text, range.segments, joined => this.convertText(target, joined, 0, fallback)));
+			pieces.push(...convertJoined(text, range.segments, joined => this.convertText(target, joined, 0, fallback, known)));
 			for (const seg of range.segments) {
 				if (seg.kind !== 'wikilink') continue;
-				const converted = this.convertText(target, text.slice(seg.from, seg.to), seg.from, fallback);
+				const converted = this.convertText(target, text.slice(seg.from, seg.to), seg.from, fallback, known);
 				// One piece for the whole target: the alias is the converted target.
 				const output = converted.map(p => p.output).join('');
 				const places: Place[] = [];
@@ -242,6 +301,7 @@ export class Converter {
 				});
 			}
 		}
+		if (text !== note) for (const p of pieces) p.source = note.slice(p.from, p.to);
 		pieces.sort((x, y) => x.from - y.from);
 		const rows = groupPlaces(pieces.flatMap(p => p.places));
 		return { pieces, rows, report: report(text, segmentation, pieces, rows) };

@@ -17,9 +17,9 @@ const written = (target: Target, text: string): string => converter.convertText(
 
 // 乙丙 is written 乙三, 丙 alone 丙; 辛壬癸 is written 辛九癸. How a text is read, its words apart.
 const table = new Table(([['丙', '丙'], ['乙丙', '乙三'], ['丁', '四'], ['乙丁', '乙丁'], ['辛壬癸', '辛九癸']] as const).map(([w, out]) => [w, parseCell(w, out)]));
-const reads = (words: string, text: string, alone = ''): string => {
+const reads = (words: string, text: string, alone = '', two: readonly string[] = []): string => {
 	const chars = [...text];
-	return table.take(chars, new Vocabulary(words, new Set(alone)).yielding(chars, table)).map(t => t.row?.out.join('') ?? chars[t.start]).join('|');
+	return table.take(chars, new Vocabulary(words, new Set(alone), new Set(two)).yielding(chars, table)).map(t => t.row?.out.join('') ?? chars[t.start]).join('|');
 };
 
 test('a word gives way where an ordinary word that crosses its edge has the character', () => {
@@ -38,6 +38,15 @@ test('where the character is left alone the word stays, unless the character is 
 	// A word that keeps a character gives way as well: 丁 alone is 四.
 	assert.equal(reads(words, '甲乙丁'), '甲|乙丁');
 	assert.equal(reads(words, '甲乙丁', '丁'), '甲|乙|四');
+});
+
+test('a word far more often two gives way as soon as the cut that keeps it costs more (decision 114)', () => {
+	const words = '80\t甲 乙 丙 丁 戊\n70\t甲乙\n60\t乙丙\n';
+	// 甲乙|丙 150, 甲|乙丙 140: the word is in the cheaper cut.
+	assert.equal(reads(words, '甲乙丙', '丙', ['乙丙']), '甲|乙三');
+	const close = '80\t甲 乙 丙 丁 戊\n70\t甲乙\n75\t乙丙\n';
+	assert.equal(reads(close, '甲乙丙', '丙'), '甲|乙三');
+	assert.equal(reads(close, '甲乙丙', '丙', ['乙丙']), '甲|乙|丙');
 });
 
 test('a longer word gives way too where the character has a word of its own inside it', () => {

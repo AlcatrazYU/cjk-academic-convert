@@ -19,6 +19,8 @@ export interface Column {
 	tables: readonly [Table, Table?];
 	// Ordinary words, where the text can be cut by them: Simplified.
 	vocabulary: Vocabulary | null;
+	// Traditional text: which words for a stray Simplified character give way to the words around it.
+	strays: ((chars: readonly string[]) => (start: number, end: number, row: TableRow) => boolean) | null;
 	pinned: ReadonlySet<string>;
 	// What settles a character no word settles, and the words that are never asked about.
 	evidence: Evidence;
@@ -51,7 +53,7 @@ export interface Written {
 }
 
 export function read(column: Column, source: string): Written {
-	const { tables: [first, then], vocabulary, pinned, evidence, certain, zhu, cues, rare, agreed } = column;
+	const { tables: [first, then], vocabulary, strays, pinned, evidence, certain, zhu, cues, rare, agreed } = column;
 	const src = [...source];
 	// A compatibility ideograph is read as its unified character, unless the table has it.
 	const text = COMPATIBILITY.test(source) ? src.map(c => (COMPATIBILITY.test(c) && !first.get(c) ? c.normalize('NFC') : c)) : src;
@@ -59,7 +61,7 @@ export function read(column: Column, source: string): Written {
 	const written = (taken: readonly Taken[], from: readonly string[]): string[] => taken.flatMap(t => t.row?.out ?? from.slice(t.start, t.end));
 
 	const givesWay = vocabulary?.yielding(text, first);
-	const taken = first.take(text, givesWay);
+	const taken = first.take(text, givesWay ?? strays?.(text));
 	const one = written(taken, text);
 	const second = then?.take(one);
 	const out = second ? written(second, one) : [...one];

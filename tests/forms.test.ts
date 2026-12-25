@@ -40,6 +40,19 @@ test('a kanji that took the place of several is written as the one it stands for
 	]);
 });
 
+test('the official table gives 364 kanji an older form in brackets, and each is written so, in words too', () => {
+	check('old', [
+		['著者は著名な学者で、餅を食べた。', '\ufa5f\ufa5bは\ufa5f名な學\ufa5bで、\u9920を食べた。'],
+		['顕\ufa5fな差が見られた。', '顯\ufa5fな差が見られた。'],
+		['大動脈弁の手術を受け、広島弁で話す。', '大動脈瓣の手術を受け、廣島辯で話す。'],
+		['高岳親王は富岳を見たか。', '高岳親王は富嶽を見たか。'],
+	]);
+	// No word leaves a character that has one older form only.
+	const single = new Map(rows('old', 'c').filter(([, forms]) => !forms!.includes(' ')).map(([c, form]) => [c!, form!]));
+	const left = rows('old', 'w').filter(([, form]) => [...form!].some(c => single.has(c) && single.get(c) !== c));
+	assert.deepEqual(left, []);
+});
+
 test('Chinese text is written in them too, by what its characters mean', () => {
 	check('old', [
 		['小说的内容我知道，他的头发很长。', '小說的內容我知道，他的頭髮很長。'],
@@ -145,6 +158,10 @@ test('Korean hanja: Simplified text beside hangul is written by the words and th
 	assert.equal(kr('本志의 复习 시간은 每周 三周间이다.'), '本誌의 復習 시간은 每週 三週間이다.');
 	assert.equal(kr('300余 名이 参与했다.'), '300餘 名이 參與했다.');
 	assert.equal(kr('两个月后，他在宁越着手准备。'), '兩個月後，他在寧越着手準備。');
+});
+
+test('Korean hanja are those of the Korean character set where it has the character in a form of its own', () => {
+	check('kr', [['他们的意见有分歧。', '他們的意見有分岐。'], ['地球是椭圆形的。', '地球是楕圓形的。'], ['柿の木がある。', '枾の木がある。']]);
 });
 
 test('Macao writes the characters its gazette writes (decision 104)', () => {

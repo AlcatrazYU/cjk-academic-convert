@@ -1,29 +1,36 @@
 // The user dictionary, from the settings: how each is written in Simplified, in Traditional
-// and in Japanese text (decision 85). They come last: the text is converted as if there were none, then each
+// and in Japanese text (decision 85), and, where the user says so, in kyujitai and in Korean hanja (decision 109).
+// They come last: the text is converted as if there were none, then each
 // is written over what stands there. No table and no rule knows of them.
 
-import { DERIVED } from './forms.ts';
 import { isHan } from './han.ts';
 import type { Script } from './detect.ts';
 import { unique } from './place.ts';
 import type { Place } from './place.ts';
 import type { Written } from './read.ts';
 import { STANDARDS } from './tables.ts';
-import type { Tables, Target } from './tables.ts';
+import type { Standard, Tables, Target } from './tables.ts';
 
-// How it is written in text of each script. `ask`: ask at each place whether it is this word; otherwise it is
-// written so everywhere.
-export type OwnWord = Record<Script, string> & { ask?: boolean };
+// The targets a word needs no form for: it is the Traditional one in the forms of the target, unless one is given.
+export const EXTRAS = ['old', 'kr'] as const;
+export type Extra = (typeof EXTRAS)[number];
+
+// How it is written in text of each script. `standard`: the one chosen when the Traditional form was given.
+// `ask`: ask at each place whether it is this word; otherwise it is written so everywhere.
+export type OwnWord = Record<Script, string> & Partial<Record<Extra, string>> & { standard?: Standard; ask?: boolean };
 
 const FORM: Record<Target, Script> = { s: 's', gov: 't', tw: 't', hk: 't', mo: 't', jp: 'j', old: 't', kr: 't' };
 
 export type Convert = (target: Target, script: Script, text: string) => Written;
 
-// Whether a word can be used: its three forms have a character for each other's, and something to convert.
-export function ownWordFits({ s, t, j }: OwnWord): boolean {
-	const [a, b, c] = [[...s], [...t], [...j]] as const;
-	return a.some(isHan) && a.length === b.length && a.length === c.length && a.every((x, i) => (isHan(x) ? isHan(b[i]!) && isHan(c[i]!) : x === b[i] && x === c[i]));
+// Whether two forms have a character for each other's.
+export function formsFit(one: string, other: string): boolean {
+	const [a, b] = [[...one], [...other]] as const;
+	return a.length === b.length && a.every((x, i) => (isHan(x) ? isHan(b[i]!) : x === b[i]));
 }
+
+// Whether a word can be used: its forms fit, and there is something to convert.
+export const ownWordFits = ({ s, t, j, old, kr }: OwnWord): boolean => [...s].some(isHan) && [t, j, old || s, kr || s].every(form => formsFit(s, form));
 
 // What the plugin writes itself for the forms not given, from the one given.
 export function ownWordFrom(convert: Convert, script: Script, text: string, standard: Target): OwnWord {
@@ -73,7 +80,7 @@ export class OwnWords {
 			const taken = new Set<string>();
 			const by = new Map<string, Array<readonly [readonly string[], OwnWord]>>();
 			for (const word of this.words) {
-				const traditional = [word.t, ...STANDARDS.map(target => standardForm(this.convert(target, 't', word.t)))];
+				const traditional = [word.t, ...STANDARDS.map(target => standardForm(this.convert(target, 't', word.t))), ...EXTRAS.map(target => this.formOf(target, word))];
 				for (const form of script === 't' ? [...traditional, ...(word.j === word.s ? [] : [word.j])] : [word[script], ...traditional]) {
 					if (taken.has(form)) continue;
 					taken.add(form);
@@ -85,10 +92,16 @@ export class OwnWords {
 		});
 	}
 
-	// A word as a target writes it: as the user gave it, or, for a target the user gives no form for, in its own forms.
-	private formOf(target: Target, word: OwnWord): string {
-		const form = word[FORM[target]];
-		return DERIVED[target] && !STANDARDS.some(standard => standard === target) ? this.once(`form ${target} ${form}`, () => this.convert(target, 't', form).out.join('')) : form;
+	// A word as a target writes it: as the user gave it. A Traditional form that was the usual one of the standard
+	// chosen then is the usual one of the standard chosen now (于爲民, for Taiwan 于為民); one that was not (裏 for
+	// Taiwan) is the user's own, and stays. What no form was given for is written in the forms of the target.
+	formOf(target: Target, word: OwnWord): string {
+		const { t, standard } = word;
+		if (target === 'old' || target === 'kr') {
+			return word[target] || this.once(`form ${target} ${t}`, () => this.convert(target, 't', t).out.join(''));
+		}
+		if (FORM[target] !== 't' || !standard || standard === target) return word[FORM[target]];
+		return this.once(`form ${standard} ${target} ${t}`, () => (standardForm(this.convert(standard, 't', t)) === t ? standardForm(this.convert(target, 't', t)) : t));
 	}
 
 	// The single characters the user writes in another form than the standard (裏 for Taiwan's 裡), by that form:

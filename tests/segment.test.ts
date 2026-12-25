@@ -118,13 +118,20 @@ test('every node name Obsidian gave the test notes is in the role table', () => 
 
 // Invariants (quality-plan.md §2.1) on the corpus and the random notes, with random selections
 
-const RANK: Record<NodeRole, number> = { text: 0, 'wikilink-target': 1, keep: 2, unknown: 3, properties: 4 };
+const RANK: Record<NodeRole, number> = { text: 0, label: 0, 'wikilink-target': 1, keep: 2, unknown: 3, properties: 4 };
+
+// Whether text in square brackets is a name: a footnote, the type of a callout, or a label the note gives an address.
+function isName(text: string, p: number): boolean {
+	const label = text.slice(text.lastIndexOf('[', p) + 1, text.indexOf(']', p));
+	return /^[!^]/.test(label) || text.split('\n').some(line => line.trim().startsWith(`[${label}]:`));
+}
 
 // What one position should be, decided position by position without the segmenter's sweep.
-function expectedKind(p: number, nodes: SyntaxNode[], range: Range): Segment['kind'] {
+function expectedKind(text: string, p: number, nodes: SyntaxNode[], range: Range): Segment['kind'] {
 	let top: SyntaxNode | undefined;
 	for (const n of nodes) if (n[0] <= p && p < n[1] && (!top || RANK[roleOf(n[2])] > RANK[roleOf(top[2])])) top = n;
-	if (!top || roleOf(top[2]) === 'text') return 'text';
+	if (nodes.some(n => n[0] <= p && p < n[1] && roleOf(n[2]) === 'label') && isName(text, p)) return 'keep';
+	if (!top || roleOf(top[2]) === 'text' || roleOf(top[2]) === 'label') return 'text';
 	if (roleOf(top[2]) !== 'wikilink-target') return 'keep';
 	const [from, to] = top;
 	if (from < range.from || to > range.to) return 'keep';
@@ -146,6 +153,8 @@ test('invariants 1 and 4: segments cover each selection exactly, and every Han c
 	const next = random(7);
 	let checked = 0;
 	for (const note of fixture.notes) {
+		// The names for programs are not in the tree: the case of the corpus says what is kept.
+		const byTree = note.id !== 'corpus:names-for-programs';
 		const selections = [[{ from: 0, to: note.text.length }], ...Array.from({ length: 20 }, () => randomRanges(note.text.length, next))];
 		for (const ranges of selections) {
 			const s = segment(note.text, note.nodes, ranges);
@@ -153,7 +162,7 @@ test('invariants 1 and 4: segments cover each selection exactly, and every Han c
 				let at = r.from;
 				for (const x of r.segments) {
 					assert.ok(x.from === at && x.to > x.from, `${note.id}: gap or overlap at ${at}`);
-					for (let p = x.from; p < x.to; p++) assert.equal(x.kind, expectedKind(p, note.nodes, r), `${note.id}: position ${p}`);
+					for (let p = x.from; byTree && p < x.to; p++) assert.equal(x.kind, expectedKind(note.text, p, note.nodes, r), `${note.id}: position ${p}`);
 					at = x.to;
 				}
 				assert.equal(at, r.to, `${note.id}: selection not covered`);
@@ -188,6 +197,48 @@ test('a wikilink target split into touching nodes is one target', () => {
 	const nodes: SyntaxNode[] = [[2, 4, 'hmd-internal-link'], [4, 6, 'hmd-internal-link_strong']];
 	assert.deepEqual(segment(text, nodes, [{ from: 0, to: 8 }]).ranges[0].segments[1], { kind: 'wikilink', from: 2, to: 6, inTable: false });
 	assert.deepEqual(kinds(segment(text, nodes, [{ from: 3, to: 8 }])), [[['keep', 3, 6], ['text', 6, 8]]]);
+});
+
+const wikilinks = (text: string): Segment[] => {
+	const nodes = [...text.matchAll(/(?<=\[\[)[^\]|]+(?=\]\])/g)].map((m): SyntaxNode => [m.index, m.index + m[0].length, 'hmd-internal-link']);
+	return segment(text, nodes, [{ from: 0, to: text.length }]).ranges[0].segments.filter(s => s.kind === 'wikilink');
+};
+
+test('a wikilink in a table Obsidian does not name is in a table: its alias pipe is escaped (decision 111)', () => {
+	for (const text of [
+		'> [!note] 表\n> | 甲 | 乙 |\n> |---|---|\n> | [[丙]] | 丁 |',
+		'> | [[甲]] | 乙 |\n> | :-- | --: |\n> | 丙 | 丁 |',
+		'  | 甲 | 乙 |\n  |---|---|\n  | [[丙]] | 丁 |',
+		'- 项\n  | 甲 | 乙 |\n  |---|---|\n  | [[丙]] | 丁 |',
+		'甲 | 乙\n--- | ---\n丙 | 丁\n[[戊]] | 己',
+	]) assert.deepEqual(wikilinks(text).map(s => s.kind === 'wikilink' && s.inTable), [true], text);
+	for (const text of [
+		'[[甲]]\n\n---\n\n[[乙]]',
+		'| 甲 | 乙 |\n|---|---|\n| 丙 | 丁 |\n\n[[戊]]',
+		'> | 甲 | 乙 |\n> |---|---|\n> | 丙 | 丁 |\n[[戊]]',
+		'| 甲 | 乙 |\n|---|---|\n# [[戊]]',
+		'甲 | [[乙]]\n丙',
+		'- [[甲]]\n- 乙',
+	]) assert.ok(wikilinks(text).every(s => s.kind === 'wikilink' && !s.inTable), text);
+});
+
+const converted = (text: string, nodes: SyntaxNode[] = []): string => segment(text, nodes, [{ from: 0, to: text.length }]).ranges[0].segments.filter(s => s.kind === 'text').map(s => text.slice(s.from, s.to)).join('·');
+
+test('text in square brackets is converted, but for the names in them (decision 111)', () => {
+	const at = (text: string, label: string): SyntaxNode[] => [[text.indexOf(label), text.indexOf(label) + label.length, 'hmd-barelink_link']];
+	assert.equal(converted('[苏]某人：《书》', at('[苏]某人：《书》', '苏')), '[苏]某人：《书》');
+	for (const text of ['见[文献]。\n\n[文献]: https://example.com', '见[ 文献 ]。\n> [文献]: https://example.com']) assert.ok(!converted(text, at(text, '文献')).startsWith('见[文献]'), text);
+	for (const label of ['^注一', '!注意']) assert.equal(converted(`前[${label}]后`, at(`前[${label}]后`, label)), '前[·]后');
+});
+
+test('the names of Dataview fields and the keys of citations stay as they are (decision 111)', () => {
+	assert.equal(converted('状态:: 已读'), ':: 已读');
+	assert.equal(converted('- **状态**:: 已读'), '- ·:: 已读');
+	assert.equal(converted('> - [ ] 阅读状态::已读'), '> - [ ] ·::已读');
+	assert.equal(converted('一本书[评分:: 九分]和(作者:: 某人)'), '一本书[·:: 九分]和(·:: 某人)');
+	assert.equal(converted('见 @张三2020，第二页'), '见 ·，第二页');
+	assert.equal(converted('见 [@张三2020a, 第二页; 参看 @李四]。'), '见 [·, 第二页; 参看 ·]。');
+	for (const text of ['使用std::vector处理数据', '他说：：好', '写信给 @张三说明情况', '比例是2:1', '邮箱是某人@例子2020']) assert.equal(converted(text), text);
 });
 
 test('segmenting a long note takes linear time', () => {

@@ -51,8 +51,11 @@ export class ConfirmModal extends Modal {
 	/** Brings each row up to date with the choices. */
 	private readonly rows: (() => void)[] = [];
 	private readonly summaryEl: HTMLElement;
+	private readonly doneEl: HTMLElement;
 	/** Ends the edit under way, if any (true: keep what was typed). */
 	private endEdit: ((keep: boolean) => void) | null = null;
+	/** The button in the rows that the keyboard has gone to, if any. */
+	private reached: HTMLElement | null = null;
 	private done = false;
 
 	constructor(app: App, ui: UiStrings, request: ConfirmRequest) {
@@ -71,14 +74,26 @@ export class ConfirmModal extends Modal {
 		else if (others.length) this.group(body, others);
 		const footer = this.contentEl.createDiv('modal-button-container cjk-academic-convert-footer');
 		this.summaryEl = footer.createDiv('cjk-academic-convert-summary');
-		new ButtonComponent(footer).setButtonText(ui.checkDone).setCta().onClick(() => this.finish());
-		// Enter is the button (an edit under way takes Enter for itself).
+		this.doneEl = new ButtonComponent(footer).setButtonText(ui.checkDone).setCta().onClick(() => this.finish()).buttonEl;
+		// Whether the keyboard or the mouse went there is known only as it goes: once a key is pressed, any is of the keyboard.
+		this.contentEl.addEventListener('focusin', ({ targetNode: at }) => {
+			this.reached = at?.instanceOf(HTMLElement) && at.matches(':focus-visible') ? at.closest<HTMLElement>('[role="button"], .clickable-icon') : null;
+		});
+		this.contentEl.addEventListener('focusout', () => (this.reached = null));
+		// Enter is the button, but for another one the keyboard has gone to (an edit under way takes Enter for itself).
 		this.scope.register([], 'Enter', evt => {
 			if (evt.isComposing) return;
-			this.finish();
+			if (this.reached) this.reached.click();
+			else this.finish();
 			return false;
 		});
 		this.show();
+	}
+
+	/** The keyboard starts at the window's button, not at the first thing in it, which Obsidian picks. */
+	override open(): void {
+		super.open();
+		this.doneEl.focus({ preventScroll: true });
 	}
 
 	private group(parent: HTMLElement, questions: readonly Question[]): void {
@@ -107,7 +122,7 @@ export class ConfirmModal extends Modal {
 		const arrow = line.createDiv('tree-item-icon collapse-icon');
 		setIcon(arrow, 'right-triangle');
 		const textEl = line.createSpan();
-		// A button the keyboard reaches too: Tab, then Space (Enter is the window's button).
+		// A button the keyboard reaches too: Tab, then Space or Enter.
 		line.setAttr('role', 'button');
 		line.tabIndex = 0;
 		line.addEventListener('click', toggle);

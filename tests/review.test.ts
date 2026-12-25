@@ -150,8 +150,8 @@ test('text written before is looked over as it stands, a link too; Simplified te
 
 test('a word the converter wrote with another form in mind is listed too, last; a single character only by its measured rate (decision 99)', () => {
 	const gov = after('gov', '水把颜色冲淡了，误差小于零。');
-	assert.equal(gov.text, '水把顔色衝淡了，誤差小於零。');
-	assert.ok(gov.listed.includes('衝淡/冲淡 1'), gov.listed.join('，'));
+	assert.equal(gov.text, '水把顔色沖淡了，誤差小於零。');
+	assert.ok(gov.listed.includes('沖淡/衝淡 1'), gov.listed.join('，'));
 	assert.ok(gov.listed.includes('小於/小于 1'), gov.listed.join('，'));
 	// 藤 may be 籐 for the converter; official texts show it is not worth a line.
 	assert.ok(!after('tw', '藤本植物很多。').listed.some(r => r.includes('籐')));
@@ -162,4 +162,8 @@ test('Macao: what its gazette writes in two ways is listed, the form written fir
 	assert.equal(mo.text, '僱員每周一開會，了解編制。');
 	assert.ok(mo.listed.includes('每周/每週 1'), mo.listed.join('，'));
 	assert.equal(picked(mo, '每周', '每週'), '僱員每週一開會，了解編制。');
+});
+
+test('a word that holds a measured one goes by its measure (decision 114)', () => {
+	for (const [note, row] of [['他克制自己。', '他剋制/他克制 1'], ['你克制一下。', '你剋制/你克制 1']] as const) assert.deepEqual(after('gov', note).listed, [row]);
 });

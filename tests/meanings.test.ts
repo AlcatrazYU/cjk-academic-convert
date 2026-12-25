@@ -22,10 +22,14 @@ const shown = (target: Target, ...forms: string[]): string[] => {
 };
 
 test('forms that mean the same say which one is official; others show words of their own', () => {
-	assert.deepEqual(shown('tw', '家具', '傢俱'), ['官方写法', '意义相同']);
-	assert.deepEqual(shown('hk', '家具', '傢俱'), ['官方写法', '意义相同']);
-	assert.deepEqual(shown('gov', '傢俱', '家具'), ['辞书写法', '意义相同']);
-	assert.deepEqual(shown('tw', '英里', '英哩'), ['官方写法', '意义相同']);
+	assert.deepEqual(shown('tw', '家具', '傢俱'), ['官方写法', '意思相同']);
+	assert.deepEqual(shown('hk', '家具', '傢俱'), ['官方写法', '意思相同']);
+	assert.deepEqual(shown('gov', '傢俱', '家具'), ['词典写法', '意思相同']);
+	assert.deepEqual(shown('gov', '克服', '剋服'), ['通行写法', '词典写法']);
+	assert.deepEqual(shown('gov', '日積月累', '日積月纍'), ['通行写法', '词典写法']);
+	assert.deepEqual(shown('gov', '衝床', '沖床'), ['词典写法', '意思相同']);
+	assert.deepEqual(shown('gov', '衝', '沖'), ['衝突、衝動', '沖洗、沖淡']);
+	assert.deepEqual(shown('tw', '英里', '英哩'), ['官方写法', '意思相同']);
 	assert.deepEqual(shown('tw', '製', '制'), ['製造、製作', '制度、限制']);
 	assert.deepEqual(shown('jp', '製', '制')[0], '製菓、製靴');
 	assert.deepEqual(shown('hk', '粉面', '粉麵')[1], '麵：通常作“麪”');
@@ -34,8 +38,8 @@ test('forms that mean the same say which one is official; others show words of t
 });
 
 test('a phrase means the same where the word in it that differs does', () => {
-	assert.deepEqual(shown('tw', '藉此機會', '借此機會'), ['官方写法', '意义相同']);
-	assert.deepEqual(shown('tw', '這套家具', '這套傢俱'), ['官方写法', '意义相同']);
+	assert.deepEqual(shown('tw', '藉此機會', '借此機會'), ['官方写法', '意思相同']);
+	assert.deepEqual(shown('tw', '這套家具', '這套傢俱'), ['官方写法', '意思相同']);
 	// 圍 belongs to 周圍 here: it is not 上周 with a character after it.
 	assert.deepEqual(shown('tw', '上周圍', '上週圍'), ['周：周朝、周圍', '週：週末、下週']);
 });
@@ -111,7 +115,7 @@ test('the lists behind it: every line in its columns, the official form one of t
 	for (const line of lines) {
 		const [kind, targets = '', forms = '', last = '', by = ''] = line.split('\t');
 		assert.ok(['w', 'c', 'e'].includes(kind!), line);
-		assert.ok(by === '' || (by === 'dictionary' && last), line);
+		assert.ok(by === '' || ((by === 'dictionary' || by === 'common') && last), line);
 		const list = forms.split(' ');
 		assert.equal(new Set(list).size, list.length, line);
 		assert.ok(kind === 'e' ? list.length === 1 && last : list.length > 1 && (!last || list.includes(last)), line);
@@ -136,14 +140,14 @@ test('each kind of thing said has words in each interface language, and only of 
 	const data = ['w\ttw\t甲乙 甲丙\t甲乙', 'c\ttw\t戊 己\t', 'e\ttw\t丁\t子丑 子寅 子卯', 'e\ttw\t庚\t@surname', 'e\ttw\t辛\t@name', 'e\ttw\t壬\t@rare', 'e\ttw\t癸\t子丑'].join('\n');
 	const meanings = new Meanings(data, (_, word) => word.replace('子', '丁'));
 	const of = (...forms: string[]): string[] => forms.map(f => labelOf(zh, f, meanings.of('tw', forms).get(f)!));
-	assert.deepEqual(of('甲乙', '甲丙'), ['官方写法', '意义相同']);
-	assert.deepEqual(of('甲戊', '甲己'), ['意义相同', '意义相同']);
+	assert.deepEqual(of('甲乙', '甲丙'), ['官方写法', '意思相同']);
+	assert.deepEqual(of('甲戊', '甲己'), ['意思相同', '意思相同']);
 	assert.deepEqual(of('丁', '庚', '辛', '壬', '癸'), ['丁丑、丁寅', '姓氏', '人名', '罕用', '通常作“丁”']);
 	assert.deepEqual(of('甲丁', '甲庚'), ['丁：丁丑、丁寅', '庚：姓氏']);
 	assert.deepEqual(of('丁庚', '庚丁'), ['丁：丁丑、丁寅；庚：姓氏', '庚：姓氏；丁：丁丑、丁寅']);
 	for (const [language, { meaning: ui }] of Object.entries(LANGUAGES)) {
 		const all = [...meanings.of('tw', ['丁', '庚', '辛', '壬', '癸']).entries()].map(([f, m]) => labelOf(ui, f, m));
-		assert.equal(new Set([...all, ui.official, ui.dictionary, ui.same]).size, 8, language);
+		assert.equal(new Set([...all, ui.official, ui.dictionary, ui.common, ui.same]).size, 9, language);
 		assert.ok(all.every(Boolean), language);
 	}
 });

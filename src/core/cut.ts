@@ -14,6 +14,8 @@ const TABLE_WORD = 125;
 const LONGER = 20;
 // How much more the cut that keeps a word must cost before the word gives way.
 const MARGIN = 15;
+// The same for a word far more often two (decision 114): 楼|道里 costs little more than 楼道|里.
+const MARGIN_TWO = 1;
 // What a word of the user's own costs (src/core/own.ts): as much as one of the list that is not common.
 const OWN_WORD = 110;
 
@@ -21,11 +23,13 @@ export class Vocabulary {
 	private readonly costs = new Map<string, number>();
 	private readonly longest: number;
 	private readonly alone: ReadonlySet<string>;
+	private readonly two: ReadonlySet<string>;
 
 	// `text` is the table: a cost and its words a row. `alone` are the characters whose usual form can be trusted
-	// where they stand alone.
-	constructor(text: string, alone: ReadonlySet<string>) {
+	// where they stand alone, `two` what looks like a word and is far more often two.
+	constructor(text: string, alone: ReadonlySet<string>, two: ReadonlySet<string>) {
 		this.alone = alone;
+		this.two = two;
 		let longest = 1;
 		for (const line of text.split('\n')) {
 			if (!line || line.startsWith('#')) continue;
@@ -51,11 +55,26 @@ export class Vocabulary {
 
 	// Tells which words of a table give way in a text.
 	yielding(chars: readonly string[], table: Table): (start: number, end: number, row: TableRow) => boolean {
+		return this.giving(table, chars, () => chars);
+	}
+
+	// The same for Traditional text, which is cut as it would be in Simplified characters (`simplified`). Only words that
+	// change a character the text may well have right give way: the 制 of 科研|制度 is not the stray one of 研制 (decision 110).
+	strays(chars: readonly string[], table: Table, simplified: () => readonly string[]): (start: number, end: number, row: TableRow) => boolean {
+		const alone = (c: string): string => table.get(c)?.out[0] ?? c;
+		const gives = this.giving(table, chars, simplified);
+		return (start, end, row) => {
+			const changed = [...row.out.keys()].filter(i => row.out[i] !== alone(chars[start + i]!));
+			return changed.length > 0 && changed.every(i => alone(chars[start + i]!) === chars[start + i]) && gives(start, end, row);
+		};
+	}
+
+	private giving(table: Table, chars: readonly string[], cutBy: () => readonly string[]): (start: number, end: number, row: TableRow) => boolean {
 		let made: Cut | null = null;
 		// Whether a character of a word is written otherwise in it than alone.
 		const otherwise = (row: TableRow, from: number, i: number): boolean => row.out[i - from] !== (table.get(chars[i]!)?.out[0] ?? chars[i]);
 		return (start, end, row) => {
-			const cut = (made ??= new Cut(chars, this.costs, this.longest));
+			const cut = (made ??= new Cut(cutBy(), this.costs, this.longest));
 			const across = cut.across(start, end);
 			if (!across.length) return false;
 			const claimed = [...row.out.keys()].map(i => start + i).filter(i => otherwise(row, start, i));
@@ -69,7 +88,7 @@ export class Vocabulary {
 						return other !== null && [...other.out.keys()].some(i => otherwise(other, from, from + i));
 					});
 			if (!gives) return false;
-			return cut.extra(start, end) >= MARGIN;
+			return cut.extra(start, end) >= (this.two.has(chars.slice(start, end).join('')) ? MARGIN_TWO : MARGIN);
 		};
 	}
 }
