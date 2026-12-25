@@ -1,16 +1,18 @@
-// The plugin's decisions that need no Obsidian: which ranges to convert, what a confirmation row
-// shows, what the user's choices write and how many characters change. Kept apart from the
+// The plugin's decisions that need no Obsidian: which ranges to convert, what is looked over after it, what a
+// row of the window shows, what the user's choices write and how many characters change. Kept apart from the
 // interface so that tests run them in Node.
 
 import { chosenText, writtenText } from '../core/convert.ts';
 import type { Piece, Target } from '../core/convert.ts';
 import type { Script } from '../core/detect.ts';
-import { groupPlaces } from '../core/place.ts';
-import type { DoubtRow, Place } from '../core/place.ts';
+import type { Meaning } from '../core/meanings.ts';
+import { groupPlaces, unique } from '../core/place.ts';
+import type { Place } from '../core/place.ts';
 import type { Doubt } from '../core/review.ts';
 import { isHan } from '../core/han.ts';
 import type { OwnWord } from '../core/own.ts';
 import type { Range } from '../core/segment.ts';
+import type { UiStrings } from './i18n.ts';
 
 export type { Script, Target };
 
@@ -33,47 +35,57 @@ export function placeIndex(pieces: readonly Piece[]): Map<Place, { piece: Piece;
 	return map;
 }
 
-// One thing the confirmation window asks about: a text of the note the converter cannot settle, at
-// the places where it cannot. Each place keeps its own choice (decision 68).
+// A row of the window: a text of the note that may be written otherwise, at its places. Each place keeps its
+// own choice (decision 68).
 export interface Question {
 	places: Place[];
 	// The forms of all the places, the first place's written form first.
 	choices: string[];
-	gloss: string;
+	// What the places were written for.
+	targets: Target[];
+	// The converter could not settle it (decision 59); the others are only wrong now and then.
+	undecided: boolean;
 }
 
-// The questions of a conversion (decision 59: only real doubt). Where the same text is settled by
-// what stands beside it, that place is not part of the question: an answer does not change it.
-export function questionsOf(rows: readonly DoubtRow[]): Question[] {
-	return rows.filter(r => !r.folded).map(r => {
-		const places = r.places.filter(p => !p.folded);
-		return { places, choices: [...new Set(places.flatMap(p => p.choices))], gloss: r.gloss };
-	});
+// A place to look over in text already written.
+export interface Listed extends Doubt {
+	undecided: boolean;
+	target: Target;
 }
 
-// The rows of the list to look over (core/review.ts): the words most often written wrong first.
-export function doubtsOf(pieces: readonly Piece[]): Question[] {
-	const rate = (places: readonly Place[]): number => Math.max(...places.map(p => (p as Partial<Doubt>).rate ?? 0));
-	return questionsOf(groupPlaces(pieces.flatMap(p => p.places))).sort((a, b) => rate(b.places) - rate(a.places));
+// The rows of the window: first what the converter could not settle, in the order of the note, then the words
+// most often written wrong (core/review.ts). The same text settled at one place and not at another is a row in each.
+export function rowsOf(pieces: readonly Piece[]): Question[] {
+	const places = pieces.flatMap(p => p.places).filter(p => !p.folded) as Array<Place & Partial<Listed>>;
+	const rate = (places: ReadonlyArray<Partial<Doubt>>): number => Math.max(...places.map(p => p.rate ?? 0));
+	const rows = (undecided: boolean): Question[] => groupPlaces(places.filter(p => !!p.undecided === undecided)).map(r => ({
+		places: r.places,
+		choices: r.choices,
+		targets: unique((r.places as Array<Partial<Listed>>).flatMap(p => p.target ?? [])),
+		undecided,
+	}));
+	return [...rows(true), ...rows(false).sort((a, b) => rate(b.places) - rate(a.places))];
 }
 
-// A conversion as it was written: the user's choices, where a position of the note went, and the ranges
-// converted, as they are now.
+// A conversion as it was written: where a position of the note went, and the ranges converted, as they are now.
 export interface Written {
 	pieces: readonly Piece[];
-	choices: ReadonlyMap<Piece, ReadonlyMap<number, string>>;
 	moved: (position: number) => number;
 	ranges: readonly Range[];
 }
 
 // Where a piece stands now, and its characters: of a wikilink given an alias, the alias.
-function now({ choices, moved }: Written, piece: Piece): { from: number; to: number; chars: string[] } {
-	const text = chosenText(piece, choices.get(piece));
-	const from = moved(piece.from) + writtenText(piece, choices.get(piece)).length - text.length;
-	return { from, to: from + text.length, chars: [...text] };
+function now({ moved }: Written, piece: Piece): { from: number; to: number; chars: string[] } {
+	const from = moved(piece.from) + writtenText(piece).length - piece.output.length;
+	return { from, to: from + piece.output.length, chars: [...piece.output] };
 }
 
-const length = (chars: readonly string[], end: number): number => chars.slice(0, end).join('').length;
+// Where each character begins, and where the last one ends: a piece can be a whole long note, with a word a line.
+export function offsets(chars: readonly string[]): number[] {
+	const out = [0];
+	for (const c of chars) out.push(out.at(-1)! + c.length);
+	return out;
+}
 
 // The stretches written from Simplified text, whose words are looked over by how often they are written wrong
 // (core/review.ts). The marks and links between two pieces belong to a stretch; what was not converted, text of
@@ -93,77 +105,109 @@ export function fromSimplified(written: Written): Range[] {
 	return out;
 }
 
-// Text of another script has its author's own characters: only the places where the converter knew another form
-// and did not ask are looked over.
-export function untold(written: Written): Piece[] {
-	return written.pieces.filter(p => p.converts && p.script !== 's').flatMap(piece => {
+// What a conversion leaves to look over, where it stands in the note as written: the places the converter could not
+// settle; the words that `looked` holds (core/review.ts), read from the stretches written from Simplified text; and
+// the places where the converter knew another form, which those words do not cover. A place in both has the forms of
+// both.
+export function toLookOver(looked: readonly Piece[], written: Written): Piece[] {
+	const undecided: Range[] = [];
+	const others = new Map<string, readonly string[]>();
+	const spans = (piece: Piece): number[] => offsets([...piece.source]).map(n => piece.from + n);
+	const words = looked.flatMap(piece => {
+		const at = spans(piece);
+		return piece.places.map(p => ({ from: at[p.start]!, to: at[p.end]! }));
+	}).sort((x, y) => x.from - y.from);
+	const covered = (from: number, to: number): boolean => {
+		let low = 0;
+		let high = words.length;
+		while (low < high) {
+			const mid = (low + high) >> 1;
+			if (words[mid]!.to > from) high = mid;
+			else low = mid + 1;
+		}
+		return !!words[low] && words[low]!.from < to;
+	};
+	const known = written.pieces.flatMap(piece => {
 		const { from, to, chars } = now(written, piece);
-		const places = piece.places.filter(p => p.folded && p.kind !== 'rare').map(p => {
+		const at = offsets(chars);
+		// How often a single character of Simplified text is wrong is measured: those words are enough.
+		const listed = (p: Place): boolean => piece.converts && p.kind !== 'rare' && (piece.script !== 's' || p.end - p.start > 1);
+		const places = piece.places.filter(p => !p.folded || listed(p)).flatMap((p): Array<Omit<Listed, 'target'>> => {
 			const form = chars.slice(p.start, p.end).join('');
-			return { ...p, source: form, choices: [...new Set([form, ...p.choices])], folded: false };
+			const start = from + at[p.start]!;
+			const end = from + at[p.end]!;
+			const choices = [...new Set([form, ...p.choices])];
+			if (!p.folded) undecided.push({ from: start, to: end });
+			else if (covered(start, end)) {
+				others.set(`${start} ${end}`, choices);
+				return [];
+			}
+			return [{ ...p, source: form, choices, folded: false, rate: 0, undecided: !p.folded }];
 		});
-		const text = chars.join('');
-		return places.length ? [{ ...piece, from, to, source: text, output: text, places, wikilink: text === piece.source ? piece.wikilink : null }] : [];
+		return places.length ? [{ ...piece, from, to, source: piece.output, places, wikilink: piece.output === piece.source ? piece.wikilink : null }] : [];
 	});
+	const rest = looked.map(piece => {
+		const at = spans(piece);
+		return { ...piece, places: piece.places.filter(p => !undecided.some(r => at[p.start]! < r.to && r.from < at[p.end]!)).map(p => ({ ...p, choices: [...new Set([...p.choices, ...others.get(`${at[p.start]} ${at[p.end]}`) ?? []])] })) };
+	});
+	return [...known, ...rest].filter(piece => piece.places.length).sort((x, y) => x.from - y.from);
 }
 
-// What the user was asked about is settled: the pieces without those places.
-export function unsettled(pieces: readonly Piece[], written: Written): Piece[] {
-	const settled = written.pieces.flatMap(piece => {
-		const asked = piece.places.filter(p => !p.folded);
-		if (!asked.length) return [];
-		const { from, chars } = now(written, piece);
-		return asked.map(p => ({ from: from + length(chars, p.start), to: from + length(chars, p.end) }));
-	});
-	if (!settled.length) return [...pieces];
-	return pieces.map(piece => {
-		const chars = [...piece.source];
-		return { ...piece, places: piece.places.filter(p => !settled.some(r => piece.from + length(chars, p.start) < r.to && r.from < piece.from + length(chars, p.end))) };
-	});
+// What to say of each choice of a row. A row can hold places written for two targets, by two conversions: what is
+// official for the one may not be for the other, and then they only mean the same.
+export function meaningsOf({ choices, targets }: Question, of: (target: Target, forms: readonly string[]) => Map<string, Meaning[]>): Map<string, Meaning[]> {
+	const [first, ...others] = targets.map(target => of(target, choices));
+	return new Map([...first ?? []].map(([choice, list]) => {
+		const agree = others.every(o => o.get(choice)?.[0]?.kind === list[0]?.kind);
+		return [choice, agree || !list.some(m => m.kind === 'official' || m.kind === 'dictionary') ? list : [{ kind: 'same' }]];
+	}));
 }
 
-// The meanings a row's gloss gives, by character ("颱：台风；臺：平台、讲台") or by word ("髮卡：头发饰物").
-export function glossMeanings(gloss: string): Map<string, string> {
-	const map = new Map<string, string>();
-	for (const part of gloss.split('；')) {
-		const at = part.indexOf('：');
-		if (at <= 0) continue;
-		const form = part.slice(0, at).trim();
-		const meaning = part.slice(at + 1).trim();
-		if (form && meaning && !map.has(form)) map.set(form, meaning);
-	}
-	return map;
-}
+// Whether what is said of a row's choices tells them apart, not only that they mean the same.
+export const tellsApart = (meanings: ReadonlyMap<string, readonly Meaning[]>): boolean => [...meanings.values()].some(list => list.some(m => 'char' in m));
 
-// The meaning of one choice: the word's own, else its glossed characters where it differs from the
-// other choices.
-export function meaningOf(choice: string, choices: readonly string[], meanings: ReadonlyMap<string, string>): string {
-	const whole = meanings.get(shownForm(choice));
-	if (whole) return whole;
-	const cps = [...choice];
-	const found: string[] = [];
-	cps.forEach((c, i) => {
-		if (!choices.some(o => [...o][i] !== c)) return;
-		const m = meanings.get(c);
-		if (m && !found.includes(m)) found.push(m);
-	});
-	return found.join('；');
+// That in the interface's words. A form of several characters says which of them it speaks of.
+export function labelOf(ui: UiStrings['meaning'], choice: string, meanings: readonly Meaning[]): string {
+	const alone = [...shownForm(choice)].length === 1;
+	return meanings.map(m => {
+		const text = m.kind === 'words' ? ui.words(m.words) : m.kind === 'usual' ? ui.usual(m.usual) : ui[m.kind];
+		return alone || !('char' in m) ? text : ui.of(m.char, text);
+	}).join(ui.and);
 }
 
 // The Han characters of a choice, as the window shows it: formatting marks a place crosses stay in
 // the note, untouched, and are not shown.
 export const shownForm = (choice: string): string => [...choice].filter(isHan).join('');
 
+// How much of a line is read beside a piece.
+const BESIDE = 200;
+
+// What stands on the same line of the note before and after a piece, as it reads: a piece ends where bold text or a
+// link begins, and the sentence goes on.
+export function besideOf(note: string, piece: { from: number; to: number }): { before: string; after: string } {
+	const read = (text: string): string => text
+		.replace(/!?\[\[(?:[^\]|\n]*\|)?([^\]\n]*)\]\]/g, '$1')
+		.replace(/!?\[([^[\]\n]*)\]\([^()\n]*\)/g, '$1')
+		.replace(/\*+|~~|==|`+/g, '');
+	const before = note.slice(Math.max(0, piece.from - BESIDE), piece.from);
+	const after = note.slice(piece.to, piece.to + BESIDE);
+	return {
+		before: read(before.slice(before.lastIndexOf('\n') + 1).replace(/!?\[(?:\[(?:[^\]|]*\|)?)?$/, '')),
+		after: read(after.split('\n', 1)[0]!.replace(/^(?:\]\([^()]*\)|\]\])/, '')),
+	};
+}
+
 // What stands around a place in its piece's text, given as code points: a few characters each side,
 // on one line. A mark that ends the place (a comma that leaves 后 open) is not shown in it, so it
 // comes first in what follows.
-export function contextOf(out: readonly string[], place: Place, width = 10): { before: string; after: string; cutBefore: boolean; cutAfter: boolean } {
+export function contextOf(out: readonly string[], place: Place, width = 10, beside = { before: '', after: '' }): { before: string; after: string; cutBefore: boolean; cutAfter: boolean } {
 	const line = (s: string[]): string => s.join('').replace(/\s*\n\s*/g, ' ');
-	const from = Math.max(0, place.start - width);
-	const to = Math.min(out.length, place.end + width);
 	let end = place.end;
 	while (end > place.start + 1 && !isHan(out[end - 1]!)) end--;
-	return { before: line(out.slice(from, place.start)), after: line(out.slice(end, to)), cutBefore: from > 0, cutAfter: to < out.length };
+	const before = [...beside.before, ...out.slice(0, place.start)];
+	const after = [...out.slice(end), ...beside.after];
+	const to = place.end - end + width;
+	return { before: line(before.slice(-width)), after: line(after.slice(0, to)), cutBefore: before.length > width, cutAfter: after.length > to };
 }
 
 // The user's choices as the core takes them: by piece, by place index.
@@ -193,11 +237,11 @@ export function changedCount(pieces: readonly Piece[], choices: ReadonlyMap<Piec
 
 // The characters written in an extension block's form where the note had none: standard Simplified
 // forms of rare characters, which some fonts cannot show (decisions 38, 59). Each once, in order.
-export function extensionForms(pieces: readonly Piece[], choices: ReadonlyMap<Piece, ReadonlyMap<number, string>> = new Map()): string[] {
+export function extensionForms(pieces: readonly Piece[]): string[] {
 	const forms = new Set<string>();
 	for (const p of pieces) {
 		const source = [...p.source];
-		[...chosenText(p, choices.get(p))].forEach((c, i) => {
+		[...p.output].forEach((c, i) => {
 			if (isHan(c) && c.length > 1 && source[i]!.length === 1) forms.add(c);
 		});
 	}
@@ -214,6 +258,19 @@ export function sourceScripts(pieces: readonly Piece[]): Script[] {
 }
 
 const SCRIPTS = SCRIPT_ORDER;
+
+// The conversions, in the order of the menus: all are commands, and the user says which the menus show, at
+// first those most people need (decision 101).
+export type Command = 's' | 't' | 'jp' | 'old' | 'kr';
+export const CONVERSIONS: readonly Command[] = ['s', 't', 'jp', 'old', 'kr'];
+const SHOWN: readonly Command[] = ['s', 't', 'jp'];
+
+/** Which of them the menus show, from the settings as saved, whatever was saved. */
+export function menuOf(data: unknown): Record<Command, boolean> {
+	const saved = (data ?? {}) as Partial<Record<Command, unknown>>;
+	const shown = (key: Command): boolean => (typeof saved[key] === 'boolean' ? saved[key] : SHOWN.includes(key));
+	return { s: shown('s'), t: shown('t'), jp: shown('jp'), old: shown('old'), kr: shown('kr') };
+}
 
 // The user's words as saved, whatever was saved: three strings each, without the empty ones.
 export function ownWordsOf(saved: unknown): OwnWord[] {

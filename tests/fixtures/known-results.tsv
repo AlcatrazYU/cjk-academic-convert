@@ -28,12 +28,11 @@ asks.corpus:40	to-hk	trap 0	folded unoffered	蒙對 want 矇對
 asks.corpus:40	to-tw	trap 0	folded unoffered	蒙對 want 矇對
 asks.corpus:42	to-gov	trap 0	listed	幹枝 want 乾枝
 plain.corpus:11	to-gov	trap 0	silent unoffered	才 want 纔
-plain.corpus:13	to-gov	trap 1	silent unoffered	衝 want 沖
+plain.corpus:13	to-gov	trap 1	folded unoffered	衝 want 沖
 plain.corpus:6	to-gov	trap 0	folded	面 want 麵
 plain.corpus:6	to-hk	trap 0	folded	面 want 麪
 plain.corpus:6	to-jp	trap 0	folded	面 want 麺
 plain.corpus:6	to-tw	trap 0	folded	面 want 麵
-surname.corpus:17	to-jp	trap 1	folded	卜 want 蔔
 surname.corpus:24	to-jp	trap 0	folded	哲 want 喆
 surname.corpus:27	to-jp	trap 0	folded	哲 want 喆
 surname.corpus:4	to-gov	trap 0	folded	於 want 于

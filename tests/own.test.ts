@@ -1,4 +1,4 @@
-// The user's own characters and words (decision 85). Names and sentences invented.
+// The user dictionary (decision 85). Names and sentences invented.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

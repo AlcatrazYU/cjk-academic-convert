@@ -32,6 +32,9 @@ const WAYS: Record<Target, string[]> = {
 	tw: ['s2tw', 't2tw', 'jp2t t2tw', 'jp2t s2tw', 's2t jp2t t2tw'],
 	hk: ['s2hk', 't2hk', 'jp2t t2hk', 'jp2t s2hk', 's2t jp2t t2hk'],
 	jp: ['t2jp', 's2t t2jp'],
+	mo: [],
+	old: [],
+	kr: [],
 };
 const opencc = (way: string, text: string): string => way.split(' ').reduce((t, config) => theirs.convert(config, t), text);
 const targetOf = (direction: string): Target => TARGETS[direction] ?? (direction.split('2')[1] as Target);

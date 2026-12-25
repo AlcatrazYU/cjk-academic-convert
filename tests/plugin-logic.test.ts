@@ -4,12 +4,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Converter, edits, typedChoice, writtenText } from '../src/core/convert.ts';
-import type { Piece } from '../src/core/convert.ts';
-import { groupPlaces } from '../src/core/place.ts';
+import type { Piece, Target } from '../src/core/convert.ts';
 import type { Place } from '../src/core/place.ts';
 import { Tables } from '../src/core/tables.ts';
 import { LANGUAGES, uiStrings } from '../src/plugin/i18n.ts';
-import { changedCount, choicesByPiece, contextOf, extensionForms, glossMeanings, meaningOf, placeIndex, questionsOf, selectionRanges, shownForm, sourceScripts } from '../src/plugin/logic.ts';
+import { besideOf, changedCount, choicesByPiece, contextOf, extensionForms, labelOf, meaningsOf, placeIndex, rowsOf, selectionRanges, shownForm, sourceScripts, tellsApart } from '../src/plugin/logic.ts';
 import { readData, rowsFor } from './support/data.ts';
 
 const converter = new Converter(new Tables(readData));
@@ -21,13 +20,15 @@ test('selections become ordered ranges, empty ones dropped and overlaps joined',
 	assert.deepEqual(selectionRanges([{ from: 4, to: 4 }]), []);
 });
 
-test('a gloss gives each form its meaning, and a choice the meaning of what sets it apart', () => {
-	const meanings = glossMeanings('颱：台风；臺：平台、讲台');
-	assert.deepEqual([...meanings], [['颱', '台风'], ['臺', '平台、讲台']]);
-	assert.equal(meaningOf('颱風', ['颱風', '臺風'], meanings), '台风');
-	assert.equal(meaningOf('臺風', ['颱風', '臺風'], meanings), '平台、讲台');
-	assert.equal(meaningOf('台風', ['颱風', '台風'], meanings), '');
-	assert.deepEqual([...glossMeanings('')], []);
+test('what is said of a row written for two targets holds for both: official for one only is not said', () => {
+	const row = (targets: Target[], choices: string[]) => meaningsOf({ places: [], choices, targets, undecided: false }, (target, forms) => converter.meaningsOf(target, forms));
+	const kinds = (targets: Target[], ...choices: string[]) => [...row(targets, choices).values()].map(m => m[0]!.kind);
+	assert.deepEqual(kinds(['tw'], '家具', '傢俱'), ['official', 'same']);
+	assert.deepEqual(kinds(['tw', 'gov'], '家具', '傢俱'), ['same', 'same']);
+	assert.deepEqual(kinds(['tw', 'hk'], '家具', '傢俱'), ['official', 'same']);
+	assert.deepEqual(kinds([], '家具', '傢俱'), []);
+	assert.equal(tellsApart(row(['tw'], ['家具', '傢俱'])), false);
+	assert.equal(tellsApart(row(['tw'], ['製', '制'])), true);
 });
 
 test('the window shows a choice without the formatting marks it crosses', () => {
@@ -54,10 +55,25 @@ test('a row shows the comma its place ends with after the marked word', () => {
 	assert.equal(`${ctx.before}[${shownForm(place.choices[0]!)}]${ctx.after}`, '他拜見[漢武帝後]，回到家鄉。');
 });
 
+test('the sentence around a word goes on past bold text and links, and ends with the line', () => {
+	const shown = (note: string, word: string): string => {
+		const from = note.indexOf(word);
+		const [piece] = converter.convertText('tw', word);
+		const place = { ...piece!.places[0]!, start: 0, end: [...word].length };
+		const ctx = contextOf([...word], place, 5, besideOf(note, { from, to: from + word.length }));
+		return `${ctx.cutBefore ? '…' : ''}${ctx.before}[${word}]${ctx.after}${ctx.cutAfter ? '…' : ''}`;
+	};
+	assert.equal(shown('上一行\n風吹過**亂髮**，他沒說話。\n下一行', '亂髮'), '風吹過[亂髮]，他沒說話…');
+	assert.equal(shown('他見到[亂髮](https://example.com/a)的人', '亂髮'), '他見到[亂髮]的人');
+	assert.equal(shown('見[[頁面|亂髮]]與==標記==之後', '亂髮'), '見[亂髮]與標記之後');
+	assert.equal(shown('先看[書目](https://example.com/b)再說*亂髮*', '亂髮'), '…看書目再說[亂髮]');
+	assert.equal(shown('亂髮', '亂髮'), '[亂髮]');
+});
+
 test('each place of a question keeps its own choice, and the count of changed characters follows them (decision 68)', () => {
 	const text = '他一头乱发，乱发遮住了眼睛。';
 	const conversion = converter.convert('gov', text, plain(text));
-	const question = questionsOf(conversion.rows).find(q => q.places[0]!.source === '乱发')!;
+	const question = rowsOf(conversion.pieces).find(q => q.places[0]!.source === '乱发')!;
 	assert.ok(question, '乱发 is asked');
 	assert.equal(question.places.length, 2);
 	const index = placeIndex(conversion.pieces);
@@ -81,26 +97,26 @@ test('a question leaves out the places of the same text that need no asking (dec
 	const place = (start: number, folded: boolean, choices: string[]): Place => ({ start, end: start + 1, source: '甲', choices, kind: 'multiple', folded, gloss: '' });
 	const settled = place(0, true, ['乙', '丙']);
 	const asked = [place(3, false, ['乙', '丙']), place(6, false, ['丙', '丁'])];
-	const [question, ...none] = questionsOf(groupPlaces([settled, ...asked]));
+	const rows = (places: Place[]) => rowsOf([{ ...converter.convertText('tw', '甲')[0]!, places }]);
+	const [question, ...none] = rows([settled, ...asked]);
 	assert.equal(none.length, 0);
 	assert.deepEqual(question!.places, asked);
 	assert.deepEqual(question!.choices, ['乙', '丙', '丁']);
-	assert.deepEqual(questionsOf(groupPlaces([settled])), []);
+	assert.deepEqual(rows([settled]), []);
 });
 
-test('every asked row says what each of its choices means, by word or by character (decision 59)', () => {
+test('every text asked about has something said of each of its choices, by word or by character (decisions 59 and 90)', () => {
 	const TARGETS = { s2gov: 'gov', s2tw: 'tw', s2hk: 'hk', s2jp: 'jp', t2gov: 'gov', t2s: 's', jp2t: 'tw' } as const;
 	const silent: string[] = [];
 	let checked = 0;
 	for (const [scheme, target] of Object.entries(TARGETS)) {
 		for (const r of rowsFor(scheme)) {
-			// Personal names no dictionary settles have two forms and no meanings to tell apart.
-			if (!r.doubt || r.action === 'surname' || r.action === 'general' || !r.gloss) continue;
+			if (!r.doubt) continue;
 			for (const p of converter.convertText(target, r.source, 0, scheme.startsWith('s') ? 's' : scheme.startsWith('t') ? 't' : 'j')) {
 				for (const q of p.places) {
-					if (q.folded || q.kind !== 'multiple' || !q.gloss) continue;
+					if (q.folded) continue;
 					checked++;
-					for (const c of q.choices) if (!meaningOf(c, q.choices, glossMeanings(q.gloss))) silent.push(`${target} ${r.source}: ${c}`);
+					for (const [c, m] of converter.meaningsOf(target, q.choices)) if (!labelOf(LANGUAGES.zh!.meaning, c, m)) silent.push(`${target} ${r.source}: ${c}`);
 				}
 			}
 		}

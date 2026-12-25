@@ -8,7 +8,18 @@ zhe	着			35	the particle
 zhe-before	不 得			34	before 著 these show the particle too (睡不著), when the script is guessed
 surname-title	先生 女士 小姐 太太 夫人 老师 老師 教授 博士 同学 同學 师傅 師傅 师父 師父 医生 醫生 医师 醫師 大夫 律师 律師 经理 經理 总经理 總經理 老板 老闆 董事长 董事長 总裁 總裁 主任 局长 局長 处长 處長 科长 科長 厅长 廳長 院长 院長 校长 校長 所长 所長 社长 社長 会长 會長 市长 市長 县长 縣長 省长 省長 镇长 鎮長 村长 村長 队长 隊長 班长 班長 将军 將軍 教练 教練 编辑 編輯 记者 記者 导演 導演 护士 護士 工程师 工程師 秘书 秘書 祕書 助理 同志 阿姨 叔叔 伯伯 爷爷 爺爺 奶奶 大哥 大姐 大爷 大爺 大妈 大媽 大叔 大娘 氏 某			44	after a character, shows it is a surname; 主席 委员 书记 often follow 党, so they are left out
 surname-title	部长 部長		期大时時久年远遠达達得住驻駐会會于於	74	干部|长期, not 干|部长
-surname-title	姓		名氏	44	涂姓, not 姓名 or 姓氏
+surname-title	姓	种	名氏	44	涂姓, not 姓名 or 姓氏; nor 种姓 (caste)
+surname-title	哥	丑么云党只台后咸夸干征斗种尸岳里松冲	伦本德斯	98	于哥, not 于哥伦比亚; not after a character that is seldom a surname there (干哥, 后妈 are words)
+surname-title	姐	丑么云党只台后咸夸干征斗种尸岳里松冲	妹姐	98	as above: 姐
+surname-title	叔 婶 嬸 嫂	丑么云党只台后咸夸干征斗种尸岳里松冲	本父侄	98	as above: 叔
+surname-title	伯	丑么云党只台后咸夸干征斗种尸岳里松冲	父利克明尔爾南罗羅林恩鱼魚牙夷乐樂	98	as above: 伯
+surname-title	妈 媽	丑么云党只台后咸夸干征斗种尸岳里松冲	祖妈媽	98	as above: 妈
+surname-title	爸	丑么云党只台后咸夸干征斗种尸岳里松冲	爸	98	as above: 爸
+surname-title	总 總	丑么云党只台后咸夸干征斗种尸岳里松冲	部督体體量数數统統额額公则則的之是算会會能要想觉覺有支书書计計共结結和合理局	98	as above: 总
+surname-title	总监 總監 总编 總編	丑么云党只台后咸夸干征斗种尸岳里松冲		98	as above: 总监
+surname-title	导 導	丑么云党只台后咸夸干征斗种尸岳里松冲	致师師弹彈体體入向论論言航游遊轨軌线線电電管出读讀火热熱盲	98	as above: 导
+surname-title	工	涂丑么云党只台后咸夸干征斗种尸岳里松冲	作业業厂廠程地人商会會具艺藝学學序农農资資期部读讀匠时時件整伤傷党黨兵	98	as above: 工
+surname-title	队 隊	丑么云党只台后咸夸干征斗种尸岳里松冲	伍列员員友形长長	98	as above: 队
 surname-mark	姓	百		44	before a character, shows it is a surname (姓涂), not in 百姓
 surname-before	的 和 与 與 跟 及 请 請 问 問 叫 找 是 给 給 让 讓 被 把			44	a surname may stand after these; after another character it is not read as one (这种老师, 对于老师)
 vernacular	的 了 这 這 们 們 嗎 吗 呢 吧 很 什麼 什么 沒有 没有			59	words only vernacular Chinese uses: a stretch with one of them is not classical
@@ -16,6 +27,10 @@ chinese	你 您 她 吧 呢 啊 很 哪 怎 这 吗 嗎 们 們 么 麼 种			62
 chinese	然后 以后 之后 最后 今后 背后 后来 后面			62	后 is Japanese only for an empress
 chinese	里的 里面 里有 裡的 裡有 裏的 裏有			62	里 is Japanese only for a village
 chinese	写着 写在 我把 他把			62	
+chinese	其后 后人 三天后 他只 每天 几百 几千 几十			97	
+chinese	」里 』里 》里 ”里 」后 』后 》后 ”后 在「 在『 在《			97	Chinese puts 里 and 后 after what it quotes, and 在 before it; Japanese does neither
+chinese	了	完終终魅満满校未修投議议読讀結结坂道	解承見见知簡简一意以俊庵海翁誉然得因義义介しすせさとり	97	坐了 吃了, not 完了 終了 了解 or a name (了以 了俊)
+chinese	吃		驚音水緊逆紧惊	97	not 吃驚 吃音 吃水 吃緊
 chinese	我在 他在		レル一二三上下	62	
 chinese	他的	利自		62	not 利他的 自他的
 chinese	我的	自无無		62	not 自我的 無我的
@@ -35,3 +50,18 @@ also-a-word	一并 烟斗 里肌肉 干面粉 制面粉 素日 稷下 专一 表
 numeral	〇 零 一 二 两 三 四 五 六 七 八 九 十 百 千 万 亿			71	a word that ends in two of these is a number, no evidence of where a word ends (三|十里)
 particle-end	了 着 过 得 的			71	after one character these are words of their own (做|了)
 whole-with-particle	为了 除了 极了 罢了 算了 觉得 值得 懂得 记得 使得 免得 获得 取得 难得 不得 只得 舍得 显得 晓得 认得 省得 赢得 博得 求得 所得 心得 应得 接着 跟着 随着 沿着 本着 向着 朝着 沉着 执着 附着 衣着 经过 通过 超过 不过 难过 度过 渡过 路过 透过 好过 罪过 改过 悔过 记过 越过 目的 别的 它的 他的 她的 我的 你的			71	words all the same
+surname-nick	小 老 阿			107	before a surname in the name one is called by: 小于, 老钟, 阿于
+surname-nick-does	说	丑么云党只台后咸夸干征斗种尸岳里松冲	明法服教	107	小于说; what only a person does, after 小 and a surname, whatever stands before them; not 小于说明书
+surname-nick-does	问	丑么云党只台后咸夸干征斗种尸岳里松冲	题卷世	107	as above: 问
+surname-nick-does	笑 哭 叹 喊 骂 哥 姐 叔 婶 嫂 同学 老师 师傅 医生 先生 女士 点头 点点头 点了点 摇头 摇摇头 摇了摇 抬头 抬起头 低头 低着头 转身 起身 站起 坐下 心想 心里 觉得 告诉 递给 接过 打来 打电话 连忙 赶紧 赶忙 急忙 忽然 突然 居然 竟然 果然 终于	丑么云党只台后咸夸干征斗种尸岳里松冲		107	as above
+surname-nick-does	没说 没想 没问 没吭 没理 没笑 没哭 没敢 没告 没有说 没有想 没有问 没有吭 没有理 没有笑 没有哭 没有敢 没有告 不说 不想 不问 不吭 不理 不敢 不肯 不愿 不知道 不高兴 不耐烦 不在乎 不好意 不喜欢 也说 也没 也不 也想 也问 也笑 又说 又问 又笑 还说 还没 还问 就说 就问	丑么云党只台后咸夸干征斗种尸岳里松冲	明	107	as above
+surname-nick-does	没去 没走 没有去 没有走 不去 不走 也去	丑么云党只台后咸夸干征斗种尸岳里松冲钟	明	107	as above; not of a clock (老钟不走了)
+surname-nick-does	来找 来问 来说 来到	丑么云党只台后咸夸干征斗种尸岳里松冲	自源	107	as above; not 小于来自
+surname-nick-does	没来 没有来 不来 也来 又来 来了	丑么云党只台后咸夸干征斗种尸岳里松冲	自源	107	as above; not 小于来自
+surname-nick-does	跟 把	丑么云党只台后咸夸干征斗种尸岳里松冲钟	踪手	107	as above; not of a clock (老钟不走了)
+surname-nick-does	对我 对他 对她 对你 对大家 对老 向我 向他 向她 向大家 向老 和我 和他 和她 和你 和老 和同学	丑么云党只台后咸夸干征斗种尸岳里松冲		107	as above
+surname-nick-begins	没 不	丑么云党只台后咸夸干征斗种尸岳里松冲钟	有同等含足到超少大小计是能可变施加受接处経经参	107	小于没回来; at the start of a sentence or after a mark; not 小于没有施肥的对照组, 小于不等于; not a clock (小钟不走了)
+surname-nick-begins	去 走 跑 来	丑么云党只台后咸夸干征斗种尸岳里松冲钟	年除掉离廊向道步自源流	107	as above; not of a clock (老钟不走了)
+surname-nick-begins	想 听 看 拿 站 坐 躺 吃 喝 睡 写 买 送 回	丑么云党只台后咸夸干征斗种尸岳里松冲	象像定力阈觉台水归声板者护台	107	as above
+surname-nick-begins	认为 以为 知道 喜欢 愿意 同意 答应 决定 打算 准备 负责 主持 参加 介绍 建议 提议 提醒 解释 今天 昨天 明天 后来 刚才 刚刚 刚来 正在 正要 已经 马上 立刻 一听 一看 一边 一直 从来 经常 总是 特别 非常 真的 最近	丑么云党只台后咸夸干征斗种尸岳里松冲	系值的	107	as above
+surname-nick-begins	是我 是他 是她 是你 是个 是老 是班 是同 是新 是从 在家 在学校 在我 在他 在她 在旁 在办 在门 在电 被老 被人 被我 被他 被她 被你 被叫 让我 让他 让她 让你 让大 给我 给他 给她 给你 给大家 给老	丑么云党只台后咸夸干征斗种尸岳里松冲		107	as above; not 小于被试数, 小于给定值

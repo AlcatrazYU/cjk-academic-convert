@@ -3,18 +3,38 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Follow } from '../src/plugin/sheet.ts';
+import { segment } from '../src/core/segment.ts';
+import { Follow, piecesOf, type Found } from '../src/plugin/sheet.ts';
 import { Note } from './support/note.ts';
 
 test('opened again, the list is the one the notice offered, as often as one likes', () => {
 	const note = new Note('至于周末一代，他托人去问。');
-	const rows = note.convert('tw');
+	assert.equal(note.convert('tw'), false, 'nothing opens by itself');
 	assert.equal(note.text, '至於週末一代，他託人去問。');
 	const list = note.list();
-	assert.equal(list.length, rows);
 	assert.ok(list.includes('週末/周末 1'), list.join(' '));
 	assert.deepEqual(note.list(), list);
 	assert.deepEqual(note.list('至於週末一代，他託人去問。'), list, 'the text just converted is still selected');
+});
+
+test('what could not be settled opens the list by itself, and stays first however often it is opened (decision 89)', () => {
+	const note = new Note('这个周末，他一头乱发走进来，乱发又长。');
+	assert.equal(note.convert('tw'), true);
+	const list = note.list();
+	assert.equal(list[0], '亂髮/亂發 2 ?');
+	assert.ok(list.slice(1).every(l => !l.endsWith('?')) && list.includes('週末/周末 1'), list.join(' '));
+	const written = note.text;
+	note.pick('亂髮', '亂發', 1);
+	assert.equal(note.text, '這個週末，他一頭亂髮走進來，亂發又長。');
+	assert.deepEqual(note.list().slice(0, 2), ['亂髮/亂發 1 ?', '亂發/亂髮 1 ?'], 'a choice can be made again');
+	note.undo();
+	assert.equal(note.text, written);
+	assert.deepEqual(note.list(), list);
+	note.undo();
+	assert.equal(note.text, '这个周末，他一头乱发走进来，乱发又长。');
+	assert.deepEqual(note.list(), [], 'the conversion was undone');
+	note.convert('tw', '乱发又长。');
+	assert.deepEqual(note.list().filter(l => l.endsWith('?')), ['亂髮/亂發 1 ?'], 'only what was converted');
 });
 
 test('the note was edited: a word still there is listed where it is now, one that is gone is not', () => {
@@ -165,4 +185,16 @@ test('a word is found by what stands around it, never in another word\'s place',
 	assert.deepEqual(follow.left([{ from: 0, to: 3 }]), [{ from: 4, to: 6 }, { from: 7, to: 8 }]);
 	assert.equal(new Follow('甲乙', '').word(0, 1, ['甲']), null);
 	assert.equal(new Follow('甲乙', '完全不同的话').word(0, 1, ['甲']), null);
+});
+
+test('a very long note without any marks is listed in a moment (one piece holds it all)', () => {
+	const text = '這個週末託人去看展覽，談到詩文的體制。'.repeat(16000);
+	const word = (at: number, forms: string[]): Found => ({ from: at, to: at + 2, word: { forms, kind: 'word', rate: 0, undecided: false }, sheet: { target: 'tw' } }) as unknown as Found;
+	const words = Array.from({ length: 16000 }, (_, i) => word(i * 19 + 2, ['週末', '周末']));
+	const start = performance.now();
+	const { pieces } = piecesOf(text, segment(text, [], [{ from: 0, to: text.length }]), words);
+	assert.ok(performance.now() - start < 3000, `${Math.round(performance.now() - start)} ms`);
+	assert.equal(pieces.length, 1);
+	assert.equal(pieces[0]!.places.length, 16000);
+	assert.equal(pieces[0]!.places.at(-1)!.start, 15999 * 19 + 2);
 });

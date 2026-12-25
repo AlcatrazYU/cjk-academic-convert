@@ -1,31 +1,36 @@
-// The confirmation window (decisions 11, 59 and 68; Internal-6 §4 and §10): one setting row per text
-// the converter cannot settle, built from Obsidian's own parts as onenote-ferry's import window is.
-// The row's name is the text around the place as it will be written, the place highlighted; its
-// description says why it is asked; its controls are a pencil button to type one's own form and a
-// dropdown of the forms, each with its meaning. A text at several places has one row that changes
-// them all, and an arrow that opens a row for each. The footer says what will happen, with one
-// button to do it; the close button or Esc writes nothing.
+// The one window (decisions 59, 68, 87 to 89; Internal-6 §4 and §10): what to look over in text already
+// converted, built from Obsidian's own parts as onenote-ferry's import window is. First a setting row per
+// text the converter could not settle, then, behind one line, the words that are wrong now and then.
+// The row's name is the text around the place as it is written, the place highlighted; its description
+// says why it is asked; its controls are a pencil button to type one's own form and a dropdown of the
+// forms, each with what tells it apart (decision 90). A text at several places has one row that changes them all, and an
+// arrow that opens a row for each. What was chosen counts however the window is closed; its one button
+// also says that the rest was looked at.
 
 import { ButtonComponent, Modal, Notice, Scope, Setting, SettingGroup, setIcon, TextComponent } from 'obsidian';
 import type { App, DropdownComponent } from 'obsidian';
 import { chosenText, typedChoice } from '../core/convert.ts';
 import type { Piece } from '../core/convert.ts';
+import type { Meaning } from '../core/meanings.ts';
 import type { Place } from '../core/place.ts';
 import { isHan } from '../core/han.ts';
 import type { UiStrings } from './i18n.ts';
-import { changedCount, choicesByPiece, contextOf, glossMeanings, meaningOf, placeIndex, shownForm } from './logic.ts';
-import type { Question } from './logic.ts';
+import { besideOf, choicesByPiece, contextOf, labelOf, meaningsOf, placeIndex, shownForm, tellsApart } from './logic.ts';
+import type { Question, Target } from './logic.ts';
 
 export interface ConfirmRequest {
+	/** The text of the note, which the pieces are of. */
+	note: string;
 	pieces: Piece[];
+	/** The rows, what could not be settled first. */
 	questions: Question[];
-	direction: string;
-	/** The list to look over after a conversion, not what must be settled before one: a line a word. */
-	check?: boolean;
-	/** Called when the window has closed, whether anything was chosen or not. */
-	closed?: () => void;
-	/** Called once, on Convert, with the user's choices by piece and place index. */
-	convert: (choices: Map<Piece, Map<number, string>>) => void;
+	/** What tells the forms of a place apart, in text written for a target. */
+	meanings: (target: Target, forms: readonly string[]) => Map<string, Meaning[]>;
+	/**
+	 * Called when the window has closed, with the user's choices by piece and place index, and how many of the
+	 * places that could not be settled they left alone; none if they said it was done.
+	 */
+	closed: (choices: Map<Piece, Map<number, string>>, left: number) => void;
 }
 
 /** The dropdown's value while the places of its row are not written alike. */
@@ -37,6 +42,8 @@ export class ConfirmModal extends Modal {
 	private readonly index: Map<Place, { piece: Piece; index: number }>;
 	/** The chosen form per place, where it is not the one written without asking. */
 	private readonly chosen = new Map<Place, string>();
+	/** The places a form was chosen for, be it the one written. */
+	private readonly touched = new Set<Place>();
 	/** The choices as the core takes them, kept with `chosen`. */
 	private choices = new Map<Piece, Map<number, string>>();
 	/** The pieces' texts as they would be written, by code point, made when a row needs them. */
@@ -46,7 +53,7 @@ export class ConfirmModal extends Modal {
 	private readonly summaryEl: HTMLElement;
 	/** Ends the edit under way, if any (true: keep what was typed). */
 	private endEdit: ((keep: boolean) => void) | null = null;
-	private finished = false;
+	private done = false;
 
 	constructor(app: App, ui: UiStrings, request: ConfirmRequest) {
 		super(app);
@@ -54,16 +61,18 @@ export class ConfirmModal extends Modal {
 		this.request = request;
 		this.index = placeIndex(request.pieces);
 		this.modalEl.addClass('cjk-academic-convert-confirm');
-		this.modalEl.toggleClass('is-check', !!request.check);
-		this.setTitle(request.check ? ui.checkTitle : ui.modalTitle);
-		if (request.check) this.contentEl.createDiv({ cls: 'cjk-academic-convert-intro', text: ui.checkIntro });
+		this.setTitle(ui.checkTitle);
+		const undecided = request.questions.filter(q => q.undecided);
+		const others = request.questions.filter(q => !q.undecided);
+		this.contentEl.createDiv({ cls: 'cjk-academic-convert-intro', text: undecided.length ? ui.askIntro(undecided.reduce((n, q) => n + q.places.length, 0)) : ui.checkIntro });
 		const body = this.contentEl.createDiv('cjk-academic-convert-body');
-		const group = new SettingGroup(body);
-		for (const question of request.questions) group.addSetting(setting => this.question(setting, question));
+		if (undecided.length) this.group(body, undecided);
+		if (undecided.length && others.length) this.more(body, others);
+		else if (others.length) this.group(body, others);
 		const footer = this.contentEl.createDiv('modal-button-container cjk-academic-convert-footer');
 		this.summaryEl = footer.createDiv('cjk-academic-convert-summary');
-		new ButtonComponent(footer).setButtonText(request.check ? ui.checkDone : ui.convert).setCta().onClick(() => this.finish());
-		// Enter converts, as the button does (an edit under way takes Enter for itself).
+		new ButtonComponent(footer).setButtonText(ui.checkDone).setCta().onClick(() => this.finish());
+		// Enter is the button (an edit under way takes Enter for itself).
 		this.scope.register([], 'Enter', evt => {
 			if (evt.isComposing) return;
 			this.finish();
@@ -72,14 +81,57 @@ export class ConfirmModal extends Modal {
 		this.show();
 	}
 
+	private group(parent: HTMLElement, questions: readonly Question[]): void {
+		const group = new SettingGroup(parent);
+		for (const question of questions) group.addSetting(setting => this.question(setting, question));
+	}
+
+	/** The words that are wrong now and then, behind one line: only what could not be settled asks to be read. */
+	private more(parent: HTMLElement, questions: readonly Question[]): void {
+		const rows = createDiv();
+		let open = false;
+		const fold = this.fold(parent, 'cjk-academic-convert-more', () => {
+			open = !open;
+			// The rows are made the first time they are asked for.
+			if (open && !rows.hasChildNodes()) this.group(rows, questions);
+			rows.toggle(open);
+			this.show();
+		});
+		parent.append(rows);
+		this.rows.push(() => fold(open, this.ui.askMore(questions.length, open)));
+	}
+
+	/** A line with an arrow that opens what is under it; answers what brings it up to date. */
+	private fold(parent: HTMLElement, cls: string, toggle: () => void): (open: boolean, text: string) => void {
+		const line = parent.createDiv(`cjk-academic-convert-fold ${cls}`);
+		const arrow = line.createDiv('tree-item-icon collapse-icon');
+		setIcon(arrow, 'right-triangle');
+		const textEl = line.createSpan();
+		// A button the keyboard reaches too: Tab, then Space (Enter is the window's button).
+		line.setAttr('role', 'button');
+		line.tabIndex = 0;
+		line.addEventListener('click', toggle);
+		line.addEventListener('keydown', evt => {
+			if (evt.key !== ' ') return;
+			evt.preventDefault();
+			toggle();
+		});
+		return (open, text) => {
+			arrow.toggleClass('is-collapsed', !open);
+			line.setAttr('aria-expanded', String(open));
+			textEl.setText(text);
+		};
+	}
+
 	/** Brings the whole window up to date with the choices. */
 	private show(): void {
 		this.choices = choicesByPiece(this.chosen, this.index);
 		this.texts.clear();
 		// A row that opens adds the rows of its places, which this goes on to.
 		for (const row of this.rows) row();
-		const { check, questions, direction, pieces } = this.request;
-		this.summaryEl.setText(check ? this.ui.checkSummary(questions.length, this.chosen.size) : this.ui.summary(direction, changedCount(pieces, this.choices)));
+		const { questions } = this.request;
+		const changed = this.chosen.size;
+		this.summaryEl.setText(questions[0]?.undecided ? this.ui.askSummary(changed) : this.ui.checkSummary(questions.length, changed));
 	}
 
 	private textOf(piece: Piece): string[] {
@@ -100,6 +152,7 @@ export class ConfirmModal extends Modal {
 
 	private choose(places: readonly Place[], form: string): void {
 		for (const place of places) {
+			this.touched.add(place);
 			if (form === place.choices[0]) this.chosen.delete(place);
 			else this.chosen.set(place, form);
 		}
@@ -110,10 +163,11 @@ export class ConfirmModal extends Modal {
 		const ui = this.ui;
 		const { places, choices } = question;
 		const first = places[0]!;
-		const meanings = glossMeanings(question.gloss);
-		const labels = new Map(choices.map(c => [c, meaningOf(c, choices, meanings)]));
-		const known = choices.map(c => [shownForm(c), labels.get(c)!] as const).filter(([, m]) => m);
-		if (!this.request.check) setting.setDesc(first.kind === 'own' ? ui.reasonOwn : known.length ? ui.reasonMeanings(known) : first.kind === 'overlap' ? ui.reasonWords : ui.reasonForms);
+		const meanings = meaningsOf(question, this.request.meanings);
+		const labels = new Map(choices.map(c => [c, labelOf(ui.meaning, c, meanings.get(c) ?? [])]));
+		const known = tellsApart(meanings) ? choices.map(c => [shownForm(c), labels.get(c)!] as const).filter(([, m]) => m) : [];
+		if (!question.undecided) setting.settingEl.addClass('cjk-academic-convert-word-row');
+		else setting.setDesc(first.kind === 'own' ? ui.reasonOwn : known.length ? ui.reasonMeanings(known) : first.kind === 'overlap' ? ui.reasonWords : ui.reasonForms);
 		const isOpen = places.length > 1 ? this.opener(setting, question, labels) : () => false;
 		this.row(setting, places, choices, labels, isOpen);
 	}
@@ -122,15 +176,14 @@ export class ConfirmModal extends Modal {
 	 * The line under a row for several places: how many there are, and the arrow that opens a row for
 	 * each. Answers whether it is open.
 	 */
-	private opener(setting: Setting, { places, choices }: Question, labels: ReadonlyMap<string, string>): () => boolean {
-		const line = setting.descEl.createDiv('cjk-academic-convert-places');
-		const arrow = line.createDiv('tree-item-icon collapse-icon');
-		setIcon(arrow, 'right-triangle');
-		const text = line.createSpan();
-		// Places written differently without asking, and a word the user asked to be asked about: open, so that
-		// one row does not hide the others.
-		let open = this.common(places) === MIXED || places[0]!.kind === 'own';
+	private opener(setting: Setting, { places, choices, undecided }: Question, labels: ReadonlyMap<string, string>): () => boolean {
+		// A word the user asked to be asked about is meant one way here and another there: open.
+		let open = places[0]!.kind === 'own';
 		let each: Setting[] = [];
+		const fold = this.fold(setting.descEl, 'cjk-academic-convert-places', () => {
+			open = !open;
+			this.show();
+		});
 		this.rows.push(() => {
 			// The rows are made the first time they are asked for.
 			if (open && !each.length) {
@@ -138,6 +191,7 @@ export class ConfirmModal extends Modal {
 				each = places.map(place => {
 					const row = new Setting(last.parentElement!);
 					row.settingEl.addClass('cjk-academic-convert-place');
+					row.settingEl.toggleClass('cjk-academic-convert-word-row', !undecided);
 					last.after(row.settingEl);
 					last = row.settingEl;
 					this.row(row, [place], choices, labels);
@@ -145,22 +199,7 @@ export class ConfirmModal extends Modal {
 				});
 			}
 			for (const row of each) row.settingEl.toggle(open);
-			arrow.toggleClass('is-collapsed', !open);
-			line.setAttr('aria-expanded', String(open));
-			text.setText(this.ui.places(places.length, !open && this.common(places) !== MIXED));
-		});
-		const toggle = (): void => {
-			open = !open;
-			this.show();
-		};
-		// A button the keyboard reaches too: Tab, then Space (Enter converts).
-		line.setAttr('role', 'button');
-		line.tabIndex = 0;
-		line.addEventListener('click', toggle);
-		line.addEventListener('keydown', evt => {
-			if (evt.key !== ' ') return;
-			evt.preventDefault();
-			toggle();
+			fold(open, this.ui.places(places.length, !open && this.common(places) !== MIXED));
 		});
 		return () => open;
 	}
@@ -194,7 +233,7 @@ export class ConfirmModal extends Modal {
 					setting.setName(shownForm(first.source));
 					return;
 				}
-				const ctx = contextOf(this.textOf(at.piece), first);
+				const ctx = contextOf(this.textOf(at.piece), first, undefined, besideOf(this.request.note, at.piece));
 				setting.setName(createFragment(f => {
 					f.appendText(`${ctx.cutBefore ? '…' : ''}${ctx.before}`);
 					f.createEl('mark', { text: shownForm(this.current(first)) });
@@ -243,16 +282,15 @@ export class ConfirmModal extends Modal {
 	}
 
 	private finish(): void {
-		if (this.finished) return;
 		this.endEdit?.(true);
-		this.finished = true;
+		this.done = true;
 		this.close();
-		this.request.convert(this.choices);
 	}
 
 	onClose(): void {
 		this.endEdit?.(false);
 		this.contentEl.empty();
-		this.request.closed?.();
+		const undecided = this.request.questions.filter(q => q.undecided).flatMap(q => q.places);
+		this.request.closed(this.choices, this.done ? 0 : undecided.filter(p => !this.touched.has(p)).length);
 	}
 }

@@ -1,7 +1,9 @@
 // Decision 44: a Simplified character that is itself a Traditional surname (涂 钟 范) is written as the
 // surname where the text shows it is one. What shows it is in src/data/cues.tsv: a title after it
-// (涂先生), or 姓 before it; and before the character, the start of the text, a character that is not Han
+// (涂先生; some only after characters that are mostly surnames in that place: 于总), or 姓 before it; and before the character, the start of the text, a character that is not Han
 // or one a name may follow, so that 这种老师, 对于老师 are not read as surnames.
+// Decision 107: after 小, 老 or 阿, what a person does shows the name (小于没说话), though the two are a word that
+// means something else (小于: less than); some of it only where no word stands before (数值小于已经…).
 
 import type { Cues } from '../cues.ts';
 import { KEPT } from '../detect.ts';
@@ -12,8 +14,8 @@ import { read } from '../read.ts';
 import type { Column, Written } from '../read.ts';
 import type { Surname } from '../tables.ts';
 
-// The longest title is three characters.
-const TITLE_REACH = 3;
+// The longest title is three characters, and the longest of the words for what a person does.
+const REACH = 3;
 
 // Kept text between (a link's brackets and address, decision 51) is passed over, as a reader passes
 // over it: 姓[涂](…)的人 reads 姓涂的人.
@@ -25,9 +27,10 @@ export function surnameContext(cues: Cues, src: readonly string[], i: number): b
 	const b = back(i - 1);
 	const last = src[b];
 	if (last !== undefined && cues.set('surname-mark').has(last)) return cues.pattern('surname-mark', '', '$').test((src[back(b - 1)] ?? '') + last);
-	if (last !== undefined && isHan(last) && !cues.set('surname-before').has(last)) return false;
-	const after = src.slice(i + 1, i + 8).filter(c => c !== KEPT).slice(0, TITLE_REACH).join('');
-	return cues.pattern('surname-title', '^').test(after);
+	const from = src[i]! + src.slice(i + 1, i + 8).filter(c => c !== KEPT).slice(0, REACH).join('');
+	const apart = (c: string | undefined): boolean => c === undefined || !isHan(c) || cues.set('surname-before').has(c);
+	if (last !== undefined && cues.set('surname-nick').has(last)) return cues.pattern('surname-nick-does', '^.').test(from) || (apart(src[back(b - 1)]) && cues.pattern('surname-nick-begins', '^.').test(from));
+	return apart(last) && cues.pattern('surname-title', '^.').test(from);
 }
 
 // In a surname context the surname is written, the usual form a choice; not where a longer word decided
@@ -41,6 +44,14 @@ export function surnames(rows: ReadonlyMap<string, Surname>, column: Column, w: 
 		if (!isHan(c) || !surnameContext(cues, src, i)) return;
 		const row = rows.get(c);
 		const [surname] = row?.forms ?? [];
+		// The word it is with the character before (小于: less than) is the other reading, and stays a choice.
+		const other = w.places.find(q => q.start < i && q.end === i + 1);
+		if (row && other && out[i] !== surname) {
+			out[i] = surname!;
+			w.basis[i] = 'surname';
+			w.places = w.places.map(q => (q === other ? { ...q, choices: unique([out.slice(q.start, q.end).join(''), ...q.choices]), folded: true } : q));
+			return;
+		}
 		// Written as the surname already (钟教授 鍾教授): nothing to ask (decision 59).
 		if (row && out[i] === surname) {
 			w.places = w.places.map(q => (q.start === i && q.end === i + 1 ? { ...q, folded: true } : q));

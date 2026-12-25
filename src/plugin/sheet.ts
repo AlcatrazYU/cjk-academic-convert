@@ -3,15 +3,16 @@
 // are still there, in the form they have now. So edits, an undo, or a list half done need no case of their own.
 // Kept in memory only.
 
-import { chosenText, writtenText } from '../core/convert.ts';
-import type { Converter, Piece, Target } from '../core/convert.ts';
+import { changesOf, writtenText } from '../core/convert.ts';
+import type { Change, Converter, Piece, Target } from '../core/convert.ts';
 import { countHan } from '../core/han.ts';
 import { convertJoined } from '../core/joined.ts';
 import { unique } from '../core/place.ts';
-import type { PlaceKind } from '../core/place.ts';
-import type { Doubt } from '../core/review.ts';
+import type { Place, PlaceKind } from '../core/place.ts';
 import type { Range, Segmentation } from '../core/segment.ts';
-import type { Written } from './logic.ts';
+import { STANDARDS } from '../core/tables.ts';
+import { offsets } from './logic.ts';
+import type { Listed, Written } from './logic.ts';
 
 const meet = (x: Range, y: Range): boolean => x.from < y.to && y.from < x.to;
 
@@ -362,8 +363,9 @@ export class Follow {
 interface Word extends Range {
 	forms: string[];
 	kind: PlaceKind;
-	gloss: string;
 	rate: number;
+	// The converter could not settle it.
+	undecided: boolean;
 	// The target of a wikilink without an alias it is in: another form is written as the alias (decision 23).
 	link: Range | null;
 }
@@ -380,58 +382,57 @@ export interface Sheet {
 	picked: boolean;
 }
 
-const length = (chars: readonly string[], end: number): number => chars.slice(0, end).join('').length;
-
 // The words of a list, in order; of two that share a character, the first.
 function wordsOf(pieces: readonly Piece[]): Word[] {
-	const words: Word[] = [];
-	for (const piece of pieces) {
-		const chars = [...piece.source];
-		for (const p of piece.places) {
-			const from = piece.from + length(chars, p.start);
-			if (words.length && from < words.at(-1)!.to) continue;
-			words.push({
-				from,
-				to: piece.from + length(chars, p.end),
-				forms: p.choices,
-				kind: p.kind,
-				gloss: p.gloss,
-				rate: (p as Partial<Doubt>).rate ?? 0,
-				link: piece.wikilink ? { from: piece.from, to: piece.to } : null,
-			});
-		}
-	}
-	return words;
+	const words = pieces.flatMap(piece => {
+		const at = offsets([...piece.source]).map(n => piece.from + n);
+		return piece.places.map((p: Place & Partial<Listed>): Word => ({
+			from: at[p.start]!,
+			to: at[p.end]!,
+			forms: p.choices,
+			kind: p.kind,
+			rate: p.rate ?? 0,
+			undecided: p.undecided ?? false,
+			link: piece.wikilink ? { from: piece.from, to: piece.to } : null,
+		}));
+	}).sort((x, y) => x.from - y.from);
+	let end = 0;
+	return words.filter(w => {
+		if (w.from < end) return false;
+		end = w.to;
+		return true;
+	});
 }
 
-// How many rows a list has: the same text is one row (core/place.ts).
-export const rowsOf = (sheet: Sheet): number => new Set(sheet.words.map(w => w.forms[0])).size;
+// Whether something in a list could not be settled: then it is shown without being asked for.
+export const undecided = (sheet: Sheet): boolean => sheet.words.some(w => w.undecided);
 
-// The list of a conversion just written; null if it converted nothing.
-export function sheetOf(target: Target, text: string, pieces: readonly Piece[], { pieces: converted, choices, moved }: Written): Sheet | null {
+// The list of a conversion just written; null if it answers for nothing.
+export function sheetOf(target: Target, text: string, pieces: readonly Piece[], { pieces: converted, moved }: Written): Sheet | null {
 	const words = wordsOf(pieces);
 	const ranges: Range[] = [];
 	const changes: Sheet['changes'] = [];
 	let next = 0;
 	for (const piece of converted) {
-		if (!piece.converts) continue;
-		const chosen = chosenText(piece, choices.get(piece));
 		const start = moved(piece.from);
-		const end = start + writtenText(piece, choices.get(piece)).length;
-		let at = end - chosen.length;
-		ranges.push({ from: at, to: end });
+		const end = start + writtenText(piece).length;
+		let at = end - piece.output.length;
+		if (piece.converts) ranges.push({ from: at, to: end });
+		// Text in the target's script already, but with a word the user wants to be asked about.
+		else if (piece.places.some(p => !p.folded)) ranges.push(...words.filter(w => w.undecided && at <= w.from && w.to <= end).map(({ from, to }) => ({ from, to })));
+		else continue;
 		const inWord = (to: number): boolean => {
 			while (words[next] && words[next]!.to <= at) next++;
 			return !!words[next] && words[next]!.from < to;
 		};
 		if (piece.wikilink) {
 			// What was added is the alias: without it, the bracket comes right after the target.
-			const from = start + piece.source.length;
+			const from = start + (piece.wikilink.target ?? piece.source).length;
 			if (from < end) changes.push({ at: from, was: text[end]!, is: text.slice(from, end + 1), inWord: inWord(end) });
 			continue;
 		}
 		const source = [...piece.source];
-		[...chosen].forEach((is, i) => {
+		[...piece.output].forEach((is, i) => {
 			if (is !== source[i]) changes.push({ at, was: source[i]!, is, inWord: inWord(at + is.length) });
 			at += is.length;
 		});
@@ -532,15 +533,15 @@ function uncovered(ranges: readonly Range[], covered: readonly Range[]): Range[]
 }
 
 // The lists that still hold: text looked over by a standard no longer chosen is looked over again.
-export const holding = (sheets: readonly Sheet[], standard: Target): Sheet[] => sheets.filter(s => s.changes.length || s.target === 'jp' || s.target === standard);
+export const holding = (sheets: readonly Sheet[], standard: Target): Sheet[] => sheets.filter(s => s.changes.length || !(STANDARDS as readonly Target[]).includes(s.target) || s.target === standard);
 
 // The list of selected text the lists of its note do not answer for: text written by hand, or converted before.
 // Null if there is none, or nothing in it; Simplified text has none, since it does not tell what it was.
-export function lookOver(sheets: readonly Sheet[], text: string, selected: readonly Range[], standard: Target, converter: Pick<Converter, 'scriptOf'>, look: (target: Target) => Piece[]): { sheet: Sheet | null; simplified: boolean } {
+export function lookOver(sheets: readonly Sheet[], text: string, selected: readonly Range[], standard: Target, converter: Pick<Converter, 'targetOf'>, look: (target: Target) => Piece[]): { sheet: Sheet | null; simplified: boolean } {
 	const ranges = uncovered(selected, together(sheets, text).covered).filter(r => countHan(text, r.from, r.to));
-	const script = ranges.length ? converter.scriptOf(ranges.map(r => text.slice(r.from, r.to)).join('\n')) : null;
-	if (!ranges.length || script === 's') return { sheet: null, simplified: script === 's' };
-	const target = script === 'j' ? 'jp' : standard;
+	if (!ranges.length) return { sheet: null, simplified: false };
+	const target = converter.targetOf(ranges.map(r => text.slice(r.from, r.to)).join('\n'), standard);
+	if (target === 's') return { sheet: null, simplified: true };
 	const words = wordsOf(look(target)).filter(w => ranges.some(r => meet(w, r)));
 	return { sheet: words.length ? { target, text, ranges, words, changes: [], picked: false } : null, simplified: false };
 }
@@ -555,6 +556,8 @@ export function piecesOf(text: string, segmentation: Segmentation, words: readon
 	]).sort((x, y) => x.from - y.from);
 	const pieces: Piece[] = [];
 	const at = new Map<Piece, Found[]>();
+	// How far into the piece at hand its characters are counted: a piece can be a whole long note.
+	let counted = { upTo: 0, n: 0 };
 	let i = 0;
 	for (const word of words) {
 		const last = pieces.at(-1);
@@ -578,19 +581,21 @@ export function piecesOf(text: string, segmentation: Segmentation, words: readon
 				at.set(piece, []);
 			}
 		}
-		const start = [...text.slice(piece.from, word.from)].length;
+		if (piece !== last) counted = { upTo: piece.from, n: 0 };
+		const start = counted.n + [...text.slice(counted.upTo, word.from)].length;
+		counted = { upTo: word.from, n: start };
 		const form = text.slice(word.from, word.to);
-		const place: Doubt = { start, end: start + [...form].length, source: form, choices: unique([form, ...word.word.forms]), kind: word.word.kind, folded: false, gloss: word.word.gloss, rate: word.word.rate };
+		const { forms, kind, rate, undecided } = word.word;
+		const place: Listed = { start, end: start + [...form].length, source: form, choices: unique([form, ...forms]), kind, folded: false, gloss: '', rate, undecided, target: word.sheet.target };
 		piece.places.push(place);
 		at.get(piece)!.push(word);
 	}
 	return { pieces, at };
 }
 
-// The replacements to make for choices made in the window, only the characters that change, so that the cursor
-// stays where it is. A choice of the user's own is one more form of its word.
-export function chosen(pieces: readonly Piece[], at: ReadonlyMap<Piece, readonly Found[]>, choices: ReadonlyMap<Piece, ReadonlyMap<number, string>>): Array<{ from: number; to: number; insert: string }> {
-	const out: Array<{ from: number; to: number; insert: string }> = [];
+// The replacements to make for choices made in the window. A choice of the user's own is one more form of its word.
+export function chosen(pieces: readonly Piece[], at: ReadonlyMap<Piece, readonly Found[]>, choices: ReadonlyMap<Piece, ReadonlyMap<number, string>>): Change[] {
+	const out: Change[] = [];
 	for (const piece of pieces) {
 		const made = choices.get(piece);
 		if (!made?.size) continue;
@@ -599,25 +604,7 @@ export function chosen(pieces: readonly Piece[], at: ReadonlyMap<Piece, readonly
 			sheet.picked = true;
 			if (!word.forms.includes(form)) word.forms = [...word.forms, form];
 		}
-		const text = writtenText(piece, made);
-		if (piece.wikilink) {
-			if (text !== piece.source) out.push({ from: piece.to, to: piece.to, insert: text.slice(piece.source.length) });
-			continue;
-		}
-		const now = [...piece.source];
-		let from = piece.from;
-		[...text].forEach((c, i) => {
-			const was = now[i]!;
-			const last = out.at(-1);
-			if (c !== was) {
-				if (last && last.to === from) {
-					last.to += was.length;
-					last.insert += c;
-				}
-				else out.push({ from, to: from + was.length, insert: c });
-			}
-			from += was.length;
-		});
+		out.push(...changesOf(piece, writtenText(piece, made)));
 	}
 	return out;
 }

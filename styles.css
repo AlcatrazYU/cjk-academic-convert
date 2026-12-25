@@ -1,5 +1,5 @@
-/* CJK Academic Convert. The confirmation window is made of Obsidian's own parts, laid out as
-   OneNote Ferry's import window is: a setting group of rows, a footer with what will happen on the
+/* CJK Academic Convert. The window is made of Obsidian's own parts, laid out as
+   OneNote Ferry's import window is: a setting group of rows, a footer with how things stand on the
    left and one button on the right. Colours, sizes and fonts come from Obsidian's variables. */
 
 /* The window: the rows scroll, the footer always shows (OneNote Ferry's .onenote-ferry-wizard). */
@@ -33,13 +33,27 @@
 	border-radius: var(--radius-s);
 }
 
+/* What is said of a form has the room it needs, but leaves the text its share of a row: in a narrow
+   window the closed dropdown is cut short, and its open menu says it all. */
+.cjk-academic-convert-confirm .setting-item-info {
+	flex: 1 1 0;
+	min-width: 42%;
+}
+
+.cjk-academic-convert-confirm .setting-item-control {
+	flex: 0 1 auto;
+	min-width: 0;
+}
+
 .cjk-academic-convert-confirm .setting-item-control .dropdown {
 	font-family: var(--font-text);
+	min-width: 0;
+	text-overflow: ellipsis;
 }
 
 /* A text at several places: under its row, how many, with Obsidian's arrow to open them (OneNote
    Ferry's tree has the same arrow); a row for each, set in under it. */
-.cjk-academic-convert-places {
+.cjk-academic-convert-fold {
 	display: flex;
 	align-items: center;
 	gap: var(--size-2-2);
@@ -48,11 +62,11 @@
 	cursor: var(--cursor);
 }
 
-.cjk-academic-convert-places:hover {
+.cjk-academic-convert-fold:hover {
 	color: var(--text-normal);
 }
 
-.cjk-academic-convert-places .collapse-icon {
+.cjk-academic-convert-fold .collapse-icon {
 	position: static;
 	width: auto;
 	margin: 0;
@@ -157,23 +171,74 @@
 	visibility: hidden;
 }
 
-/* The list to look over after a conversion: the same window, a line a word. */
+/* The words that are wrong now and then, behind one line under what could not be settled. */
+.cjk-academic-convert-more {
+	margin-block: var(--size-4-3);
+	padding-inline-start: var(--size-4-3);
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+/* What the window shows, in a line. */
 .cjk-academic-convert-intro {
 	margin-bottom: var(--size-4-2);
 	color: var(--text-muted);
 	font-size: var(--font-ui-small);
 }
 
-.cjk-academic-convert-confirm.is-check .setting-item {
+/* A word that is wrong now and then: no reason under it, so a line is enough. */
+.setting-item.cjk-academic-convert-word-row {
 	padding-block: var(--size-4-2);
 	align-items: center;
 }
 
-.cjk-academic-convert-confirm.is-check .setting-item-description:empty {
+.cjk-academic-convert-word-row .setting-item-description:empty {
 	display: none;
 }
 
 /* The button for it, in the notice of a conversion. */
 .cjk-academic-convert-check {
 	margin-top: var(--size-4-2);
+}
+
+/* The conversions the menus show: the button looks as Obsidian's dropdowns do, the list under it as its menus do. */
+.cjk-academic-convert-picker {
+	position: relative;
+}
+
+.cjk-academic-convert-picker-panel {
+	display: none;
+	position: absolute;
+	inset-block-start: calc(100% + var(--size-4-1));
+	inset-inline-end: 0;
+	z-index: var(--layer-popover);
+	min-width: 100%;
+	padding: var(--size-2-3);
+	border: 1px solid var(--background-modifier-border-hover);
+	border-radius: var(--radius-m);
+	background-color: var(--background-secondary);
+	box-shadow: var(--shadow-s);
+}
+
+.cjk-academic-convert-picker.is-open .cjk-academic-convert-picker-panel {
+	display: block;
+}
+
+.cjk-academic-convert-picker-panel label {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-2);
+	padding: var(--size-4-1) var(--size-4-2);
+	border-radius: var(--radius-s);
+	font-size: var(--font-ui-small);
+	white-space: nowrap;
+	cursor: var(--cursor);
+}
+
+.cjk-academic-convert-picker-panel label:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+.cjk-academic-convert-picker-panel input[type='checkbox'] {
+	margin: 0;
 }

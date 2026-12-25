@@ -7,9 +7,9 @@ import type { Piece } from '../../src/core/convert.ts';
 import type { Range } from '../../src/core/segment.ts';
 import { Tables } from '../../src/core/tables.ts';
 import type { Target } from '../../src/core/tables.ts';
-import { doubtsOf, fromSimplified, unsettled, untold } from '../../src/plugin/logic.ts';
+import { fromSimplified, rowsOf, toLookOver } from '../../src/plugin/logic.ts';
 import type { Written } from '../../src/plugin/logic.ts';
-import { chosen, holding, lookOver, piecesOf, rowsOf, sheetOf, together, withSheet } from '../../src/plugin/sheet.ts';
+import { chosen, holding, lookOver, piecesOf, sheetOf, together, undecided, withSheet } from '../../src/plugin/sheet.ts';
 import type { Sheet } from '../../src/plugin/sheet.ts';
 import { readData } from './data.ts';
 import { apply, segmentOf } from './segments.ts';
@@ -47,18 +47,18 @@ export class Note {
 		this.text = this.past.pop()!;
 	}
 
-	// Converts, and answers how many rows the notice's button names.
-	convert(target: Target, part?: string): number {
+	// Converts, and answers whether the window opens by itself.
+	convert(target: Target, part?: string): boolean {
 		const range = this.at(part);
 		const { pieces } = converter.convert(target, this.text, segmentOf(this.text, [range]));
 		const changes = edits(pieces);
 		const moved = (at: number): number => at + changes.filter(c => c.to <= at && c.from < at).reduce((n, c) => n + c.insert.length - (c.to - c.from), 0);
-		const written: Written = { pieces, choices: new Map(), moved, ranges: [{ from: moved(range.from), to: moved(range.to) }] };
+		const written: Written = { pieces, moved, ranges: [{ from: moved(range.from), to: moved(range.to) }] };
 		this.write(apply(this.text, changes));
 		const looked = converter.review(target, this.text, segmentOf(this.text, fromSimplified(written)));
-		const sheet = sheetOf(target, this.text, [...unsettled(looked, written), ...untold(written)].sort((x, y) => x.from - y.from), written);
+		const sheet = sheetOf(target, this.text, toLookOver(looked, written), written);
 		if (sheet) this.sheets = withSheet(this.sheets, sheet);
-		return sheet ? rowsOf(sheet) : 0;
+		return !!sheet && undecided(sheet);
 	}
 
 	open(part?: string): { pieces: Piece[]; at: ReturnType<typeof piecesOf>['at']; simplified: boolean } {
@@ -79,9 +79,9 @@ export class Note {
 		return { pieces, at, simplified };
 	}
 
-	// The rows: the form a word has now and the others, then how many places.
+	// The rows: the form a word has now and the others, then how many places, and ? where it could not be settled.
 	list(part?: string): string[] {
-		return doubtsOf(this.open(part).pieces).map(r => `${r.choices.join('/')} ${r.places.length}`);
+		return rowsOf(this.open(part).pieces).map(r => `${r.choices.join('/')} ${r.places.length}${r.undecided ? ' ?' : ''}`);
 	}
 
 	simplified(part: string): boolean {

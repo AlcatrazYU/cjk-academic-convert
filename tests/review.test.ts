@@ -10,7 +10,7 @@ import type { OwnWord } from '../src/core/own.ts';
 import { Review } from '../src/core/review.ts';
 import { REVIEW, Tables } from '../src/core/tables.ts';
 import type { Target } from '../src/core/tables.ts';
-import { doubtsOf, fromSimplified, unsettled, untold } from '../src/plugin/logic.ts';
+import { fromSimplified, rowsOf, toLookOver } from '../src/plugin/logic.ts';
 import type { Question, Written } from '../src/plugin/logic.ts';
 import { readData } from './support/data.ts';
 import { apply, segmentOf } from './support/segments.ts';
@@ -21,26 +21,26 @@ interface After {
 	text: string;
 	pieces: Piece[];
 	rows: Question[];
-	// Per row, the form written and the others, then how many places.
+	// Per row, the form written and the others, then how many places, and ? where it could not be settled.
 	listed: string[];
 }
 
-// Convert, write, and list, as the plugin does (src/plugin/main.ts); `answer` picks a form where the user is asked.
-function after(target: Target, note: string, { own = [], parts = [note], answer = () => undefined }: { own?: OwnWord[]; parts?: string[]; answer?: (source: string) => string | undefined } = {}): After {
+// Convert, write, and list, as the plugin does (src/plugin/main.ts).
+function after(target: Target, note: string, { own = [], parts = [note] }: { own?: OwnWord[]; parts?: string[] } = {}): After {
 	converter.useOwnWords(own);
 	const ranges = parts.map(p => ({ from: note.indexOf(p), to: note.indexOf(p) + p.length }));
 	const { pieces } = converter.convert(target, note, segmentOf(note, ranges));
-	const choices = new Map(pieces.map(p => [p, new Map(p.places.flatMap((q, i) => (!q.folded && answer(q.source) !== undefined ? [[i, answer(q.source)!] as const] : [])))]));
-	const changes = edits(pieces, choices);
+	const changes = edits(pieces);
 	const moved = (at: number): number => at + changes.filter(c => c.to <= at && c.from < at).reduce((n, c) => n + c.insert.length - (c.to - c.from), 0);
-	const written: Written = { pieces, choices, moved, ranges: ranges.map(r => ({ from: moved(r.from), to: moved(r.to) })) };
+	const written: Written = { pieces, moved, ranges: ranges.map(r => ({ from: moved(r.from), to: moved(r.to) })) };
 	const text = apply(note, changes);
 	const looked = converter.review(target, text, segmentOf(text, fromSimplified(written)));
-	const list = [...unsettled(looked, written), ...untold(written)].sort((x, y) => x.from - y.from);
+	const list = toLookOver(looked, written);
 	for (const p of list) assert.equal(text.slice(p.from, p.to), p.source, 'a piece stands where the note has it');
-	list.slice(1).forEach((p, i) => assert.ok(p.from >= list[i]!.to, 'pieces do not overlap'));
-	const rows = doubtsOf(list);
-	return { text, pieces: list, rows, listed: rows.map(r => `${r.choices.join('/')} ${r.places.length}`) };
+	const spans = list.flatMap(p => p.places.map(q => [p.from + [...p.source].slice(0, q.start).join('').length, p.from + [...p.source].slice(0, q.end).join('').length] as const)).sort((x, y) => x[0] - y[0]);
+	spans.slice(1).forEach(([from], i) => assert.ok(from >= spans[i]![1], 'places do not overlap'));
+	const rows = rowsOf(list);
+	return { text, pieces: list, rows, listed: rows.map(r => `${r.choices.join('/')} ${r.places.length}${r.undecided ? ' ?' : ''}`) };
 }
 
 // The note after the user picked a form for the nth place of a row.
@@ -99,16 +99,20 @@ test('what was not selected is not listed', () => {
 	assert.ok(listed.includes('週末/周末 2'), listed.join(' '));
 });
 
-test('what the user was asked about is settled, whichever form they took', () => {
-	const note = '他一头乱发走进来，这个周末再说。';
-	const asked = converter.convert('tw', note, segmentOf(note, [{ from: 0, to: note.length }])).rows.filter(r => !r.folded);
-	assert.ok(asked.length, 'the sentence has something to ask');
-	for (const form of asked[0]!.choices) {
-		const { text, listed } = after('tw', note, { answer: source => (source === asked[0]!.source ? form : undefined) });
-		assert.ok(text.includes(form));
-		assert.ok(!listed.some(l => l.split(' ')[0]!.split('/').some(f => asked[0]!.choices.includes(f))), listed.join(' '));
-		assert.ok(listed.includes('週末/周末 1'), listed.join(' '));
-	}
+test('what could not be settled comes first, once, in the form written', () => {
+	const all = after('tw', '这个周末，他一头乱发走进来。');
+	assert.equal(all.listed[0], '亂髮/亂發 1 ?');
+	assert.equal(all.rows.filter(r => r.undecided).length, 1);
+	assert.ok(all.listed.includes('週末/周末 1'), all.listed.join(' '));
+	assert.ok(!all.listed.slice(1).some(l => /[髮發]/.test(l)), all.listed.join(' '));
+	assert.equal(picked(all, '亂髮', '亂發'), '這個週末，他一頭亂發走進來。');
+});
+
+test('a word of the user\'s own that they want to be asked about comes first, as they write it', () => {
+	const own = [{ s: '周末', t: '周末', j: '周末', ask: true }];
+	const all = after('tw', '他托人去问，周末一代，体制如此。', { own });
+	assert.equal(all.listed[0], '周末/週末 1 ?');
+	assert.equal(all.rows[0]!.places[0]!.kind, 'own');
 });
 
 test('text of another script has its author\'s characters: only what the converter knew another form of', () => {
@@ -133,7 +137,7 @@ test('text written before is looked over as it stands, a link too; Simplified te
 	converter.useOwnWords([]);
 	const note = '他把想法托給古人，[[週末]]再寫。';
 	const pieces = converter.review('tw', note, segmentOf(note, [{ from: 0, to: note.length }]));
-	const rows = doubtsOf(pieces);
+	const rows = rowsOf(pieces);
 	assert.deepEqual(rows.map(r => r.choices[0]), ['托給', '週末']);
 	const link = pieces.find(p => p.wikilink)!;
 	assert.equal(apply(note, edits(pieces, new Map([[link, new Map([[0, '周末']])]]))), '他把想法托給古人，[[週末|周末]]再寫。');
@@ -142,4 +146,20 @@ test('text written before is looked over as it stands, a link too; Simplified te
 	assert.equal(converter.scriptOf('他把想法托給古人'), 't');
 	assert.equal(converter.scriptOf('他把想法托给古人'), 's');
 	assert.equal(converter.scriptOf('これは会議の話です'), 'j');
+});
+
+test('a word the converter wrote with another form in mind is listed too, last; a single character only by its measured rate (decision 99)', () => {
+	const gov = after('gov', '水把颜色冲淡了，误差小于零。');
+	assert.equal(gov.text, '水把顔色衝淡了，誤差小於零。');
+	assert.ok(gov.listed.includes('衝淡/冲淡 1'), gov.listed.join('，'));
+	assert.ok(gov.listed.includes('小於/小于 1'), gov.listed.join('，'));
+	// 藤 may be 籐 for the converter; official texts show it is not worth a line.
+	assert.ok(!after('tw', '藤本植物很多。').listed.some(r => r.includes('籐')));
+});
+
+test('Macao: what its gazette writes in two ways is listed, the form written first (decision 104)', () => {
+	const mo = after('mo', '雇员每周一开会，了解编制。');
+	assert.equal(mo.text, '僱員每周一開會，了解編制。');
+	assert.ok(mo.listed.includes('每周/每週 1'), mo.listed.join('，'));
+	assert.equal(picked(mo, '每周', '每週'), '僱員每週一開會，了解編制。');
 });

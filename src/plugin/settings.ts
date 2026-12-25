@@ -1,30 +1,32 @@
-// The settings page: the standard "Convert to Traditional Chinese" follows (decisions 9 and 40), and the
-// user's own characters and words (decision 85), in a group and a list as Obsidian lists settings from
-// 1.13 (as onenote-ferry's page does).
+// The settings page, from the whole to the exceptions: the conversions the menus show (decision 101), the
+// standard "Convert to Traditional Chinese" follows (decisions 9 and 40), and the user dictionary (decision
+// 85), last because it grows. In a group and a list, as Obsidian lists settings from 1.13 (as
+// onenote-ferry's page does).
 
-import { PluginSettingTab } from 'obsidian';
+import { PluginSettingTab, Scope } from 'obsidian';
 import type { App, Plugin, Setting, SettingDefinitionItem } from 'obsidian';
 import type { Converter } from '../core/convert.ts';
 import { ownWordFits } from '../core/own.ts';
 import type { OwnWord } from '../core/own.ts';
+import { STANDARDS } from '../core/tables.ts';
 import type { Standard, UiStrings } from './i18n.ts';
-import { followed, ownWordsOf } from './logic.ts';
-import type { Script } from './logic.ts';
+import { CONVERSIONS, followed, menuOf, ownWordsOf } from './logic.ts';
+import type { Command, Script } from './logic.ts';
 
 export interface Settings {
 	standard: Standard;
+	menu: Record<Command, boolean>;
 	words: OwnWord[];
 }
 
-const STANDARDS: readonly Standard[] = ['gov', 'tw', 'hk'];
 const FORMS: readonly Script[] = ['s', 't', 'j'];
 
 const isStandard = (value: unknown): value is Standard => typeof value === 'string' && (STANDARDS as readonly string[]).includes(value);
 
 /** The settings as saved, whatever was saved. */
 export function settingsOf(data: unknown): Settings {
-	const { standard, words } = (data ?? {}) as { standard?: unknown; words?: unknown };
-	return { standard: isStandard(standard) ? standard : 'gov', words: ownWordsOf(words) };
+	const { standard, menu, words } = (data ?? {}) as { standard?: unknown; menu?: unknown; words?: unknown };
+	return { standard: isStandard(standard) ? standard : 'gov', menu: menuOf(menu), words: ownWordsOf(words) };
 }
 
 export interface SettingsHost extends Plugin {
@@ -43,6 +45,7 @@ export class ConvertSettingTab extends PluginSettingTab {
 	private rows = 0;
 	// The words added while the page is open whose last field the user has not chosen yet.
 	private readonly unsaid = new WeakSet<OwnWord>();
+	private closePicker: () => void = () => {};
 
 	constructor(app: App, host: SettingsHost) {
 		super(app, host);
@@ -56,6 +59,12 @@ export class ConvertSettingTab extends PluginSettingTab {
 			{
 				type: 'group',
 				items: [
+					{
+						name: ui.settingMenu,
+						desc: ui.settingMenuDesc,
+						aliases: CONVERSIONS.map(key => ui.conversions[key]),
+						render: setting => this.menuRow(setting),
+					},
 					{
 						name: ui.settingStandard,
 						desc: ui.settingStandardDesc,
@@ -92,6 +101,71 @@ export class ConvertSettingTab extends PluginSettingTab {
 		if (key !== 'standard' || !isStandard(value)) return;
 		this.host.settings.standard = value;
 		await this.host.saveSettings();
+	}
+
+	/**
+	 * The conversions the menus show: a button that looks like a dropdown and says how many, and under it a
+	 * box for each, which stays open while they are ticked. Obsidian has no control for several of a list,
+	 * and its menus close at each click.
+	 */
+	private menuRow(setting: Setting): void {
+		const { settings, ui } = this.host;
+		const control = setting.controlEl.createDiv({ cls: 'cjk-academic-convert-picker' });
+		const button = control.createEl('button', { cls: 'dropdown', attr: { type: 'button', 'aria-expanded': 'false' } });
+		const panel = control.createDiv({ cls: 'cjk-academic-convert-picker-panel', attr: { role: 'group', 'aria-label': ui.settingMenu } });
+		const count = (): void => {
+			const text = ui.settingMenuCount(CONVERSIONS.filter(key => settings.menu[key]).length);
+			button.setText(text);
+			button.setAttribute('aria-label', `${ui.settingMenu}: ${text}`);
+		};
+		for (const key of CONVERSIONS) {
+			const label = panel.createEl('label');
+			const box = label.createEl('input', { type: 'checkbox' });
+			box.checked = settings.menu[key];
+			label.createSpan({ text: ui.conversions[key] });
+			box.addEventListener('change', () => {
+				settings.menu[key] = box.checked;
+				count();
+				void this.host.saveSettings();
+			});
+		}
+		count();
+		// Escape closes the list, and not the settings with it.
+		const scope = new Scope(this.app.scope);
+		const outside = (event: Event): void => {
+			const target = event.target as Node;
+			// A click on a box's name gives the keyboard to the page around it: that is not to leave the list.
+			if (!control.contains(target) && !(event.type === 'focusin' && target.contains(control))) close();
+		};
+		const close = (): void => {
+			if (!control.hasClass('is-open')) return;
+			control.removeClass('is-open');
+			button.setAttribute('aria-expanded', 'false');
+			this.app.keymap.popScope(scope);
+			for (const type of ['pointerdown', 'focusin']) control.doc.removeEventListener(type, outside, true);
+		};
+		scope.register([], 'Escape', () => {
+			close();
+			button.focus();
+			return false;
+		});
+		button.addEventListener('click', () => {
+			if (control.hasClass('is-open')) {
+				close();
+				return;
+			}
+			control.addClass('is-open');
+			button.setAttribute('aria-expanded', 'true');
+			this.app.keymap.pushScope(scope);
+			for (const type of ['pointerdown', 'focusin']) control.doc.addEventListener(type, outside, true);
+		});
+		this.closePicker = close;
+	}
+
+	/** The page closes: nothing of the list stays behind. */
+	hide(): void {
+		this.closePicker();
+		super.hide();
 	}
 
 	private rowName(word: OwnWord): string {

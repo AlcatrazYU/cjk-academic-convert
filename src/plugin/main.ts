@@ -1,14 +1,17 @@
 // The Obsidian plugin: from the editor's menu, an icon in the ribbon or a command, the selected text is
-// converted to Simplified Chinese, Traditional Chinese (the standard chosen in the settings) or Japanese
-// shinjitai. Places the converter cannot settle are asked about first (confirm.ts); the result is
-// written in one editor transaction, so one undo restores the note (hard rule 4). What it may have written
-// wrong can be looked over afterwards, any time (sheet.ts, decisions 87 and 88).
+// converted to Simplified Chinese, Traditional Chinese (the standard chosen in the settings), Japanese
+// shinjitai or kyujitai, or Korean hanja, in one editor transaction, so one undo restores the note (hard rule 4). Then the one window
+// (confirm.ts, decision 89) opens by itself if there were places the converter could not settle; it can be
+// opened again any time, with the words that are wrong now and then (sheet.ts, decisions 87 and 88).
 
-import { getLanguage, MarkdownView, Menu, Notice, Plugin } from 'obsidian';
-import type { EditorState, Text } from '@codemirror/state';
+import { getLanguage, MarkdownView, Menu, Notice, parseLinktext, Plugin } from 'obsidian';
+import type { EditorState } from '@codemirror/state';
+import type { EditorView } from '@codemirror/view';
 import type { Editor, MarkdownFileInfo } from 'obsidian';
 import { Converter, edits } from '../core/convert.ts';
-import type { Conversion, Piece, Target } from '../core/convert.ts';
+import type { Change, Conversion, Piece, Target } from '../core/convert.ts';
+import { followHeadings, holdsHeading, joinLinks, withLinks } from '../core/headings.ts';
+import type { Followed } from '../core/headings.ts';
 import { InvariantError } from '../core/place.ts';
 import { countHan } from '../core/han.ts';
 import { Tables } from '../core/tables.ts';
@@ -19,20 +22,21 @@ import { bundledData } from './data.ts';
 import { MenuClick } from './click.ts';
 import { selectedRanges, syntaxNodes, viewOf, writing } from './editor.ts';
 import { uiStrings } from './i18n.ts';
+import { ICON, registerIcon } from './icon.ts';
 import type { UiStrings } from './i18n.ts';
-import { changedCount, doubtsOf, extensionForms, fromSimplified, ownWordsOf, questionsOf, sourceScripts, unsettled, untold } from './logic.ts';
-import type { Written } from './logic.ts';
+import { changedCount, extensionForms, fromSimplified, ownWordsOf, rowsOf, sourceScripts, toLookOver } from './logic.ts';
+import type { Command, Written } from './logic.ts';
 import { ConvertSettingTab, settingsOf } from './settings.ts';
 import type { Settings, SettingsHost } from './settings.ts';
-import { chosen, holding, lookOver, piecesOf, rowsOf, sheetOf, together, withSheet } from './sheet.ts';
+import { chosen, holding, lookOver, piecesOf, sheetOf, together, undecided, withSheet } from './sheet.ts';
 import type { Sheet } from './sheet.ts';
-
-type Command = 's' | 't' | 'jp';
 
 const COMMANDS: ReadonlyArray<{ key: Command; id: string }> = [
 	{ key: 's', id: 'convert-to-simplified' },
 	{ key: 't', id: 'convert-to-traditional' },
 	{ key: 'jp', id: 'convert-to-japanese' },
+	{ key: 'old', id: 'convert-to-japanese-kyujitai' },
+	{ key: 'kr', id: 'convert-to-korean-hanja' },
 ];
 
 /**
@@ -40,8 +44,9 @@ const COMMANDS: ReadonlyArray<{ key: Command; id: string }> = [
  * own, with a separator above it: our items stay below the official ones (decision 27).
  */
 const MENU_SECTION = 'cjk-academic-convert';
+// A section of its own, with a line above it: reviewing is a step after converting, not one more target.
+const CHECK_SECTION = `${MENU_SECTION}-check`;
 
-const ICON = 'languages';
 const CHECK_ICON = 'list-checks';
 
 /** How long the notice stays that offers the list to look over, in milliseconds. */
@@ -50,8 +55,22 @@ const OFFER = 15000;
 /** What the lists of a note are kept under: its file, or the editor of text that has none (a card of a canvas). */
 const noteOf = (editor: Editor, info: MarkdownFileInfo): object => info.file ?? editor;
 
-const unparsed = (): never => {
-	throw new Error('the Markdown parser did not finish');
+/** A note open in an editor, as it was when the user asked for something. */
+interface Open {
+	editor: Editor;
+	info: MarkdownFileInfo;
+	note: object;
+}
+
+const opened = (editor: Editor, info: MarkdownFileInfo): Open => ({ editor, info, note: noteOf(editor, info) });
+
+const reading = (info: MarkdownFileInfo): boolean => info instanceof MarkdownView && info.getMode() !== 'source';
+
+/** The editor still shows that note, and is what the user writes in: a tab shows another note in the same editor, and what is written while the note is read is lost. */
+const stillOpen = ({ editor, info, note }: Open): boolean => noteOf(editor, info) === note && !reading(info) && !!viewOf(editor);
+
+const unparsed = (ui: UiStrings): never => {
+	throw new Error(ui.notReady);
 };
 
 const message = (error: unknown): string => (error instanceof Error ? error.message : String(error));
@@ -67,52 +86,55 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 
 	async onload(): Promise<void> {
 		this.ui = uiStrings(getLanguage());
+		registerIcon();
 		await this.loadSettings();
 		for (const { key, id } of COMMANDS) {
-			this.addCommand({ id, name: this.ui.command[key], icon: ICON, editorCallback: (editor, info) => void this.run(editor, noteOf(editor, info), key) });
+			this.addCommand({ id, name: this.ui.command[key], icon: ICON, editorCallback: (editor, info) => void this.run(opened(editor, info), key) });
 		}
-		this.addCommand({ id: 'check-characters', name: this.ui.checkCommand, icon: CHECK_ICON, editorCallback: (editor, info) => void this.check(editor, noteOf(editor, info)) });
+		this.addCommand({ id: 'check-characters', name: this.ui.checkCommand, icon: CHECK_ICON, editorCallback: (editor, info) => void this.check(opened(editor, info)) });
 		const click = new MenuClick();
 		const watch = (of: Document): void => this.registerDomEvent(of, 'mousedown', event => click.down(event), { capture: true });
 		watch(document);
 		this.registerEvent(this.app.workspace.on('window-open', ({ doc }) => watch(doc)));
 		this.registerEvent(this.app.workspace.on('editor-menu', (menu, editor, info) => {
-			const note = noteOf(editor, info);
+			const open = opened(editor, info);
 			const selected = editor.somethingSelected();
 			const byClick = click.selected(editor);
-			if (selected) this.addConversions(menu, editor, note);
-			if (selected || this.sheets.has(note)) this.addCheck(menu, editor, note, byClick ? 'note' : 'selection');
+			if (selected) this.addConversions(menu, open, MENU_SECTION);
+			if (selected || this.sheets.has(open.note)) this.addCheck(menu, open, byClick ? 'note' : 'selection', CHECK_SECTION);
 		}));
 		this.addRibbonIcon(ICON, this.manifest.name, event => this.showMenu(event));
 		this.addSettingTab(new ConvertSettingTab(this.app, this));
 	}
 
-	private addConversions(menu: Menu, editor: Editor, note: object): void {
+	private addConversions(menu: Menu, open: Open, section = ''): void {
 		for (const { key } of COMMANDS) {
-			menu.addItem(item => item.setSection(MENU_SECTION).setTitle(this.menuTitle(key)).setIcon(ICON).onClick(() => {
+			if (!this.settings.menu[key]) continue;
+			menu.addItem(item => item.setSection(section).setTitle(this.menuTitle(key)).setIcon(ICON).onClick(() => {
 				// From the ribbon, the note had lost the keyboard: an undo is to reach it.
-				editor.focus();
-				void this.run(editor, note, key);
+				open.editor.focus();
+				void this.run(open, key);
 			}));
 		}
 	}
 
-	private addCheck(menu: Menu, editor: Editor, note: object, of: 'note' | 'selection'): void {
-		menu.addItem(item => item.setSection(MENU_SECTION).setTitle(this.ui.checkTitle).setIcon(CHECK_ICON).onClick(() => void this.check(editor, note, of)));
+	private addCheck(menu: Menu, open: Open, of: 'note' | 'selection', section = ''): void {
+		menu.addItem(item => item.setSection(section).setTitle(this.ui.checkTitle).setIcon(CHECK_ICON).onClick(() => void this.check(open, of)));
 	}
 
 	/** The ribbon icon's menu: the same items as the editor's, for the note being edited. */
 	private showMenu(event: MouseEvent): void {
 		const info = this.app.workspace.activeEditor;
 		const editor = info?.editor;
-		if (!info || !editor || (info instanceof MarkdownView && info.getMode() !== 'source')) {
+		if (!info || !editor || reading(info)) {
 			new Notice(this.ui.noEditor);
 			return;
 		}
-		const note = noteOf(editor, info);
+		const open = opened(editor, info);
 		const menu = new Menu();
-		this.addConversions(menu, editor, note);
-		this.addCheck(menu, editor, note, 'selection');
+		this.addConversions(menu, open);
+		if (Object.values(this.settings.menu).includes(true)) menu.addSeparator();
+		this.addCheck(menu, open, 'selection');
 		menu.showAtMouseEvent(event);
 	}
 
@@ -122,6 +144,11 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 
 	async loadSettings(): Promise<void> {
 		this.settings = settingsOf(await this.loadData());
+	}
+
+	/** Another computer changed the settings, and they were synced: what is saved next is to hold them. */
+	async onExternalSettingsChange(): Promise<void> {
+		await this.loadSettings();
 	}
 
 	async saveSettings(): Promise<void> {
@@ -146,9 +173,9 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 		return this.converter;
 	}
 
-	private async run(editor: Editor, note: object, key: Command): Promise<void> {
+	private async run(open: Open, key: Command): Promise<void> {
 		const ui = this.ui;
-		const view = viewOf(editor);
+		const view = viewOf(open.editor);
 		if (!view) return;
 		const before = view.state;
 		const selected = selectedRanges(before);
@@ -171,6 +198,10 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 			return;
 		}
 		// The editor as it is now: the note or the selection may have changed while the tables loaded.
+		if (!stillOpen(open)) {
+			new Notice(ui.noEditor);
+			return;
+		}
 		const state = view.state;
 		const ranges = selectedRanges(state);
 		if (!ranges.length) {
@@ -180,7 +211,7 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 		const text = state.doc.toString();
 		const nodes = syntaxNodes(state, ranges[0]!.from, ranges[ranges.length - 1]!.to);
 		if (!nodes) {
-			new Notice(ui.failed('the Markdown parser did not finish'));
+			new Notice(ui.failed(ui.notReady));
 			return;
 		}
 		let conversion: Conversion;
@@ -194,58 +225,76 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 		}
 		const scripts = sourceScripts(conversion.pieces);
 		const direction = scripts.length ? ui.direction(scripts.map(s => ui.scripts[s]), ui.targets[target]) : '';
-		const write = (choices: Map<Piece, Map<number, string>>): void => this.write(editor, note, state.doc, conversion, choices, direction, target);
-		const questions = questionsOf(conversion.rows);
-		if (questions.length) new ConfirmModal(this.app, ui, { pieces: conversion.pieces, questions, direction, convert: write }).open();
-		else write(new Map());
+		this.write(open, view, conversion, direction, target, holdsHeading(nodes));
 	}
 
-	/** Writes the conversion in one transaction, if the note is still what was converted. */
-	private write(editor: Editor, note: object, doc: Text, conversion: Conversion, choices: Map<Piece, Map<number, string>>, direction: string, target: Target): void {
+	/** Writes the conversion in one transaction, and says so; or shows what could not be settled. */
+	private write(open: Open, view: EditorView, conversion: Conversion, direction: string, target: Target, headings: boolean): void {
 		const ui = this.ui;
-		const view = viewOf(editor);
-		if (!view || !view.state.doc.eq(doc)) {
-			new Notice(ui.noteChanged);
-			return;
-		}
-		const changes = edits(conversion.pieces, choices);
 		const ranges = selectedRanges(view.state);
+		const followed = headings ? this.follow(open, view.state, edits(conversion.pieces), link => ranges.some(r => r.from <= link.from && link.to <= r.to)) : null;
+		const { pieces, rest } = withLinks(conversion.pieces, followed?.links ?? []);
+		const changes = [...edits(pieces), ...rest];
 		const transaction = view.state.update(writing(changes));
 		if (changes.length) view.dispatch(transaction);
 		const moved = (at: number): number => transaction.changes.mapPos(at, -1);
-		const written: Written = { pieces: conversion.pieces, choices, moved, ranges: ranges.map(r => ({ from: moved(r.from), to: transaction.changes.mapPos(r.to, 1) })) };
+		const written: Written = { pieces, moved, ranges: ranges.map(r => ({ from: moved(r.from), to: transaction.changes.mapPos(r.to, 1) })) };
 		const looked = this.look(view.state, fromSimplified(written), target) ?? [];
-		const pieces = [...unsettled(looked, written), ...untold(written)].sort((x, y) => x.from - y.from);
-		const sheet = sheetOf(target, view.state.doc.toString(), pieces, written);
-		if (sheet) this.keep(note, sheet);
-		const changed = changedCount(conversion.pieces, choices);
+		const sheet = sheetOf(target, view.state.doc.toString(), toLookOver(looked, written), written);
+		if (sheet) this.keep(open.note, sheet);
+		const changed = changedCount(conversion.pieces);
 		const { kept, sent, unrouted } = conversion.report;
 		const lines: string[] = [];
 		if (direction) lines.push(changed ? ui.done(direction, changed) : ui.nothingToChange(direction));
 		else if (sent + unrouted) lines.push(ui.alreadyTarget(ui.targets[target]));
 		else if (kept.structure) lines.push(ui.onlyKept);
-		const extension = extensionForms(conversion.pieces, choices);
+		const extension = extensionForms(conversion.pieces);
 		if (extension.length) lines.push(ui.extensionForms(extension.slice(0, 5).join(' '), extension.length));
 		if (kept.properties) lines.push(ui.keptProperties);
 		if (kept.unknown) lines.push(ui.keptUnknown(kept.unknown));
 		if (kept['partial-wikilink']) lines.push(ui.keptPartialLink(kept['partial-wikilink']));
-		this.report(lines.join('\n'), editor, note, sheet);
+		if (followed) lines.push(...this.lost(open, followed));
+		if (!sheet?.words.length) new Notice(lines.join('\n'));
+		else if (undecided(sheet)) {
+			new Notice(lines.join('\n'));
+			void this.check(open, sheet);
+		}
+		else this.offer(lines, ui.check(new Set(sheet.words.map(w => w.forms[0])).size), open, sheet);
+	}
+
+	/** What changes to a note do to the links to its headings (decision 98). */
+	private follow({ info }: Open, state: EditorState, changes: Change[], within: (link: Range) => boolean): Followed | null {
+		const nodes = changes.length ? syntaxNodes(state, 0, state.doc.length) : null;
+		return nodes && followHeadings(state.doc.toString(), nodes, changes, path => !!info.file && this.app.metadataCache.getFirstLinkpathDest(path, info.file.path) === info.file, within);
+	}
+
+	/** Says how many links have lost the heading they point to, and in which notes. */
+	private lost({ info: { file } }: Open, { lost, loses }: Followed): string[] {
+		const { metadataCache } = this.app;
+		const names = lost && file ? [file.basename] : [];
+		let count = lost;
+		for (const [path, to] of file ? Object.entries(metadataCache.resolvedLinks) : []) {
+			if (!to[file!.path] || path === file!.path) continue;
+			const cache = metadataCache.getCache(path);
+			const here = [...cache?.links ?? [], ...cache?.embeds ?? [], ...cache?.frontmatterLinks ?? []].filter(({ link }) => {
+				const { path: linkpath, subpath } = parseLinktext(link);
+				return loses(subpath) && metadataCache.getFirstLinkpathDest(linkpath, path) === file;
+			}).length;
+			if (here) names.push(path.replace(/^.*\//, '').replace(/\.md$/, ''));
+			count += here;
+		}
+		return count ? [this.ui.lostLinks(count, names)] : [];
 	}
 
 	private keep(note: object, sheet: Sheet): void {
 		this.sheets.set(note, withSheet(this.sheets.get(note) ?? [], sheet));
 	}
 
-	/** Says what was done, with a button for the list to look over where there is something in it. */
-	private report(text: string, editor: Editor, note: object, sheet: Sheet | null): void {
-		const rows = sheet ? rowsOf(sheet) : 0;
-		if (!sheet || !rows) {
-			new Notice(text);
-			return;
-		}
+	/** Says something, with a button that opens a list. */
+	private offer(lines: readonly string[], button: string, open: Open, of: Sheet | 'note' | 'selection'): void {
 		new Notice(createFragment(f => {
-			f.createDiv({ text });
-			f.createEl('button', { cls: 'cjk-academic-convert-check', text: this.ui.check(rows) }, button => button.addEventListener('click', () => void this.check(editor, note, sheet)));
+			f.createDiv({ text: lines.join('\n') });
+			f.createEl('button', { cls: 'cjk-academic-convert-check', text: button }, el => el.addEventListener('click', () => void this.check(open, of)));
 		}), OFFER);
 	}
 
@@ -263,11 +312,16 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 	 * transaction. The list of one conversion; or what is selected; or, where nothing is, all that was converted or
 	 * looked over in the note.
 	 */
-	private async check(editor: Editor, note: object, of: Sheet | 'note' | 'selection' = 'selection'): Promise<void> {
+	private async check(open: Open, of: Sheet | 'note' | 'selection' = 'selection'): Promise<void> {
 		const ui = this.ui;
+		const { editor, note } = open;
 		try {
-			const view = viewOf(editor);
-			if (!view) return;
+			// The button of a notice is there for a while: the user may have gone on to another note.
+			const view = stillOpen(open) ? viewOf(editor) : null;
+			if (!view) {
+				new Notice(ui.checkElsewhere);
+				return;
+			}
 			const selecting = of === 'selection' && selectedRanges(view.state).length > 0;
 			// Selected text may not have been converted here: it is looked over now.
 			const converter = selecting ? await this.loadConverter() : null;
@@ -283,7 +337,7 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 					return;
 				}
 				converter.useOwnWords(this.settings.words);
-				const found = lookOver(sheets, text, ranges, standard, converter, target => this.look(state, ranges, target) ?? unparsed());
+				const found = lookOver(sheets, text, ranges, standard, converter, target => this.look(state, ranges, target) ?? unparsed(ui));
 				simplified = found.simplified;
 				if (found.sheet) {
 					this.keep(note, found.sheet);
@@ -294,26 +348,39 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 				new Notice(ui.checkSelect);
 				return;
 			}
-			const words = together(sheets, text).words.filter(w => !selecting || ranges.some(r => r.from <= w.from && w.to <= r.to));
-			const nodes = words.length ? syntaxNodes(state, 0, state.doc.length) ?? unparsed() : [];
+			const { words: standing, covered } = together(sheets, text);
+			const words = standing.filter(w => !selecting || ranges.some(r => r.from <= w.from && w.to <= r.to));
+			const nodes = words.length ? syntaxNodes(state, 0, state.doc.length) ?? unparsed(ui) : [];
 			const { pieces, at } = piecesOf(text, segment(text, nodes, [{ from: 0, to: text.length }]), words);
 			if (!pieces.length) {
 				new Notice(simplified ? ui.checkSimplified : ui.checkNone);
 				return;
 			}
-			new ConfirmModal(this.app, ui, { pieces, questions: doubtsOf(pieces), direction: '', check: true, closed: () => editor.focus(), convert: choices => {
-				if (!choices.size) return;
-				const now = viewOf(editor);
-				if (!now?.state.doc.eq(state.doc)) {
-					new Notice(ui.checkChanged);
-					return;
+			new ConfirmModal(this.app, ui, { note: text, pieces, questions: rowsOf(pieces), meanings: (target, forms) => this.loaded?.meaningsOf(target, forms) ?? new Map<string, never>(), closed: (choices, left) => {
+				editor.focus();
+				const lines: string[] = [];
+				if (choices.size) {
+					const now = viewOf(editor);
+					if (now?.state.doc.eq(state.doc) && stillOpen(open)) {
+						const made = chosen(pieces, at, choices);
+						// The links of the lines that were converted or selected.
+						const followed = holdsHeading(nodes) ? this.follow(open, state, made, link => {
+							const line = state.doc.lineAt(link.from);
+							return covered.some(r => r.from < line.to && line.from < r.to) || ranges.some(r => r.from <= link.from && link.to <= r.to);
+						}) : null;
+						now.dispatch(writing(joinLinks(made, followed?.links ?? [])));
+						lines.push(ui.checkWritten(changedCount(pieces, choices)));
+						if (followed) lines.push(...this.lost(open, followed));
+					}
+					else lines.push(ui.checkChanged);
 				}
-				now.dispatch(writing(chosen(pieces, at, choices)));
-				new Notice(ui.done(ui.checkTitle, changedCount(pieces, choices)));
+				// Only the list of a conversion just made: opened later, it was looked at before.
+				if (left && typeof of === 'object') this.offer([...lines, ui.askLeft(left)], ui.checkTitle, open, of);
+				else if (lines.length) new Notice(lines.join('\n'));
 			} }).open();
 		}
 		catch (error) {
-			new Notice(ui.failed(message(error)));
+			new Notice(ui.checkFailed(message(error)));
 		}
 	}
 }

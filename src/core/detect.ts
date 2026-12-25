@@ -79,7 +79,7 @@ const HAN = /\p{Script=Han}/u;
 // its own in the note, so it ends a clause, and it is Japanese if it is Japanese on its own.
 export const KEPT = '\uFFFC';
 // Clause boundaries: sentence and clause punctuation, quotation marks and brackets, kept Markdown.
-const CLAUSE_END = /[。！？；，、：!?;,:「」『』“”‘’《》〈〉（）()\[\]【】\uFFFC]/u;
+const CLAUSE_END = /[。！？；，、：!?;,:「」『』“”‘’《》〈〉（）()[\]【】\uFFFC]/u;
 const OPEN_QUOTE = '「『“‘';
 const CLOSE_QUOTE = '」』”’';
 
@@ -158,8 +158,10 @@ function nearest<T>(values: ReadonlyArray<T | null>, key: (i: number) => string 
 }
 
 // Split text into spans of one script each. `fallback` is the script assumed where nothing in the
-// text decides it. Adjacent spans of the same script are joined.
-export function detectScripts(sets: ScriptSets, text: string, fallback: Script, unit: DetectUnit = 'clause'): ScriptSpan[] {
+// text decides it; `chinese` the one assumed for the Chinese part of a line that quotes Japanese, where nothing in
+// the text tells (「ありがとう」以后，他才回家: the whole selection counts as Japanese, this part of it does not).
+// Adjacent spans of the same script are joined.
+export function detectScripts(sets: ScriptSets, text: string, fallback: Script, unit: DetectUnit = 'clause', chinese: Script = fallback): ScriptSpan[] {
 	const whole = lean(count(sets, text)) ?? fallback;
 	// What each line decides on its own. A line nothing decides goes with the nearest line that is
 	// decided, before it, else after it (a heading of two characters goes with the text under it,
@@ -170,6 +172,7 @@ export function detectScripts(sets: ScriptSets, text: string, fallback: Script, 
 		return isJapanese(c) ? 'j' : lean(c);
 	});
 	const nearLine = nearest(own);
+	const nearChinese = nearest(own.map(script => (script === 'j' ? null : script)));
 	const spans: ScriptSpan[] = [];
 	const push = (from: number, to: number, script: Script): void => {
 		if (to <= from) return;
@@ -192,7 +195,8 @@ export function detectScripts(sets: ScriptSets, text: string, fallback: Script, 
 			push(from, Math.min(at, text.length), 'j');
 			continue;
 		}
-		const paragraph = lean(c) ?? nearLine[index] ?? whole;
+		// What is left of a Japanese line here is Chinese.
+		const paragraph = lean(c) ?? (lineJapanese ? nearChinese[index] ?? lean(count(sets, text)) ?? chinese : nearLine[index] ?? whole);
 		if (unit === 'paragraph') {
 			push(from, Math.min(at, text.length), lineJapanese ? 'j' : paragraph);
 			continue;
@@ -261,8 +265,10 @@ function japanesePieces(sets: ScriptSets, text: string, from: number, to: number
 // goes with the nearest one that does on the same side of the quotation marks, before it, else after
 // it; else with the nearest one, else it is Japanese.
 function japaneseClauses(sets: ScriptSets, text: string, from: number, to: number): Array<[number, number]> {
-	// Without kana there is no Japanese sentence to quote: classical Chinese in Japanese forms stays whole.
-	if (!KANA.test(text.slice(from, to))) return [[from, to]];
+	// Without kana there is no Japanese sentence to quote: classical Chinese in Japanese forms stays whole, unless
+	// it has a word only Chinese sentences have (沢田先生的面色不好，他只吃了一碗面: a Japanese name in Chinese; decision 97).
+	const piece = text.slice(from, to);
+	if (!KANA.test(piece) && !sets.chinese.test(piece)) return [[from, to]];
 	const clauses = splitClauses(text, from, to);
 	const own = clauses.map((cl): boolean | null => {
 		const clause = text.slice(cl.from, cl.to);

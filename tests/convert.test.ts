@@ -8,6 +8,7 @@ import type { Place } from '../src/core/place.ts';
 import { checkInvariant, Converter, edits, writtenText } from '../src/core/convert.ts';
 import { detectScripts, KEPT } from '../src/core/detect.ts';
 import { Tables } from '../src/core/tables.ts';
+import type { Target } from '../src/core/tables.ts';
 import { segment } from '../src/core/segment.ts';
 import type { Segmentation, SyntaxNode } from '../src/core/segment.ts';
 import { DIRECTIONS, readAs, readData, rowsFor } from './support/data.ts';
@@ -111,6 +112,37 @@ test('detection over text joined around kept Markdown judges each piece as befor
 	assert.deepEqual(scripts('我们的笔记里有|目次番号|，还有检索方法'), ['我们的笔记里有|目次番号|，还有检索方法=s']);
 	// An undecided clause looks within its own piece first.
 	assert.deepEqual(scripts('这是我写的批注|：其人本居於此，而後遷於西鄉。'), ['这是我写的批注|=s', '：其人本居於此，而後遷於西鄉。=t']);
+});
+
+test('the Chinese part of a line that quotes Japanese is converted, though the line counts as Japanese (decision 98)', () => {
+	const line = '「ありがとう」以后，他才回家。';
+	const selected = { ranges: [{ from: 0, to: line.length, segments: [{ kind: 'text' as const, from: 0, to: line.length }] }], unknownNames: [] };
+	const written = (target: Target): string => converter.convert(target, line, selected).pieces.map(p => p.output).join('');
+	assert.equal(written('gov'), '「ありがとう」以後，他纔回家。');
+	assert.equal(written('tw'), '「ありがとう」以後，他才回家。');
+	// A title nothing decides still goes with the Japanese line under it.
+	assert.equal(converter.convertText('tw', '目次\n「はじめに」は後で読む。', 0, 'j')[0]!.script, 'j');
+});
+
+test('小, 老 or 阿 and a surname is a person where what follows is what a person does (decision 107)', () => {
+	const written = (target: Target, text: string): string => converter.convertText(target, text).map(p => p.output).join('');
+	for (const s of ['小于没有说话。', '今天小于没有来。', '小于是我的同学。', '小于和我一起去。', '“小于不肯去。”', '阿于没有说话。', '小于同学很高兴。']) assert.match(written('tw', s), /[小阿]于/, s);
+	for (const s of ['小钟没有说话。', '老钟笑了。', '阿钟不知道。']) assert.match(written('tw', s), /鍾/, s);
+	// Less than, a clock, ginger, and words that begin with the two.
+	for (const s of ['显著小于没有施肥的对照组。', '小于没有施肥的对照组。', '数值小于已经发表的结果。', '小于说明书中的规定。', '小于去年同期。', '小于给定值。', '小于不等于大于。', '误差小于来自仪器的误差。', '小于对照组。', '小于把手的宽度。', '声音很小于是我走近了。', '小于和小于等于。', '数值小于五。']) assert.ok(!/小于/.test(written('tw', s)), written('tw', s));
+	for (const s of ['小钟不走了。', '老钟不走了。']) assert.match(written('tw', s), /鐘/, s);
+	assert.equal(written('tw', '老姜去皮。'), '老薑去皮。');
+	assert.match(written('tw', '小范围没有说清。'), /範圍/);
+	// The other reading stays a choice.
+	assert.deepEqual(converter.convertText('tw', '小于没有说话。').flatMap(p => p.places).map(p => p.choices), [['小于', '小於']]);
+});
+
+test('a surname before 总, 哥, 工 and the like, not before words that begin with them (decision 98)', () => {
+	const tw = (text: string): string => converter.convertText('tw', text).map(p => p.output).join('');
+	assert.equal(tw('于总说，涂总来了，于哥也来了。'), '于總說，涂總來了，于哥也來了。');
+	assert.equal(tw('于总体上，于工作中，于哥伦比亚，于姐妹之间'), '於總體上，於工作中，於哥倫比亞，於姐妹之間');
+	assert.equal(tw('后妈和干妈，云层很厚'), '後媽和乾媽，雲層很厚');
+	assert.equal(tw('小涂说，从小涂鸦，小郁来了，老郁闷'), '小涂說，從小塗鴉，小郁來了，老鬱悶');
 });
 
 test('a traditional quotation in simplified text is not converted again (方案 R6)', () => {
@@ -429,4 +461,22 @@ test('words of philology in Traditional and Japanese text (decision 86)', () => 
 	assert.equal(from('j', 'jp', '冢宰'), '冢宰');
 	// Forms Japanese fonts and codes do not have.
 	assert.equal(from('t', 'jp', '拋棄、偷盜、弒君、篡位、花朵、俞樾'), '抛棄、偸盗、弑君、簒位、花朶、兪樾');
+});
+
+test('two words side by side are not read as a third in the middle (decision 106)', () => {
+	const cases: Array<readonly [string, string]> = [
+		['庄园制作为一种制度，户籍制为例外。', '莊園制作為一種制度，戶籍制為例外。'],
+		['养老金发给老人，押金发还。', '養老金發給老人，押金發還。'],
+		['赵王后来投降。', '趙王後來投降。'],
+		['附录有地名表和人名表。', '附錄有地名表和人名表。'],
+		['规范围绕权利展开。', '規範圍繞權利展開。'],
+		['第一步是特征收集。', '第一步是特徵收集。'],
+		['她对音乐的钟爱', '她對音樂的鍾愛'],
+		['印度的种姓制度', '印度的種姓制度'],
+		['他养了50只，又买3只（白的）。', '他養了50隻，又買3隻（白的）。'],
+		// Where the third is meant, it is read.
+		['制作精美的手表', '製作精美的手錶'],
+		['制作为期三天，金发女郎', '製作為期三天，金髮女郎'],
+	];
+	for (const [text, want] of cases) assert.equal(converter.convertText('tw', text).map(p => p.output).join(''), want, text);
 });

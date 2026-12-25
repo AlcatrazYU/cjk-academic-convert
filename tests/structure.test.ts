@@ -7,10 +7,11 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { Converter } from '../src/core/convert.ts';
-import { AFTER_JAPANESE, CUES, EVIDENCE, ORDINARY, REVIEW, RULES, SCRIPTS, Tables, TARGETS, WORDS } from '../src/core/tables.ts';
+import { AFTER_JAPANESE, CUES, EVIDENCE, MEANINGS, ORDINARY, REVIEW, RULES, SCRIPTS, Tables, TARGETS, WORDS } from '../src/core/tables.ts';
 import { dataFiles } from '../scripts/plugin-data.ts';
 import { make } from '../scripts/tables/make.ts';
 import { ACTIONS } from '../scripts/tables/rows.ts';
+import { DERIVED } from '../src/core/forms.ts';
 import { readData } from './support/data.ts';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -34,10 +35,11 @@ test('the kinds of correction row are closed: new knowledge is a row, not a new 
 });
 
 test('the plugin reads the tables and the cues, no dictionary and no correction', () => {
-	assert.deepEqual(dataFiles(readData), [...Object.values(WORDS), ...Object.values(EVIDENCE), ...Object.values(REVIEW), ORDINARY, RULES, SCRIPTS, CUES].sort());
+	assert.deepEqual(dataFiles(readData), [...Object.values(WORDS), ...Object.values(EVIDENCE), ...Object.values(REVIEW), ...Object.values(DERIVED).map(({ path }) => path), ORDINARY, RULES, SCRIPTS, CUES, MEANINGS].sort());
 	assert.deepEqual([...code].filter(([path, text]) => path.startsWith('src/') && /third_party|corrections|scripts\/tables/.test(text)).map(([path]) => path), []);
-	// The paths are named in one place, and read there.
-	assert.deepEqual(core.filter(([, text]) => /src\/data|\bthis\.read\(/.test(text)).map(([path]) => path), ['src/core/tables.ts']);
+	// The paths are named where the tables are, and with the targets that have forms of their own; all are read in one place.
+	assert.deepEqual(core.filter(([, text]) => /src\/data/.test(text)).map(([path]) => path).sort(), ['src/core/forms.ts', 'src/core/tables.ts']);
+	assert.deepEqual(core.filter(([, text]) => /\bthis\.read\(/.test(text)).map(([path]) => path), ['src/core/tables.ts']);
 });
 
 test('no program names a Chinese character: they are data', () => {
@@ -46,15 +48,16 @@ test('no program names a Chinese character: they are data', () => {
 	assert.deepEqual(found, []);
 });
 
-test('converting never reads the lists to look over: they only say what to show afterwards (decision 87)', () => {
-	const lists = new Set<string>(Object.values(REVIEW));
+test('converting never reads the lists to look over nor what is said of a form: they only say what to show afterwards (decisions 87 and 90)', () => {
+	const lists = new Set<string>([...Object.values(REVIEW), MEANINGS]);
 	const converter = new Converter(new Tables(path => {
 		assert.ok(!lists.has(path), path);
 		return readData(path);
 	}));
 	converter.useOwnWords([{ s: '周末', t: '周末', j: '周末', ask: true }]);
-	for (const target of TARGETS) for (const text of ['至于周末一代，他托人去问。', '他記著這件事。', '大学で学ぶ。']) converter.convertText(target, text);
+	for (const target of [...TARGETS, 'old', 'kr', 'mo'] as const) for (const text of ['至于周末一代，他托人去问。', '他記著這件事。', '大学で学ぶ。']) converter.convertText(target, text);
 	assert.throws(() => converter.tables.review('tw'));
+	assert.throws(() => converter.meaningsOf('tw', ['製', '制']));
 });
 
 test('every list of cues is asked for', () => {

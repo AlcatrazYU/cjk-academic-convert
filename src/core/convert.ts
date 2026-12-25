@@ -5,11 +5,14 @@
 
 import { detectScripts, overallScript, scriptEvidence, writesZhu } from './detect.ts';
 import type { DetectUnit, Script, ScriptSets } from './detect.ts';
+import { DERIVED, HANGUL } from './forms.ts';
 import { isHan } from './han.ts';
 import { convertJoined } from './joined.ts';
+import { Meanings } from './meanings.ts';
+import type { Meaning } from './meanings.ts';
 import { ownFormOf, OwnWords, ownWordFrom } from './own.ts';
 import type { OwnWord } from './own.ts';
-import { groupPlaces, InvariantError } from './place.ts';
+import { groupPlaces, InvariantError, unique } from './place.ts';
 import type { DoubtRow, Place } from './place.ts';
 import { read } from './read.ts';
 import type { Basis, Written } from './read.ts';
@@ -23,7 +26,7 @@ import type { Tables, Target } from './tables.ts';
 export type { Target } from './tables.ts';
 
 // Where nothing in the text tells the script, assume the one the user is converting from.
-const FALLBACK: Record<Target, Script> = { s: 't', gov: 's', tw: 's', hk: 's', jp: 's' };
+const FALLBACK: Record<Target, Script> = { s: 't', gov: 's', tw: 's', hk: 's', mo: 's', jp: 's', old: 'j', kr: 't' };
 
 export interface Piece {
 	// UTF-16 span of the note.
@@ -39,8 +42,9 @@ export interface Piece {
 	places: Place[];
 	// Per code point of the output, what decided it.
 	basis: Basis[];
-	// A wikilink target without an alias: written as `target|output` (decision 23).
-	wikilink: { inTable: boolean } | null;
+	// A wikilink target without an alias: written as `target|output` (decision 23). The target is the source, unless
+	// the heading it names was converted too (decision 98).
+	wikilink: { inTable: boolean; target?: string } | null;
 }
 
 export interface Report {
@@ -68,12 +72,24 @@ export class Converter {
 	readonly tables: Tables;
 	readonly unit: DetectUnit;
 	private readonly evidenceSets: () => ScriptSets;
+	private readonly meanings: () => Meanings;
 	private own: OwnWords | null = null;
 
 	constructor(tables: Tables, unit: DetectUnit = 'clause') {
 		this.tables = tables;
 		this.unit = unit;
 		this.evidenceSets = lazy(() => scriptEvidence(tables.scripts(), tables.cues()));
+		this.meanings = lazy(() => {
+			const written = new Map<string, string | null>();
+			return new Meanings(tables.meanings(), (target, word) => {
+				const key = `${target}\t${word}`;
+				if (!written.has(key)) {
+					const { out, places } = this.written(target, 's', word);
+					written.set(key, places.some(p => !p.folded) ? null : out.join(''));
+				}
+				return written.get(key)!;
+			});
+		});
 	}
 
 	// The script of text no character decides: the target's usual source; but 著 where only Traditional
@@ -102,6 +118,8 @@ export class Converter {
 	// Text of one script as a target writes it.
 	private readonly written = (target: Target, script: Script, source: string): Written => {
 		const { tables } = this;
+		const derived = DERIVED[target];
+		if (derived) return tables.forms(target)!.write(script, this.written(derived.by, script, source), this.written(derived.sense, script, source));
 		const src = [...source];
 		const column = src.some(isHan) ? tables.column(target, script) : null;
 		const w: Written = column ? read(column, source) : { src, out: [...src], basis: src.map(() => 'source'), places: [], words: [] };
@@ -113,7 +131,7 @@ export class Converter {
 	// Convert one stretch of plain text: pieces by script. `fallback` is the script assumed where
 	// nothing in the stretch decides it.
 	convertText(target: Target, text: string, offset = 0, fallback: Script = this.fallbackFor(target, text)): Piece[] {
-		return detectScripts(this.evidenceSets(), text, fallback, this.unit).map(({ from, to, script }) => {
+		return detectScripts(this.evidenceSets(), text, fallback, this.unit, this.fallbackFor(target, text)).map(({ from, to, script }) => {
 			const source = text.slice(from, to);
 			const w = this.written(target, script, source);
 			if (target !== 's' || script !== 's') this.own?.write(target, script, source, w);
@@ -123,24 +141,54 @@ export class Converter {
 		});
 	}
 
+	// What tells the forms of a place apart, in text written for a target (decision 90).
+	meaningsOf(target: Target, forms: readonly string[]): Map<string, Meaning[]> {
+		const derived = DERIVED[target];
+		if (!derived) return this.meanings().of(target, forms);
+		// Told by the target that keeps the senses apart; the words are written in the forms of this one.
+		const told = forms.map(form => this.written(derived.sense, 't', form).out.join(''));
+		if (new Set(told).size < told.length) {
+			// It has one form for both: they mean the same, but for the one it tells apart by the words around it.
+			const zhu = this.tables.cues().one('zhu');
+			const same = !forms.some(form => form.includes(zhu));
+			return new Map(forms.map(form => [form, same ? [{ kind: 'same' }] : []]));
+		}
+		const here = (text: string): string => this.written(target, 't', text).out.join('');
+		const list = this.meanings().of(derived.sense, told);
+		return new Map(forms.map((form, i) => [form, (list.get(told[i]!) ?? []).map((m): Meaning => {
+			if (m.kind === 'words') return { ...m, char: here(m.char), words: m.words.map(here) };
+			if (m.kind === 'usual') return { ...m, char: here(m.char), usual: here(m.usual) };
+			// What is official there is not said to be official here.
+			return 'char' in m ? { ...m, char: here(m.char) } : { kind: 'same' };
+		})]));
+	}
+
 	// What to look over in text written for a target, as it stands: nothing is converted, the pieces hold the
 	// places and the forms they may have instead.
 	review(target: Target, text: string, segmentation: Segmentation): Piece[] {
-		const script: Script = target === 'jp' ? 'j' : 't';
-		const list = this.tables.review(target);
-		const column = this.tables.column(target, 's');
+		// Text in the forms of another target is looked over by its list.
+		const derived = DERIVED[target];
+		const forms = this.tables.forms(target);
+		const by = derived?.by ?? target;
+		const script: Script = by === 'jp' ? 'j' : 't';
+		const list = this.tables.review(by);
+		// What its own texts write in more than one way comes first (decision 104).
+		const first = derived && this.tables.review(target);
+		const column = this.tables.column(by, 's');
 		if (!list || !column) return [];
-		const gloss = (c: string): string => column.tables[0].get(c)?.places.map(p => p.gloss).find(Boolean) ?? '';
 		const look = (source: string): Piece => {
 			const chars = [...source];
 			const simplified = this.written('s', script, source).out;
 			const { words } = read(column, simplified.join(''));
-			const form = this.own?.standard(target, chars) ?? chars;
+			const form = forms ? this.written(by, script, source).out : this.own?.standard(target, chars) ?? chars;
 			const own = this.own?.at(script, source, words) ?? new Set<number>();
-			const places = list.places(form, simplified, words, gloss).filter(p => !own.has(p.start)).map(p => {
-				const asWritten = (choice: string): string => [...choice].map((c, k) => (c === form[p.start + k] ? chars[p.start + k]! : c)).join('');
-				return { ...p, source: asWritten(p.source), choices: p.choices.map(asWritten) };
-			});
+			const places = list.places(form, simplified, words).filter(p => !own.has(p.start)).map(p => {
+				const asWritten = (choice: string): string => [...choice].map((c, k) => (c === form[p.start + k] ? chars[p.start + k]! : forms?.usual(c) ?? c)).join('');
+				return { ...p, source: asWritten(p.source), choices: unique(p.choices.map(asWritten)) };
+			}).filter(p => p.choices.length > 1);
+			for (const p of first?.places(chars, simplified, words) ?? []) if (!own.has(p.start)) places.splice(0, places.length, ...places.filter(q => q.end <= p.start || q.start >= p.end), p);
+			for (const p of forms?.doubts(form, chars) ?? []) if (!own.has(p.start) && !places.some(q => p.start < q.end && q.start < p.end)) places.push({ ...p, folded: false });
+			places.sort((a, b) => a.start - b.start);
 			return { from: 0, to: source.length, source, output: source, script, converts: false, places, basis: chars.map(() => 'source' as const), wikilink: null };
 		};
 		const links = segmentation.ranges.flatMap(range => range.segments).flatMap(s => (s.kind === 'wikilink' ? [{ ...look(text.slice(s.from, s.to)), from: s.from, to: s.to, wikilink: { inTable: s.inTable } }] : []));
@@ -150,6 +198,16 @@ export class Converter {
 	// The script most of a text is in, if its characters tell.
 	scriptOf(text: string): Script | null {
 		return overallScript(this.evidenceSets(), text);
+	}
+
+	// The target whose writing a text is in; `standard`, if it is Traditional Chinese or its characters do not tell.
+	targetOf(text: string, standard: Target): Target {
+		const script = this.scriptOf(text);
+		if (script === 's') return 's';
+		if (script !== 'j') return HANGUL.test(text) ? 'kr' : standard;
+		const src = [...text];
+		const [today, before] = (['jp', 'old'] as const).map(target => this.written(target, 'j', text).out.filter((c, i) => c !== src[i]).length);
+		return today! > before! ? 'old' : 'jp';
 	}
 
 	// Convert the text segments of the selections, and the targets of wikilinks without an alias.
@@ -265,12 +323,41 @@ export function chosenText(piece: Piece, choices: ReadonlyMap<number, string> = 
 export function writtenText(piece: Piece, choices: ReadonlyMap<number, string> = new Map()): string {
 	const written = chosenText(piece, choices);
 	if (!piece.wikilink || written === piece.source) return written;
-	return `${piece.source}${piece.wikilink.inTable ? '\\|' : '|'}${written}`;
+	return `${piece.wikilink.target ?? piece.source}${piece.wikilink.inTable ? '\\|' : '|'}${written}`;
 }
 
-// The replacements to make in the note, in order, skipping the pieces that stay the same.
-export function edits(pieces: readonly Piece[], choices: ReadonlyMap<Piece, ReadonlyMap<number, string>> = new Map()): Array<{ from: number; to: number; insert: string }> {
-	return pieces
-		.map(p => ({ from: p.from, to: p.to, insert: writtenText(p, choices.get(p)) }))
-		.filter((e, i) => e.insert !== pieces[i]!.source);
+/** A replacement in the note. */
+export interface Change {
+	from: number;
+	to: number;
+	insert: string;
+}
+
+// The replacements that write a piece as text: only the characters that differ, so that the cursor and the
+// folded sections of the note stay as they are. A wikilink gets its alias at the end.
+export function changesOf(piece: Piece, text: string): Change[] {
+	if (text === piece.source) return [];
+	if (piece.wikilink?.target !== undefined) return [{ from: piece.from, to: piece.to, insert: text }];
+	if (piece.wikilink) return [{ from: piece.to, to: piece.to, insert: text.slice(piece.source.length) }];
+	const out: Change[] = [];
+	const written = [...text];
+	let from = piece.from;
+	[...piece.source].forEach((was, i) => {
+		const now = written[i]!;
+		const last = out.at(-1);
+		if (now !== was) {
+			if (last?.to === from) {
+				last.to += was.length;
+				last.insert += now;
+			}
+			else out.push({ from, to: from + was.length, insert: now });
+		}
+		from += was.length;
+	});
+	return out;
+}
+
+// The replacements to make in the note, in order.
+export function edits(pieces: readonly Piece[], choices: ReadonlyMap<Piece, ReadonlyMap<number, string>> = new Map()): Change[] {
+	return pieces.flatMap(p => changesOf(p, writtenText(p, choices.get(p))));
 }

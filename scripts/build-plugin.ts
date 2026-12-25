@@ -41,6 +41,8 @@ const notice = [
 	"The licences of ICU's word list:",
 	icu[0]!.trim(),
 	wordList[0]!.trim(),
+	"The licence of libhangul's word list:",
+	readFileSync(join(ROOT, 'third_party/libhangul/LICENSE'), 'utf8').trim(),
 ].join('\n\n').replaceAll('*/', '* /');
 
 const data: Plugin = {

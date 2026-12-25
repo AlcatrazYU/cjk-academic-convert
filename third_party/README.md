@@ -23,6 +23,17 @@ The conversion dictionaries come from two projects under the Apache License 2.0,
 - Licence: `icu/LICENSE`: the Unicode License v3, and for this file the BSD licences of Google Inc. and the TaBE Project and the licence of IPADIC, in its section "Chinese/Japanese Word Break Dictionary Data (cjdict.txt)"
 - Used: the words Simplified Chinese writes, with how common each is, to tell where the words of a sentence end (`src/data/tables/words.tsv`).
 
+## libhangul: Korean words in hanja
+
+- Project: libhangul, https://github.com/libhangul/libhangul
+- File: `data/hanja/hanja.txt`, Copyright (c) 2005, 2006 Choe Hwanjin, and the frequencies of `freq-hanjaeo.txt` beside it; neither is in the repository
+- Licence: BSD 3-Clause, `libhangul/LICENSE`
+- Used: which hanja Korean writes a word with where Taiwan writes it with others, in changed form in `src/data/forms/korea.tsv`.
+
+## The older Japanese forms, the Korean ones and those of Macao: `src/data/forms/`
+
+`old.tsv` holds the forms in brackets in the Joyo Kanji Table (Cabinet Notice No. 2 of 2010) and, for about a hundred characters outside it, the headword of the Kangxi dictionary. The characters of `korea.tsv` are those of the Korean standard character set KS X 1001; where it has several forms of one character, the form among the 1,800 basic characters for schools comes first. The words in `old.tsv` that the reforms gave other characters, which the plugin lists and does not write, are those of the 1956 report 「同音の漢字による書きかえ」 and others like them, each kept only where books and records printed before the reforms (Aozora Bunko, the Imperial Diet) bear it out. The rows marked `h` in `korea.tsv` say which of several characters Korean writes a short word with; they were counted from Korean magazines of 1896 to 1942, whose texts are in the public domain, as the Open Korean Historical Corpus has them (https://huggingface.co/datasets/seyoungsong/Open-Korean-Historical-Corpus); no sentence of them is in the repository. `macau.tsv` says where the Official Gazette of Macao (https://bo.dsaj.gov.mo) and the news of its government (https://www.gov.mo) write a character or a word otherwise than Taiwan's standard; it was counted from their texts, and no sentence of them is in the repository. The files are our own work, but for the words taken from libhangul's list.
+
 ## The tables the plugin carries: `src/data/tables/`
 
 `scripts/tables/make.ts` works these out from the dictionaries above, `src/data/corrections.tsv` and the two Japanese files below, and checks them with `--check`: what each target writes for the words and characters of Simplified, Traditional and Japanese text, what goes with each target, and what each character says about the script of a text. They hold content of the dictionaries in changed form and are distributed under the Apache License 2.0, as the dictionaries are; `words.tsv`, which holds words of ICU's list, stays under that list's licences; what their `jp` columns take from `src/data/jp-variants.tsv` stays under that file's licence.

@@ -17,7 +17,7 @@ import { readData } from './support/data.ts';
 import { random } from './support/random-notes.ts';
 
 const DIR = join(import.meta.dirname, 'corpus', 'pitfalls');
-const TARGETS: Target[] = ['s', 'gov', 'tw', 'hk', 'jp'];
+const TARGETS: Target[] = ['s', 'gov', 'tw', 'hk', 'mo', 'jp'];
 const SEED = 20261222;
 const PER_SENTENCE = 2;
 const URL = 'https://example.com/p';

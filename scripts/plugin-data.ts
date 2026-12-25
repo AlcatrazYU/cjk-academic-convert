@@ -3,7 +3,8 @@
 // unpacks it). Only what the converter reads is packed (Internal-6 §5).
 
 import { deflateRawSync } from 'node:zlib';
-import { Tables, TARGETS } from '../src/core/tables.ts';
+import { DERIVED } from '../src/core/forms.ts';
+import { REVIEW, Tables, TARGETS } from '../src/core/tables.ts';
 import type { ReadData } from '../src/core/tables.ts';
 
 /** The data files the converter reads, in order. */
@@ -16,7 +17,9 @@ export function dataFiles(read: ReadData): string[] {
 	tables.cues();
 	tables.scripts();
 	for (const target of TARGETS) for (const script of ['s', 't', 'j'] as const) tables.column(target, script);
-	for (const target of TARGETS) tables.review(target);
+	for (const target of Object.keys(REVIEW) as Array<keyof typeof REVIEW>) tables.review(target);
+	for (const target of Object.keys(DERIVED) as Array<keyof typeof DERIVED>) tables.forms(target);
+	tables.meanings();
 	return [...used].sort();
 }
 

@@ -17,7 +17,7 @@ import { readData } from './support/data.ts';
 import { random } from './support/random-notes.ts';
 
 const DIR = join(import.meta.dirname, 'corpus', 'pitfalls');
-const TARGETS: Target[] = ['s', 'gov', 'tw', 'hk', 'jp'];
+const TARGETS: Target[] = ['s', 'gov', 'tw', 'hk', 'mo', 'jp'];
 const SEED = 20261221;
 const COUNT = 3000;
 const WRAP: Array<[string, string]> = [['', ''], ['「', '」'], ['『', '』'], ['“', '”'], ['（', '）'], ['(', ')'], ['《', '》'], ['【', '】'], ['"', '"'], ['〈', '〉']];
@@ -28,26 +28,32 @@ const JOIN = ['', '，', '。', ' ', '\n', '\n\n', '：', '、', '；', '…'];
 // and after the first pass the neighbours read the other way (P3 category 2, step 2 item 5).
 // Decision 55 (藴 麽 no longer read as Simplified) and 58 (沈 stays 沈) took five of them away; 59 (彫零 is 凋零
 // in Traditional text only) added one. Decisions 61 to 66 took seven away; the nine they added are the
-// same kind: 落后 and 五谷 beside Japanese follow it at first, and read as Traditional afterwards.
+// same kind: 落后 and 五谷 beside Japanese follow it at first, and read as Traditional afterwards. Decision 97 took
+// three away and added four: 占据, 种田, 借口 and 很干 beside text of another script.
 const KNOWN = [
 	'gov #147 后→後',
 	'gov #1399 舍→捨',
 	'gov #1765 谷→穀',
-	'gov #2403 里→裏',
 	'gov #2719 甦→蘇',
 	'tw #147 后→後',
 	'tw #1765 谷→穀',
-	'tw #2403 里→裡',
 	'hk #147 后→後',
+	'hk #1267 占→佔',
 	'hk #1765 谷→穀',
-	'hk #2403 里→裏',
+	// Macao is read by Taiwan and Hong Kong, and has theirs.
+	'mo #147 后→後',
+	'mo #1267 占→佔',
+	'mo #1765 谷→穀',
 	'jp #1 谷→穀',
+	'jp #322 种→種',
 	'jp #636 沈→瀋',
 	'jp #636 干→乾',
 	'jp #770 涂→塗',
+	'jp #913 借→藉',
 	'jp #913 划→劃',
 	'jp #913 干→乾',
 	'jp #1640 划→劃',
+	'jp #1957 干→乾',
 	'jp #1974 种→種',
 ];
 

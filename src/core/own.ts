@@ -1,20 +1,21 @@
-// The user's own characters and words, from the settings: how each is written in Simplified, in Traditional
+// The user dictionary, from the settings: how each is written in Simplified, in Traditional
 // and in Japanese text (decision 85). They come last: the text is converted as if there were none, then each
 // is written over what stands there. No table and no rule knows of them.
 
+import { DERIVED } from './forms.ts';
 import { isHan } from './han.ts';
 import type { Script } from './detect.ts';
 import { unique } from './place.ts';
 import type { Place } from './place.ts';
 import type { Written } from './read.ts';
+import { STANDARDS } from './tables.ts';
 import type { Tables, Target } from './tables.ts';
 
 // How it is written in text of each script. `ask`: ask at each place whether it is this word; otherwise it is
 // written so everywhere.
 export type OwnWord = Record<Script, string> & { ask?: boolean };
 
-const FORM: Record<Target, Script> = { s: 's', gov: 't', tw: 't', hk: 't', jp: 'j' };
-const STANDARDS: readonly Target[] = ['gov', 'tw', 'hk'];
+const FORM: Record<Target, Script> = { s: 's', gov: 't', tw: 't', hk: 't', mo: 't', jp: 'j', old: 't', kr: 't' };
 
 export type Convert = (target: Target, script: Script, text: string) => Written;
 
@@ -84,13 +85,19 @@ export class OwnWords {
 		});
 	}
 
+	// A word as a target writes it: as the user gave it, or, for a target the user gives no form for, in its own forms.
+	private formOf(target: Target, word: OwnWord): string {
+		const form = word[FORM[target]];
+		return DERIVED[target] && !STANDARDS.some(standard => standard === target) ? this.once(`form ${target} ${form}`, () => this.convert(target, 't', form).out.join('')) : form;
+	}
+
 	// The single characters the user writes in another form than the standard (裏 for Taiwan's 裡), by that form:
 	// they are written so in every word.
 	private variants(target: Target): ReadonlyMap<string, string> {
 		return this.once(`variants ${target}`, () => {
 			const map = new Map<string, string>();
 			for (const word of this.words) {
-				const form = word[FORM[target]];
+				const form = this.formOf(target, word);
 				if ([...form].length > 1 || target === 's') continue;
 				const standard = standardForm(this.convert(target, FORM[target], form));
 				if (standard !== form && !map.has(standard)) map.set(standard, form);
@@ -104,7 +111,7 @@ export class OwnWords {
 	// (裏面 for Taiwan's 裡面).
 	betterAsked(word: OwnWord, target: Target): boolean {
 		if (target === 's' || !([...word.s].length === 1 || this.tables.vocabulary().has(word.s))) return false;
-		return this.convert(target, 's', word.s).out.join('') !== standardForm(this.convert(target, FORM[target], word[FORM[target]]));
+		return this.convert(target, 's', word.s).out.join('') !== standardForm(this.convert(target, FORM[target], this.formOf(target, word)));
 	}
 
 	// Text of a target with the standard's form where the user writes another everywhere (裡 for 裏).
@@ -152,7 +159,7 @@ export class OwnWords {
 		for (const { at, form, word } of this.stretches(script, source, src, w.words)) {
 			const end = at + form.length;
 			const otherwise = out.slice(at, end).join('');
-			[...word[FORM[target]]].forEach((c, k) => put(at + k, c));
+			[...this.formOf(target, word)].forEach((c, k) => put(at + k, c));
 			const now = out.slice(at, end).join('');
 			if (word.ask && now !== otherwise) asked.push({ start: at, end, source: src.slice(at, end).join(''), choices: [now, otherwise], kind: 'own', folded: false, gloss: '' });
 		}

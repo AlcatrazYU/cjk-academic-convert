@@ -47,3 +47,9 @@ test('one undo restores the note', () => {
 	// Every change writes as many characters as it takes out, so the selection still covers the same text.
 	tr.changes.iterChanges((from, to, _from, _to, inserted) => assert.equal([...before.doc.sliceString(from, to)].length, [...inserted.toString()].length));
 });
+
+test('only the characters that differ are replaced, so what lies between them (a folded section, the cursor) stays', () => {
+	const text = '# 历史\n\n大家说好，见[[图书馆]]，𠮷野家。';
+	const changes = edits(converter.convert('tw', text, segment(text, [], [{ from: 0, to: text.length }])).pieces);
+	assert.deepEqual(changes.map(c => [text.slice(c.from, c.to), c.insert]), [['历', '歷'], ['说', '說'], ['见', '見'], ['图书馆', '圖書館']]);
+});

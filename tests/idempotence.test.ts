@@ -13,7 +13,7 @@ import type { Target } from '../src/core/convert.ts';
 import { readData } from './support/data.ts';
 
 const DIR = join(import.meta.dirname, 'corpus', 'pitfalls');
-const TARGETS: Target[] = ['s', 'gov', 'tw', 'hk', 'jp'];
+const TARGETS: Target[] = ['s', 'gov', 'tw', 'hk', 'mo', 'jp'];
 
 // Each is listed for confirmation on the second pass; none changes silently.
 const KNOWN: Record<string, string> = {
@@ -31,6 +31,10 @@ const KNOWN: Record<string, string> = {
 	'public-s2t.corpus|gov|征才': 'the output shows no script of its own',
 	// Taiwan writes 么, the same form as Simplified.
 	't2s-annex.corpus|tw|幺麽小丑': 'Taiwan form shared with Simplified',
+	// As Taiwan and Hong Kong, by which Macao is read.
+	'public-s2t.corpus|mo|对著干': 'Traditional 著 between two verbs',
+	'public-s2t.corpus|mo|老板板著脸': 'Traditional 著 between two verbs',
+	't2s-annex.corpus|mo|幺麽小丑': 'Taiwan form shared with Simplified',
 };
 
 test('a second conversion to the same target changes nothing', () => {

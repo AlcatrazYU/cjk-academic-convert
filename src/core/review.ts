@@ -51,7 +51,7 @@ export class Review {
 	}
 
 	// The places of a stretch: its characters as they are, as Simplified text has them, and its words.
-	places(form: readonly string[], source: readonly string[], words: ReadonlyArray<{ start: number; end: number }>, gloss: (c: string) => string): Doubt[] {
+	places(form: readonly string[], source: readonly string[], words: ReadonlyArray<{ start: number; end: number }>): Doubt[] {
 		const places: Doubt[] = [];
 		const look = (start: number, end: number): void => {
 			const now = form.slice(start, end);
@@ -67,7 +67,7 @@ export class Review {
 				kind: 'multiple',
 				folded: false,
 				// What a character means tells its forms apart; in a word it may mislead (子云, a name).
-				gloss: end - start === 1 ? gloss(source[start]!) : '',
+				gloss: '',
 				rate: found.rate,
 			});
 		};
