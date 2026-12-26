@@ -17,7 +17,7 @@ import { readData } from './support/data.ts';
 import { random } from './support/random-notes.ts';
 
 const DIR = join(import.meta.dirname, 'corpus', 'pitfalls');
-const TARGETS: Target[] = ['s', 'gov', 'tw', 'hk', 'mo', 'jp'];
+const TARGETS: Target[] = ['s', 'gov', 'tw', 'hk', 'mo', 'jp', 'old', 'kr'];
 const SEED = 20261221;
 const COUNT = 3000;
 const WRAP: Array<[string, string]> = [['', ''], ['「', '」'], ['『', '』'], ['“', '”'], ['（', '）'], ['(', ')'], ['《', '》'], ['【', '】'], ['"', '"'], ['〈', '〉']];
@@ -58,6 +58,21 @@ const KNOWN = [
 	'jp #913 干→乾',
 	'jp #1957 干→乾',
 	'jp #1974 种→種',
+	// The two targets of forms alone: the same kind, a clause that is read in another script once its neighbours are written
+	// for the target (御 beside 台北, 覆 beside Simplified text).
+	'old #120 噁→惡',
+	'old #147 后→後',
+	'old #770 涂→塗',
+	'old #999 谷→\uFA54',
+	'old #1640 划→劃',
+	'old #2201 御→禦',
+	'kr #147 后→後',
+	'kr #965 覆→復',
+	'kr #999 余→餘',
+	'kr #1114 覆→復',
+	'kr #1640 划→劃',
+	'kr #2475 虫→蟲',
+	'kr #2773 覆→復',
 ];
 
 function combos(): string[] {

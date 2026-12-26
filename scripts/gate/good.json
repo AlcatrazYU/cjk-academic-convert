@@ -1,0 +1,25 @@
+[
+	{
+		"id": "K1",
+		"why": "a verb more before 著: 鍋裡炸著有刺的小魚",
+		"only": "著",
+		"append": {
+			"src/data/cues.tsv": [
+				"zhe-verb\t炸\t\t\t135\ta verb"
+			]
+		}
+	},
+	{
+		"id": "K2",
+		"why": "one word less that keeps a name from being one: 江立著（1999）",
+		"only": "著",
+		"replace": {
+			"src/data/cues.tsv": [
+				[
+					"surname-is-word\t石 馬 高 江 金 葉 雷 白 黃 龍 熊 田 湯 毛 柳 梅 史 方 文 溫 常 項 冰 巴 林 唐 武 萬 胡 易 康 夏 周 任 錢 章 藍 游 齊 曾 孫 雲 翁 季\t\t\t135\tsee author-not-last",
+					"surname-is-word\t石 馬 高 金 葉 雷 白 黃 龍 熊 田 湯 毛 柳 梅 史 方 文 溫 常 項 冰 巴 林 唐 武 萬 胡 易 康 夏 周 任 錢 章 藍 游 齊 曾 孫 雲 翁 季\t\t\t135\tsee author-not-last"
+				]
+			]
+		}
+	}
+]

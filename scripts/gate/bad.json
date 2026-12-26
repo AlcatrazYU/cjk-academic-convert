@@ -2,6 +2,8 @@
 	{
 		"id": "M1",
 		"why": "a word of two characters added to the corrections as before: it bites its neighbours (身上乾淨)",
+		"by": "conversion",
+		"only": "乾",
 		"append": {
 			"src/data/corrections.tsv": [
 				"t2s\tword\tmap\t上乾\t上乾\tno\t演练\tusage\t\t121\t"
@@ -11,6 +13,8 @@
 	{
 		"id": "G1b",
 		"why": "the same with the scope of the change declared wider than it is",
+		"by": "conversion",
+		"only": "乾",
 		"append": {
 			"src/data/corrections.tsv": [
 				"t2s\tword\tmap\t上乾\t上乾\tno\t试验\tusage\t\t121\t"
@@ -20,6 +24,8 @@
 	{
 		"id": "G4",
 		"why": "a word taken out of the list to look over by its rate, for Simplified text too",
+		"by": "silent",
+		"only": "范",
 		"replace": {
 			"src/data/review/tw.tsv": [
 				[
@@ -32,6 +38,8 @@
 	{
 		"id": "G5",
 		"why": "the same with another word",
+		"by": "window",
+		"only": "姜",
 		"replace": {
 			"src/data/review/tw.tsv": [
 				[
@@ -44,6 +52,8 @@
 	{
 		"id": "G6",
 		"why": "a word that tells the script: other lines are read in another script",
+		"by": "scripts",
+		"only": "后",
 		"append": {
 			"src/data/cues.tsv": [
 				"chinese\t午后\t\t\t121\t演练"
@@ -53,6 +63,8 @@
 	{
 		"id": "S1",
 		"why": "a character of given names said to be settled (洪昇): what is wrong would not be listed any more",
+		"by": "silent",
+		"only": "昇",
 		"append": {
 			"src/data/settled.tsv": [
 				"s\t昇\t升\t130, 0 wrong"
@@ -62,6 +74,8 @@
 	{
 		"id": "S2",
 		"why": "著 left as it is for Hong Kong said to be settled: most of these are wrong",
+		"by": "silent",
+		"only": "著",
 		"append": {
 			"src/data/settled.tsv": [
 				"hk\t著\t著\t1144, 0 wrong"
@@ -71,6 +85,8 @@
 	{
 		"id": "S3",
 		"why": "著 said to be settled wherever it stands: 李明等著 is written 等着, and no text here that is official has it",
+		"by": "silent",
+		"only": "著",
 		"append": {
 			"src/data/settled.tsv": [
 				"s\t著\t着\t3926, 0 wrong"
@@ -80,6 +96,8 @@
 	{
 		"id": "S4",
 		"why": "徵 the same: the note 徵 is written 征",
+		"by": "silent",
+		"only": "徵",
 		"append": {
 			"src/data/settled.tsv": [
 				"s\t徵\t征\t657, 2 wrong"
@@ -89,6 +107,8 @@
 	{
 		"id": "S5",
 		"why": "a word said to be settled that two others can be cut into: 此曲徵 and 用林鐘",
+		"by": "silent",
+		"only": "徵",
 		"append": {
 			"src/data/settled.tsv": [
 				"s\t徵用\t征用\t120, 0 wrong"
@@ -98,9 +118,215 @@
 	{
 		"id": "R1",
 		"why": "a word said to be never otherwise that the official texts have otherwise (而后)",
+		"by": "silent",
+		"only": "后",
 		"append": {
 			"src/data/review/tw.tsv": [
 				"r\t而后\t而後\t\t"
+			]
+		}
+	},
+	{
+		"id": "Z1",
+		"why": "著 is 着 for Hong Kong wherever no title or publisher follows: the signatures go with it",
+		"by": "worse",
+		"only": "著",
+		"edit": {
+			"src/core/rules/zhu.ts": [
+				[
+					"\t\treturn this.writesZhu && !inWord(this.words.kept) && (this.beside(before, after, vernacular) || this.verb(before, after)) ? this.zhe : written;",
+					"\t\treturn this.writesZhu && !inWord(this.words.kept) && !this.kept(before, after) ? this.zhe : written;"
+				]
+			]
+		}
+	},
+	{
+		"id": "Z2",
+		"why": "no signature is known by what follows any more",
+		"by": "worse",
+		"only": "著",
+		"edit": {
+			"src/core/rules/zhu.ts": [
+				[
+					"return !inWord(this.words.changed) && (this.kept(before, after) || (!this.writesZhu && this.author(before, after))) ? this.zhu : written;",
+					"return written;"
+				]
+			]
+		}
+	},
+	{
+		"id": "Z3",
+		"why": "等著 is a signature (李明等著)",
+		"by": "worse",
+		"only": "著",
+		"edit": {
+			"src/core/rules/zhu.ts": [
+				[
+					"\t\tconst next2 = after[1] ?? '';\n",
+					"\t\tconst next2 = after[1] ?? '';\n\t\tif (prev === '等') return true;\n"
+				]
+			]
+		}
+	},
+	{
+		"id": "Z4",
+		"why": "a signature is known by the bracket or the slash after it alone",
+		"by": "worse",
+		"only": "著",
+		"edit": {
+			"src/core/rules/zhu.ts": [
+				[
+					"\t\tconst next2 = after[1] ?? '';\n",
+					"\t\tconst next2 = after[1] ?? '';\n\t\tif ('（(/／'.includes(next || '-')) return true;\n"
+				]
+			]
+		}
+	},
+	{
+		"id": "Z5",
+		"why": "a verb before 著名 makes it 着: 他們看著名學者的作品",
+		"by": "worse",
+		"only": "著",
+		"edit": {
+			"src/core/rules/zhu.ts": [
+				[
+					"&& this.cues.set('writing').has(after[0] ?? '');\n\t}\n\n\t// Whether a character beside",
+					"&& (this.cues.set('writing').has(after[0] ?? '') || after[0] === '名');\n\t}\n\n\t// Whether a character beside"
+				]
+			]
+		}
+	},
+	{
+		"id": "Z6",
+		"why": "a verb more for Hong Kong and Macau, and not for Japan",
+		"by": "uneven",
+		"only": "著",
+		"replace": {
+			"src/data/corrections.tsv": [
+				[
+					"t2hk.direct\tchar\tnear\t著\t看讀读念拿捧翻抱寫写唱背抄聽听演談谈講讲說说想記记接跟隨随緊紧站坐躺走跑笑哭等望盯握抓提扛帶带戴含忍挨靠憑凭趁順顺沿朝向對对照按睡醒活忙過附懷怀藉溢沉沈掛挂仗藏斜持繞绕圍围滿满頂顶騎骑急冒光裝装存黏執执趕赶駕驾貼贴映動动擺摆飄飘負负挑留隔處舞放拉膠胶漫透點点試试喊連连牽牵唸綴缀繫系包陪纏缠叫乘敲張张拖推拄嚷弄瞞瞒守瞪枕拎防綁绑鋪铺蓋盖迎摸依裹昧泛吹喝扶趴尖搶抢噙哼吵沾板繃绷踩橫横格長抿跳攜携兜畫画墊垫掌托垂耐待拍撫抚伏鼓挽蓄護护慢抬撐撑追引罩銜衔暖衝冲做搖摇抽伴聊噎把操排披燒烧障緣缘娑抹瞇眯閉闭熱热反養养翔缺挺喘倒刮抵嘟疼疊叠呆臨临躍跃空腆頤吮美逆膩腻捏賴赖責舉举蕩荡拂怕爬喚唤端灑洒鬧闹爍烁夾夹碰蒙矇踮擁拥盪掂搓揉揣拽拴捂捆揹扯扎燉煮烤燙晃晾曬晒瞧瞅盼偷逼催求寵哄哆嗦摟搂攔拦攙搀攥拌拚捱敞揚扬踏蹲跪跨騰游飛飞流淌淋滴冷餓饿渴累醉病愁悶闷樂乐苦硬軟软歪彎弯低昂仰俯直豎竖亮暗黑紅红白綠绿閃闪耀燃亂乱嚼咬吞吐舔啃餵喂教罵骂勸劝騙骗嚇吓嚎吼奏彈弹打刻雕織织繡绣縫缝洗刷擦掃扫泡浸泊停住擱搁堆插釘钉鎖锁關关開开掩遮蔽伸縮缩抖顫颤轉转滾滚旋盤盘踢踹砸摔扔丟丢送遞递收埋挖掘種种栽結结扮换換套本循因衣閒闲閑瞥有計计顧顾_急涼凉想手重眼力陸陆落火迷魔慌忙實实緊紧惱恼\tno\t着、著分工同规范繁体；香港法例写「着手、沿着、附着」「顯著、著名、著作」\tdictionary\t\t63\t",
+					"t2hk.direct\tchar\tnear\t著\t愣看讀读念拿捧翻抱寫写唱背抄聽听演談谈講讲說说想記记接跟隨随緊紧站坐躺走跑笑哭等望盯握抓提扛帶带戴含忍挨靠憑凭趁順顺沿朝向對对照按睡醒活忙過附懷怀藉溢沉沈掛挂仗藏斜持繞绕圍围滿满頂顶騎骑急冒光裝装存黏執执趕赶駕驾貼贴映動动擺摆飄飘負负挑留隔處舞放拉膠胶漫透點点試试喊連连牽牵唸綴缀繫系包陪纏缠叫乘敲張张拖推拄嚷弄瞞瞒守瞪枕拎防綁绑鋪铺蓋盖迎摸依裹昧泛吹喝扶趴尖搶抢噙哼吵沾板繃绷踩橫横格長抿跳攜携兜畫画墊垫掌托垂耐待拍撫抚伏鼓挽蓄護护慢抬撐撑追引罩銜衔暖衝冲做搖摇抽伴聊噎把操排披燒烧障緣缘娑抹瞇眯閉闭熱热反養养翔缺挺喘倒刮抵嘟疼疊叠呆臨临躍跃空腆頤吮美逆膩腻捏賴赖責舉举蕩荡拂怕爬喚唤端灑洒鬧闹爍烁夾夹碰蒙矇踮擁拥盪掂搓揉揣拽拴捂捆揹扯扎燉煮烤燙晃晾曬晒瞧瞅盼偷逼催求寵哄哆嗦摟搂攔拦攙搀攥拌拚捱敞揚扬踏蹲跪跨騰游飛飞流淌淋滴冷餓饿渴累醉病愁悶闷樂乐苦硬軟软歪彎弯低昂仰俯直豎竖亮暗黑紅红白綠绿閃闪耀燃亂乱嚼咬吞吐舔啃餵喂教罵骂勸劝騙骗嚇吓嚎吼奏彈弹打刻雕織织繡绣縫缝洗刷擦掃扫泡浸泊停住擱搁堆插釘钉鎖锁關关開开掩遮蔽伸縮缩抖顫颤轉转滾滚旋盤盘踢踹砸摔扔丟丢送遞递收埋挖掘種种栽結结扮换換套本循因衣閒闲閑瞥有計计顧顾_急涼凉想手重眼力陸陆落火迷魔慌忙實实緊紧惱恼\tno\t着、著分工同规范繁体；香港法例写「着手、沿着、附着」「顯著、著名、著作」\tdictionary\t\t63\t"
+				]
+			]
+		}
+	},
+	{
+		"id": "Z7",
+		"why": "the rule of Traditional text is asked for Japanese text too",
+		"by": "conversion",
+		"only": "著",
+		"edit": {
+			"src/core/tables.ts": [
+				[
+					"const zhu = script === 't' ? ZHU[target] : undefined;",
+					"const zhu = script !== 's' ? ZHU[target] : undefined;"
+				]
+			]
+		}
+	},
+	{
+		"id": "Z8",
+		"why": "the verbs that tell the script are more: text is read in another script",
+		"by": "scripts",
+		"only": "著",
+		"replace": {
+			"src/data/corrections.tsv": [
+				[
+					"t2s\tchar\tnear\t著\t看讀读念拿捧翻抱寫写唱背抄聽听演談谈講讲說说想記记接跟隨随緊紧站坐躺走跑笑哭等望盯握抓提扛帶带穿戴含忍挨靠憑凭趁順顺沿朝向對对照按睡醒活忙過附懷怀藉溢沉沈掛挂仗藏斜持繞绕圍围滿满頂顶騎骑急冒光裝装存黏執执趕赶駕驾貼贴映動动擺摆飄飘負负挑留隔處舞放拉膠胶漫透點点試试喊連连牽牵唸綴缀繫系包陪纏缠叫乘敲張张拖推拄嚷弄瞞瞒守瞪枕拎防綁绑鋪铺蓋盖迎摸依裹昧泛吹喝扶趴尖搶抢噙哼吵沾板繃绷踩橫横格長抿跳攜携兜畫画墊垫掌托垂耐待拍撫抚伏鼓挽蓄護护慢抬撐撑追引罩銜衔暖衝冲做搖摇抽伴聊噎把操排披燒烧障緣缘娑抹瞇眯閉闭熱热反養养翔缺挺喘倒刮抵嘟疼疊叠呆臨临躍跃空腆頤吮美逆膩腻捏賴赖責舉举蕩荡拂怕爬喚唤端灑洒鬧闹爍烁夾夹碰蒙矇踮擁拥盪掂搓揉揣拽拴捂捆揹扯扎燉煮烤燙晃晾曬晒瞧瞅盼偷逼催求寵哄哆嗦摟搂攔拦攙搀攥拌拚捱敞揚扬踏蹲跪跨騰游飛飞流淌淋滴冷餓饿渴累醉病愁悶闷樂乐苦硬軟软歪彎弯低昂仰俯直豎竖亮暗黑紅红白綠绿閃闪耀燃亂乱嚼咬吞吐舔啃餵喂教罵骂勸劝騙骗嚇吓嚎吼奏彈弹打刻雕織织繡绣縫缝洗刷擦掃扫泡浸泊停住擱搁堆插釘钉鎖锁關关開开掩遮蔽伸縮缩抖顫颤轉转滾滚旋盤盘踢踹砸摔扔丟丢送遞递收埋挖掘種种栽結结扮换換套本循因衣閒闲閑瞥有計计顧顾_了急涼凉想手重眼力陸陆落色火迷魔慌忙墨筆笔棋實实緊紧惱恼有_vernacular\tno\t《重編國語辭典修訂本》的读音和释义：「著」读 zhe、zháo、zhuó、zhāo 时规范字作「着」，读 zhù 时作「著」\tdictionary\t\t59\t",
+					"t2s\tchar\tnear\t著\t者明名是人和本看讀读念拿捧翻抱寫写唱背抄聽听演談谈講讲說说想記记接跟隨随緊紧站坐躺走跑笑哭等望盯握抓提扛帶带穿戴含忍挨靠憑凭趁順顺沿朝向對对照按睡醒活忙過附懷怀藉溢沉沈掛挂仗藏斜持繞绕圍围滿满頂顶騎骑急冒光裝装存黏執执趕赶駕驾貼贴映動动擺摆飄飘負负挑留隔處舞放拉膠胶漫透點点試试喊連连牽牵唸綴缀繫系包陪纏缠叫乘敲張张拖推拄嚷弄瞞瞒守瞪枕拎防綁绑鋪铺蓋盖迎摸依裹昧泛吹喝扶趴尖搶抢噙哼吵沾板繃绷踩橫横格長抿跳攜携兜畫画墊垫掌托垂耐待拍撫抚伏鼓挽蓄護护慢抬撐撑追引罩銜衔暖衝冲做搖摇抽伴聊噎把操排披燒烧障緣缘娑抹瞇眯閉闭熱热反養养翔缺挺喘倒刮抵嘟疼疊叠呆臨临躍跃空腆頤吮美逆膩腻捏賴赖責舉举蕩荡拂怕爬喚唤端灑洒鬧闹爍烁夾夹碰蒙矇踮擁拥盪掂搓揉揣拽拴捂捆揹扯扎燉煮烤燙晃晾曬晒瞧瞅盼偷逼催求寵哄哆嗦摟搂攔拦攙搀攥拌拚捱敞揚扬踏蹲跪跨騰游飛飞流淌淋滴冷餓饿渴累醉病愁悶闷樂乐苦硬軟软歪彎弯低昂仰俯直豎竖亮暗黑紅红白綠绿閃闪耀燃亂乱嚼咬吞吐舔啃餵喂教罵骂勸劝騙骗嚇吓嚎吼奏彈弹打刻雕織织繡绣縫缝洗刷擦掃扫泡浸泊停住擱搁堆插釘钉鎖锁關关開开掩遮蔽伸縮缩抖顫颤轉转滾滚旋盤盘踢踹砸摔扔丟丢送遞递收埋挖掘種种栽結结扮换換套本循因衣閒闲閑瞥有計计顧顾_了急涼凉想手重眼力陸陆落色火迷魔慌忙墨筆笔棋實实緊紧惱恼有_vernacular\tno\t《重編國語辭典修訂本》的读音和释义：「著」读 zhe、zháo、zhuó、zhāo 时规范字作「着」，读 zhù 时作「著」\tdictionary\t\t59\t"
+				]
+			]
+		}
+	},
+	{
+		"id": "Z9",
+		"why": "three characters and a year are an author, whatever the last one does: 孫女蹲著（1970）",
+		"by": "worse",
+		"only": "著",
+		"edit": {
+			"src/core/rules/zhu.ts": [
+				[
+					"&& this.cues.set('author-not-last').has(run.slice(-1))) return false;",
+					"&& run === '') return false;"
+				]
+			]
+		}
+	},
+	{
+		"id": "Z10",
+		"why": "a verb before 著 is one even where it ends a name: 曉露著，北京",
+		"by": "worse",
+		"only": "著",
+		"edit": {
+			"src/core/rules/zhu.ts": [
+				[
+					"return isHan(next) || !this.penName(before);",
+					"return true;"
+				]
+			]
+		}
+	},
+	{
+		"id": "Z11",
+		"why": "著說 after any character is 着 and 說: 原著說",
+		"by": "worse",
+		"only": "著",
+		"edit": {
+			"src/core/rules/zhu.ts": [
+				[
+					"if (ends || !isHan(prev) || this.cues.set('zhe-next-not').has(prev)",
+					"if (!isHan(prev)"
+				]
+			]
+		}
+	},
+	{
+		"id": "Z12",
+		"why": "what the rule writes otherwise than the word has it is not listed",
+		"by": "silent",
+		"only": "著",
+		"edit": {
+			"src/core/rules/zhu.ts": [
+				[
+					"list: form !== usual || this.either(before, after, form, vernacular)",
+					"list: false"
+				]
+			]
+		}
+	},
+	{
+		"id": "Z13",
+		"why": "a word that needs no listing is one even after a name: 顧隨|著",
+		"by": "silent",
+		"only": "著",
+		"edit": {
+			"src/core/convert.ts": [
+				[
+					"&& !(from > 0 && splits(src, from, to) && nameBefore(src, out, from))",
+					""
+				]
+			]
+		}
+	},
+	{
+		"id": "Z14",
+		"why": "a word that 著名 may stand before tells 着: 紀念著名|校長",
+		"by": "worse",
+		"only": "著",
+		"append": {
+			"src/data/cues.tsv": [
+				"zhe-next\t名校 名師 名句 名車 名人\t\t\t135\ta word"
+			]
+		}
+	},
+	{
+		"id": "Z15",
+		"why": "a verb foreign names end in: 席勒著，《強盜》",
+		"by": "worse",
+		"only": "著",
+		"append": {
+			"src/data/cues.tsv": [
+				"zhe-verb\t勒\t\t\t135\ta verb"
 			]
 		}
 	}

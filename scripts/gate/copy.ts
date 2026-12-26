@@ -14,8 +14,9 @@ const SETTLED = 'src/data/settled.tsv';
 // The targets whose text is looked over by the list of another (src/core/forms.ts).
 const BY: Partial<Record<Target, Target>> = { mo: 'tw', old: 'jp', kr: 'tw' };
 
-/** Lines added to data files, and lines put in the place of others. */
+/** Lines added to data files, and lines put in the place of others. `edit` is for programs: pieces of a file put in the place of others. */
 export interface Sheet {
+	edit?: Record<string, Array<[was: string, now: string]>>;
 	append?: Record<string, string[]>;
 	replace?: Record<string, Array<[was: string, now: string]>>;
 }

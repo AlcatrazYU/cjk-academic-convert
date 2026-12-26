@@ -85,6 +85,7 @@ export function read(column: Column, source: string): Written {
 	if (pinned.size) src.forEach((c, i) => {
 		if (pinned.has(c)) out[i] = c;
 	});
+	const unlisted: Array<{ at: number; was: string }> = [];
 	if (zhu) {
 		const at: number[] = [];
 		let offset = 0;
@@ -95,7 +96,10 @@ export function read(column: Column, source: string): Written {
 		at.push(offset);
 		const spans = taken.map(t => ({ from: at[t.start], to: at[t.end] }));
 		src.forEach((c, i) => {
-			if (c === zhu.zhu) beside(i, zhu.at(source, at[i], out[i], spans, vernacular));
+			if (c !== zhu.zhu) return;
+			const { form, list } = zhu.at(source, at[i], out[i], spans, vernacular);
+			if (list) unlisted.push({ at: i, was: form === zhu.zhu ? zhu.zhe : zhu.zhu });
+			beside(i, form);
 		});
 	}
 	// What no word settles, what stands beside it does: a character alone, a word written two ways, a place
@@ -132,6 +136,7 @@ export function read(column: Column, source: string): Written {
 	for (const t of taken) for (const p of t.row?.places ?? []) add(t.start + p.start, t.start + p.end, p.forms, 'multiple', !p.asked, p.gloss);
 	// What the tables would write is offered wherever the evidence writes something else.
 	for (const { start, end, was } of rewritten) add(start, end, [was], 'multiple', true, '');
+	for (const { at, was } of unlisted) if (!places.some(p => p.start <= at && at < p.end)) add(at, at + 1, [was], 'multiple', true, '');
 	// A form the second table offers inside a word of the first stands for the whole word.
 	let k = 0;
 	for (const t of second ?? []) for (const p of t.row?.places ?? []) {

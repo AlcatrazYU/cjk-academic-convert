@@ -13,7 +13,7 @@ import type { Target } from '../src/core/convert.ts';
 import { readData } from './support/data.ts';
 
 const DIR = join(import.meta.dirname, 'corpus', 'pitfalls');
-const TARGETS: Target[] = ['s', 'gov', 'tw', 'hk', 'mo', 'jp'];
+const TARGETS: Target[] = ['s', 'gov', 'tw', 'hk', 'mo', 'jp', 'old', 'kr'];
 
 // Each is listed for confirmation on the second pass; none changes silently.
 const KNOWN: Record<string, string> = {
@@ -35,6 +35,11 @@ const KNOWN: Record<string, string> = {
 	'public-s2t.corpus|mo|对著干': 'Traditional 著 between two verbs',
 	'public-s2t.corpus|mo|老板板著脸': 'Traditional 著 between two verbs',
 	't2s-annex.corpus|mo|幺麽小丑': 'Taiwan form shared with Simplified',
+	// Korea writes 着 by the rule of the general standard.
+	'jp-words.corpus|kr|鲁迅著': 'Traditional 著 at the end of a clause',
+	'public-s2t.corpus|kr|对著干': 'Traditional 著 between two verbs',
+	'public-s2t.corpus|kr|老板板著脸': 'Traditional 著 between two verbs',
+	't2s-annex.corpus|kr|幺麽小丑': 'form shared with Simplified',
 };
 
 test('a second conversion to the same target changes nothing', () => {

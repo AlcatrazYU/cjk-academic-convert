@@ -50,6 +50,48 @@ publisher	校註 箋註 譯註 註釋 註解 編： 编： 編:《 編《 编《
 writing	書 书 說 说 述 譯 译 論 论 錄 录 録 稱 称			35	after 著, makes a word for writing (著書), unless a verb before takes 着 (抱著書包)
 writing-word-after	愁 有 關 关			35	after these 著書 and the like are words for writing after all (憂愁著書, 有著述, 相關著述)
 name-or-classical	有 沉 沈 樂 乐 張 张 燉 頤 颐 亮 朝 藏 蓋 盖 因 亂 乱 動 动 教 本 循 長 长 高 光 白 黑 紅 红 綠 绿 反 流 飛 飞 舉 举 美 衣 雕 刻 畫 画 閒 闲 閑 計 计 顧 顾 愁 暖 彎 弯 直 明 暗 平			63	take 着, and also end a name or stand before 著 in classical text (李樂著, 王朝著): they show 着 in vernacular text only
+zhu-next	作權 名的 書立說 書立言			135	a whole word after 著 tells 著, whatever stands before: 大家討論著作權, 沿著名的運河, 堅持著書立說
+zhu-next	急就篇 急就章			135	a book: 史游著|急就篇, not 著急
+zhu-next	稱於 稱于		己我此他她你	135	以茶著稱於世
+zhu-next	述		說職評及	135	the same: 對著述一事; not 笑著|述說
+zhu-after	等 格			135	and 著稱 after a list, at the end of the clause, where the sentence says what for: 以繪畫、書法等著稱。; not 擺在秤旁等著稱。 格 is in the list of verbs (格格笑): 以紀律嚴格著稱。
+zhu-because	以 因	所可得足加難予給何	便免備為及後前上下來往此致至求期示	135	the word that says what for
+zhu-closing	稱			135	that word after 著
+zhe-next	書包		羅括含攬辦容舉圍涵藏	135	a whole word after 著 tells 着, after a verb of any length: 收拾著書包; not 著書包羅萬象, and not after a name or a word that ends in 著 (原著說)
+zhe-next	書架		構起設空屋	135	整理著書架; not 著書架構
+zhe-next	書桌 書櫃 書籤 書箱 書店 書攤 書頁 書籍			135	as above
+zhe-next	作業		已務者界餘績經主將遭獲由被無報力障果因緣海火根冤畜	135	批改著作業; not 著作|業已, 著作|業務
+zhe-next	名單上 名單中 名單裡 名單裏 名單內 名單的 名單公 名單宣 名單揭 名單出 名單逐 名單核 名單查 名單念 名單找 名單發布 名單發佈			135	等著名單公布; not 著名|單位, 著名|單人舞
+zhe-next-end	名單 名字 作用 名冊 名額 書局 書報 書信			135	the same, at the end of a clause only, as another word may begin with the second character: 發揮著作用。, 整理著書信。; not 立志著書|報國, 著書|局限於, 著名|冊子
+zhe-next	名字的 名字和 名字都 名字就 名字簽 名字寫 名字叫 名字找 名字念 名字喊 名字點 名字發			135	呼喚著名字; not 著名|字畫
+zhe-next	稱讚 稱呼			135	as above: 笑著稱讚了孩子
+zhe-next	說： 說: 說「 說『 說“ 說沒 說他 說她 說我 說你 說這 說那			135	安慰著說：「…
+zhe-next	說不		下輟	135	哽咽著說不出話; not 著說不下十種
+zhe-next-spoken	說， 說,			135	the same, in vernacular text only: 比劃著說，
+zhe-next-not	他 她 它 我 你 您 誰 人 者 們 所 曾 已 乃 後 又 先 自 合 編 皆 嘗 並 共 同 獨 遂 即 而 以 為 之 其 此 該 本 前 舊 近 兩 的 是 名 專 巨 鉅 論 拙 遺 新 大 全 諸 各 史 學 小 佳 力 譯 述			135	after these 著 begins a word all the same: 他著書架構完整, 其著作業經出版
+zhe-verb	遇 領 爭 戀 覷 拏 尋 幫 破 託 露 襯 湊 押 猜 懸 借 管 促 找 擊 皺 貪 吃 倚 撞 搭 逐 玩 睜 擔 擠 喫 揀 掙 摀 蹬 粘 估 篦 摽 瀉 拾 吸 啣 擎 斥 劃 泣 揪 翹 擾 噴 紮 攏 挾 覆 駛 撓 馱 搜 蹭 訴 趿 拑 睃 惦 怒 糊 臥 躧 搧 扳 搿 捻 斟 銬 攪 覓 攀 駝 掐 攢 緝 撾 捧 忖 蹙 溜 壓 捉 慰 改 指			135	verbs that take 着, for the targets that write 著 where nothing tells (Hong Kong, Macau, Japan): 遇著, 摸索著. They tell it only there: the row near 著 of the corrections also says what script a text is in. Characters many names end in (盛 凝 揮 載 立 視) are not here; none that foreign names often end in: 席勒著，《強盜》, 理查, 伊索
+zhe-verb-word	站立 矗立 豎立 佇立 聳立 直立 對立 注視 凝視 巡視 監視 俯視 窺視 排列 擺列 象徵 標示 表示 暗示 揭示 計算 盤算 掐算 等待 期待 看待 存在 盛行 朝向 面向 沉浸 領導 維持 保持 堅持 把持 支持 主持 充滿 佈滿 夾雜 供奉 散發 傳述 意味 商議 散布 散佈 準備 准備 覆蓋 標誌			135	the same, verbs of two characters; and 有 after them and 著 is no sign of an author: 存在著有待解決的問題
+zhe-verb-word	顯示 沉默 徘徊 安靜 高興 思考 醞釀 批閱 連載 朗誦 講解 溫習 搬運 沉思 張羅 代表 持續 承載 呈現 享受 忍受 承受 延續 影響 標榜 流傳 凝聚 聚集 裝飾 鑲嵌 搖曳 迴響 響徹 蔓延 擴展 變化 進行 發展 運作 運行 前進 奔波 忙碌 工作 休息 堆積 描繪 記錄 記載 刊登 注意 關注 關心 擔心 擔憂 憂慮 焦慮 煩惱 嚮往 憧憬 想像 回憶 回味 品味 品嚐 琢磨 揣摩 觀察 俯瞰 打量 端詳 審視 跟蹤 逃避 躲避 掩飾 遮擋 阻擋 抵抗 抵擋 對抗 對峙 爭奪 商量 敘述 重複 模仿 學習 練習 操練 訓練 鍛鍊 孕育 哺育 照料 守候 等候 伺候 服侍 陪同 操縱 操作 控制 支配 主宰 統治 管理 經營 沿用 使用 運用 利用 遭受 經歷 體驗 體現 展現 展示 表現 反射 折射 投射 分布 遍布 分佈 遍佈 籠絡 誘惑 折磨 煎熬 壓迫 壓抑 克制 流行 傳承 沉澱 熱愛 喜愛 深愛 憎恨 仇視 敵視 歧視 忽視 重視 正視 直視 斜視 怒視 瞪視 逼視 環視 掃視 從事 發揮 產生 發生 聚合 談論 議論 爭論 討論 比劃 比畫 摸索 探索 思索 求索 搜索 檢查 巡查 調查 搜查 盤查 追查 清查 核查 抽查 審查 勘查 偵查 翻查			135	the same, common ones
+zhe-verb-word	陳列 羅列	由是家者人		135	also the names of people: 本書由陳列著, 作家陳列著，臺北
+zhe-verb-not-before	作 名 述 錄 稱 者 於 于 績 令 姓 籍			135	before these 著 begins a word for writing, or 著 may be plain to see: 檢查著者姓名, 其事懸著於國門; it stays
+zhe-verb-or-name	的 之			135	after 著 these go with an author as well: 這是林千尋著的第一本小說; a verb of one character that may end a name does not tell
+zhe-verb-in-name	露 尋 擎 懸 戀 慰 遇 託 托 捧 拾 捻			135	of the above, those a pen name ends in: 曉露著，北京, 雨尋著。; before a mark after two or three characters alone they show nothing
+zhu-has	有成績 有成效 有成就 有功 有勞 有聲 有信 有績 有奇 有名 有文 有書 有詩 有專 有論			135	著 is plain to see, or has an author, whatever stands before: 辦理調查著有成績
+zhu-or-zhe	名 作			135	after a verb and 著 these may go with either: 看著|名畫家, 看|著名畫家; it is written as before, and listed
+zhu-or-zhe-person	名學者 名作家 名畫家 名歌手 名演員 名導演 名教授 名詩人 名律師 名醫生 名記者 名球員 名球星 名棋手 名專家 名藝術家 名音樂家 名科學家 名企業家 名設計師 名建築師 名書法家 名鋼琴家 名雕塑家 名攝影師 名主持人 名評論家 名史學家 名哲學家 名思想家 名小說家 名人士 名人物			135	after a verb and 著 the same, whichever form is written: 跟隨著|名學者, 跟隨|著名學者
+zhu-or-zhe-who	他 她 我 你 您 們			135	before 編著 at the end of a clause, the same: 她編著，手裡的竹籃…
+author-surname	丁 任 何 侯 俞 傅 劉 史 吳 呂 周 唐 喬 嚴 夏 姚 姜 孔 孟 季 孫 宋 尹 崔 常 康 廖 張 彭 徐 戴 文 方 易 曹 曾 朱 李 杜 林 柳 梁 楊 武 段 毛 江 汪 沈 湯 溫 潘 熊 王 田 畢 白 盧 石 秦 程 紀 羅 胡 范 莊 萬 葉 董 蔡 蔣 蕭 薛 藍 蘇 袁 許 謝 譚 賀 賈 賴 趙 邱 邵 郝 郭 鄒 鄧 鄭 金 錢 鍾 閔 閻 陳 陶 陸 雷 韋 韓 項 顧 馬 馮 高 魏 魯 黃 黎 龍 龔			135	what stands between two marks and is one of these with one or two characters more is a name, where a list of works goes on after 著: 錢穆著（1987）
+author-surname	司馬 歐陽 諸葛 上官 夏侯 皇甫 尉遲 公孫 長孫 慕容 令狐 宇文 任 俞 郁 聞 章 傅 溫 紀 藍 莊 陶 鍾 項 閔 柳 韋 尹 尤 游 倪 殷 駱 齊 涂 凌 霍 梅 翁 辛 儲 諶 饒 卞 茅 巴 冰			135	as above
+author-not	張羅 張揚 張皇 張口 張嘴 方便 徐徐 沈默 沈思 沈迷 沈醉 沈吟 沈浸 溫習 溫存 溫暖 溫書 羅列 羅織 胡鬧 胡亂 胡扯 胡搞 胡說 高興 高叫 高喊 高唱 高呼 高聲 高歌 高踞 高舉 高漲 高聳 陳述 陳設 陳說 陶醉 雷動 雷鳴 顧及 顧惜 顧慮 顧念 顧盼 顧忌 謝謝 賀喜 許諾 許願 莊嚴 嚴肅 周遊 周旋 任由 任憑 任職 常常 蘇醒 杜撰 毛躁 孟浪 唐突 陸續 凌亂 齊唱 齊聲			135	ordinary words that begin with a surname
+author-not-last	立 列 下 視 當 將 犯 得 上 奉 喪 示 發 盛 設 則 論 由 據 備 布 分 頭 係 始 使 慮 會 快 受 應 助 哮 算 占 印 像 述 傷 遭 歇 告 兼 議 請 訪 注 曲 售 支 容 錄 現 載 用 躡 凝 讓 揮 落 裸 屬 誤 傾 擬 傳 祀 凸 努 熏 染 嗒 問 烘 親 混 縛 費 散 撇 敢 賞 潤 賦 辦 變 架 撥 捨 團 觸 統 避 撩 補 吊 遶 刺 烹 能 嘗 退 攣 訕 寒 鑲 封 恃 圖 喻 呼 隱 鉤 買 務 停 蹲 跪 趴 偎 依 牽 拉 推 拖 抬 搬 拎 挑 運 送 游 漲 升 飄 飛 奔 跳 舞 流 淌 響 鳴 吠 啼 嘯 吼 喊 叫 嚷 吵 鬧 哼 唸 亮 閃 耀 燃 燒 冒 滴 滾 垂 倒 斜 彎 伸 縮 抖 顫 搖 晃 盪 擺 開 關 閉 敞 空 滿 熱 冷 涼 濕 潮 腫 痛 癢 疼 累 困 醉 餓 渴 病 愁 悶 惱 急 慌 怕 愛 恨 寵 慣 答 聊 罵 勸 催 盼 瞪 瞄 瞧 瞅 聞 嗅 嚼 吞 喝 餵 養 種 栽 收 割 砍 劈 鋸 刨 挖 掘 埋 填 堵 塞 蓋 鋪 砌 縫 織 繡 洗 刷 擦 掃 煎 煮 炒 蒸 燉 泡 浸 醃 凍 化 融 結 聚 圍 繞 環 纏 綁 捆 繫 拴 貼 釘 嵌 插 披 套 裹 包 裝 躲 逃 追 趕 伴 陪 守 護 管 練 習 奏 彈 吹 敲 打 拍 捶 踢 踹 踩 踏 蹦 爬 登 騎 駕 撐 握 捏 揉 搓 撫 剝 撕 扯 拆 折 疊 捲 扣 鎖 愣 怔 呆 醒 坐 站 躺 走 跑 哭 笑 活 忙 是 在 有 來 去 過 到 出 進 回 起 熔 鑄 焊 塗 抹 刻 掛 擱 堆 臥 夾 提 張 住 等 映 放 看 棲 栖 泊 籠 罩 晾 曬 捕 攔 截 攻 防 射 擲 投 拋 丟 扔 甩 潑 灑 澆 灌 漂 沉 淹 沒 浮 划 撼 唱 誦 讀 寫 抄 描 畫 題 穿 戴 配 佩 攜 帶 抱 背 扛 頂 牧 驅 釣 撈 採 摘 拔 播 鋤 跟 隨 躍 翻 旋 轉 盤 擋 遮 掩 藏 伏 候 盯 望 聽 吃 咬 吐 噴 湧 滲 漏 積 壘 壓 擠 扶 攙 拽 咳 喘 嘆 嘶 睡 眠 閒 煩 想 念 記 憶 忘 懂 認 信 疑 猜 感 死 長 短 砸 跺 蹬 攀 滑 溜 蕩 紮 曝 烤 熄 滅 照 暗 靜 留 居			135	what things and people do (白雲飄著（1965）, 孫女蹲著（1970）): a name of three characters, or of a surname that is a word itself (surname-is-word), is not taken for one where it ends in one of these; left out: verbs that many names end in (朱光潛)
+surname-is-word	石 馬 高 江 金 葉 雷 白 黃 龍 熊 田 湯 毛 柳 梅 史 方 文 溫 常 項 冰 巴 林 唐 武 萬 胡 易 康 夏 周 任 錢 章 藍 游 齊 曾 孫 雲 翁 季			135	see author-not-last
+surname-double	司馬 歐陽 諸葛 上官 夏侯 皇甫 尉遲 公孫 長孫 慕容 令狐 宇文			135	a name of three characters that begins with one of these has one character after it, and may end in any: 歐陽修著（2001）
+surname-begins-word	金屬 馬匹 馬車 馬蹄 石獅 石像 江水 江面 江邊 葉片 雷聲 高聲 高樓 黃狗 黃牛 黃昏 白布 白紙 梅花 柳條 柳樹 周圍 常人 常常 武士 文件 史料 方才 任人 任由 唐人 溫水 溫度 毛筆 毛巾 錢袋 錢包 羅網 曾經 許多 程式 章魚 孫女 杜鵑 湯匙 田野 田間 熊貓 龍舟 龍燈 康復 夏日 巴士 冰塊 冰雪 項鍊 季節 任務 段落 莊稼 齊聲 顧客 賀客 萬物 萬馬			135	words that begin with a surname; three characters that begin with one are no name: 金屬熔著（1990）
+name-splits	乾 徵			135	a word the window need not list may begin with the last character of a name: 李承乾|杯中, 魏徵|收到; so may one that ends in 著: 顧隨|著
+name-at-word	樊於			135	the same, a name that is known: 樊於是逃到燕國
+name-at-word	近著 舊著 新著 遺著 拙著			135	the same, a word for a work: 近著|重讀 is not 著重
+author-not-in	他 她 我 你 誰 的 了 也 都 還 就 在 是 不 有 很 一 這 那 和 與			135	no name has these
+edited-by	譯 校 編 註 注 校注 校註 編譯 點校 整理	翻		135	after a name, shows what was done to a work: 著／唐德剛譯, 著，王平校; not 請人翻譯
 stands-alone	不 是 别 別 这 這 那 被 敢 没 沒 未 也 就 都 还 還 又 再 要 会 會 能 可 把 将 將 在 从 從 到 之 而 上 下			59	a word of its own before a character two words claim (不|复制): the place is asked about
 begins-words	只 干 发 云			59	begin many words (老子云|彩: said, or a cloud): the place is asked about
 simplified-evidence	么 秘			55	show Simplified text though the Taiwan or Hong Kong table writes them: 么 is Simplified for 麼, and Taiwan's own standard writes 祕

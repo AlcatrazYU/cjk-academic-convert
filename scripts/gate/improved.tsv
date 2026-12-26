@@ -1,0 +1,1056 @@
+# Places where 著 of Traditional text is written better than 1.0.0 writes it: the text, the character in it (from 0), the targets.
+# Written by the gate when it passes. A line that is not so any more is refused: what was put right does not go wrong again.
+unit	at	targets
+tw-modern 1442 t	15	hk,mo,jp,old
+tw-modern 2471 t	34	hk,mo,jp,old
+tw-modern 3454 t	28	hk,mo,jp,old
+tw-modern 6093 t	8	hk,mo,jp,old
+tw-modern 10287 t	22	hk,mo,jp,old
+tw-modern 11918 t	103	hk,mo,jp,old
+tw-modern 12012 t	52	hk,mo,jp,old
+tw-modern 14869 t	17	hk,mo,jp,old
+tw-modern 16381 t	35	hk,mo,jp,old
+tw-modern 18926 t	42	hk,mo,jp,old
+tw-modern 18966 t	21	hk,mo,jp,old
+tw-modern 19227 t	10	hk,mo,jp,old
+tw-modern 22245 t	10	hk,mo,jp,old
+tw-modern 22245 t	76	hk,mo,jp,old
+tw-modern 22826 t	8	hk,mo,jp,old
+tw-modern 22923 t	22	hk,mo,jp,old
+tw-modern 23280 t	26	hk,mo,jp,old
+tw-modern 29901 t	28	hk,mo,jp,old
+tw-modern 31074 t	69	hk,mo,jp,old
+tw-modern 31920 t	23	hk,mo,jp,old
+tw-modern 32997 t	23	hk,mo,jp,old
+tw-modern 34260 t	21	hk,mo,jp,old
+tw-modern 35845 t	4	hk,mo,jp,old
+tw-modern 39100 t	39	hk,mo,jp,old
+tw-modern 39124 t	10	hk,mo,jp,old
+tw-modern 40360 t	32	hk,mo,jp,old
+tw-modern 40827 t	18	hk,mo,jp,old
+tw-modern 40977 t	43	hk,mo,jp,old
+tw-modern 43858 t	11	gov,kr
+tw-classic 882 t	487	hk,mo,jp,old
+tw-classic 1811 t	53	hk,mo,jp,old
+tw-classic 2736 t	15	hk,mo,jp,old
+tw-classic 3417 t	21	hk,mo,jp,old
+tw-classic 3417 t	74	hk,mo,jp,old
+tw-classic 3417 t	115	hk,mo,jp,old
+tw-classic 3417 t	136	hk,mo,jp,old
+tw-classic 3417 t	160	hk,mo,jp,old
+tw-classic 4144 t	70	hk,mo,jp,old
+tw-classic 4586 t	36	hk,mo,jp,old
+tw-classic 4683 t	38	hk,mo,jp,old
+tw-classic 6153 t	37	hk,mo,jp,old
+tw-classic 6203 t	4	hk,mo,jp,old
+tw-classic 6754 t	41	hk,mo,jp,old
+tw-classic 7731 t	194	hk,mo,jp,old
+tw-classic 8519 t	65	gov,kr
+tw-classic 8519 t	78	gov,kr
+tw-classic 8533 t	2	hk,mo,jp,old
+tw-classic 8626 t	1	hk,mo,jp,old
+tw-classic 8749 t	187	hk,mo,jp,old
+tw-classic 8805 t	3	hk,mo,jp,old
+tw-classic 9096 t	20	hk,mo,jp,old
+tw-classic 9144 t	79	hk,mo,jp,old
+tw-classic 9250 t	56	hk,mo,jp,old
+tw-classic 9328 t	31	hk,mo,jp,old
+tw-classic 9458 t	32	hk,mo,jp,old
+tw-classic 10004 t	297	hk,mo,jp,old
+tw-classic 10136 t	51	hk,mo,jp,old
+tw-classic 11156 t	27	hk,mo,jp,old
+tw-classic 11203 t	56	hk,mo,jp,old
+tw-classic 11203 t	71	hk,mo,jp,old
+tw-classic 11719 t	4	hk,mo,jp,old
+tw-classic 12263 t	55	hk,mo,jp,old
+tw-classic 12500 t	45	hk,mo,jp,old
+tw-classic 12580 t	25	hk,mo,jp,old
+tw-classic 13472 t	11	hk,mo,jp,old
+tw-classic 13594 t	86	hk,mo,jp,old
+tw-classic 13818 t	84	hk,mo,jp,old
+tw-classic 14288 t	34	hk,mo,jp,old
+tw-classic 14634 t	6	hk,mo,jp,old
+tw-classic 15110 t	43	hk,mo,jp,old
+tw-classic 15794 t	27	hk,mo,jp,old
+tw-classic 17090 t	109	hk,mo,jp,old
+tw-classic 17611 t	62	hk,mo,jp,old
+tw-classic 18239 t	101	hk,mo,jp,old
+tw-classic 18264 t	43	hk,mo,jp,old
+tw-classic 19196 t	39	hk,mo,jp,old
+tw-classic 19409 t	87	hk,mo,jp,old
+tw-classic 19526 t	103	hk,mo,jp,old
+tw-classic 19862 t	67	hk,mo,jp,old
+tw-classic 20338 t	6	gov,kr
+tw-classic 20570 t	60	hk,mo,jp,old
+tw-classic 20698 t	41	hk,mo,jp,old
+tw-classic 20803 t	42	hk,mo,jp,old
+tw-classic 24134 t	44	hk,mo,jp,old
+tw-classic 24169 t	127	hk,mo,jp,old
+tw-classic 24261 t	31	hk,mo,jp,old
+tw-classic 25185 t	37	hk,mo,jp,old
+tw-classic 25582 t	115	hk,mo,jp,old
+tw-classic 25926 t	349	hk,mo,jp,old
+own 傷口上覆蓋著紗布。	5	hk,mo,jp,old
+own 這張床具覆著灰塵。	5	hk,mo,jp,old
+own 牆外覆著青苔。	3	hk,mo,jp,old
+own 國王的寶座標誌著至高的權力。	7	hk,mo,jp,old
+zhu 魯彥著、王平校，1936年初版。	2	s,gov,kr
+zhu 冰心著, 寄小讀者續編, 北平, 1926.	2	s,gov,kr
+zhu 她心裡高興著，嘴上卻不肯承認。	5	hk,mo,jp,old
+zhu 房間裡一直安靜著，連鐘聲也聽得見。	7	hk,mo,jp,old
+zhu 他思索著有沒有別的辦法。	3	s,gov,hk,mo,jp,old,kr
+zhu 孩子們在院子裡玩著。	8	hk,mo,jp,old
+zhu 他對著述一事極為謹慎。	2	s,gov,hk,mo,jp,old,kr
+zhu 組長檢查著作業，一本一本地看。	4	s,gov,hk,mo,jp,old,kr
+zhu 他安慰著說：「會好起來的。」	3	s,gov,hk,mo,jp,old,kr
+zhu 奶奶哽咽著說不出話來。	4	s,gov,hk,mo,jp,old,kr
+zhu 燈謎一下子就被他猜著了。	9	hk,mo,jp,old
+zhu > 沈括著，《筆談》，論及磁針。	4	s,gov,kr
+zhu 錢穆著（1987）是必讀書。	2	s,gov,kr
+zhu 父親託著下巴想事情。	3	hk,mo,jp,old
+zhu 他在門口等待著。	6	gov,kr
+zhu 他整理著書架上的舊報。	3	s,gov,hk,mo,jp,old,kr
+zhu 館內陳列著有百年歷史的瓷器。	4	s,gov,hk,mo,jp,old,kr
+zhu 周策縱著，周子平等譯	3	s,gov,kr
+zhu 他遇著舊友。	2	hk,mo,jp,old
+zhu 屋頂壓著積雪。	3	hk,mo,jp,old
+zhu 司馬立著（1988）	3	s,gov,kr
+zhu 何立著（1970）	2	s,kr
+zhu 她在燈下尋著，一遍又一遍。	5	hk,mo,jp,old
+zhu 他一路尋著，天就黑了。	4	hk,mo,jp,old
+zhu 館中羅列著，琳琅滿目。	4	hk,mo,jp,old
+zhu 周作人著（1923）	3	s,kr
+zhu 丁玲著，《莎菲》，上海。	2	s,kr
+zhu 金庸著、李明譯	2	s,gov,kr
+zhu 唐君毅著（1953）	3	s,kr
+zhu 韋伯著、李明譯	2	s,gov,kr
+zhu 兩軍對立著，誰也不退。	4	hk,mo,jp,old
+zhu 他一直監視著鄰居。	5	hk,mo,jp,old
+zhu 他領導著一支隊伍。	3	hk,mo,jp,old
+zhu 孩子們安靜著，沒有人出聲。	5	hk,mo,jp,old
+zhu 他們享受著假期。	4	hk,mo,jp,old
+zhu 他管理著一家工廠。	3	hk,mo,jp,old
+zhu 回憶著，李明說起往事。	2	hk,mo,jp,old
+zhu 醫院正進行著有效的治療。	5	s,gov,hk,mo,jp,old,kr
+zhu 以書法、繪畫、雕塑等著稱於世。	10	s,gov,hk,mo,jp,old,kr
+zhu 他指著牆上的畫。	2	hk,mo,jp,old
+zhu 工人沿著作業流程檢查。	3	s,gov,hk,mo,jp,old,kr
+zhu 祖父瞇著眼，叼著菸斗，慢悠悠地翻著名冊。	16	s,gov,hk,mo,jp,old,kr
+zhu 他倚著欄杆，睨著來人，冷冷地笑著。	2	hk,mo,jp,old
+zhu 收拾著書桌，翻出一張寫著書名的紙條。	2	s,gov,hk,mo,jp,old,kr
+zhu 記者直擊，現場擠著上百名粉絲，舉著名牌高喊偶像的名字。	8	hk,mo,jp,old
+zhu 搭著纜車上山，望著名勝古蹟，心裡卻想著家裡的貓。	1	hk,mo,jp,old
+zhu 思想史著作與社會史著作之間，存在著方法上的落差。	16	hk,mo,jp,old
+zhu 錢穆著，《中國近三百年學術史》，臺北：臺灣商務印書館，1957年。	2	s,gov,kr
+zhu 王國維著（1908），〈人間詞話〉。	3	s,gov,kr
+zhu 這種酵素在體內起著作用。	8	s,gov,hk,mo,jp,old,kr
+zhu 他看著文件，簽著名字。	7	s,gov,hk,mo,jp,old,kr
+zhu 日本著名的賞楓景點，擠著各國遊客。	11	hk,mo,jp,old
+zhu 書桌上堆著書、壓著文件、擱著半杯咖啡。	8	hk,mo,jp,old
+zhu 她翻著名單，用紅筆劃掉兩個人。	2	s,gov,hk,mo,jp,old,kr
+zhu 她數著名額，生怕輪不到自己。	2	s,gov,hk,mo,jp,old,kr
+zhu 他低聲唸著名字，像唸著咒。	4	s,gov,hk,mo,jp,old,kr
+zhu 他拿著作業，一題一題問著老師。	2	s,gov,hk,mo,jp,old,kr
+zhu 老師收著作業，順便點著名。	3	s,gov,hk,mo,jp,old,kr
+zhu 她看著書背，念著書名，一本一本找著。	16	hk,mo,jp,old
+zhu 趙元任著，《語言問題》，1959。	3	s,gov,kr
+zhu 黃昏著，《晚鐘》，2010。	2	s,gov,kr
+zhu 導覽員帶著名單上的人先進場。	4	s,gov,hk,mo,jp,old,kr
+zhu 她整理著書信。	3	s,gov,hk,mo,jp,old,kr
+zhu 陳寅恪著（2001）	3	s,gov,kr
+zhu 沈從文著（2001）	3	s,gov,kr
+zhu 楊寬著（2001）	2	s,gov,kr
+zhu 張愛玲著（2001）	3	s,gov,kr
+zhu 陸九淵著（2001）	3	s,gov,kr
+zhu 司馬遷著（2001）	3	s,gov,kr
+zhu 鄭明著（2001）	2	s,gov,kr
+zhu 錢鍾書著／王芳譯	3	s,gov,kr
+zhu 馮友蘭著／王芳譯	3	s,gov,kr
+zhu 黃侃著／王芳譯	2	s,gov,kr
+zhu 葉聖陶著／王芳譯	3	s,gov,kr
+zhu 王夫之著／王芳譯	3	s,gov,kr
+zhu 《史論集》（陳寅恪著）	9	s,gov,kr
+zhu 《史論集》（沈從文著）	9	s,gov,kr
+zhu 《史論集》（楊寬著）	8	s,gov,kr
+zhu 《史論集》（張愛玲著）	9	s,gov,kr
+zhu 《史論集》（陸九淵著）	9	s,gov,kr
+zhu 《史論集》（司馬遷著）	9	s,gov,kr
+zhu 《史論集》（鄭明著）	8	s,gov,kr
+zhu 錢穆著，王芳譯	2	s,gov,kr
+zhu 王國維著，王芳譯	3	s,gov,kr
+zhu 朱光潛著，王芳譯	3	s,gov,kr
+zhu 王守仁著，王芳譯	3	s,gov,kr
+zhu 歐陽修著，王芳譯	3	s,gov,kr
+zhu 王安著，王芳譯	2	s,gov,kr
+zhu 羅學著，王芳譯	2	s,gov,kr
+zhu 魯迅著、王芳校	2	s,gov,kr
+zhu 朱自清著、王芳校	3	s,kr
+zhu 傅斯年著、王芳校	3	s,kr
+zhu 呂思勉著、王芳校	3	s,gov,kr
+zhu 陳垣著、王芳校	2	s,gov,kr
+zhu 張載著、王芳校	2	s,gov,kr
+zhu 李立著、王芳校	2	s,kr
+zhu 馬克斯．韋伯著、王芳校	6	s,gov,kr
+zhu 大家都在這裡存在著。	8	hk,mo,jp,old
+zhu 大家都在這裡陳列著。	8	hk,mo,jp,old
+zhu 大家都在這裡流傳著。	8	hk,mo,jp,old
+zhu 大家都在這裡等待著。	8	gov,kr
+zhu 大家都在這裡安慰著。	8	hk,mo,jp,old
+zhu 大家都在這裡批改著。	8	hk,mo,jp,old
+zhu 大家都在這裡準備著。	8	hk,mo,jp,old
+zhu 大家都在這裡修改著。	8	hk,mo,jp,old
+zhu 大家都在這裡練習著。	8	hk,mo,jp,old
+zhu 大家都在這裡溫習著。	8	hk,mo,jp,old
+zhu 大家都在這裡領著。	7	hk,mo,jp,old
+zhu 他們存在著，沒有離開	4	hk,mo,jp,old
+zhu 他們陳列著，沒有離開	4	hk,mo,jp,old
+zhu 他們流傳著，沒有離開	4	hk,mo,jp,old
+zhu 他們等待著，沒有離開	4	gov,kr
+zhu 他們安慰著，沒有離開	4	hk,mo,jp,old
+zhu 他們批改著，沒有離開	4	hk,mo,jp,old
+zhu 他們準備著，沒有離開	4	hk,mo,jp,old
+zhu 他們修改著，沒有離開	4	hk,mo,jp,old
+zhu 他們練習著，沒有離開	4	hk,mo,jp,old
+zhu 他們溫習著，沒有離開	4	hk,mo,jp,old
+zhu 他們領著，沒有離開	3	hk,mo,jp,old
+zhu 他等待著《史論集》，沒有說話	3	gov,kr
+zhu 這裡存在著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡陳列著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡流傳著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡等待著有待解決的問題	4	gov,kr
+zhu 這裡安慰著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡批改著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡準備著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡修改著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡練習著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡溫習著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡領著有待解決的問題	3	s,gov,hk,mo,jp,old,kr
+zhu 他們存在著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們陳列著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們流傳著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們等待著的時候沒有說話	4	gov,kr
+zhu 他們安慰著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們批改著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們準備著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們修改著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們練習著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們溫習著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們領著的時候沒有說話	3	hk,mo,jp,old
+zhu 他們等待著（沒有說話）	4	gov,kr
+zhu 他存在著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他陳列著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他流傳著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他等待著這個東西沒有說話	3	gov,kr
+zhu 他安慰著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他批改著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他準備著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他修改著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他練習著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他溫習著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他領著這個東西沒有說話	2	hk,mo,jp,old
+zhu 一直等待著（2001 年以後更是如此）。	4	gov,kr
+zhu 他存在著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他陳列著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他流傳著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他等待著，《晚報》送來了。	3	gov,kr
+zhu 他安慰著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他批改著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他準備著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他修改著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他練習著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他溫習著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他領著，《晚報》送來了。	2	hk,mo,jp,old
+zhu 牆上等待著：《守則》。	4	gov,kr
+zhu 他存在著，請人翻譯。	3	hk,mo,jp,old
+zhu 他陳列著，請人翻譯。	3	hk,mo,jp,old
+zhu 他流傳著，請人翻譯。	3	hk,mo,jp,old
+zhu 他等待著，請人翻譯。	3	gov,kr
+zhu 他安慰著，請人翻譯。	3	hk,mo,jp,old
+zhu 他批改著，請人翻譯。	3	hk,mo,jp,old
+zhu 他準備著，請人翻譯。	3	hk,mo,jp,old
+zhu 他修改著，請人翻譯。	3	hk,mo,jp,old
+zhu 他練習著，請人翻譯。	3	hk,mo,jp,old
+zhu 他溫習著，請人翻譯。	3	hk,mo,jp,old
+zhu 他領著，請人翻譯。	2	hk,mo,jp,old
+zhu 大家存在著，李明校對。	4	hk,mo,jp,old
+zhu 大家流傳著，李明校對。	4	hk,mo,jp,old
+zhu 大家等待著，李明校對。	4	gov,kr
+zhu 大家安慰著，李明校對。	4	hk,mo,jp,old
+zhu 大家批改著，李明校對。	4	hk,mo,jp,old
+zhu 大家準備著，李明校對。	4	hk,mo,jp,old
+zhu 大家修改著，李明校對。	4	hk,mo,jp,old
+zhu 大家練習著，李明校對。	4	hk,mo,jp,old
+zhu 大家溫習著，李明校對。	4	hk,mo,jp,old
+zhu 大家領著，李明校對。	3	hk,mo,jp,old
+zhu 他等待著／等候譯稿。	3	gov,kr
+zhu 大家伴隨著作權的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 大家忙著作權的問題	3	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、看著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、拿著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、沿著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、坐著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、抱著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、唱著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、等待著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、伴隨著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、描寫著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、閃爍著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、交織著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、忙著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、開著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、躺著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、餓著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、溫暖著稱於世	6	s,gov,hk,mo,jp,old,kr
+tw-modern 198 t	35	hk,mo,jp,old
+tw-modern 3159 t	50	s,gov,hk,mo,jp,old,kr
+tw-modern 3480 t	6	hk,mo,jp,old
+tw-modern 4851 t	41	hk,mo,jp,old
+tw-modern 5918 t	20	s,gov,hk,mo,jp,old,kr
+tw-modern 8888 t	29	hk,mo,jp,old
+tw-modern 11214 t	42	hk,mo,jp,old
+tw-modern 12362 t	108	hk,mo,jp,old
+tw-modern 14644 t	19	hk,mo,jp,old
+tw-modern 16667 t	59	hk,mo,jp,old
+tw-modern 18460 t	50	hk,mo,jp,old
+tw-modern 20468 t	36	hk,mo,jp,old
+tw-modern 22071 t	61	hk,mo,jp,old
+tw-modern 22940 t	27	hk,mo,jp,old
+tw-modern 23668 t	87	hk,mo,jp,old
+tw-modern 25321 t	19	hk,mo,jp,old
+tw-modern 27055 t	24	hk,mo,jp,old
+tw-modern 27155 t	19	hk,mo,jp,old
+tw-modern 27544 t	24	hk,mo,jp,old
+tw-modern 28169 t	1	hk,mo,jp,old
+tw-modern 28198 t	1	hk,mo,jp,old
+tw-modern 28632 t	69	hk,mo,jp,old
+tw-modern 29799 t	22	hk,mo,jp,old
+tw-modern 31581 t	14	hk,mo,jp,old
+tw-modern 31668 t	22	hk,mo,jp,old
+tw-modern 31766 t	52	hk,mo,jp,old
+tw-modern 31882 t	28	hk,mo,jp,old
+tw-modern 34086 t	17	hk,mo,jp,old
+tw-modern 37337 t	136	hk,mo,jp,old
+tw-modern 37961 t	30	hk,mo,jp,old
+tw-modern 38556 t	19	hk,mo,jp,old
+tw-modern 39142 t	27	hk,mo,jp,old
+tw-modern 42616 t	14	hk,mo,jp,old
+tw-modern 43628 t	16	hk,mo,jp,old
+tw-modern 44188 t	12	hk,mo,jp,old
+tw-classic 408 t	44	hk,mo,jp,old
+tw-classic 454 t	523	hk,mo,jp,old
+tw-classic 1878 t	68	hk,mo,jp,old
+tw-classic 2462 t	175	hk,mo,jp,old
+tw-classic 2529 t	42	hk,mo,jp,old
+tw-classic 2964 t	57	hk,mo,jp,old
+tw-classic 3375 t	41	hk,mo,jp,old
+tw-classic 3836 t	27	hk,mo,jp,old
+tw-classic 6756 t	126	hk,mo,jp,old
+tw-classic 7428 t	78	hk,mo,jp,old
+tw-classic 7932 t	87	hk,mo,jp,old
+tw-classic 7988 t	72	hk,mo,jp,old
+tw-classic 8776 t	48	hk,mo,jp,old
+tw-classic 9064 t	93	hk,mo,jp,old
+tw-classic 9501 t	132	hk,mo,jp,old
+tw-classic 10996 t	36	hk,mo,jp,old
+tw-classic 11511 t	35	hk,mo,jp,old
+tw-classic 12673 t	87	hk,mo,jp,old
+tw-classic 13139 t	107	hk,mo,jp,old
+tw-classic 15325 t	13	hk,mo,jp,old
+tw-classic 15730 t	27	hk,mo,jp,old
+tw-classic 15762 t	47	hk,mo,jp,old
+tw-classic 17569 t	33	hk,mo,jp,old
+tw-classic 17974 t	19	hk,mo,jp,old
+tw-classic 17995 t	30	hk,mo,jp,old
+tw-classic 20129 t	118	hk,mo,jp,old
+tw-classic 20190 t	41	hk,mo,jp,old
+tw-classic 20606 t	27	hk,mo,jp,old
+tw-classic 20703 t	1	hk,mo,jp,old
+tw-classic 20908 t	80	hk,mo,jp,old
+tw-classic 21649 t	64	hk,mo,jp,old
+tw-classic 23140 t	55	hk,mo,jp,old
+tw-classic 23325 t	82	hk,mo,jp,old
+tw-classic 23623 t	38	hk,mo,jp,old
+tw-classic 24437 t	26	hk,mo,jp,old
+tw-classic 25272 t	29	s,gov,hk,mo,jp,old,kr
+tw-classic 26273 t	62	hk,mo,jp,old
+zhu 茅盾著（1933）。《江南蠶事》。	2	s,gov,kr
+zhu （英）羅素著，何成譯，《西方哲學簡史》。	5	s,gov,kr
+zhu 黃節著，《漢魏樂府箋》，1924年。	2	s,gov,kr
+zhu 他只是沉默著，不願意回答。	5	hk,mo,jp,old
+zhu 她心裡盤算著，嘴上什麼也沒說。	5	hk,mo,jp,old
+zhu 你先吃著！我馬上來。	3	hk,mo,jp,old
+zhu 沿著名的大運河一路南下，風景各不相同。	1	s,gov,hk,mo,jp,old,kr
+zhu 她整理著書架，累得滿頭大汗。	3	s,gov,hk,mo,jp,old,kr
+zhu 她比劃著說，兩手不停地動。	3	s,gov,hk,mo,jp,old,kr
+zhu 他猶豫著說：「我再想想。」	3	s,gov,hk,mo,jp,old,kr
+zhu 丟了三天的鑰匙，總算找著了。	11	hk,mo,jp,old
+zhu 陳寅恪著，《元白詩箋證稿》。	3	s,gov,kr
+zhu 《國史大綱》　錢穆著	9	s,gov,kr
+zhu 你待著別動。	2	gov,kr
+zhu 此人以說笑著稱於鄉里。	5	s,gov,hk,mo,jp,old,kr
+zhu 他盯著名單上的名字發呆。	2	s,gov,hk,mo,jp,old,kr
+zhu 弟弟做著作業。	3	s,gov,hk,mo,jp,old,kr
+zhu 史景遷著（1978）	3	s,gov,kr
+zhu 黃仁宇著，《萬曆十五年》，臺北：食貨。	3	s,gov,kr
+zhu 《人間詞話》（王國維著）	10	s,gov,kr
+zhu 工人推著車，領著徒弟往前走。	7	hk,mo,jp,old
+zhu 老人摸索著開燈。	4	hk,mo,jp,old
+zhu 隊長喊著名字點人。	3	s,gov,hk,mo,jp,old,kr
+zhu 她抱怨著說那天太冷。	3	s,gov,hk,mo,jp,old,kr
+zhu 他們期待著有一天能回家。	4	gov,kr
+zhu 這象徵著和平。	3	hk,mo,jp,old
+zhu 陳列著（1991）	2	s,gov,kr
+zhu 歐陽修著（2001）	3	s,gov,kr
+zhu 他在人群裡擠著，喘不過氣。	6	hk,mo,jp,old
+zhu 隊伍排列著，等候檢閱。	4	hk,mo,jp,old
+zhu 許地山著，《空山靈雨》	3	s,gov,kr
+zhu 石評梅著（1928）	3	s,gov,kr
+zhu 林海音著（1960）	3	s,kr
+zhu 林語堂著（1937）	3	s,gov,kr
+zhu 任繼愈著，李明整理	3	s,gov
+zhu 這幅畫暗示著什麼？	5	hk,mo,jp,old
+zhu 貨架上擺列著商品。	5	hk,mo,jp,old
+zhu 他們看待著這件事。	4	gov,kr
+zhu 他忙著書立說，無暇他顧。	2	s,gov,hk,mo,jp,old,kr
+zhu 螢幕上顯示著時間。	5	hk,mo,jp,old
+zhu 他一邊思考著，一邊往前走。	5	hk,mo,jp,old
+zhu 她經營著書店。	3	s,gov,hk,mo,jp,old,kr
+zhu 他打量著來人。	3	hk,mo,jp,old
+zhu 他承受著有形無形的壓力。	3	s,gov,hk,mo,jp,old,kr
+zhu 他們從事著書籍買賣。	4	s,gov,hk,mo,jp,old,kr
+zhu 這項制度發揮著作用。	6	s,gov,hk,mo,jp,old,kr
+zhu 以紀律嚴格著稱。	5	s,gov,hk,mo,jp,old,kr
+zhu 他用手指著遠方。	4	hk,mo,jp,old
+zhu 他們跟著名單逐一點名。	3	s,gov,hk,mo,jp,old,kr
+zhu 他盯著名單上最後一個名字，手裡的筆懸著，遲遲沒有落下。	2	s,gov,hk,mo,jp,old,kr
+zhu 他盯著名單上最後一個名字，手裡的筆懸著，遲遲沒有落下。	18	hk,mo,jp,old
+zhu 隔著水加熱，一邊攪著一邊加入奶油。	9	hk,mo,jp,old
+zhu 作者試圖還原著當時的歷史現場，然而史料的缺漏始終困擾著他。	26	hk,mo,jp,old
+zhu 明清小說裡充斥著才子佳人的套語。	7	hk,mo,jp,old
+zhu 制度發揮著作用，人心卻還浮動著。	4	s,gov,hk,mo,jp,old,kr
+zhu 程響著，《鐘聲》，初版。	2	s,gov,kr
+zhu 他翻閱著書報，沒有抬頭。	3	s,gov,hk,mo,jp,old,kr
+zhu 他摸索著走下樓。	3	hk,mo,jp,old
+zhu 錢鍾書著（2001）	3	s,gov,kr
+zhu 馮友蘭著（2001）	3	s,gov,kr
+zhu 黃侃著（2001）	2	s,gov,kr
+zhu 葉聖陶著（2001）	3	s,gov,kr
+zhu 王夫之著（2001）	3	s,kr
+zhu 魯迅著／王芳譯	2	s,gov,kr
+zhu 朱自清著／王芳譯	3	s,gov,kr
+zhu 傅斯年著／王芳譯	3	s,gov,kr
+zhu 呂思勉著／王芳譯	3	s,gov,kr
+zhu 陳垣著／王芳譯	2	s,gov,kr
+zhu 張載著／王芳譯	2	s,gov,kr
+zhu 李立著／王芳譯	2	s,gov,kr
+zhu 馬克斯．韋伯著／王芳譯	6	s,gov,kr
+zhu 《史論集》（錢鍾書著）	9	s,gov,kr
+zhu 《史論集》（馮友蘭著）	9	s,gov,kr
+zhu 《史論集》（黃侃著）	8	s,gov,kr
+zhu 《史論集》（葉聖陶著）	9	s,gov,kr
+zhu 《史論集》（王夫之著）	9	s,gov,kr
+zhu 陳寅恪著，王芳譯	3	s,gov,kr
+zhu 沈從文著，王芳譯	3	s,gov,kr
+zhu 楊寬著，王芳譯	2	s,gov,kr
+zhu 張愛玲著，王芳譯	3	s,gov,kr
+zhu 陸九淵著，王芳譯	3	s,gov,kr
+zhu 司馬遷著，王芳譯	3	s,gov,kr
+zhu 鄭明著，王芳譯	2	s,gov,kr
+zhu 錢穆著、王芳校	2	s,gov,kr
+zhu 王國維著、王芳校	3	s,gov,kr
+zhu 朱光潛著、王芳校	3	s,gov,kr
+zhu 王守仁著、王芳校	3	s,kr
+zhu 歐陽修著、王芳校	3	s,gov,kr
+zhu 王安著、王芳校	2	s,kr
+zhu 羅學著、王芳校	2	s,gov,kr
+zhu 大家都在這裡進行著。	8	hk,mo,jp,old
+zhu 大家都在這裡展示著。	8	hk,mo,jp,old
+zhu 大家都在這裡注視著。	8	hk,mo,jp,old
+zhu 大家都在這裡象徵著。	8	hk,mo,jp,old
+zhu 大家都在這裡比劃著。	8	hk,mo,jp,old
+zhu 大家都在這裡檢查著。	8	hk,mo,jp,old
+zhu 大家都在這裡搬運著。	8	hk,mo,jp,old
+zhu 大家都在這裡高興著。	8	hk,mo,jp,old
+zhu 大家都在這裡幫著。	7	hk,mo,jp,old
+zhu 他們進行著，沒有離開	4	hk,mo,jp,old
+zhu 他們展示著，沒有離開	4	hk,mo,jp,old
+zhu 他們注視著，沒有離開	4	hk,mo,jp,old
+zhu 他們象徵著，沒有離開	4	hk,mo,jp,old
+zhu 他們比劃著，沒有離開	4	hk,mo,jp,old
+zhu 他們檢查著，沒有離開	4	hk,mo,jp,old
+zhu 他們搬運著，沒有離開	4	hk,mo,jp,old
+zhu 他們高興著，沒有離開	4	hk,mo,jp,old
+zhu 他們幫著，沒有離開	3	hk,mo,jp,old
+zhu 這裡進行著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡展示著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡注視著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡象徵著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡比劃著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡檢查著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡搬運著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡高興著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡幫著有待解決的問題	3	s,gov,hk,mo,jp,old,kr
+zhu 他們進行著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們展示著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們注視著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們象徵著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們比劃著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們檢查著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們搬運著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們高興著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們幫著的時候沒有說話	3	hk,mo,jp,old
+zhu 他進行著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他展示著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他注視著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他象徵著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他比劃著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他檢查著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他搬運著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他高興著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他幫著這個東西沒有說話	2	hk,mo,jp,old
+zhu 他進行著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他展示著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他注視著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他象徵著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他比劃著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他檢查著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他搬運著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他高興著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他幫著，《晚報》送來了。	2	hk,mo,jp,old
+zhu 他進行著，請人翻譯。	3	hk,mo,jp,old
+zhu 他展示著，請人翻譯。	3	hk,mo,jp,old
+zhu 他注視著，請人翻譯。	3	hk,mo,jp,old
+zhu 他象徵著，請人翻譯。	3	hk,mo,jp,old
+zhu 他比劃著，請人翻譯。	3	hk,mo,jp,old
+zhu 他檢查著，請人翻譯。	3	hk,mo,jp,old
+zhu 他搬運著，請人翻譯。	3	hk,mo,jp,old
+zhu 他高興著，請人翻譯。	3	hk,mo,jp,old
+zhu 他幫著，請人翻譯。	2	hk,mo,jp,old
+zhu 大家進行著，李明校對。	4	hk,mo,jp,old
+zhu 大家展示著，李明校對。	4	hk,mo,jp,old
+zhu 大家注視著，李明校對。	4	hk,mo,jp,old
+zhu 大家象徵著，李明校對。	4	hk,mo,jp,old
+zhu 大家比劃著，李明校對。	4	hk,mo,jp,old
+zhu 大家檢查著，李明校對。	4	hk,mo,jp,old
+zhu 大家搬運著，李明校對。	4	hk,mo,jp,old
+zhu 大家高興著，李明校對。	4	hk,mo,jp,old
+zhu 大家幫著，李明校對。	3	hk,mo,jp,old
+zhu 以繪畫、等著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、帶著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、朝著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、站著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、背著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、穿著稱於世	5	s,gov,jp,old,kr
+zhu 以繪畫、閃耀著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、微笑著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、閱讀著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、燃燒著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、環繞著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、急著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、活著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、哭著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、醉著稱於世	5	s,gov,hk,mo,jp,old,kr
+t 著志	0	gov,kr
+tw-modern 583 t	2	hk,mo,jp,old
+tw-modern 1579 t	13	hk,mo,jp,old
+tw-modern 4021 t	11	hk,mo,jp,old
+tw-modern 12329 t	40	gov,kr
+tw-modern 13983 t	20	hk,mo,jp,old
+tw-modern 14311 t	9	hk,mo,jp,old
+tw-modern 17960 t	23	hk,mo,jp,old
+tw-modern 19959 t	11	hk,mo,jp,old
+tw-modern 23520 t	52	hk,mo,jp,old
+tw-modern 26412 t	16	hk,mo,jp,old
+tw-modern 28477 t	9	hk,mo,jp,old
+tw-modern 29340 t	28	hk,mo,jp,old
+tw-modern 29636 t	22	hk,mo,jp,old
+tw-modern 29691 t	22	s,gov,hk,mo,jp,old,kr
+tw-modern 31723 t	28	hk,mo,jp,old
+tw-modern 34874 t	13	hk,mo,jp,old
+tw-modern 37056 t	22	hk,mo,jp,old
+tw-modern 38884 t	18	hk,mo,jp,old
+tw-modern 39300 t	49	hk,mo,jp,old
+tw-modern 39464 t	33	hk,mo,jp,old
+tw-modern 40363 t	18	hk,mo,jp,old
+tw-modern 40601 t	110	hk,mo,jp,old
+tw-modern 40666 t	49	hk,mo,jp,old
+tw-modern 41866 t	16	hk,mo,jp,old
+tw-modern 42503 t	19	hk,mo,jp,old
+tw-classic 2454 t	56	hk,mo,jp,old
+tw-classic 3136 t	62	hk,mo,jp,old
+tw-classic 3206 t	22	hk,mo,jp,old
+tw-classic 3227 t	44	hk,mo,jp,old
+tw-classic 3681 t	33	hk,mo,jp,old
+tw-classic 3681 t	42	hk,mo,jp,old
+tw-classic 3700 t	34	hk,mo,jp,old
+tw-classic 4068 t	65	hk,mo,jp,old
+tw-classic 4169 t	20	hk,mo,jp,old
+tw-classic 4358 t	34	hk,mo,jp,old
+tw-classic 4811 t	100	hk,mo,jp,old
+tw-classic 5221 t	53	hk,mo,jp,old
+tw-classic 6759 t	126	hk,mo,jp,old
+tw-classic 6862 t	30	hk,mo,jp,old
+tw-classic 7108 t	28	hk,mo,jp,old
+tw-classic 7351 t	26	hk,mo,jp,old
+tw-classic 7451 t	93	hk,mo,jp,old
+tw-classic 7620 t	68	hk,mo,jp,old
+tw-classic 7681 t	52	hk,mo,jp,old
+tw-classic 8642 t	51	hk,mo,jp,old
+tw-classic 9438 t	38	hk,mo,jp,old
+tw-classic 9526 t	147	hk,mo,jp,old
+tw-classic 10708 t	21	hk,mo,jp,old
+tw-classic 11126 t	67	hk,mo,jp,old
+tw-classic 11936 t	51	hk,mo,jp,old
+tw-classic 12146 t	35	hk,mo,jp,old
+tw-classic 13093 t	20	hk,mo,jp,old
+tw-classic 13116 t	68	hk,mo,jp,old
+tw-classic 13124 t	21	hk,mo,jp,old
+tw-classic 13680 t	71	hk,mo,jp,old
+tw-classic 13905 t	25	hk,mo,jp,old
+tw-classic 15365 t	120	hk,mo,jp,old
+tw-classic 17207 t	10	hk,mo,jp,old
+tw-classic 17469 t	69	hk,mo,jp,old
+tw-classic 17626 t	44	hk,mo,jp,old
+tw-classic 17996 t	14	hk,mo,jp,old
+tw-classic 20972 t	105	hk,mo,jp,old
+tw-classic 21783 t	47	hk,mo,jp,old
+tw-classic 21941 t	70	hk,mo,jp,old
+tw-classic 22077 t	52	hk,mo,jp,old
+tw-classic 22125 t	76	hk,mo,jp,old
+tw-classic 22610 t	20	hk,mo,jp,old
+tw-classic 22644 t	79	hk,mo,jp,old
+tw-classic 22966 t	137	hk,mo,jp,old
+tw-classic 23455 t	17	hk,mo,jp,old
+tw-classic 23576 t	31	hk,mo,jp,old
+tw-classic 23872 t	43	hk,mo,jp,old
+tw-classic 23911 t	39	hk,mo,jp,old
+tw-classic 24683 t	30	hk,mo,jp,old
+tw-classic 24793 t	39	hk,mo,jp,old
+tw-classic 25021 t	9	hk,mo,jp,old
+tw-classic 25461 t	104	hk,mo,jp,old
+zhu 馬克斯·韋伯著，王容譯，《學術與政治》。	6	s,gov,kr
+zhu 雲層聚合著，天色越來越暗。	4	s,gov,hk,mo,jp,old,kr
+zhu 牆上陳列著的舊照片，都沒有說明。	4	hk,mo,jp,old
+zhu 他吃著有鹹味的餅乾。	2	s,gov,hk,mo,jp,old,kr
+zhu 看著名冊，他一個一個點名。	1	s,gov,hk,mo,jp,old,kr
+zhu 弟弟收拾著書包，準備出門。	4	s,gov,hk,mo,jp,old,kr
+zhu 他嘟囔著說沒空。	3	s,gov,hk,mo,jp,old,kr
+zhu 他玩著說：「再等一會兒。」	2	s,gov,hk,mo,jp,old,kr
+zhu 助理登記著名額，忙得沒空吃飯。	4	s,gov,hk,mo,jp,old,kr
+zhu [^1]: 陳寅恪著，《唐代述論》，頁10。	9	s,gov,kr
+zhu 他找著了鑰匙。	2	hk,mo,jp,old
+zhu 顏真卿借著酒意寫字。	4	hk,mo,jp,old
+zhu 姐姐幫著媽媽做飯。	3	hk,mo,jp,old
+zhu 我吃著飯呢。	2	hk,mo,jp,old
+zhu 《吶喊》（魯迅著）是名作。	7	s,gov,kr
+zhu 孩子們期待著春節。	5	gov,kr
+zhu 他以山水、花鳥等著稱。	8	s,gov,hk,mo,jp,old,kr
+zhu 老師念著名單，一個一個點。	3	s,gov,hk,mo,jp,old,kr
+zhu 姐姐檢查著作業的錯字。	4	s,gov,hk,mo,jp,old,kr
+zhu 他吃著有機蔬菜。	2	s,gov,hk,mo,jp,old,kr
+zhu 高行健著（1990）	3	s,kr
+zhu 陶希聖著（1929）	3	s,gov,kr
+zhu 《生活的藝術》　林語堂著	11	s,gov,kr
+zhu 窗外露著半邊月亮。	3	hk,mo,jp,old
+zhu 孩子們擠著看熱鬧。	4	hk,mo,jp,old
+zhu 雙方對立著有十年了。	4	s,gov,hk,mo,jp,old,kr
+zhu 王安著（2001）	2	s,kr
+zhu 東西怎麼找著，我也說不清。	5	hk,mo,jp,old
+zhu 兩人正爭著，門開了。	4	hk,mo,jp,old
+zhu 大家期待著，等待著。	4	gov,kr
+zhu 大家期待著，等待著。	8	gov,kr
+zhu 胡適著（1920）	2	s,gov,kr
+zhu 夏丏尊著（1935）	3	s,kr
+zhu 巴金著（1933）	2	s,kr
+zhu 高陽著（1964）	2	s,gov,kr
+zhu 梅貽琦著（1941）	3	s,gov,kr
+zhu 文天祥著（1280）	3	s,kr
+zhu 羅素著（1912）	2	s,gov,kr
+zhu 書架排列著，整整齊齊。	4	hk,mo,jp,old
+zhu 地圖標示著路線。	4	hk,mo,jp,old
+zhu 他晚年仍堅持著書立說。	6	s,gov,hk,mo,jp,old,kr
+zhu 他沉默著，不願意回答。	3	hk,mo,jp,old
+zhu 這幅畫代表著和平。	5	hk,mo,jp,old
+zhu 牆上記錄著每天的溫度。	4	hk,mo,jp,old
+zhu 他們經營著書局。	4	s,gov,hk,mo,jp,old,kr
+zhu 目前仍存在著有待解決的問題。	5	s,gov,hk,mo,jp,old,kr
+zhu 史游著急就篇一卷。	2	s,gov,hk,mo,jp,old,kr
+zhu 它一直起著作用。	4	s,kr
+zhu 他對著述一事極謹慎。	2	s,gov,hk,mo,jp,old,kr
+zhu 這裡仍存在著有待解決的問題。	5	s,gov,hk,mo,jp,old,kr
+zhu 路旁蹲著一個男人，懷裡揣著酒瓶，嘴裡嘟囔著名字。	20	s,gov,hk,mo,jp,old,kr
+zhu 夜裡睡不著，索性起來整理著書架。	12	s,gov,hk,mo,jp,old,kr
+zhu 颱風挾著豪雨，沿著東部海岸北上。	3	hk,mo,jp,old
+zhu 博物館裡陳列著名畫，也陳列著土著的獨木舟。	13	hk,mo,jp,old
+zhu 連橫著《臺灣通史》，自序中流露著遺民的悲憤。	15	hk,mo,jp,old
+zhu - 帶著作業本和鉛筆	3	s,gov,hk,mo,jp,old,kr
+zhu [^1]: 錢穆著，《國史大綱》，頁12。	8	s,gov,kr
+zhu 《城南舊事》（林海音著）	10	s,gov,kr
+zhu 她喊著名字，一間一間地找。	2	s,gov,hk,mo,jp,old,kr
+zhu 沿著書架一排排找，總算找著了。	12	hk,mo,jp,old
+zhu 她衣著名牌，全身散發著香水味。	10	hk,mo,jp,old
+zhu 手裡攥著名條，他挨家挨戶找著人。	13	hk,mo,jp,old
+zhu 這項政策影響著作息，也影響著健康。	13	hk,mo,jp,old
+zhu 這種藥仍然起著作用，請不要擅自停藥。	6	s,gov,hk,mo,jp,old,kr
+zhu 家長陪著作業寫不完的孩子熬夜。	3	s,gov,hk,mo,jp,old,kr
+zhu 康德著、藍公武譯：《純粹理性批判》。	2	s,gov,kr
+zhu 林語堂著，《京華煙雲》，中譯本。	3	s,gov,kr
+zhu 燭火搖曳著，《心經》翻到最後一頁。	4	hk,mo,jp,old
+zhu 那人握著名冊，念著名次，喊著名字。	3	s,gov,hk,mo,jp,old,kr
+zhu 那人握著名冊，念著名次，喊著名字。	13	s,gov,hk,mo,jp,old,kr
+zhu 學校訓練著作業人員。	4	s,gov,hk,mo,jp,old,kr
+zhu 警察調查著這件事。	4	hk,mo,jp,old
+zhu 他找著的那本書不見了。	2	hk,mo,jp,old
+zhu 魯迅著（2001）	2	s,gov,kr
+zhu 朱自清著（2001）	3	s,kr
+zhu 傅斯年著（2001）	3	s,kr
+zhu 呂思勉著（2001）	3	s,gov,kr
+zhu 陳垣著（2001）	2	s,gov,kr
+zhu 張載著（2001）	2	s,gov,kr
+zhu 李立著（2001）	2	s,kr
+zhu 馬克斯．韋伯著（2001）	6	s,gov,kr
+zhu 錢穆著／王芳譯	2	s,gov,kr
+zhu 王國維著／王芳譯	3	s,gov,kr
+zhu 朱光潛著／王芳譯	3	s,gov,kr
+zhu 王守仁著／王芳譯	3	s,gov,kr
+zhu 歐陽修著／王芳譯	3	s,gov,kr
+zhu 王安著／王芳譯	2	s,gov,kr
+zhu 羅學著／王芳譯	2	s,gov,kr
+zhu 《史論集》（魯迅著）	8	s,gov,kr
+zhu 《史論集》（朱自清著）	9	s,gov,kr
+zhu 《史論集》（傅斯年著）	9	s,gov,kr
+zhu 《史論集》（呂思勉著）	9	s,gov,kr
+zhu 《史論集》（陳垣著）	8	s,gov,kr
+zhu 《史論集》（張載著）	8	s,gov,kr
+zhu 《史論集》（李立著）	8	s,gov,kr
+zhu 《史論集》（馬克斯．韋伯著）	12	s,gov,kr
+zhu 錢鍾書著，王芳譯	3	s,gov,kr
+zhu 馮友蘭著，王芳譯	3	s,gov,kr
+zhu 黃侃著，王芳譯	2	s,gov,kr
+zhu 葉聖陶著，王芳譯	3	s,gov,kr
+zhu 王夫之著，王芳譯	3	s,gov,kr
+zhu 陳寅恪著、王芳校	3	s,gov,kr
+zhu 沈從文著、王芳校	3	s,gov,kr
+zhu 楊寬著、王芳校	2	s,gov,kr
+zhu 張愛玲著、王芳校	3	s,gov,kr
+zhu 陸九淵著、王芳校	3	s,gov,kr
+zhu 司馬遷著、王芳校	3	s,gov,kr
+zhu 鄭明著、王芳校	2	s,gov,kr
+zhu 大家都在這裡皺著。	7	hk,mo,jp,old
+zhu 大家都在這裡承受著。	8	hk,mo,jp,old
+zhu 大家都在這裡意味著。	8	hk,mo,jp,old
+zhu 大家都在這裡沉默著。	8	hk,mo,jp,old
+zhu 大家都在這裡安靜著。	8	hk,mo,jp,old
+zhu 大家都在這裡遇著。	7	hk,mo,jp,old
+zhu 大家都在這裡找著。	7	hk,mo,jp,old
+zhu 他們皺著，沒有離開	3	hk,mo,jp,old
+zhu 他們承受著，沒有離開	4	hk,mo,jp,old
+zhu 他們意味著，沒有離開	4	hk,mo,jp,old
+zhu 他們沉默著，沒有離開	4	hk,mo,jp,old
+zhu 他們安靜著，沒有離開	4	hk,mo,jp,old
+zhu 他們遇著，沒有離開	3	hk,mo,jp,old
+zhu 他們找著，沒有離開	3	hk,mo,jp,old
+zhu 這裡皺著有待解決的問題	3	s,gov,hk,mo,jp,old,kr
+zhu 這裡承受著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡意味著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡沉默著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡安靜著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡遇著有待解決的問題	3	s,gov,hk,mo,jp,old,kr
+zhu 這裡找著有待解決的問題	3	s,gov,hk,mo,jp,old,kr
+zhu 他們皺著的時候沒有說話	3	hk,mo,jp,old
+zhu 他們承受著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們意味著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們沉默著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們安靜著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們遇著的時候沒有說話	3	hk,mo,jp,old
+zhu 他們找著的時候沒有說話	3	hk,mo,jp,old
+zhu 他皺著這個東西沒有說話	2	hk,mo,jp,old
+zhu 他承受著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他意味著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他沉默著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他安靜著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他遇著這個東西沒有說話	2	hk,mo,jp,old
+zhu 他找著這個東西沒有說話	2	hk,mo,jp,old
+zhu 他皺著，《晚報》送來了。	2	hk,mo,jp,old
+zhu 他承受著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他意味著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他沉默著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他安靜著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他遇著，《晚報》送來了。	2	hk,mo,jp,old
+zhu 他找著，《晚報》送來了。	2	hk,mo,jp,old
+zhu 他皺著，請人翻譯。	2	hk,mo,jp,old
+zhu 他承受著，請人翻譯。	3	hk,mo,jp,old
+zhu 他意味著，請人翻譯。	3	hk,mo,jp,old
+zhu 他沉默著，請人翻譯。	3	hk,mo,jp,old
+zhu 他安靜著，請人翻譯。	3	hk,mo,jp,old
+zhu 他遇著，請人翻譯。	2	hk,mo,jp,old
+zhu 他找著，請人翻譯。	2	hk,mo,jp,old
+zhu 大家皺著，李明校對。	3	hk,mo,jp,old
+zhu 大家承受著，李明校對。	4	hk,mo,jp,old
+zhu 大家意味著，李明校對。	4	hk,mo,jp,old
+zhu 大家沉默著，李明校對。	4	hk,mo,jp,old
+zhu 大家安靜著，李明校對。	4	hk,mo,jp,old
+zhu 大家找著，李明校對。	3	hk,mo,jp,old
+zhu 大家跟隨著作權的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、說著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、跟隨著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、對著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、走著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、寫著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、保存著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、推動著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、呼喊著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、擺放著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、央求著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、迴盪著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、蘊含著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、病著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、睡著稱於世	5	s,gov,hk,mo,jp,old,kr
+s 著志	0	kr
+tw-modern 1251 t	73	hk,mo,jp,old
+tw-modern 1325 t	38	hk,mo,jp,old
+tw-modern 1484 t	21	hk,mo,jp,old
+tw-modern 2707 t	17	hk,mo,jp,old
+tw-modern 11781 t	2	hk,mo,jp,old
+tw-modern 18611 t	8	hk,mo,jp,old
+tw-modern 19371 t	23	hk,mo,jp,old
+tw-modern 21774 t	65	hk,mo,jp,old
+tw-modern 24551 t	25	hk,mo,jp,old
+tw-modern 27999 t	3	hk,mo,jp,old
+tw-modern 28152 t	47	hk,mo,jp,old
+tw-modern 28152 t	52	hk,mo,jp,old
+tw-modern 28152 t	59	hk,mo,jp,old
+tw-modern 31899 t	12	hk,mo,jp,old
+tw-modern 32136 t	112	hk,mo,jp,old
+tw-modern 35926 t	23	hk,mo,jp,old
+tw-modern 38522 t	4	hk,mo,jp,old
+tw-modern 40390 t	6	hk,mo,jp,old
+tw-modern 43882 t	37	hk,mo,jp,old
+tw-modern 44111 t	79	hk,mo,jp,old
+tw-modern 44326 t	18	hk,mo,jp,old
+tw-classic 139 t	77	hk,mo,jp,old
+tw-classic 1745 t	25	hk,mo,jp,old
+tw-classic 2409 t	39	hk,mo,jp,old
+tw-classic 4090 t	118	hk,mo,jp,old
+tw-classic 4347 t	35	hk,mo,jp,old
+tw-classic 4444 t	6	hk,mo,jp,old
+tw-classic 4478 t	39	hk,mo,jp,old
+tw-classic 5626 t	31	gov,kr
+tw-classic 6212 t	24	hk,mo,jp,old
+tw-classic 6221 t	47	hk,mo,jp,old
+tw-classic 6237 t	26	hk,mo,jp,old
+tw-classic 6266 t	15	hk,mo,jp,old
+tw-classic 6277 t	22	hk,mo,jp,old
+tw-classic 6932 t	86	hk,mo,jp,old
+tw-classic 6981 t	38	hk,mo,jp,old
+tw-classic 7454 t	94	hk,mo,jp,old
+tw-classic 7454 t	104	hk,mo,jp,old
+tw-classic 7928 t	55	hk,mo,jp,old
+tw-classic 8146 t	34	hk,mo,jp,old
+tw-classic 8271 t	47	hk,mo,jp,old
+tw-classic 8514 t	48	hk,mo,jp,old
+tw-classic 8522 t	2	hk,mo,jp,old
+tw-classic 9018 t	30	hk,mo,jp,old
+tw-classic 9137 t	78	hk,mo,jp,old
+tw-classic 9431 t	122	hk,mo,jp,old
+tw-classic 11215 t	48	hk,mo,jp,old
+tw-classic 12351 t	20	hk,mo,jp,old
+tw-classic 12512 t	19	hk,mo,jp,old
+tw-classic 12552 t	20	hk,mo,jp,old
+tw-classic 13120 t	19	hk,mo,jp,old
+tw-classic 15366 t	26	hk,mo,jp,old
+tw-classic 15688 t	64	gov,kr
+tw-classic 15862 t	42	gov,kr
+tw-classic 15977 t	1	hk,mo,jp,old
+tw-classic 16185 t	38	hk,mo,jp,old
+tw-classic 16370 t	26	hk,mo,jp,old
+tw-classic 16613 t	39	hk,mo,jp,old
+tw-classic 16701 t	516	hk,mo,jp,old
+tw-classic 17472 t	53	hk,mo,jp,old
+tw-classic 17954 t	27	hk,mo,jp,old
+tw-classic 18119 t	24	hk,mo,jp,old
+tw-classic 18535 t	5	hk,mo,jp,old
+tw-classic 18909 t	70	hk,mo,jp,old
+tw-classic 19178 t	199	hk,mo,jp,old
+tw-classic 20152 t	38	hk,mo,jp,old
+tw-classic 20814 t	186	hk,mo,jp,old
+tw-classic 20877 t	34	hk,mo,jp,old
+tw-classic 21065 t	17	hk,mo,jp,old
+tw-classic 21619 t	16	hk,mo,jp,old
+tw-classic 21722 t	141	hk,mo,jp,old
+tw-classic 22002 t	41	hk,mo,jp,old
+tw-classic 22472 t	73	hk,mo,jp,old
+tw-classic 22528 t	1	hk,mo,jp,old
+tw-classic 23039 t	1	hk,mo,jp,old
+tw-classic 23167 t	12	hk,mo,jp,old
+tw-classic 23645 t	12	hk,mo,jp,old
+tw-classic 23667 t	56	hk,mo,jp,old
+tw-classic 24029 t	20	hk,mo,jp,old
+tw-classic 24481 t	25	hk,mo,jp,old
+tw-classic 24636 t	71	hk,mo,jp,old
+tw-classic 24642 t	1	hk,mo,jp,old
+tw-classic 25734 t	31	hk,mo,jp,old
+tw-classic 26059 t	43	hk,mo,jp,old
+zhu 高明著，《琵琶記校本》，1958年。	2	s,gov,kr
+zhu 胡適著／唐德剛譯註	2	s,gov,kr
+zhu 劉半農著，《四聲實驗錄》，群益書社。	3	s,gov,kr
+zhu 孩子們一路高興著。	7	hk,mo,jp,old
+zhu 教室裡的人都安靜著。	8	hk,mo,jp,old
+zhu 他在門口徘徊著，始終沒有進來。	6	hk,mo,jp,old
+zhu 家長都在等著名單公布。	5	s,gov,hk,mo,jp,old,kr
+zhu 看著名字，她忽然想起一個人。	1	s,gov,hk,mo,jp,old,kr
+zhu 老師批改著作業，一直忙到深夜。	4	s,gov,hk,mo,jp,old,kr
+zhu 工人搬運著書籍，來回好幾趟。	4	s,gov,hk,mo,jp,old,kr
+zhu 她解釋著說，這只是誤會。	3	s,gov,hk,mo,jp,old,kr
+zhu 他呼喚著名字，沒有人回答。	3	s,gov,hk,mo,jp,old,kr
+zhu 1. 馮至著，《十四行集》\n2. 他寫著日記	5	s,gov,kr
+zhu 孩子皺著眉頭看我。	3	hk,mo,jp,old
+zhu 馬克斯．韋伯著（2004）	6	s,gov,kr
+zhu 此地因寺廟、溫泉等著稱，遊人不絕。	9	s,gov,hk,mo,jp,old,kr
+zhu 林語堂著，張振玉譯	3	s,gov,kr
+zhu 溫儒敏著，《文學史論》。	3	s,gov,kr
+zhu 他借著燈光讀信。	2	hk,mo,jp,old
+zhu 他存在著一種偏見。	3	hk,mo,jp,old
+zhu 李立著，王芳譯。	2	s,gov,kr
+zhu 小孩在旁邊吃著，不說話。	6	hk,mo,jp,old
+zhu 櫃裡陳列著，供人觀看。	4	hk,mo,jp,old
+zhu 參考書目：錢穆著（1987），頁 12。	7	s,gov,kr
+zhu 田漢著（1929）	2	s,gov,kr
+zhu 冰心著，《繁星》，上海。	2	s,kr
+zhu 金庸著，《笑傲江湖》。	2	s,kr
+zhu 江平著（1999）	2	s,kr
+zhu 史達林著，《論集》。	3	s,gov,kr
+zhu 康德著（1781）	2	s,kr
+zhu 牆上顯示著時間。	4	hk,mo,jp,old
+zhu 他找著名單。	2	s,gov,hk,mo,jp,old,kr
+zhu 他始終沉默著。	5	hk,mo,jp,old
+zhu 這件事影響著每一個人。	5	hk,mo,jp,old
+zhu 書中記載著許多故事。	4	hk,mo,jp,old
+zhu 他操作著機器，汗流滿面。	3	hk,mo,jp,old
+zhu 他們從事著有意義的工作。	4	s,gov,hk,mo,jp,old,kr
+zhu 隨著作權意識的提高，侵權案件減少。	1	s,gov,hk,mo,jp,old,kr
+zhu 藥物產生著作用，病人好轉了。	4	s,gov,hk,mo,jp,old,kr
+zhu 烏雲聚合著，天要下雨。	4	s,gov,hk,mo,jp,old,kr
+zhu 她每天吃著有機蔬菜。	4	s,gov,hk,mo,jp,old,kr
+zhu 她趿著拖鞋，踱著步，嘴裡喃喃唸著作廢的咒語。	2	hk,mo,jp,old
+zhu 「慢著！」他攔住我，「這本名著你從哪裡找著的？」	20	hk,mo,jp,old
+zhu 會議主席詢問有無異議，與會者沉默著。	16	hk,mo,jp,old
+zhu 這座小鎮以溫泉著稱，冬天總擠著遊客。	14	hk,mo,jp,old
+zhu 該藥物對降低血壓有顯著效果，惟須密切觀察著副作用。	20	hk,mo,jp,old
+zhu 這類宗教著作在民間流傳著，至今仍有人抄寫著。	11	hk,mo,jp,old
+zhu 桌上放著[[名著清單]]，旁邊壓著一張紙條。	16	hk,mo,jp,old
+zhu 墓碑上刻著名字，石縫裡長著草。	4	s,gov,hk,mo,jp,old,kr
+zhu 孩子盯著作業，咬著鉛筆。	3	s,gov,hk,mo,jp,old,kr
+zhu 他用心經營著，店名卻始終不著名。	5	hk,mo,jp,old
+zhu 保全核對著名字，一個一個放行。	4	s,gov,hk,mo,jp,old,kr
+zhu 小孩抄著作業，媽媽盯著。	3	s,gov,hk,mo,jp,old,kr
+zhu 新法開始發揮著作用，亂象慢慢減少著。	6	s,gov,hk,mo,jp,old,kr
+zhu 老闆收拾著書攤，嘴裡抱怨著天氣。	4	s,gov,hk,mo,jp,old,kr
+zhu 傅斯年著（1928），〈歷史語言研究所工作之旨趣〉。	3	s,gov,kr
+zhu 他倚著的欄杆斷了。	2	hk,mo,jp,old
+zhu 錢穆著（2001）	2	s,gov,kr
+zhu 王國維著（2001）	3	s,gov,kr
+zhu 朱光潛著（2001）	3	s,gov,kr
+zhu 王守仁著（2001）	3	s,kr
+zhu 羅學著（2001）	2	s,gov,kr
+zhu 陳寅恪著／王芳譯	3	s,gov,kr
+zhu 沈從文著／王芳譯	3	s,gov,kr
+zhu 楊寬著／王芳譯	2	s,gov,kr
+zhu 張愛玲著／王芳譯	3	s,gov,kr
+zhu 陸九淵著／王芳譯	3	s,gov,kr
+zhu 司馬遷著／王芳譯	3	s,gov,kr
+zhu 鄭明著／王芳譯	2	s,gov,kr
+zhu 《史論集》（錢穆著）	8	s,gov,kr
+zhu 《史論集》（王國維著）	9	s,gov,kr
+zhu 《史論集》（朱光潛著）	9	s,gov,kr
+zhu 《史論集》（王守仁著）	9	s,gov,kr
+zhu 《史論集》（歐陽修著）	9	s,gov,kr
+zhu 《史論集》（王安著）	8	s,gov,kr
+zhu 《史論集》（羅學著）	8	s,gov,kr
+zhu 魯迅著，王芳譯	2	s,gov,kr
+zhu 朱自清著，王芳譯	3	s,gov,kr
+zhu 傅斯年著，王芳譯	3	s,gov,kr
+zhu 呂思勉著，王芳譯	3	s,gov,kr
+zhu 陳垣著，王芳譯	2	s,gov,kr
+zhu 張載著，王芳譯	2	s,gov,kr
+zhu 李立著，王芳譯	2	s,gov,kr
+zhu 馬克斯．韋伯著，王芳譯	6	s,gov,kr
+zhu 錢鍾書著、王芳校	3	s,gov,kr
+zhu 馮友蘭著、王芳校	3	s,gov,kr
+zhu 黃侃著、王芳校	2	s,gov,kr
+zhu 葉聖陶著、王芳校	3	s,gov,kr
+zhu 王夫之著、王芳校	3	s,kr
+zhu 大家都在這裡思考著。	8	hk,mo,jp,old
+zhu 大家都在這裡催促著。	8	hk,mo,jp,old
+zhu 大家都在這裡收拾著。	8	hk,mo,jp,old
+zhu 大家都在這裡回憶著。	8	hk,mo,jp,old
+zhu 大家都在這裡張羅著。	8	hk,mo,jp,old
+zhu 大家都在這裡摸索著。	8	hk,mo,jp,old
+zhu 大家都在這裡撞著。	7	hk,mo,jp,old
+zhu 他們思考著，沒有離開	4	hk,mo,jp,old
+zhu 他們催促著，沒有離開	4	hk,mo,jp,old
+zhu 他們收拾著，沒有離開	4	hk,mo,jp,old
+zhu 他們回憶著，沒有離開	4	hk,mo,jp,old
+zhu 他們張羅著，沒有離開	4	hk,mo,jp,old
+zhu 他們摸索著，沒有離開	4	hk,mo,jp,old
+zhu 他們撞著，沒有離開	3	hk,mo,jp,old
+zhu 這裡思考著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡催促著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡收拾著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡回憶著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡張羅著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡摸索著有待解決的問題	4	s,gov,hk,mo,jp,old,kr
+zhu 這裡撞著有待解決的問題	3	s,gov,hk,mo,jp,old,kr
+zhu 他們思考著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們催促著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們收拾著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們回憶著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們張羅著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們摸索著的時候沒有說話	4	hk,mo,jp,old
+zhu 他們撞著的時候沒有說話	3	hk,mo,jp,old
+zhu 他思考著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他催促著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他收拾著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他回憶著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他張羅著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他摸索著這個東西沒有說話	3	hk,mo,jp,old
+zhu 他撞著這個東西沒有說話	2	hk,mo,jp,old
+zhu 他思考著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他催促著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他收拾著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他回憶著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他張羅著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他摸索著，《晚報》送來了。	3	hk,mo,jp,old
+zhu 他撞著，《晚報》送來了。	2	hk,mo,jp,old
+zhu 他思考著，請人翻譯。	3	hk,mo,jp,old
+zhu 他催促著，請人翻譯。	3	hk,mo,jp,old
+zhu 他收拾著，請人翻譯。	3	hk,mo,jp,old
+zhu 他回憶著，請人翻譯。	3	hk,mo,jp,old
+zhu 他張羅著，請人翻譯。	3	hk,mo,jp,old
+zhu 他摸索著，請人翻譯。	3	hk,mo,jp,old
+zhu 他撞著，請人翻譯。	2	hk,mo,jp,old
+zhu 大家思考著，李明校對。	4	hk,mo,jp,old
+zhu 大家催促著，李明校對。	4	hk,mo,jp,old
+zhu 大家收拾著，李明校對。	4	hk,mo,jp,old
+zhu 大家回憶著，李明校對。	4	hk,mo,jp,old
+zhu 大家張羅著，李明校對。	4	hk,mo,jp,old
+zhu 大家摸索著，李明校對。	4	hk,mo,jp,old
+zhu 大家撞著，李明校對。	3	hk,mo,jp,old
+zhu 大家隨著作權的問題	3	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、聽著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、隨著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、想著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、笑著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、念著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、充滿著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、洋溢著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、隱藏著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、面臨著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、懷抱著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、擁抱著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、瀰漫著稱於世	6	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、向著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、亮著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、醒著稱於世	5	s,gov,hk,mo,jp,old,kr
+zhu 以繪畫、連接著稱於世	6	s,gov,hk,mo,jp,old,kr
+t 待著	1	gov,kr

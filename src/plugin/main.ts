@@ -5,7 +5,7 @@
 // opened again any time, with the words that are wrong now and then (sheet.ts, decisions 87 and 88).
 
 import { getLanguage, MarkdownView, Menu, Notice, Plugin } from 'obsidian';
-import type { EditorState } from '@codemirror/state';
+import type { EditorState, Text } from '@codemirror/state';
 import type { EditorView } from '@codemirror/view';
 import type { Editor, MarkdownFileInfo } from 'obsidian';
 import { Converter, edits } from '../core/convert.ts';
@@ -20,7 +20,7 @@ import { segment } from '../core/segment.ts';
 import type { Range } from '../core/segment.ts';
 import { ConfirmModal } from './confirm.ts';
 import { bundledData } from './data.ts';
-import { MenuClick } from './click.ts';
+import { MenuClick, selectedCells } from './click.ts';
 import { selectedRanges, syntaxNodes, viewOf, writing } from './editor.ts';
 import { uiStrings } from './i18n.ts';
 import { ICON, registerIcon } from './icon.ts';
@@ -63,9 +63,21 @@ interface Open {
 	editor: Editor;
 	info: MarkdownFileInfo;
 	note: object;
+	/** The cells of a table selected then, which are no selection of the editor. */
+	cells: { doc: Text; ranges: Range[] } | null;
 }
 
-const opened = (editor: Editor, info: MarkdownFileInfo): Open => ({ editor, info, note: noteOf(editor, info) });
+const opened = (editor: Editor, info: MarkdownFileInfo): Open => {
+	const view = viewOf(editor);
+	const ranges = view ? selectedCells(view) : [];
+	return { editor, info, note: noteOf(editor, info), cells: view && ranges.length ? { doc: view.state.doc, ranges } : null };
+};
+
+/**
+ * What is selected: cells of a table, as long as the note is still the same, or else text. Dragging over cells often leaves
+ * a little of the first one selected as text, too: that is not what the user means.
+ */
+const rangesOf = ({ cells }: Open, state: EditorState): Range[] => (cells?.doc.eq(state.doc) ? cells.ranges : selectedRanges(state));
 
 const reading = (info: MarkdownFileInfo): boolean => info instanceof MarkdownView && info.getMode() !== 'source';
 
@@ -99,7 +111,10 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 		this.lost = new LostLinks(this, () => this.ui);
 		this.addCommand({ id: 'show-broken-links', name: this.ui.lostCommand, icon: LOST_ICON, callback: () => void this.lost.show() });
 		const click = new MenuClick();
-		const watch = (of: Document): void => this.registerDomEvent(of, 'mousedown', event => click.down(event), { capture: true });
+		const watch = (of: Document): void => {
+			this.registerDomEvent(of, 'mousedown', event => click.down(event), { capture: true });
+			this.registerDomEvent(of, 'contextmenu', event => this.addToTableMenu(event));
+		};
 		// Obsidian has no main window of its own yet while it starts.
 		this.app.workspace.onLayoutReady(() => watch(this.app.workspace.rootSplit.doc));
 		this.registerEvent(this.app.workspace.on('window-open', ({ doc }) => watch(doc)));
@@ -124,6 +139,20 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 				void this.run(open, key);
 			}));
 		}
+	}
+
+	/** The menu of the selected cells of a table is Obsidian's own, and no event tells of it: our items go into the same one. */
+	private addToTableMenu(event: MouseEvent): void {
+		const cell = (event.target as Element | null)?.closest?.('.cm-table-widget .is-selected');
+		const info = cell ? this.app.workspace.activeEditor : null;
+		const editor = info?.editor;
+		if (!info || !editor || !viewOf(editor)?.dom.contains(cell!)) return;
+		const open = opened(editor, info);
+		if (!open.cells) return;
+		const menu = Menu.forEvent(event);
+		this.addConversions(menu, open, MENU_SECTION);
+		this.addCheck(menu, open, 'selection', CHECK_SECTION);
+		this.addLost(menu, CHECK_SECTION);
 	}
 
 	private addCheck(menu: Menu, open: Open, of: 'note' | 'selection', section = ''): void {
@@ -192,7 +221,7 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 		const view = viewOf(open.editor);
 		if (!view) return;
 		const before = view.state;
-		const selected = selectedRanges(before);
+		const selected = rangesOf(open, before);
 		if (!selected.length) {
 			new Notice(ui.noSelection);
 			return;
@@ -217,7 +246,7 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 			return;
 		}
 		const state = view.state;
-		const ranges = selectedRanges(state);
+		const ranges = rangesOf(open, state);
 		if (!ranges.length) {
 			new Notice(ui.noSelection);
 			return;
@@ -245,7 +274,7 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 	/** Writes the conversion in one transaction, and says so; or shows what could not be settled. */
 	private write(open: Open, view: EditorView, conversion: Conversion, direction: string, target: Target, headings: boolean): void {
 		const ui = this.ui;
-		const ranges = selectedRanges(view.state);
+		const ranges = rangesOf(open, view.state);
 		const followed = headings ? this.follow(open, view.state, edits(conversion.pieces), link => ranges.some(r => r.from <= link.from && link.to <= r.to)) : null;
 		const before = view.state.doc.toString();
 		const { pieces, rest } = withLinks(conversion.pieces, followed?.links ?? []);
@@ -319,12 +348,12 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 				new Notice(ui.checkElsewhere);
 				return;
 			}
-			const selecting = of === 'selection' && selectedRanges(view.state).length > 0;
+			const selecting = of === 'selection' && rangesOf(open, view.state).length > 0;
 			// Selected text may not have been converted here: it is looked over now.
 			const converter = selecting ? await this.loadConverter() : null;
 			const state = view.state;
 			const text = state.doc.toString();
-			const ranges = selecting ? selectedRanges(state) : [];
+			const ranges = selecting ? rangesOf(open, state) : [];
 			const { standard } = this.settings;
 			let sheets = typeof of === 'object' ? [of] : holding(this.sheets.get(note) ?? [], standard);
 			let simplified = false;

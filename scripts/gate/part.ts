@@ -7,7 +7,7 @@ import { createInterface } from 'node:readline';
 import { parentPort, workerData } from 'node:worker_threads';
 import { open, TARGETS } from './copy.ts';
 import type { Copy, Looked, Seen, Sheet } from './copy.ts';
-import { texts, words } from './units.ts';
+import { texts, words, ZHU } from './units.ts';
 import type { Unit } from './units.ts';
 import type { Target } from '../../src/core/convert.ts';
 
@@ -21,11 +21,17 @@ export interface Job {
 	// Where the release's share is, and whether it is to be written.
 	base: string;
 	writes: boolean;
-	// Stop at the first fault.
-	first: boolean;
+	// Stop at the first difference of this kind.
+	first?: string;
+	// Look only at the units that have this.
+	only?: string;
 }
 
-export type Fault = 'conversion' | 'scripts' | 'asked' | 'window' | 'window as it stands' | 'forms' | 'silent';
+// A character written otherwise than the release writes it is a fault of the conversion, but for 著 of Traditional text, for
+// any target but Taiwan: that is better or worse by the answer, either where both are good, unanswered where nobody has read
+// the place. Better is no fault.
+export const BETTER = 'better';
+export type Fault = typeof BETTER | 'conversion' | 'worse' | 'either' | 'unanswered' | 'uneven' | 'scripts' | 'asked' | 'window' | 'window as it stands' | 'forms' | 'silent';
 
 /** Something not as the release has it. */
 export interface Difference {
@@ -35,6 +41,8 @@ export interface Difference {
 	text: string;
 	was: string;
 	now: string;
+	// Where in the text, of a character written otherwise.
+	at?: number;
 }
 
 export interface Done {
@@ -91,19 +99,51 @@ function placesUnlike(fault: Fault, unit: Unit, target: Target, was: readonly Se
 	return { found, hidden, more: now.filter(q => !meets(q, was).length).length };
 }
 
-// Where the text written is not as the official one has it; and whether the window lists the place with the right form.
-function wrongs(unit: Unit, target: Target, looked: Looked): Array<{ at: number; form: string; right: string; listed: boolean }> {
-	const text = unit.right?.[target];
-	if (text === undefined) return [];
-	const [out, right] = [[...looked.out], [...text]];
-	if (out.length !== right.length) return [];
-	return out.flatMap((form, at) => (form === right[at] ? [] : [{ at, form, right: right[at], listed: looked.after.some(p => offers(p, at, right[at])) }]));
+const ZHE = '着';
+// Which of the two a character written is: the old forms of Japan have a compatibility ideograph for 著.
+const plain = (c: string): string => c.normalize('NFKC');
+// Hong Kong and Macau write clothing both ways: it stays as it is.
+const clothing = (target: Target, chars: readonly string[], i: number): boolean => (target === 'hk' || target === 'mo') && ('穿衣'.includes(chars[i - 1] || '-') || chars[i + 1] === '色');
+const scriptOf = (scripts: string, i: number): string => scripts.split(' ').filter(s => parseInt(s, 10) <= i).at(-1)?.slice(-1) ?? '';
+
+// What it means that a character is written otherwise than the release writes it.
+function judged(unit: Unit, target: Target, chars: readonly string[], i: number, script: string, form: string): Fault {
+	if (chars[i] !== ZHU || script !== 't' || target === 'tw') return 'conversion';
+	const answer = unit.marks ? [...unit.marks][i] : '!';
+	if (clothing(target, chars, i)) return 'worse';
+	if (answer === '?') return 'either';
+	if (answer !== ZHU && answer !== ZHE) return 'unanswered';
+	return plain(form) === answer ? BETTER : 'worse';
 }
 
-// Places no longer listed that are wrong by the official text in Simplified Chinese: it has a character the place may have
-// instead, which is neither the one written nor for certain the Simplified form of that.
+// The targets that write 著 by the same rule: what one of them is given, the others are.
+const ALIKE: ReadonlyArray<readonly Target[]> = [['s', 'gov', 'kr'], ['hk', 'mo', 'jp', 'old']];
+function uneven(unit: Unit, was: readonly Looked[], now: readonly Looked[]): Difference[] {
+	const chars = [...unit.text];
+	return ALIKE.flatMap(group => {
+		const [a, b] = [was, now].map(all => group.map(target => [...all[TARGETS.indexOf(target)].out]));
+		if (group.every((_, k) => a[k].join('') === b[k].join(''))) return [];
+		// The same characters may be read as Simplified text for one of them: the rule is not asked there.
+		const forms = (all: readonly string[][], i: number): Set<string> => new Set(all.filter((_, k) => scriptOf(now[TARGETS.indexOf(group[k])].scripts, i) === 't').map(out => plain(out[i])));
+		return chars.flatMap((c, i): Difference[] => (c === ZHU && forms(a, i).size === 1 && forms(b, i).size > 1 ? [{ fault: 'uneven', unit: unit.key, target: group[0], text: around(chars, i, i + 1), was: group.join(' '), now: b.map(out => out[i]).join(' ') }] : []));
+	});
+}
+
+// Where the text written is not as the official one, or the answer, has it (or not as it used to be written); and whether the
+// window lists the place with that form.
+function wrongs(unit: Unit, target: Target, looked: Looked, older = false): Array<{ at: number; form: string; right: string; listed: boolean }> {
+	const [chars, out, right, marks] = [unit.text, looked.out, unit.right?.[target] ?? (older && target === 's' ? unit.older : undefined), unit.marks].map(t => [...t ?? '']);
+	return out.flatMap((form, at) => {
+		const answer = target !== 'tw' && chars[at] === ZHU && (marks[at] === ZHU || marks[at] === ZHE) && !clothing(target, chars, at) ? marks[at] : null;
+		if (answer ? plain(form) === answer : out.length !== right.length || form === right[at]) return [];
+		return [{ at, form, right: answer ?? right[at], listed: looked.after.some(p => (answer ? p.start <= at && at < p.end && p.forms.some(f => plain([...f][at - p.start]) === answer) : offers(p, at, right[at]))) }];
+	});
+}
+
+// Places no longer listed where the Simplified text has a character the place may have instead, which is neither the one
+// written nor for certain the Simplified form of that.
 function hiddenWrongs(copy: Copy, unit: Unit, target: Target, hidden: readonly Seen[]): Seen[] {
-	const right = [...unit.right?.s ?? ''];
+	const right = [...unit.right?.s ?? unit.older ?? ''];
 	if (target === 's' || right.length !== [...unit.text].length) return [];
 	const there = (p: Seen): string => right.slice(p.start, p.end).join('');
 	return hidden.filter(p => p.forms.includes(there(p)) && ![p.forms[0], copy.word('s', 't', p.forms[0])].includes(there(p)));
@@ -112,25 +152,36 @@ function hiddenWrongs(copy: Copy, unit: Unit, target: Target, hidden: readonly S
 function compare(copy: Copy, unit: Unit, target: Target, was: Looked, now: Looked): { found: Difference[]; dropped: number; more: number } {
 	const chars = [...unit.text];
 	const found: Difference[] = [];
+	const anew = new Set<number>();
 	if (now.out !== was.out) {
 		const [a, b] = [[...was.out], [...now.out]];
 		a.forEach((c, i) => {
-			if (c !== b[i]) found.push({ fault: 'conversion', unit: unit.key, target, text: around(chars, i, i + 1), was: c, now: b[i] });
+			if (c === b[i]) return;
+			const fault = judged(unit, target, chars, i, scriptOf(now.scripts, i), b[i]);
+			const place = { unit: unit.key, target, text: around(chars, i, i + 1), at: i };
+			found.push({ ...place, fault, was: c, now: b[i] });
+			anew.add(i);
+			// Whoever reads the text has to be able to find it.
+			if (!now.after.some(p => offers(p, i, c))) found.push({ ...place, fault: 'silent', was: c, now: `${b[i]}, not listed` });
 		});
 	}
 	if (now.scripts !== was.scripts) found.push({ fault: 'scripts', unit: unit.key, target, text: unit.text.slice(0, 60).replaceAll('\n', '⏎'), was: was.scripts, now: now.scripts });
 	const [asked, asks] = [was, now].map(looked => new Set(looked.asked.split(' ').filter(Boolean)));
 	const at = (place: string): string => around(chars, Number(place.split(':')[0]), Number(place.split(':')[0]) + [...place.split(':')[1].split('/')[0]].length);
-	for (const place of asked) if (!asks.has(place) && !settledOnPurpose(target, at(place))) found.push({ fault: 'asked', unit: unit.key, target, text: at(place), was: place, now: '' });
-	for (const place of asks) if (!asked.has(place)) found.push({ fault: 'asked', unit: unit.key, target, text: at(place), was: '', now: place });
+	const other = (place: string): boolean => anew.has(Number(place.split(':')[0]));
+	for (const place of asked) if (!asks.has(place) && !other(place) && !settledOnPurpose(target, at(place))) found.push({ fault: 'asked', unit: unit.key, target, text: at(place), was: place, now: '' });
+	for (const place of asks) if (!asked.has(place) && !other(place)) found.push({ fault: 'asked', unit: unit.key, target, text: at(place), was: '', now: place });
 	const out = [...now.out];
-	const { hidden, more, ...after } = placesUnlike('window', unit, target, was.after, now.after, p => copy.dropped(target, chars, out, p));
-	const alone = placesUnlike('window as it stands', unit, target, was.alone, now.alone, p => copy.dropped(target, null, out, p));
+	// 著 or 着 that is right by the answer need not be listed: what tells an author tells whoever looks the text over, too.
+	const marks = [...unit.marks ?? ''];
+	const known = (p: Seen): boolean => p.end === p.start + 1 && target !== 'tw' && chars[p.start] === ZHU && plain(out[p.start]) === marks[p.start];
+	const { hidden, more, ...after } = placesUnlike('window', unit, target, was.after, now.after, p => known(p) || copy.dropped(target, chars, out, p));
+	const alone = placesUnlike('window as it stands', unit, target, was.alone, now.alone, p => known(p) || copy.dropped(target, null, out, p));
 	found.push(...after.found, ...alone.found);
 	if (hidden.length || found.length || more) {
-		for (const p of hiddenWrongs(copy, unit, target, hidden)) found.push({ fault: 'silent', unit: unit.key, target, text: around(chars, p.start, p.end), was: `${[...unit.right!.s!].slice(p.start, p.end).join('')} is right, listed`, now: `${p.forms[0]}, not listed` });
-		const before = new Set(wrongs(unit, target, was).filter(w => !w.listed).map(w => w.at));
-		for (const w of wrongs(unit, target, now)) if (!w.listed && !before.has(w.at)) found.push({ fault: 'silent', unit: unit.key, target, text: around(chars, w.at, w.at + 1), was: `${w.right} is right, listed`, now: `${w.form}, not listed` });
+		for (const p of hiddenWrongs(copy, unit, target, hidden)) found.push({ fault: 'silent', unit: unit.key, target, text: around(chars, p.start, p.end), was: `${[...unit.right?.s ?? unit.older!].slice(p.start, p.end).join('')} it was, listed`, now: `${p.forms[0]}, not listed` });
+		const before = new Set(wrongs(unit, target, was, true).filter(w => !w.listed).map(w => w.at));
+		for (const w of wrongs(unit, target, now, true)) if (!w.listed && !before.has(w.at)) found.push({ fault: 'silent', unit: unit.key, target, text: around(chars, w.at, w.at + 1), was: `${w.right} is right, listed`, now: `${w.form}, not listed` });
 	}
 	return { found, dropped: hidden.length, more };
 }
@@ -142,12 +193,15 @@ async function run(job: Job): Promise<Done> {
 	const base = job.writes ? null : createInterface({ input: createReadStream(job.base) })[Symbol.asyncIterator]();
 	const file = job.writes ? openSync(job.base, 'w') : null;
 	const look = async (unit: Unit): Promise<void> => {
+		const line = base ? (await base.next()).value as string | undefined : undefined;
+		if (job.only && !unit.text.includes(job.only)) return;
 		const made = TARGETS.map(target => ({ ...copy.text(target, unit.text), word: unit.script ? copy.word(target, unit.script, unit.text) : '' }));
 		done.units++;
 		done.characters += [...unit.text].length;
 		if (file !== null) writeSync(file, `${JSON.stringify([unit.key, made])}\n`);
-		const [key, was] = base ? JSON.parse((await base.next()).value ?? '[]') as [string, typeof made] : [unit.key, made];
+		const [key, was] = base ? JSON.parse(line ?? '[]') as [string, typeof made] : [unit.key, made];
 		if (key !== unit.key) throw new Error(`the release's share does not have ${unit.key}: ${key}`);
+		if (base) done.differences.push(...uneven(unit, was, made));
 		for (const [k, target] of TARGETS.entries()) {
 			const now = made[k];
 			for (const p of [...now.after, ...now.alone]) forms.add(`${target}\t${p.forms.join('/')}${p.crossed ? '\tcrossed' : ''}`);
@@ -157,11 +211,18 @@ async function run(job: Job): Promise<Done> {
 				if (!listed) done.silent++;
 			}
 			if (!base) continue;
-			if (now.word !== was[k].word) done.differences.push({ fault: 'conversion', unit: unit.key, target, text: unit.text, was: was[k].word, now: now.word });
+			if (now.word !== was[k].word) {
+				// The word alone; ? after it says that it is asked about.
+				const [chars, a, b] = [unit.text, was[k].word, now.word].map(t => [...t]);
+				const at = chars.flatMap((_, i) => (a[i] === b[i] ? [] : [i]));
+				for (const i of at) done.differences.push({ fault: judged(unit, target, chars, i, unit.script!, b[i]), unit: unit.key, target, text: around(chars, i, i + 1), was: was[k].word, now: now.word, at: i });
+				if (!at.length) done.differences.push({ fault: 'asked', unit: unit.key, target, text: unit.text, was: was[k].word, now: now.word });
+			}
 			const { found, dropped, more } = compare(copy, unit, target, was[k], now);
 			done.dropped += dropped;
 			done.more += more;
-			if (!unit.script) {
+			// The sentences made to mislead say nothing about how long the window is.
+			if (!unit.script && !unit.key.startsWith('zhu ')) {
 				const n = (done.windows[target] ??= [0, 0]);
 				n[0] += was[k].after.length;
 				n[1] += now.after.length;
@@ -173,7 +234,7 @@ async function run(job: Job): Promise<Done> {
 	for (const unit of [...await texts(job.exams), ...words(job.release)]) {
 		if (n++ % job.parts !== job.part) continue;
 		await look(unit);
-		if (job.first && done.differences.length) break;
+		if (job.first && done.differences.some(d => d.fault === job.first)) break;
 	}
 	if (file !== null) closeSync(file);
 	return { ...done, met: [...met], forms: [...forms] };

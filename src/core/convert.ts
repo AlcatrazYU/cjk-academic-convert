@@ -193,11 +193,20 @@ export class Converter {
 
 	// Whether a place the converter settled in Traditional or Japanese text need not be listed: a character that is
 	// written right for the target wherever it stands (decision 127), or one in a word that is (decision 131), where no
-	// other word may claim a part of it (名|著重 is not 著重) and no title follows (關於先生: a surname).
+	// other word may claim a part of it (名|著重 is not 著重), no title follows (關於先生: a surname) and no name may end in
+	// its first character (李承乾|杯中, 本書由顧隨|著: decision 135).
 	settled(target: Target): (place: Place, piece: Piece) => boolean {
 		const rows = this.tables.settled(target);
 		const longest = Math.max(0, ...[...rows].map(row => [...row].indexOf(' ')));
-		const title = this.tables.cues().pattern('surname-title', '^.');
+		const cues = this.tables.cues();
+		const title = cues.pattern('surname-title', '^.');
+		const nameBefore = (src: readonly string[], out: readonly string[], from: number): boolean => {
+			if (cues.set('name-at-word').has(src.slice(from - 1, from + 1).join(''))) return true;
+			// The two before are no name if they are a word: 高溫|乾旱.
+			if (from > 1 && this.tables.vocabulary().has(out.slice(from - 2, from).join(''))) return false;
+			return cues.set('author-surname').has(src[from - 1]) || (from > 1 && cues.set('author-surname').has(src[from - 2]));
+		};
+		const splits = (src: readonly string[], from: number, to: number): boolean => (to > from + 1 && src[from + 1] === cues.one('zhu')) || cues.set('name-splits').has(src[from]) || cues.set('name-at-word').has(src.slice(from - 1, from + 1).join(''));
 		return ({ start, end, source, choices }, piece) => {
 			if (rows.has(`${source} ${choices[0]}`)) return true;
 			if (longest < 2) return false;
@@ -205,8 +214,10 @@ export class Converter {
 			let crossed: ((from: number, to: number) => boolean) | null = null;
 			for (let from = Math.max(0, end - longest); from <= start; from++) for (let to = Math.max(end, from + 2); to <= Math.min(src.length, from + longest); to++) {
 				if (!rows.has(`${src.slice(from, to).join('')} ${out.slice(from, to).join('')}`)) continue;
+				// 沿著|作業, 沿|著作: the word does not settle it.
+				if (src[to - 1] === cues.one('zhu') && cues.set('zhu-or-zhe').has(src[to])) continue;
 				crossed ??= this.tables.vocabulary().crossed(out);
-				if (!crossed(from, to) && !title.test(out.slice(to - 1, to + 3).join(''))) return true;
+				if (!crossed(from, to) && !title.test(out.slice(to - 1, to + 3).join('')) && !(from > 0 && splits(src, from, to) && nameBefore(src, out, from))) return true;
 			}
 			return false;
 		};

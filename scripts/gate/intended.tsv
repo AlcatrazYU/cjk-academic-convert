@@ -3,4 +3,7 @@
 kind	target	what	why
 table		src/data/tables/rules.tsv ± t>s	near	乾	沒乾, 等它乾: dried, not asked about (decision 131)
 table		src/data/tables/rules.tsv ± j>s	near	乾	the same for Japanese text
+table		src/data/tables/traditional.tsv ± 待著	等待著: a verb and its 着, the word 待著 is not in it (decision 135)
+table		src/data/tables/traditional.tsv ± 著志	隨著志工: the same (decision 135)
+table		src/data/tables/japanese.tsv ± 著志	the same: it is listed where Japanese text differs from Traditional
 asked	s	[沒没等它]\[乾\]	dried, not the 乾 of 乾坤 (decision 131)
