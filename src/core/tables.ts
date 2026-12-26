@@ -38,6 +38,8 @@ export const EVIDENCE: Partial<Record<Target, string>> = { gov: 'src/data/eviden
 export const REVIEW: Partial<Record<Target, string>> = { gov: 'src/data/review/gov.tsv', tw: 'src/data/review/tw.tsv', hk: 'src/data/review/hk.tsv', jp: 'src/data/review/jp.tsv', mo: 'src/data/review/mo.tsv' };
 // What tells the forms of a place apart, for the window.
 export const MEANINGS = 'src/data/meanings.tsv';
+// What the window need not list of Traditional and Japanese text.
+export const SETTLED = 'src/data/settled.tsv';
 const WHOLE_WORD = '_*';
 // The Traditional table as Japanese text is read by it: a column of its own where it differs.
 export const AFTER_JAPANESE = 'j.';
@@ -187,6 +189,11 @@ export class Tables {
 	// What tells the forms of a place apart: the file, which core/meanings.ts reads.
 	meanings(): string {
 		return this.read(MEANINGS);
+	}
+
+	// The characters the window need not list, as a target writes them (於 于).
+	settled(target: Target): ReadonlySet<string> {
+		return this.once(`settled ${target}`, () => new Set(lines(this.read(SETTLED)).slice(1).map(line => line.split('\t')).filter(([targets]) => targets.split(',').includes(target)).map(([, source, written]) => `${source} ${written}`)));
 	}
 
 	target(target: Target): TargetRules {

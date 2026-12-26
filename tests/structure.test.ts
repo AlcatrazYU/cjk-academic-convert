@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { Converter } from '../src/core/convert.ts';
-import { AFTER_JAPANESE, CUES, EVIDENCE, MEANINGS, ORDINARY, REVIEW, RULES, SCRIPTS, Tables, TARGETS, WORDS } from '../src/core/tables.ts';
+import { AFTER_JAPANESE, CUES, EVIDENCE, MEANINGS, ORDINARY, REVIEW, RULES, SCRIPTS, SETTLED, Tables, TARGETS, WORDS } from '../src/core/tables.ts';
 import { dataFiles } from '../scripts/plugin-data.ts';
 import { make } from '../scripts/tables/make.ts';
 import { ACTIONS } from '../scripts/tables/rows.ts';
@@ -35,7 +35,7 @@ test('the kinds of correction row are closed: new knowledge is a row, not a new 
 });
 
 test('the plugin reads the tables and the cues, no dictionary and no correction', () => {
-	assert.deepEqual(dataFiles(readData), [...Object.values(WORDS), ...Object.values(EVIDENCE), ...Object.values(REVIEW), ...Object.values(DERIVED).map(({ path }) => path), ORDINARY, RULES, SCRIPTS, CUES, MEANINGS].sort());
+	assert.deepEqual(dataFiles(readData), [...Object.values(WORDS), ...Object.values(EVIDENCE), ...Object.values(REVIEW), ...Object.values(DERIVED).map(({ path }) => path), ORDINARY, RULES, SCRIPTS, CUES, MEANINGS, SETTLED].sort());
 	assert.deepEqual([...code].filter(([path, text]) => path.startsWith('src/') && /third_party|corrections|scripts\/tables/.test(text)).map(([path]) => path), []);
 	// The paths are named where the tables are, and with the targets that have forms of their own; all are read in one place.
 	assert.deepEqual(core.filter(([, text]) => /src\/data/.test(text)).map(([path]) => path).sort(), ['src/core/forms.ts', 'src/core/tables.ts']);

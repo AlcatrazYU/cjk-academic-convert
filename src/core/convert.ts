@@ -190,10 +190,26 @@ export class Converter {
 		});
 	}
 
+	// Whether a place the converter settled in Traditional or Japanese text need not be listed (decision 127): a
+	// character that is written right for the target wherever it stands.
+	settled(target: Target): (place: Place) => boolean {
+		const rows = this.tables.settled(target);
+		return ({ source, choices }) => rows.has(`${source} ${choices[0]}`);
+	}
+
 	// What tells the forms of a place apart, in text written for a target (decision 90).
 	meaningsOf(target: Target, forms: readonly string[]): Map<string, Meaning[]> {
-		const derived = DERIVED[target];
-		if (!derived) return this.meanings().of(target, forms);
+		if (!DERIVED[target]) return this.meanings().of(target, forms);
+		const said = this.derivedMeanings(target, forms);
+		// A word written with other characters since the reforms (decision 105): where nothing else tells the two apart.
+		const before = this.tables.forms(target)!;
+		const each = forms.map(form => JSON.stringify(said.get(form)));
+		if (!forms.some(form => before.wasWritten(form)) || (!each.includes('[]') && new Set(each).size === forms.length)) return said;
+		return new Map(forms.map(form => [form, [{ kind: before.wasWritten(form) ? 'before' : 'today' }]]));
+	}
+
+	private derivedMeanings(target: Target, forms: readonly string[]): Map<string, Meaning[]> {
+		const derived = DERIVED[target]!;
 		// Told by the target that keeps the senses apart; the words are written in the forms of this one.
 		const told = forms.map(form => this.written(derived.sense, 't', form).out.join(''));
 		if (new Set(told).size < told.length) {

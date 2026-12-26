@@ -58,6 +58,7 @@ c	jp	㼛 㼛
 c	jp	㿼 㿼	
 c	jp	䀈 䀈	
 c	jp	䀋 塩 鹽	塩
+c	gov	吒 咤	
 c	gov	䀋 鹽	鹽
 c	jp	䀘 䀘	
 c	jp	䀹 䀹 䀹	
@@ -118,8 +119,6 @@ c	jp	丸 丸	丸
 c	jp	丹 丹	丹
 c	jp	丽 丽	
 c	jp	乁 乁	
-c	gov,s	乃 迺	
-c	s	么 幺	
 c	gov	么 幺	幺
 c	jp	乕 虎	虎
 c	jp	乗 乘	乗
@@ -142,7 +141,6 @@ c	jp	仌 仌
 c	jp	仏 佛	仏
 c	jp	仐 傘	傘
 c	jp	仙 僊	仙
-c	gov,s	仝 同	
 c	jp	仝 同	同
 c	jp	令 令	令
 c	jp	仮 假	仮
@@ -176,7 +174,6 @@ c	jp	倫 倫	倫
 c	jp	倹 儉	倹
 c	jp	健 徤	健
 c	jp	偪 逼	
-c	s	偪 逼	逼
 c	jp	偷 偸	
 c	jp	偺 偺	
 c	jp	偽 僞	偽
@@ -239,10 +236,9 @@ c	jp	剛 𠇝	剛
 c	jp	剣 剱 劍 劒 劔 釼	剣
 c	jp	剤 劑	剤
 c	jp	剩 剰	剰
-c	s	剩 賸	剩
 c	jp	割 割	割
 c	jp	剷 剷	
-c	tw,gov,s	劄 札	
+c	tw	劄 札	
 c	hk,jp	劄 札	札
 c	jp	劉 劉	劉
 c	jp	力 力	力
@@ -255,7 +251,6 @@ c	jp	勄 敏 敏 敏	敏
 c	jp	勅 敕	勅
 c	jp	勇 勇 勇	勇
 c	jp	勉 勉 勉	勉
-c	s	勑 敕	敕
 c	jp	勒 勒	勒
 c	jp	勛 勲 勳	勲
 c	tw,hk	勛 勳	勛
@@ -272,7 +267,6 @@ c	jp	区 區	区
 c	jp	医 醫	医
 c	jp	匿 匿	匿
 c	jp	卄 廿	廿
-c	gov,s	升 陞	
 c	jp	卉 卉	
 c	jp	卑 卑 卑	卑
 c	jp	協 旪	協
@@ -288,8 +282,7 @@ c	jp	卷 巻	巻
 c	tw,hk,jp	卹 恤	
 c	gov	卹 恤	恤
 c	jp	卿 卿 卿 卿	卿
-c	gov,s	厓 崖	崖
-c	s	厘 釐	
+c	gov	厓 崖	崖
 c	jp	厘 釐	厘
 c	tw,hk	厘 釐	釐
 c	jp	原 𠪥	原
@@ -302,7 +295,7 @@ c	jp	収 收	収
 c	jp	叙 敍 敘	叙
 c	jp	叜 叟 叟	
 c	jp	叡 睿	叡
-c	gov,s	叡 睿	睿
+c	gov	叡 睿	睿
 c	jp	叢 樷	叢
 c	jp	句 句	句
 c	jp	叫 呌 叫	叫
@@ -315,7 +308,6 @@ c	hk	吃 喫	吃
 c	jp	吃 喫 喫	喫
 c	jp	吆 吆	
 c	jp	吏 吏	吏
-c	gov,s	吒 咤	
 c	jp	吝 吝	
 c	hk,jp	吣 唚	
 c	jp	吳 呉	呉
@@ -327,12 +319,10 @@ c	jp	呈 呈	呈
 c	jp	周 周	周
 c	jp	呪 咒 詋	呪
 c	jp	咊 和 龢	和
-c	gov,s	和 龢	
 c	jp	咞 咞	
 c	jp	咢 咢	
 c	jp	咽 咽	咽
 c	jp	哬 訶	
-c	gov,s	哲 喆	
 c	jp	哲 喆	哲
 c	jp	哶 哶	
 c	gov,jp	唇 脣	唇
@@ -346,7 +336,6 @@ c	jp	善 譱 善 善	善
 c	jp	喇 喇	
 c	jp	喙 喙 喙	
 c	jp	喝 喝 喝	喝
-c	s	喧 諠	喧
 c	jp	喳 喳	
 c	jp	営 營	営
 c	jp	嗀 嗀	
@@ -374,14 +363,11 @@ c	jp	囹 囹
 c	jp	圈 圏	圏
 c	jp	圗 圗	
 c	jp	圧 壓	圧
-c	gov,s	坤 堃	
-c	s	坿 附	附
 c	jp	垂 埀	垂
 c	jp	型 型	型
 c	jp	垨 守	守
 c	gov,jp	垻 壩	
 c	jp	城 城	城
-c	s	埜 野	野
 c	jp	埴 埴	埴
 c	jp	堍 堍	
 c	jp	堕 墮	堕
@@ -422,7 +408,6 @@ c	jp	奄 奄	奄
 c	jp	奇 竒	奇
 c	jp	奈 奈	奈
 c	jp	契 契	契
-c	gov,s	奔 犇	
 c	jp	奔 奔	奔
 c	jp	奢 奢	
 c	jp	奥 奧	奥
@@ -442,10 +427,8 @@ c	jp	娛 娯 娛	娯
 c	jp	娧 娧	
 c	jp	婢 婢	
 c	jp	婦 媍 婦	婦
-c	s	婪 惏	婪
 c	jp	媯 嬀	
 c	jp	媵 媵	
-c	s	媿 愧	愧
 c	jp	嫺 嫻	
 c	jp	嬈 嬈	
 c	jp	嬢 孃	嬢
@@ -455,10 +438,8 @@ c	jp	学 學 斈	学
 c	jp	宅 宅	宅
 c	jp	宝 寚 寳 寶 寳	宝
 c	jp	実 實	実
-c	s	宴 讌	宴
 c	jp	宻 密	密
 c	jp	寍 寧 寧 寧 寧	寧
-c	s	寘 置	置
 c	jp	寘 寘	
 c	jp	寛 寬	寛
 c	jp	寝 寢	寝
@@ -466,7 +447,6 @@ c	jp	寮 寮	寮
 c	jp	対 對	対
 c	jp	専 專	専
 c	jp	将 將 𤕭 将	将
-c	gov	專 耑	
 c	jp	尙 尚	尚
 c	jp	尢 尢	
 c	jp	尽 盡	尽
@@ -482,7 +462,7 @@ c	jp	岍 岍
 c	tw,hk	岩 巖	
 c	gov	岩 巖	岩
 c	tw,hk	岳 嶽	
-c	gov,jp,s	岳 嶽	岳
+c	gov,jp	岳 嶽	岳
 c	jp	峀 峀	
 c	jp	峡 峽	峡
 c	jp	峨 峩	峨
@@ -511,7 +491,6 @@ c	jp	幟 旘
 c	jp	幣 幤	幣
 c	jp	幩 幩	
 c	jp	年 秊 年 秊	年
-c	s	并 竝	并
 c	tw,hk	幹 榦	
 c	jp	幹 榦	幹
 c	jp	广 広 廣	広
@@ -523,7 +502,7 @@ c	jp	度 度	度
 c	jp	庰 庰	
 c	jp	庳 庳	
 c	tw	庵 菴	
-c	hk,gov,jp,s	庵 菴	庵
+c	hk,gov,jp	庵 菴	庵
 c	jp	庶 庶	庶
 c	jp	庸 𠆌	庸
 c	jp	庿 廟	廟
@@ -564,7 +543,7 @@ c	jp	復 復	復
 c	jp	徭 徭	
 c	jp	徳 德 悳 惪	徳
 c	jp	徴 徵	徴
-c	gov,s	德 惪	德
+c	gov	德 惪	德
 c	jp	忍 忍	忍
 c	jp	志 志	志
 c	jp	応 應	応
@@ -594,7 +573,6 @@ c	jp	愼 慎 慎 慎	慎
 c	jp	慄 慄	慄
 c	jp	慈 慈	慈
 c	jp	慌 慌 慌	慌
-c	s	慎 昚	慎
 c	jp	慠 慠	
 c	jp	慨 慨	慨
 c	jp	慺 慺	
@@ -628,7 +606,7 @@ c	jp	担 擔	担
 c	jp	拉 拉	拉
 c	tw	拏 拿	
 c	hk	拏 拿	拿
-c	gov,s	拏 拿 挐	拿
+c	gov	拏 拿 挐	拿
 c	jp	拏 拿 拏	
 c	jp	拓 拓	拓
 c	jp	拜 拝	拝
@@ -680,7 +658,6 @@ c	jp	料 料	料
 c	tw	斤 觔	
 c	hk,gov,jp	斤 觔	斤
 c	jp	断 斷	断
-c	s	旂 旗	旗
 c	jp	旅 旅	旅
 c	jp	既 旣 既 旣	既
 c	jp	旧 舊	旧
@@ -691,7 +668,6 @@ c	jp	昇 曻	昇
 c	jp	明 朙	明
 c	jp	易 易	易
 c	jp	星 皨	星
-c	s	映 暎	映
 c	jp	是 昰	是
 c	jp	昼 晝	昼
 c	jp	晃 晄	
@@ -719,7 +695,6 @@ c	jp	朞 期	期
 c	jp	朡 朡	
 c	jp	朵 朶	
 c	jp	李 李	李
-c	gov,s	村 邨	
 c	jp	村 邨	村
 c	jp	杓 杓	
 c	jp	杖 杖	杖
@@ -731,7 +706,7 @@ c	jp	杯 盃	杯
 c	jp	杻 杻	
 c	jp	松 枩 梥	松
 c	jp	枅 枅	
-c	jp,s	枏 楠	楠
+c	jp	枏 楠	楠
 c	jp	林 林	林
 c	jp	果 菓	
 c	tw,hk,gov	果 菓	果
@@ -759,12 +734,10 @@ c	jp	梨 棃 梨	梨
 c	jp	棊 棋	棋
 c	gov	棱 稜	棱
 c	jp	棱 稜 稜	稜
-c	gov,s	椀 碗	
 c	jp	椔 椔	
 c	jp	検 檢	検
 c	jp	楂 楂	
 c	jp	楡 榆	
-c	s	楥 楦	楦
 c	jp	楼 樓 樓	楼
 c	jp	楽 樂 樂 樂 樂	楽
 c	jp	概 槩 槪 槪	概
@@ -775,7 +748,6 @@ c	jp	槇 槙
 c	jp	様 樣	様
 c	jp	権 權	権
 c	jp	横 橫	横
-c	s	橤 蕊	蕊
 c	jp	檨 檨	
 c	jp	櫛 櫛	櫛
 c	jp	櫸 欅	
@@ -802,7 +774,7 @@ c	jp	毎 每	毎
 c	jp	毗 毘	毘
 c	jp	気 氣	気
 c	tw	汎 泛	
-c	hk,gov,s	汎 泛	泛
+c	hk,gov	汎 泛	泛
 c	jp	汎 泛 汎	汎
 c	jp	汙 汚 污	汚
 c	jp	汧 汧	
@@ -810,12 +782,12 @@ c	jp	沈 沈	沈
 c	jp	沒 没 𣇶	没
 c	jp	沢 澤	沢
 c	tw,hk,jp	沾 霑	
-c	gov,s	沾 霑	沾
+c	gov	沾 霑	沾
 c	jp	沿 沿	沿
 c	jp	泌 泌	泌
 c	jp	泍 泍	
 c	jp	泥 泥	泥
-c	gov,s	泪 淚	泪
+c	gov	泪 淚	泪
 c	jp	洖 洖	
 c	jp	洛 洛	洛
 c	jp	洞 洞	洞
@@ -825,7 +797,7 @@ c	jp	流 流 流 流	流
 c	jp	浄 淨	浄
 c	jp	浅 淺	浅
 c	tw,hk,jp	浚 濬	
-c	gov,s	浚 濬	浚
+c	gov	浚 濬	浚
 c	jp	浜 濱 濵	浜
 c	jp	浩 浩	浩
 c	jp	浪 浪	浪
@@ -858,7 +830,7 @@ c	jp	満 滿	満
 c	jp	溈 潙	
 c	jp	溉 漑	
 c	jp	溜 澑 溜	溜
-c	tw,hk,gov,s	溪 谿	
+c	tw,hk	溪 谿	
 c	jp	溺 溺	溺
 c	tw	溼 濕	
 c	jp	滇 滇	
@@ -872,10 +844,9 @@ c	jp	漢 漢 漢	漢
 c	jp	漣 漣	漣
 c	jp	漫 澷	漫
 c	jp	漿 𤕯	
-c	gov	潔 絜	
 c	jp	潛 潜 濳	潜
 c	jp	潮 潮	潮
-c	tw,s	澂 澄	
+c	tw	澂 澄	
 c	hk,jp	澂 澄	澄
 c	jp	濆 濆	
 c	jp	濫 濫	濫
@@ -910,7 +881,6 @@ c	gov	熏 燻	熏
 c	hk	熏 燻	燻
 c	jp	熜 熜	
 c	jp	燎 燎	燎
-c	s	燿 耀	耀
 c	jp	爛 爛	
 c	jp	爨 爨	
 c	jp	爫 爫	
@@ -969,7 +939,6 @@ c	jp	画 畫 畵 画	画
 c	jp	甾 甾	
 c	jp	畄 留 畱 留	留
 c	jp	畆 畒 畝	畝
-c	s	畊 耕	耕
 c	jp	略 畧 略	略
 c	jp	異 異 異	異
 c	jp	疎 踈	疎
@@ -1030,11 +999,10 @@ c	jp	磻 磻
 c	jp	礪 礪	
 c	jp	礼 禮 禮 礼	礼
 c	jp	社 社	社
-c	gov	祇 衹	
+c	gov	祇 衹	衹
 c	jp	祈 祈	祈
 c	jp	祉 祉	祉
 c	jp	祐 祐	
-c	gov,s	祕 秘	
 c	jp	祕 秘	秘
 c	jp	祖 祖 祖	祖
 c	jp	祝 祝	祝
@@ -1052,7 +1020,6 @@ c	jp	秋 秌 穐 龝	秋
 c	jp	秫 秫	
 c	jp	称 稱 穪	称
 c	hk,jp	稅 税	税
-c	s	稚 稺	稚
 c	jp	稲 稻	稲
 c	jp	稾 稿	稿
 c	jp	穀 穀 穀	穀
@@ -1070,10 +1037,7 @@ c	jp	竜 龍 龍 𠊋	竜
 c	jp	竦 𢖗	
 c	jp	竪 豎	竪
 c	jp	竮 竮	
-c	s	笋 筍	笋
 c	jp	笠 笠	笠
-c	s	策 筴	策
-c	gov,s	筦 管	
 c	jp	筱 筿 篠	篠
 c	tw,hk	筱 篠	
 c	jp	節 節 節	節
@@ -1111,7 +1075,6 @@ c	jp	絵 繪	絵
 c	jp	継 繼	継
 c	jp	続 續	続
 c	jp	綠 緑 綠	緑
-c	gov	綫 線	
 c	hk,jp	綫 線	線
 c	jp	綳 繃	
 c	jp	綾 綾	綾
@@ -1181,7 +1144,6 @@ c	jp	腿 骽
 c	jp	膳 饍	膳
 c	jp	臓 臟	臓
 c	jp	臘 臘	
-c	s	臝 裸	裸
 c	jp	臨 臨	臨
 c	jp	臭 臭	臭
 c	jp	舁 舁 舁	
@@ -1243,7 +1205,6 @@ c	jp	蔴 麻 麻	麻
 c	jp	蔵 藏	蔵
 c	jp	蕤 蕤	
 c	jp	薫 薰	薫
-c	s	薯 藷	薯
 c	jp	藍 藍	藍
 c	jp	藺 藺	
 c	jp	蘒 蘒	
@@ -1287,7 +1248,6 @@ c	jp	衝 𧘂	衝
 c	jp	衟 道	道
 c	jp	衠 衠	
 c	jp	衣 衣	衣
-c	s	袒 襢	袒
 c	jp	袴 褲	袴
 c	jp	裂 裂	裂
 c	jp	装 裝	装
@@ -1367,7 +1327,7 @@ c	jp	践 踐	践
 c	tw	踊 踴	
 c	jp	踊 踴	踊
 c	jp	踪 蹤	踪
-c	gov,s	踰 逾	逾
+c	gov	踰 逾	逾
 c	jp	蹄 蹏	蹄
 c	jp	蹴 蹵	蹴
 c	jp	躬 躳	
@@ -1394,7 +1354,6 @@ c	jp	逓 遞	逓
 c	jp	連 連	連
 c	jp	逸 逸 逸	逸
 c	jp	逹 達	達
-c	s	遁 遯	遁
 c	jp	遅 遟 遲 遲	遅
 c	jp	遙 遥	
 c	jp	遷 𨙞	遷
@@ -1487,7 +1446,7 @@ c	jp	靴 鞾	靴
 c	jp	鞋 鞵	
 c	jp	鞌 鞍	鞍
 c	jp	鞘 韒	鞘
-c	gov,s	鞲 韝	鞲
+c	gov	鞲 韝	鞲
 c	jp	韛 韛	
 c	jp	韠 韠	
 c	jp	響 響 響	響
@@ -1535,13 +1494,12 @@ c	tw,hk,jp	鷳 鷴
 c	jp	鷺 鷺	鷺
 c	jp	鸞 鸞	
 c	jp	鹿 鹿	鹿
-c	s	麐 麟	麟
 c	jp	麗 麗	麗
 c	jp	麟 麟	麟
 c	jp	麥 麦	麦
 c	hk	麪 麵	麪
 c	jp	麪 麵 麺	麺
-c	gov,jp	麯 麴	
+c	jp	麯 麴	
 c	jp	黃 黄	黄
 c	jp	黎 黎	黎
 c	jp	黑 黒	黒
@@ -4052,751 +4010,752 @@ w	tw	龍游淺水 龍遊淺水
 w	gov	龍游淺水 龍遊淺水	龍游淺水
 w	gov	龍須 龍鬚	
 w	tw	龍須 龍鬚	龍鬚
-e	gov,hk,s,tw	㐹	@rare
-e	gov,hk,s,tw	㑶	@rare
-e	gov,hk,s,tw	㑺	@rare
-e	gov,hk,s,tw	㧱	@rare
-e	gov,hk,s,tw	䀋	@rare
-e	gov,hk,s,tw	䊀	@rare
-e	gov,hk,s,tw	䘏	@rare
-e	gov,hk,s,tw	䜣	@rare
-e	gov,hk,s,tw	䦆	@rare
-e	gov,hk,s,tw	䩄	@rare
-e	gov,hk,s,tw	万	万俟 @surname
-e	gov,hk,s,tw	丑	小丑 丑角
-e	gov,hk,s,tw	专	专业 专题 专家
-e	gov,hk,s,tw	並	并且 并非
-e	gov,hk,s,tw	丫	丫头 丫丫 丫鬟
-e	gov,hk,s,tw	丰	丰姿 丰采
-e	gov,hk,s,tw	么	什么 怎么
-e	gov,hk,s,tw	乾	乾坤 干燥
-e	gov,hk,s,tw	了	除了 为了
-e	gov,hk,s,tw	于	单于 @surname
-e	gov,hk,s,tw	云	人云亦云 不知所云
-e	gov,hk,s,tw	仆	前仆后继 仆倒
-e	gov,hk,s,tw	仇	仇恨 复仇 报仇
-e	gov,hk,s,tw	仑	昆仑 加仑 拿破仑
-e	gov,hk,s,tw	价	@rare
-e	gov,hk,s,tw	仿	模仿 仿造
-e	gov,hk,s,tw	伕	车夫
-e	gov,hk,s,tw	伙	伙食 伙房
-e	gov,hk,s,tw	佈	布景 布置
-e	gov,hk,s,tw	佔	占有 占领
-e	gov,hk,s,tw	余	@surname
-e	gov,hk,s,tw	佛	佛教 佛像
-e	gov,hk,s,tw	你	你们
-e	gov,hk,s,tw	佣	佣金
-e	gov,hk,s,tw	併	合并 吞并
-e	gov,hk,s,tw	侖	加仑 库仑 昆仑
-e	gov,hk,s,tw	侥	侥幸
-e	gov,hk,s,tw	侷	局促
-e	gov,hk,s,tw	係	关系 系数
-e	gov,hk,s,tw	俊	英俊
-e	gov,hk,s,tw	俛	@rare
-e	gov,hk,s,tw	俬	@rare
-e	gov,hk,s,tw	修	修理 进修
-e	gov,hk,s,tw	俯	俯视 俯瞰
-e	gov,hk,s,tw	俱	俱全 面面俱到
-e	gov,hk,s,tw	倏	倏地 倏然 倏忽
-e	gov,hk,s,tw	倖	侥幸
-e	gov,hk,s,tw	借	借款 借用
-e	gov,hk,s,tw	倦	困倦 厌倦 疲倦
-e	gov,hk,s,tw	假	放假 假设
-e	gov,hk,s,tw	偪	@rare
-e	gov,hk,s,tw	偷	偷偷 小偷 偷情
-e	gov,hk,s,tw	傑	杰出 豪杰
-e	gov,hk,s,tw	傢	家伙
-e	gov,hk,s,tw	傭	雇佣
-e	gov,hk,s,tw	像	好像 画像
-e	gov,hk,s,tw	僕	仆人 公仆
-e	gov,hk,s,tw	僵	僵硬 僵局
-e	gov,hk,s,tw	價	价格 价值
-e	gov,hk,s,tw	儇	@rare
-e	gov,hk,s,tw	儌	@rare
-e	gov,hk,s,tw	儗	@rare
-e	gov,hk,s,tw	儘	尽管 尽量
-e	gov,hk,s,tw	儵	@rare
-e	gov,hk,s,tw	儿	@rare
-e	gov,hk,s,tw	兇	@rare
-e	gov,hk,s,tw	克	坦克 克服
-e	gov,hk,s,tw	兒	儿童 儿子 女儿
-e	gov,hk,s,tw	党	党项 @surname
-e	gov,hk,s,tw	具	工具 玩具
-e	gov,hk,s,tw	冑	甲胄
-e	gov,hk,s,tw	冢	荒冢
-e	gov,hk,s,tw	冬	冬天 冬季
-e	gov,hk,s,tw	冲	冲洗 冲突
-e	gov,hk,s,tw	凄	凄凉 凄惨
-e	gov,hk,s,tw	准	批准 准许
-e	gov,hk,s,tw	凋	凋谢 凋零
-e	gov,hk,s,tw	凌	凌晨 欺凌
-e	gov,hk,s,tw	几	茶几 几案
-e	gov,hk,s,tw	凶	凶杀 凶手 凶猛
-e	gov,hk,s,tw	出	出现 出版
-e	gov,hk,s,tw	划	划船 划算
-e	gov,hk,s,tw	別	特别 别人
-e	gov,hk,s,tw	别	特别 别人
-e	gov,hk,s,tw	刮	刮胡子 搜刮
-e	gov,hk,s,tw	制	制度 限制
-e	gov,hk,s,tw	券	证券 债券 点券
-e	gov,hk,s,tw	剃	剃刀 剃度 剃发
-e	gov,hk,s,tw	剋	相克 克扣
-e	gov,hk,s,tw	剷	铲除 铲平
-e	gov,hk,s,tw	剹	@rare
-e	gov,hk,s,tw	劃	规划 策划
-e	gov,hk,s,tw	劄	@rare
-e	gov,hk,s,tw	办	办公 办法 办理
-e	gov,hk,s,tw	勉	勉强 勉励
-e	gov,hk,s,tw	勝	胜利 战胜 名胜
-e	gov,hk,s,tw	勣	@rare
-e	gov,hk,s,tw	匯	外汇 汇款
-e	gov,hk,s,tw	匹	马匹 匹配
-e	gov,hk,s,tw	千	千年 千里
-e	gov,hk,s,tw	升	上升 升高
-e	gov,hk,s,tw	卜	占卜 卜卦
-e	gov,hk,s,tw	占	占卜 占星
-e	gov,hk,s,tw	卷	试卷 考卷
-e	gov,hk,s,tw	厂	@rare
-e	gov,hk,s,tw	厄	厄运
-e	gov,hk,s,tw	厓	@rare
-e	gov,hk,s,tw	厘	厘米 公厘 厘金
-e	gov,hk,s,tw	參	参加 参考
-e	gov,hk,s,tw	叔	叔叔 大叔
-e	gov,hk,s,tw	叚	@rare
-e	gov,hk,s,tw	只	只有 只要
-e	gov,hk,s,tw	台	天台山 台州
-e	gov,hk,s,tw	叶	叶韵
-e	gov,hk,s,tw	吁	长吁短叹 吁吁
-e	gov,hk,s,tw	合	合作 综合
-e	gov,hk,s,tw	吊	吊桥 上吊
-e	gov,hk,s,tw	同	同学 共同
-e	gov,hk,s,tw	后	皇后 太后
-e	gov,hk,s,tw	向	方向 走向
-e	gov,hk,s,tw	呆	发呆 痴呆
-e	gov,hk,s,tw	周	周朝 周围
-e	gov,hk,s,tw	咨	咨文
-e	gov,hk,s,tw	咸	咸阳 咸丰
-e	gov,hk,s,tw	咽	咽喉 哽咽
-e	gov,hk,s,tw	哄	哄抬 哄骗
-e	gov,hk,s,tw	哗	喧哗 哗啦 哗哗
-e	gov,hk,s,tw	哩	咖哩
-e	gov,hk,s,tw	唸	念书
-e	gov,hk,s,tw	啑	@rare
-e	gov,hk,s,tw	喂	@rare
-e	gov,hk,s,tw	喋	喋喋不休
-e	gov,hk,s,tw	嘗	未尝 尝试
-e	gov,hk,s,tw	噁	恶心
-e	gov,hk,s,tw	噹	叮当 当啷
-e	gov,hk,s,tw	嚐	品尝 先尝
-e	gov,hk,s,tw	嚥	吞咽 咽气
-e	gov,hk,s,tw	嚮	向导 向往
-e	gov,hk,s,tw	囌	噜苏
-e	gov,hk,s,tw	回	回家 回答
-e	gov,hk,s,tw	困	困难 贫困
-e	gov,hk,s,tw	團	团体 集团
-e	gov,hk,s,tw	圹	@rare
-e	gov,hk,s,tw	址	地址 网址 遗址
-e	gov,hk,s,tw	坂	坂本
-e	gov,hk,s,tw	坏	@rare
-e	gov,hk,s,tw	坐	坐下 静坐
-e	gov,hk,s,tw	坯	毛坯 土坯
-e	gov,hk,s,tw	埰	@rare
-e	gov,hk,s,tw	塗	涂料 涂抹
-e	gov,hk,s,tw	塜	@rare
-e	gov,hk,s,tw	壇	论坛 花坛
-e	gov,hk,s,tw	壞	破坏 坏死 损坏
-e	gov,hk,s,tw	复	复制 恢复
-e	gov,hk,s,tw	夥	合伙 伙伴
-e	gov,hk,s,tw	夫	丈夫 大夫
-e	gov,hk,s,tw	夸	夸克
-e	gov,hk,s,tw	夹	夹子 夹克
-e	gov,hk,s,tw	夾	夹子 皮夹
-e	gov,hk,s,tw	奶	牛奶
-e	gov,hk,s,tw	奸	奸商 汉奸 奸笑
-e	gov,hk,s,tw	姜	姜子牙 @surname
-e	gov,hk,s,tw	姧	@rare
-e	gov,hk,s,tw	姫	虞姬 姬妾 骊姬
-e	gov,hk,s,tw	姬	虞姬 姬妾 骊姬
-e	gov,hk,s,tw	娘	姑娘 新娘
-e	gov,hk,s,tw	嫋	袅娜
-e	gov,hk,s,tw	嬢	@rare
-e	gov,hk,s,tw	嬾	@rare
-e	gov,hk,s,tw	孃	@rare
-e	gov,hk,s,tw	宁	辽宁 宁夏 宁波
-e	gov,hk,s,tw	它	其它 它们
-e	gov,hk,s,tw	实	实施 实现 其实
-e	gov,hk,s,tw	家	家庭 国家
-e	gov,hk,s,tw	寀	@rare
-e	gov,hk,s,tw	寔	@rare
-e	gov,hk,s,tw	寧	宁静 安宁
-e	gov,hk,s,tw	尸	尸位素餐
-e	gov,hk,s,tw	局	局部 邮局
-e	gov,hk,s,tw	屍	尸体 僵尸
-e	gov,hk,s,tw	岩	岩石 岩洞
-e	gov,hk,s,tw	峡	海峡 峡谷
-e	gov,hk,s,tw	崐	@rare
-e	gov,hk,s,tw	崑	昆仑 昆曲
-e	gov,hk,s,tw	崖	悬崖 断崖 山崖
-e	gov,hk,s,tw	崘	@rare
-e	gov,hk,s,tw	崙	昆仑 拿破仑 美仑
-e	gov,hk,s,tw	崤	@rare
-e	gov,hk,s,tw	嵒	@rare
-e	gov,hk,s,tw	巌	@rare
-e	gov,hk,s,tw	巗	@rare
-e	gov,hk,s,tw	巨	巨大 巨人
-e	gov,hk,s,tw	巷	小巷 巷子
-e	gov,hk,s,tw	布	布料 桌布
-e	gov,hk,s,tw	帘	酒帘
-e	gov,hk,s,tw	席	主席 出席
-e	gov,hk,s,tw	干	干扰 干涉
-e	gov,hk,s,tw	并	并且 合并
-e	gov,hk,s,tw	幸	幸福 荣幸
-e	gov,hk,s,tw	幹	骨干 干活
-e	gov,hk,s,tw	幾	几个 几乎
-e	gov,hk,s,tw	广	@rare
-e	gov,hk,s,tw	座	座位 讲座
-e	gov,hk,s,tw	庵	尼姑庵
-e	gov,hk,s,tw	廕	@rare
-e	gov,hk,s,tw	廠	工厂 厂房
-e	gov,hk,s,tw	廣	广告 广东 广州
-e	gov,hk,s,tw	弄	玩弄
-e	gov,hk,s,tw	弊	作弊 弊端
-e	gov,hk,s,tw	弔	吊唁 吊丧
-e	gov,hk,s,tw	彆	别扭
-e	gov,hk,s,tw	彌	弥补 弥漫
-e	gov,hk,s,tw	彔	@rare
-e	gov,hk,s,tw	彙	词汇 字汇
-e	gov,hk,s,tw	彩	彩色 精彩
-e	gov,hk,s,tw	彫	雕刻 雕像
-e	gov,hk,s,tw	彷	仿佛 彷徨
-e	gov,hk,s,tw	彿	仿佛
-e	gov,hk,s,tw	征	长征 征服
-e	gov,hk,s,tw	径	途径 直径 路径
-e	gov,hk,s,tw	待	等待 待遇
-e	gov,hk,s,tw	後	最后 以后
-e	gov,hk,s,tw	徑	途径 直径
-e	gov,hk,s,tw	御	御用 御史
-e	gov,hk,s,tw	復	恢复 复兴
-e	gov,hk,s,tw	徵	特征 象征
-e	gov,hk,s,tw	志	志愿 同志
-e	gov,hk,s,tw	念	纪念 观念
-e	gov,hk,s,tw	恤	体恤 抚恤
-e	gov,hk,s,tw	恶	恶意 邪恶 恶劣
-e	gov,hk,s,tw	悽	凄惨
-e	gov,hk,s,tw	惡	邪恶 恶劣
-e	gov,hk,s,tw	愈	愈加 每况愈下
-e	gov,hk,s,tw	愉	愉快 愉悦 不愉快
-e	gov,hk,s,tw	愿	@rare
-e	gov,hk,s,tw	慄	战栗 不寒而栗
-e	gov,hk,s,tw	慼	哀戚 忧戚
-e	gov,hk,s,tw	慽	哀戚
-e	gov,hk,s,tw	慾	食欲 欲望
-e	gov,hk,s,tw	懒	懒人 懒惰 偷懒
-e	gov,hk,s,tw	懞	@rare
-e	gov,hk,s,tw	戚	亲戚 外戚
-e	gov,hk,s,tw	戮	杀戮 屠戮 戮力
-e	gov,hk,s,tw	扇	电扇 风扇
-e	gov,hk,s,tw	才	人才 天才
-e	gov,hk,s,tw	扎	挣扎 扎针
-e	gov,hk,s,tw	托	衬托 托盘
-e	gov,hk,s,tw	扞	@rare
-e	gov,hk,s,tw	扣	扣除 折扣
-e	gov,hk,s,tw	扬	扬州 宣扬 飞扬
-e	gov,hk,s,tw	折	挫折 骨折
-e	gov,hk,s,tw	抵	抵达 抵抗
-e	gov,hk,s,tw	拐	拐弯 拐角 拐骗
-e	gov,hk,s,tw	拓	开拓 拓展 拓哉
-e	gov,hk,s,tw	拟	虚拟 模拟 拟定
-e	gov,hk,s,tw	拿	拿到 拿走
-e	gov,hk,s,tw	挂	@rare
-e	gov,hk,s,tw	挡	阻挡 挡住 抵挡
-e	gov,hk,s,tw	挨	挨近 挨打
-e	gov,hk,s,tw	挽	挽回 挽救
-e	gov,hk,s,tw	捄	@rare
-e	gov,hk,s,tw	捆	捆绑 捆住
-e	gov,hk,s,tw	捍	捍卫
-e	gov,hk,s,tw	捣	捣乱 捣毁 捣蛋
-e	gov,hk,s,tw	捨	舍弃 割舍
-e	gov,hk,s,tw	据	拮据
-e	gov,hk,s,tw	捱	@rare
-e	gov,hk,s,tw	捲	卷走 卷尺
-e	gov,hk,s,tw	捶	捶打 捶背 捶胸
-e	gov,hk,s,tw	掛	悬挂 挂钩 挂号
-e	gov,hk,s,tw	採	采用 采访
-e	gov,hk,s,tw	揚	扬州 宣扬 飞扬
-e	gov,hk,s,tw	揹	@rare
-e	gov,hk,s,tw	搉	@rare
-e	gov,hk,s,tw	搜	搜查 搜索
-e	gov,hk,s,tw	搧	@rare
-e	gov,hk,s,tw	搨	@rare
-e	gov,hk,s,tw	摺	折扇 存折
-e	gov,hk,s,tw	撰	撰写 新撰 撰文
-e	gov,hk,s,tw	據	根据 证据
-e	gov,hk,s,tw	擣	@rare
-e	gov,hk,s,tw	擺	摇摆 摆设
-e	gov,hk,s,tw	攩	@rare
-e	gov,hk,s,tw	救	救助 救急 救援
-e	gov,hk,s,tw	斃	击毙 枪毙 毙命
-e	gov,hk,s,tw	斗	北斗 漏斗
-e	gov,hk,s,tw	斤	公斤 一斤 斤量
-e	gov,hk,s,tw	斫	@rare
-e	gov,hk,s,tw	斮	@rare
-e	gov,hk,s,tw	斲	@rare
-e	gov,hk,s,tw	斵	@rare
-e	gov,hk,s,tw	於	关于 对于
-e	gov,hk,s,tw	旋	旋转 凯旋
-e	gov,hk,s,tw	昆	昆虫 昆明
-e	gov,hk,s,tw	昇	升华 旭日东升
-e	gov,hk,s,tw	晻	@rare
-e	gov,hk,s,tw	暗	黑暗 暗示
-e	gov,hk,s,tw	暠	@rare
-e	gov,hk,s,tw	曆	日历 农历
-e	gov,hk,s,tw	曏	@rare
-e	gov,hk,s,tw	曲	歌曲 作曲
-e	gov,hk,s,tw	朮	白术 苍术
-e	gov,hk,s,tw	术	白术 苍术
-e	gov,hk,s,tw	朱	朱元璋 @surname
-e	gov,hk,s,tw	朴	厚朴 @surname
-e	gov,hk,s,tw	杆	栏杆 旗杆
-e	gov,hk,s,tw	杠	@rare
-e	gov,hk,s,tw	杰	@name
-e	gov,hk,s,tw	松	松树 松柏
-e	gov,hk,s,tw	板	地板 木板
-e	gov,hk,s,tw	极	@rare
-e	gov,hk,s,tw	枒	@rare
-e	gov,hk,s,tw	枪	枪手 手枪 开枪
-e	gov,hk,s,tw	枱	台灯 台布
-e	gov,hk,s,tw	枴	拐杖
-e	gov,hk,s,tw	柜	@rare
-e	gov,hk,s,tw	柺	@rare
-e	gov,hk,s,tw	栗	栗子 板栗
-e	gov,hk,s,tw	桀	夏桀
-e	gov,hk,s,tw	桠	枝桠
-e	gov,hk,s,tw	桿	笔杆 枪杆
-e	gov,hk,s,tw	椏	枝桠
-e	gov,hk,s,tw	極	积极 极大 极限
-e	gov,hk,s,tw	榦	@rare
-e	gov,hk,s,tw	榷	商榷
-e	gov,hk,s,tw	槌	鼓槌
-e	gov,hk,s,tw	槍	手枪 步枪
-e	gov,hk,s,tw	槓	杠杆 抬杠
-e	gov,hk,s,tw	樸	朴素 纯朴
-e	gov,hk,s,tw	檗	黄檗
-e	gov,hk,s,tw	檯	台灯 台布
-e	gov,hk,s,tw	櫃	柜台 衣柜
-e	gov,hk,s,tw	欠	拖欠 欠债
-e	gov,hk,s,tw	欢	欢迎 喜欢 欢乐
-e	gov,hk,s,tw	欣	欣赏 欣慰
-e	gov,hk,s,tw	欲	欲言又止 随心所欲
-e	gov,hk,s,tw	歷	历史 经历
-e	gov,hk,s,tw	殭	僵尸
-e	gov,hk,s,tw	殴	殴打 群殴 围殴
-e	gov,hk,s,tw	毀	毁灭 摧毁
-e	gov,hk,s,tw	毁	毁灭 摧毁 销毁
-e	gov,hk,s,tw	毙	击毙 枪毙 毙命
-e	gov,hk,s,tw	氂	@rare
-e	gov,hk,s,tw	气	@rare
-e	gov,hk,s,tw	氣	天气 空气 电气
-e	gov,hk,s,tw	氾	泛滥
-e	gov,hk,s,tw	汎	@rare
-e	gov,hk,s,tw	沄	@rare
-e	gov,hk,s,tw	沈	沈括 沉没
-e	gov,hk,s,tw	沉	沉重 沉默
-e	gov,hk,s,tw	沖	冲洗 冲淡
-e	gov,hk,s,tw	泛	广泛 泛滥
-e	gov,hk,s,tw	注	注意 注射
-e	gov,hk,s,tw	泪	眼泪 泪水 流泪
-e	gov,hk,s,tw	洁	清洁 简洁 廉洁
-e	gov,hk,s,tw	涂	@surname
-e	gov,hk,s,tw	涙	眼泪 泪水 流泪
-e	gov,hk,s,tw	涯	生涯 天涯 境涯
-e	gov,hk,s,tw	淀	白洋淀 淀川
-e	gov,hk,s,tw	淆	混淆
-e	gov,hk,s,tw	淒	凄凉
-e	gov,hk,s,tw	淚	眼泪 泪水 流泪
-e	gov,hk,s,tw	淩	@rare
-e	gov,hk,s,tw	淼	@rare
-e	gov,hk,s,tw	游	游泳 上游
-e	gov,hk,s,tw	渺	渺茫 渺小 渺渺
-e	gov,hk,s,tw	準	标准 准确
-e	gov,hk,s,tw	滙	汇丰 百老汇
-e	gov,hk,s,tw	滷	卤味 卤肉
-e	gov,hk,s,tw	漓	淋漓
-e	gov,hk,s,tw	澐	@rare
-e	gov,hk,s,tw	澱	沉淀 淀粉
-e	gov,hk,s,tw	濛	迷蒙 蒙蒙细雨
-e	gov,hk,s,tw	瀋	沈阳
-e	gov,hk,s,tw	瀰	弥漫
-e	gov,hk,s,tw	灕	漓江
-e	gov,hk,s,tw	炉	出炉 锅炉 香炉
-e	gov,hk,s,tw	炮	炮制 大炮
-e	gov,hk,s,tw	炼	锻炼 修炼 冶炼
-e	gov,hk,s,tw	烟	烟火 香烟
-e	gov,hk,s,tw	焊	焊接 电焊 焊锡
-e	gov,hk,s,tw	焰	火焰 焰火 烈焰
-e	gov,hk,s,tw	煇	@rare
-e	gov,hk,s,tw	煉	提炼 炼钢
-e	gov,hk,s,tw	煙	烟火 烟雾
-e	gov,hk,s,tw	熏	熏陶
-e	gov,hk,s,tw	熖	@rare
-e	gov,hk,s,tw	燬	烧毁 焚毁
-e	gov,hk,s,tw	燻	烟熏
-e	gov,hk,s,tw	爐	出炉 锅炉 香炉
-e	gov,hk,s,tw	牠	@rare
-e	gov,hk,s,tw	牦	牦牛
-e	gov,hk,s,tw	牴	抵触
-e	gov,hk,s,tw	狭	狭窄
-e	gov,hk,s,tw	狷	狂狷 狷介
-e	gov,hk,s,tw	狸	狐狸 狸猫 狐狸精
-e	gov,hk,s,tw	獲	获得 获奖
-e	gov,hk,s,tw	玩	玩具 玩家 好玩
-e	gov,hk,s,tw	琼	琼瑶 琼脂 琼英
-e	gov,hk,s,tw	璇	璇玑 天璇
-e	gov,hk,s,tw	瓣	花瓣
-e	gov,hk,s,tw	甦	苏醒 复苏
-e	gov,hk,s,tw	甯	@surname
-e	gov,hk,s,tw	畫	图画 漫画
-e	gov,hk,s,tw	當	当然 应当
-e	gov,hk,s,tw	疋	布匹
-e	gov,hk,s,tw	症	症状 重症
-e	gov,hk,s,tw	瘉	@rare
-e	gov,hk,s,tw	癒	痊愈 治愈
-e	gov,hk,s,tw	癥	症结
-e	gov,hk,s,tw	發	发现 出发
-e	gov,hk,s,tw	皓	皓月
-e	gov,hk,s,tw	盐	盐城 海盐 盐酸
-e	gov,hk,s,tw	盡	尽头 尽心
-e	gov,hk,s,tw	盪	震荡 动荡
-e	gov,hk,s,tw	眺	眺望 远眺
-e	gov,hk,s,tw	着	看着 沿着
-e	gov,hk,s,tw	睏	困倦
-e	gov,hk,s,tw	睚	睚眦
-e	gov,hk,s,tw	瞭	瞭望 明了
-e	gov,hk,s,tw	矇	蒙骗 蒙混
-e	gov,hk,s,tw	矿	煤矿 矿长 矿产
-e	gov,hk,s,tw	砲	大炮 炮弹
-e	gov,hk,s,tw	硃	朱砂
-e	gov,hk,s,tw	确	确定 正确
-e	gov,hk,s,tw	硷	@rare
-e	gov,hk,s,tw	確	确定 正确
-e	gov,hk,s,tw	礆	@rare
-e	gov,hk,s,tw	祇	神祇
-e	gov,hk,s,tw	禦	防御 抵御
-e	gov,hk,s,tw	禧	慈禧 新禧 恭禧
-e	gov,hk,s,tw	私	私人 自私
-e	gov,hk,s,tw	秋	秋天 春秋
-e	gov,hk,s,tw	种	种师道 @surname
-e	gov,hk,s,tw	秫	@rare
-e	gov,hk,s,tw	種	种子 各种
-e	gov,hk,s,tw	穀	谷物 五谷
-e	gov,hk,s,tw	穗	稻穗 麦穗
-e	gov,hk,s,tw	穫	收获
-e	gov,hk,s,tw	笵	@rare
-e	gov,hk,s,tw	筋	筋骨 抽筋
-e	gov,hk,s,tw	筑	筑波 贵筑
-e	gov,hk,s,tw	範	范围 模范
-e	gov,hk,s,tw	築	建筑 修筑
-e	gov,hk,s,tw	簽	签名 签字
-e	gov,hk,s,tw	簾	窗帘 眼帘
-e	gov,hk,s,tw	籤	牙签 抽签
-e	gov,hk,s,tw	籲	呼吁
-e	gov,hk,s,tw	粳	粳米 粳稻
-e	gov,hk,s,tw	糊	糊涂 模糊
-e	gov,hk,s,tw	糠	米糠
-e	gov,hk,s,tw	糰	饭团
-e	gov,hk,s,tw	系	系统 派系
-e	gov,hk,s,tw	紥	包扎
-e	gov,hk,s,tw	紮	包扎 扎营
-e	gov,hk,s,tw	累	劳累 拖累
-e	gov,hk,s,tw	絜	@rare
-e	gov,hk,s,tw	綑	捆绑
-e	gov,hk,s,tw	綵	张灯结彩
-e	gov,hk,s,tw	緑	绿色 绿化 绿茶
-e	gov,hk,s,tw	緔	@rare
-e	gov,hk,s,tw	緻	细致 精致
-e	gov,hk,s,tw	縴	纤夫 拉纤
-e	gov,hk,s,tw	績	成绩 业绩 绩效
-e	gov,hk,s,tw	繐	@rare
-e	gov,hk,s,tw	繙	@rare
-e	gov,hk,s,tw	繫	联系 维系
-e	gov,hk,s,tw	纂	编纂 纂修
-e	gov,hk,s,tw	纍	罪恶累累 果实累累
-e	gov,hk,s,tw	纔	刚才 方才
-e	gov,hk,s,tw	纖	纤维 纤细
-e	gov,hk,s,tw	线	无线 热线 线路
-e	gov,hk,s,tw	绩	成绩 业绩 绩效
-e	gov,hk,s,tw	绿	绿色 绿化 绿茶
-e	gov,hk,s,tw	缐	@rare
-e	gov,hk,s,tw	缺	缺乏 欠缺
-e	gov,hk,s,tw	罈	酒坛
-e	gov,hk,s,tw	罎	酒坛
-e	gov,hk,s,tw	罣	@rare
-e	gov,hk,s,tw	羴	@rare
-e	gov,hk,s,tw	翫	@rare
-e	gov,hk,s,tw	翻	翻译 翻唱 推翻
-e	gov,hk,s,tw	耑	@rare
-e	gov,hk,s,tw	耡	@rare
-e	gov,hk,s,tw	聡	聪明 聪颖 刘聪
-e	gov,hk,s,tw	聪	聪明 聪颖 刘聪
-e	gov,hk,s,tw	聰	聪明 聪颖 刘聪
-e	gov,hk,s,tw	肴	菜肴 佳肴 酒肴
-e	gov,hk,s,tw	胄	贵胄
-e	gov,hk,s,tw	背	背景 后背
-e	gov,hk,s,tw	胜	@rare
-e	gov,hk,s,tw	胡	胡椒 胡乱
-e	gov,hk,s,tw	脩	束脩
-e	gov,hk,s,tw	腊	@rare
-e	gov,hk,s,tw	腼	腼腆
-e	gov,hk,s,tw	膻	@rare
-e	gov,hk,s,tw	臘	腊月 腊肉
-e	gov,hk,s,tw	臟	心脏 内脏
-e	gov,hk,s,tw	致	导致 一致
-e	gov,hk,s,tw	臺	舞台 台湾
-e	gov,hk,s,tw	舍	宿舍 校舍
-e	gov,hk,s,tw	艺	艺术 工艺 文艺
-e	gov,hk,s,tw	芸	芸芸众生
-e	gov,hk,s,tw	苏	江苏 苏州 苏联
-e	gov,hk,s,tw	苔	海苔 青苔 舌苔
-e	gov,hk,s,tw	苹	@rare
-e	gov,hk,s,tw	范	范仲淹 @surname
-e	gov,hk,s,tw	荍	@rare
-e	gov,hk,s,tw	荐	荐饥
-e	gov,hk,s,tw	荞	荞麦
-e	gov,hk,s,tw	菉	@rare
-e	gov,hk,s,tw	菸	香烟 烟草
-e	gov,hk,s,tw	菽	@rare
-e	gov,hk,s,tw	萬	万里 千万
-e	gov,hk,s,tw	葉	茶叶 红叶
-e	gov,hk,s,tw	著	著作 著名
-e	gov,hk,s,tw	蒐	搜集
-e	gov,hk,s,tw	蒙	蒙古 蒙受
-e	gov,hk,s,tw	蓆	草席
-e	gov,hk,s,tw	蓭	@rare
-e	gov,hk,s,tw	蔑	蔑视 轻蔑
-e	gov,hk,s,tw	蔔	萝卜
-e	gov,hk,s,tw	蔘	人参
-e	gov,hk,s,tw	蔭	树荫
-e	gov,hk,s,tw	蕓	@rare
-e	gov,hk,s,tw	蕩	放荡 坦荡
-e	gov,hk,s,tw	薑	生姜 姜片
-e	gov,hk,s,tw	薙	@rare
-e	gov,hk,s,tw	薦	推荐 举荐
-e	gov,hk,s,tw	薰	薰衣草
-e	gov,hk,s,tw	薹	菜薹 菜苔
-e	gov,hk,s,tw	藉	藉口 慰藉
-e	gov,hk,s,tw	藝	艺术 文艺
-e	gov,hk,s,tw	蘇	苏州 江苏
-e	gov,hk,s,tw	蘋	苹果
-e	gov,hk,s,tw	蘗	@rare
-e	gov,hk,s,tw	虫	@rare
-e	gov,hk,s,tw	蚝	@rare
-e	gov,hk,s,tw	蜡	蜡祭
-e	gov,hk,s,tw	蜺	@rare
-e	gov,hk,s,tw	蟲	昆虫 害虫
-e	gov,hk,s,tw	蠔	蚝油
-e	gov,hk,s,tw	蠟	蜡烛 蜡笔
-e	gov,hk,s,tw	衊	污蔑 诬蔑
-e	gov,hk,s,tw	術	技术 艺术
-e	gov,hk,s,tw	衕	胡同
-e	gov,hk,s,tw	衚	胡同
-e	gov,hk,s,tw	衝	冲突 冲动
-e	gov,hk,s,tw	表	表现 代表
-e	gov,hk,s,tw	衹	只有 只要
-e	gov,hk,s,tw	袅	袅娜
-e	gov,hk,s,tw	袴	内裤 裤子 短裤
-e	gov,hk,s,tw	袷	@rare
-e	gov,hk,s,tw	裊	@rare
-e	gov,hk,s,tw	裏	里面 心里
-e	gov,hk,s,tw	裡	里面 心里
-e	gov,hk,s,tw	裤	内裤 裤子 短裤
-e	gov,hk,s,tw	製	制造 制作
-e	gov,hk,s,tw	複	复杂 重复
-e	gov,hk,s,tw	褭	@rare
-e	gov,hk,s,tw	襬	下摆
-e	gov,hk,s,tw	覆	覆盖 颠覆
-e	gov,hk,s,tw	覜	@rare
-e	gov,hk,s,tw	觝	@rare
-e	gov,hk,s,tw	託	委托 拜托
-e	gov,hk,s,tw	訢	@rare
-e	gov,hk,s,tw	註	注册 备注 注释
-e	gov,hk,s,tw	誇	夸张 夸奖
-e	gov,hk,s,tw	誌	杂志 日志
-e	gov,hk,s,tw	諮	咨询
-e	gov,hk,s,tw	譔	@rare
-e	gov,hk,s,tw	譭	诋毁
-e	gov,hk,s,tw	讚	称赞 赞美
-e	gov,hk,s,tw	谘	谘询
-e	gov,hk,s,tw	谙	熟谙
-e	gov,hk,s,tw	谷	山谷 峡谷
-e	gov,hk,s,tw	豐	丰富 丰收
-e	gov,hk,s,tw	象	现象 大象
-e	gov,hk,s,tw	貲	@rare
-e	gov,hk,s,tw	資	投资 资料 资源
-e	gov,hk,s,tw	賉	@rare
-e	gov,hk,s,tw	賙	@rare
-e	gov,hk,s,tw	贊	赞成 赞助
-e	gov,hk,s,tw	赀	@rare
-e	gov,hk,s,tw	资	投资 资料 资源
-e	gov,hk,s,tw	跷	跷起 跷跷板
-e	gov,hk,s,tw	跼	@rare
-e	gov,hk,s,tw	輌	@rare
-e	gov,hk,s,tw	輓	挽联 挽歌
-e	gov,hk,s,tw	輛	车辆 那辆 一辆车
-e	gov,hk,s,tw	辆	车辆 那辆 一辆车
-e	gov,hk,s,tw	辉	辉煌 光辉 李登辉
-e	gov,hk,s,tw	辟	复辟
-e	gov,hk,s,tw	辦	办法 办公
-e	gov,hk,s,tw	辨	分辨 辨别
-e	gov,hk,s,tw	辩	辩论 答辩 辩护
-e	gov,hk,s,tw	辫	辫子 发辫 小辫儿
-e	gov,hk,s,tw	辮	辫子
-e	gov,hk,s,tw	辯	辩论 争辩
-e	gov,hk,s,tw	迳	迳自
-e	gov,hk,s,tw	迴	巡回 迂回
-e	gov,hk,s,tw	退	退步 后退
-e	gov,hk,s,tw	适	南宫适 @name
-e	gov,hk,s,tw	逕	@rare
-e	gov,hk,s,tw	逰	@rare
-e	gov,hk,s,tw	週	周末 下周
-e	gov,hk,s,tw	逼	逼近 逼真 逼迫
-e	gov,hk,s,tw	遊	旅游 游戏
-e	gov,hk,s,tw	適	适合 舒适
-e	gov,hk,s,tw	避	避免 回避 避孕
-e	gov,hk,s,tw	郁	馥郁 浓郁
-e	gov,hk,s,tw	酖	@rare
-e	gov,hk,s,tw	酦	@rare
-e	gov,hk,s,tw	醗	@rare
-e	gov,hk,s,tw	醜	丑陋 丑闻
-e	gov,hk,s,tw	醱	@rare
-e	gov,hk,s,tw	采	神采 风采
-e	gov,hk,s,tw	里	公里 故里
-e	gov,hk,s,tw	野	野外 田野
-e	gov,hk,s,tw	釐	厘清 七厘 厘定
-e	gov,hk,s,tw	釦	纽扣
-e	gov,hk,s,tw	釬	@rare
-e	gov,hk,s,tw	鈁	@rare
-e	gov,hk,s,tw	鈅	@rare
-e	gov,hk,s,tw	鉅	巨款 巨著
-e	gov,hk,s,tw	鉆	@rare
-e	gov,hk,s,tw	鉏	@rare
-e	gov,hk,s,tw	鉳	@rare
-e	gov,hk,s,tw	鋤	锄头 锄草 锄奸
-e	gov,hk,s,tw	錄	记录 录音
-e	gov,hk,s,tw	錇	@rare
-e	gov,hk,s,tw	錶	手表 怀表
-e	gov,hk,s,tw	錼	@rare
-e	gov,hk,s,tw	鍅	@rare
-e	gov,hk,s,tw	鍊	锻炼
-e	gov,hk,s,tw	鍼	针灸
-e	gov,hk,s,tw	鍾	钟情 钟爱
-e	gov,hk,s,tw	鎗	@rare
-e	gov,hk,s,tw	鎲	@rare
-e	gov,hk,s,tw	鎿	@rare
-e	gov,hk,s,tw	鏇	@rare
-e	gov,hk,s,tw	鏈	链条 锁链
-e	gov,hk,s,tw	鏚	@rare
-e	gov,hk,s,tw	鏟	铲子 铲土 铲出
-e	gov,hk,s,tw	鐘	时钟 分钟
-e	gov,hk,s,tw	鐝	@rare
-e	gov,hk,s,tw	鑪	@rare
-e	gov,hk,s,tw	鑰	钥匙 钥匙圈 钥匙孔
-e	gov,hk,s,tw	鑽	钻石 钻研
-e	gov,hk,s,tw	钁	@rare
-e	gov,hk,s,tw	钂	@rare
-e	gov,hk,s,tw	针	针对 方针 针织
-e	gov,hk,s,tw	钜	@rare
-e	gov,hk,s,tw	钟	分钟 时钟 钟表
-e	gov,hk,s,tw	链	项链 拉链 链子
-e	gov,hk,s,tw	锄	锄头 锄草 锄奸
-e	gov,hk,s,tw	锺	锺情
-e	gov,hk,s,tw	镢	@rare
-e	gov,hk,s,tw	閑	休闲 闲置
-e	gov,hk,s,tw	間	时间 之间 空间
-e	gov,hk,s,tw	閣	内阁 阁下 阁楼
-e	gov,hk,s,tw	閤	@rare
-e	gov,hk,s,tw	閧	@rare
-e	gov,hk,s,tw	闆	老板
-e	gov,hk,s,tw	闇	@rare
-e	gov,hk,s,tw	闢	开辟 精辟
-e	gov,hk,s,tw	闲	休闲 闲置 悠闲
-e	gov,hk,s,tw	间	时间 中间
-e	gov,hk,s,tw	阁	内阁 阁下 阁楼
-e	gov,hk,s,tw	阪	大阪 阪神 京阪
-e	gov,hk,s,tw	阯	@rare
-e	gov,hk,s,tw	隘	狭隘
-e	gov,hk,s,tw	隶	@rare
-e	gov,hk,s,tw	隸	隶书 奴隶 隶属
-e	gov,hk,s,tw	隻	船只 一只
-e	gov,hk,s,tw	雅	高雅 文雅
-e	gov,hk,s,tw	雕	雕刻 雕像
-e	gov,hk,s,tw	雠	寇雠
-e	gov,hk,s,tw	雲	白云 云南
-e	gov,hk,s,tw	霉	倒霉 霉运
-e	gov,hk,s,tw	霓	霓虹 云霓 霓虹灯
-e	gov,hk,s,tw	霾	阴霾
-e	gov,hk,s,tw	面	方面 见面
-e	gov,hk,s,tw	靦	@rare
-e	gov,hk,s,tw	鞝	@rare
-e	gov,hk,s,tw	鞦	秋千
-e	gov,hk,s,tw	韆	秋千
-e	gov,hk,s,tw	須	必须 须要
-e	gov,hk,s,tw	頫	赵孟頫
-e	gov,hk,s,tw	頽	颓废
-e	gov,hk,s,tw	願	愿意 志愿
-e	gov,hk,s,tw	颓	颓废 颓唐 颓败
-e	gov,hk,s,tw	颱	台风
-e	gov,hk,s,tw	颳	刮风
-e	gov,hk,s,tw	颺	@rare
-e	gov,hk,s,tw	飏	@rare
-e	gov,hk,s,tw	飢	饥饿 如饥似渴
-e	gov,hk,s,tw	餘	剩余 其余
-e	gov,hk,s,tw	餬	糊口
-e	gov,hk,s,tw	餵	喂养 喂奶
-e	gov,hk,s,tw	饑	饥荒
-e	gov,hk,s,tw	馁	气馁 冻馁
-e	gov,hk,s,tw	馔	肴馔
-e	gov,hk,s,tw	驩	@rare
-e	gov,hk,s,tw	驱	驱动 先驱 驱逐
-e	gov,hk,s,tw	髒	肮脏 脏话
-e	gov,hk,s,tw	髣	@rare
-e	gov,hk,s,tw	髮	头发 理发
-e	gov,hk,s,tw	髴	@rare
-e	gov,hk,s,tw	鬆	轻松 放松
-e	gov,hk,s,tw	鬍	胡须 胡子
-e	gov,hk,s,tw	鬚	胡须 触须
-e	gov,hk,s,tw	鬥	战斗 奋斗
-e	gov,hk,s,tw	鬨	起哄 哄堂大笑
-e	gov,hk,s,tw	鬱	忧郁 抑郁
-e	gov,hk,s,tw	鳝	@rare
-e	gov,hk,s,tw	鵰	射雕
-e	gov,hk,s,tw	鸩	@rare
-e	gov,hk,s,tw	鹵	卤素 卤莽
-e	gov,hk,s,tw	鹹	咸水 咸鱼
-e	gov,hk,s,tw	鹼	碱性
-e	gov,hk,s,tw	麪	面条 面粉
-e	gov,hk,s,tw	麯	酒曲
-e	gov,hk,s,tw	麴	酒曲
-e	gov,hk,s,tw	麵	面条 面粉
-e	gov,hk,s,tw	麹	@rare
-e	gov,hk,s,tw	麽	@rare
-e	gov,hk,s,tw	黨	政党 党员
-e	gov,hk,s,tw	黴	霉菌 青霉素
-e	gov,hk,s,tw	鼍	@rare
-e	gov,hk,s,tw	鼕	冬冬
-e	gov,hk,s,tw	齣	一出戏
-e	gov,hk,s,tw	𠒋	@rare
-e	gov,hk,s,tw	𠰸	@rare
-e	gov,hk,s,tw	𡐨	@rare
-e	gov,hk,s,tw	𥲻	@rare
-e	gov,hk,s,tw	𦊱	@rare
-e	gov,hk,s,tw	𪟝	@rare
-e	gov,hk,s,tw	𪨗	@rare
-e	gov,hk,s,tw	𪨷	@rare
-e	gov,hk,s,tw	𫏋	@rare
-e	gov,hk,s,tw	𫖯	@rare
-e	gov,hk,s,tw	𫫇	@rare
-e	gov,hk,s,tw	𬞟	@rare
-e	gov,hk,s,tw	𬬻	@rare
+e	gov,hk,tw	㐹	@rare
+e	gov,hk,tw	㑶	@rare
+e	gov,hk,tw	㑺	@rare
+e	gov,hk,tw	㧱	@rare
+e	gov,hk,tw	䀋	@rare
+e	gov,hk,tw	䊀	@rare
+e	gov,hk,tw	䘏	@rare
+e	gov,hk,tw	䜣	@rare
+e	gov,hk,tw	䦆	@rare
+e	gov,hk,tw	䩄	@rare
+e	gov,hk,tw	万	万俟 @surname
+e	gov,hk,tw	丑	小丑 丑角
+e	gov,hk,tw	专	专业 专题 专家
+e	gov,hk,tw	並	并且 并非
+e	gov,hk,tw	丫	丫头 丫丫 丫鬟
+e	gov,hk,tw	丰	丰姿 丰采
+e	gov,hk,tw	么	什么 怎么
+e	gov,hk,tw	乾	乾坤 干燥
+e	gov,hk,tw	了	除了 为了
+e	gov,hk,tw	于	单于 @surname
+e	gov,hk,tw	云	人云亦云 不知所云
+e	gov,hk,tw	仆	前仆后继 仆倒
+e	gov,hk,tw	仇	仇恨 复仇 报仇
+e	gov,hk,tw	仑	昆仑 加仑 拿破仑
+e	gov,hk,tw	价	@rare
+e	gov,hk,tw	仿	模仿 仿造
+e	gov,hk,tw	伕	车夫
+e	gov,hk,tw	伙	伙食 伙房
+e	gov,hk,tw	佈	布景 布置
+e	gov,hk,tw	佔	占有 占领
+e	gov,hk,tw	余	@surname
+e	gov,hk,tw	佛	佛教 佛像
+e	gov,hk,tw	你	你们
+e	gov,hk,tw	佣	佣金
+e	gov,hk,tw	併	合并 吞并
+e	gov,hk,tw	侖	加仑 库仑 昆仑
+e	gov,hk,tw	侥	侥幸
+e	gov,hk,tw	侷	局促
+e	gov,hk,tw	係	关系 系数
+e	gov,hk,tw	俊	英俊
+e	gov,hk,tw	俛	@rare
+e	gov,hk,tw	俬	@rare
+e	gov,hk,tw	修	修理 进修
+e	gov,hk,tw	俯	俯视 俯瞰
+e	gov,hk,tw	俱	俱全 面面俱到
+e	gov,hk,tw	倏	倏地 倏然 倏忽
+e	gov,hk,tw	倖	侥幸
+e	gov,hk,tw	借	借款 借用
+e	gov,hk,tw	倦	困倦 厌倦 疲倦
+e	gov,hk,tw	假	放假 假设
+e	gov,hk,tw	偪	@rare
+e	gov,hk,tw	偷	偷偷 小偷 偷情
+e	gov,hk,tw	傑	杰出 豪杰
+e	gov,hk,tw	傢	家伙
+e	gov,hk,tw	傭	雇佣
+e	gov,hk,tw	像	好像 画像
+e	gov,hk,tw	僕	仆人 公仆
+e	gov,hk,tw	僵	僵硬 僵局
+e	gov,hk,tw	價	价格 价值
+e	gov,hk,tw	儇	@rare
+e	gov,hk,tw	儌	@rare
+e	gov,hk,tw	儗	@rare
+e	gov,hk,tw	儘	尽管 尽量
+e	gov,hk,tw	儵	@rare
+e	gov,hk,tw	儿	@rare
+e	gov,hk,tw	兇	@rare
+e	gov,hk,tw	克	坦克 克服
+e	gov,hk,tw	兒	儿童 儿子 女儿
+e	gov,hk,tw	党	党项 @surname
+e	gov,hk,tw	具	工具 玩具
+e	gov,hk,tw	冑	甲胄
+e	gov,hk,tw	冢	荒冢
+e	gov,hk,tw	冬	冬天 冬季
+e	gov,hk,tw	冲	冲洗 冲突
+e	gov,hk,tw	凄	凄凉 凄惨
+e	gov,hk,tw	准	批准 准许
+e	gov,hk,tw	凋	凋谢 凋零
+e	gov,hk,tw	凌	凌晨 欺凌
+e	gov,hk,tw	几	茶几 几案
+e	gov,hk,tw	凶	凶杀 凶手 凶猛
+e	gov,hk,tw	出	出现 出版
+e	gov,hk,tw	划	划船 划算
+e	gov,hk,tw	別	特别 别人
+e	gov,hk,tw	别	特别 别人
+e	gov,hk,tw	刮	刮胡子 搜刮
+e	gov,hk,tw	制	制度 限制
+e	gov,hk,tw	券	证券 债券 点券
+e	gov,hk,tw	剃	剃刀 剃度 剃发
+e	gov,hk,tw	剋	相克 克扣
+e	gov,hk,tw	剷	铲除 铲平
+e	gov,hk,tw	剹	@rare
+e	gov,hk,tw	劃	规划 策划
+e	hk,tw	劄	@rare
+e	gov,hk,tw	办	办公 办法 办理
+e	gov,hk,tw	勉	勉强 勉励
+e	gov,hk,tw	勝	胜利 战胜 名胜
+e	gov,hk,tw	勣	@rare
+e	gov,hk,tw	匯	外汇 汇款
+e	gov,hk,tw	匹	马匹 匹配
+e	gov,hk,tw	千	千年 千里
+e	hk,tw	升	上升 升高
+e	gov,hk,tw	卜	占卜 卜卦
+e	gov,hk,tw	占	占卜 占星
+e	gov,hk,tw	卷	试卷 考卷
+e	gov,hk,tw	厂	@rare
+e	gov,hk,tw	厄	厄运
+e	gov,hk,tw	厓	@rare
+e	gov,hk,tw	厘	厘米 公厘 厘金
+e	gov,hk,tw	參	参加 参考
+e	gov,hk,tw	叔	叔叔 大叔
+e	gov,hk,tw	叚	@rare
+e	gov,hk,tw	只	只有 只要
+e	gov,hk,tw	台	天台山 台州
+e	gov,hk,tw	叶	叶韵
+e	gov,hk,tw	吁	长吁短叹 吁吁
+e	gov,hk,tw	合	合作 综合
+e	gov,hk,tw	吊	吊桥 上吊
+e	hk,tw	同	同学 共同
+e	gov,hk,tw	后	皇后 太后
+e	gov,hk,tw	向	方向 走向
+e	gov,hk,tw	呆	发呆 痴呆
+e	gov,hk,tw	周	周朝 周围
+e	gov,hk,tw	咨	咨文
+e	gov,hk,tw	咸	咸阳 咸丰
+e	gov,hk,tw	咽	咽喉 哽咽
+e	gov,hk,tw	哄	哄抬 哄骗
+e	gov,hk,tw	哗	喧哗 哗啦 哗哗
+e	gov,hk,tw	哩	咖哩
+e	gov,hk,tw	唸	念书
+e	gov,hk,tw	啑	@rare
+e	gov,hk,tw	喂	@rare
+e	gov,hk,tw	喋	喋喋不休
+e	gov,hk,tw	嘗	未尝 尝试
+e	gov,hk,tw	噁	恶心
+e	gov,hk,tw	噹	叮当 当啷
+e	gov,hk,tw	嚐	品尝 先尝
+e	gov,hk,tw	嚥	吞咽 咽气
+e	gov,hk,tw	嚮	向导 向往
+e	gov,hk,tw	囌	噜苏
+e	gov,hk,tw	回	回家 回答
+e	gov,hk,tw	困	困难 贫困
+e	gov,hk,tw	團	团体 集团
+e	gov,hk,tw	圹	@rare
+e	gov,hk,tw	址	地址 网址 遗址
+e	gov,hk,tw	坂	坂本
+e	gov,hk,tw	坏	@rare
+e	gov,hk,tw	坐	坐下 静坐
+e	gov,hk,tw	坯	毛坯 土坯
+e	gov,hk,tw	埰	@rare
+e	gov,hk,tw	塗	涂料 涂抹
+e	gov,hk,tw	塜	@rare
+e	gov,hk,tw	壇	论坛 花坛
+e	gov,hk,tw	壞	破坏 坏死 损坏
+e	gov,hk,tw	复	复制 恢复
+e	gov,hk,tw	夥	合伙 伙伴
+e	gov,hk,tw	夫	丈夫 大夫
+e	gov,hk,tw	夸	夸克
+e	gov,hk,tw	夹	夹子 夹克
+e	gov,hk,tw	夾	夹子 皮夹
+e	gov,hk,tw	奶	牛奶
+e	gov,hk,tw	奸	奸商 汉奸 奸笑
+e	gov,hk,tw	姜	姜子牙 @surname
+e	gov,hk,tw	姧	@rare
+e	gov,hk,tw	姫	虞姬 姬妾 骊姬
+e	gov,hk,tw	姬	虞姬 姬妾 骊姬
+e	gov,hk,tw	娘	姑娘 新娘
+e	gov,hk,tw	嫋	袅娜
+e	gov,hk,tw	嬢	@rare
+e	gov,hk,tw	嬾	@rare
+e	gov,hk,tw	孃	@rare
+e	gov,hk,tw	宁	辽宁 宁夏 宁波
+e	gov,hk,tw	它	其它 它们
+e	gov,hk,tw	实	实施 实现 其实
+e	gov,hk,tw	家	家庭 国家
+e	gov,hk,tw	寀	@rare
+e	gov,hk,tw	寔	@rare
+e	gov,hk,tw	寧	宁静 安宁
+e	gov,hk,tw	尸	尸位素餐
+e	gov,hk,tw	局	局部 邮局
+e	gov,hk,tw	屍	尸体 僵尸
+e	gov,hk,tw	岩	岩石 岩洞
+e	gov,hk,tw	峡	海峡 峡谷
+e	gov,hk,tw	崐	@rare
+e	gov,hk,tw	崑	昆仑 昆曲
+e	gov,hk,tw	崖	悬崖 断崖 山崖
+e	gov,hk,tw	崘	@rare
+e	gov,hk,tw	崙	昆仑 拿破仑 美仑
+e	gov,hk,tw	崤	@rare
+e	gov,hk,tw	嵒	@rare
+e	gov,hk,tw	巌	@rare
+e	gov,hk,tw	巗	@rare
+e	gov,hk,tw	巨	巨大 巨人
+e	gov,hk,tw	巷	小巷 巷子
+e	gov,hk,tw	布	布料 桌布
+e	gov,hk,tw	帘	酒帘
+e	gov,hk,tw	席	主席 出席
+e	gov,hk,tw	干	干扰 干涉
+e	gov,hk,tw	并	并且 合并
+e	gov,hk,tw	幸	幸福 荣幸
+e	gov,hk,tw	幹	骨干 干活
+e	gov,hk,tw	幾	几个 几乎
+e	gov,hk,tw	广	@rare
+e	gov,hk,tw	座	座位 讲座
+e	gov,hk,tw	庵	尼姑庵
+e	gov,hk,tw	廕	@rare
+e	gov,hk,tw	廠	工厂 厂房
+e	gov,hk,tw	廣	广告 广东 广州
+e	gov,hk,tw	弄	玩弄
+e	gov,hk,tw	弊	作弊 弊端
+e	gov,hk,tw	弔	吊唁 吊丧
+e	gov,hk,tw	彆	别扭
+e	gov,hk,tw	彌	弥补 弥漫
+e	gov,hk,tw	彔	@rare
+e	gov,hk,tw	彙	词汇 字汇
+e	gov,hk,tw	彩	彩色 精彩
+e	gov,hk,tw	彫	雕刻 雕像
+e	gov,hk,tw	彷	仿佛 彷徨
+e	gov,hk,tw	彿	仿佛
+e	gov,hk,tw	征	长征 征服
+e	gov,hk,tw	径	途径 直径 路径
+e	gov,hk,tw	待	等待 待遇
+e	gov,hk,tw	後	最后 以后
+e	gov,hk,tw	徑	途径 直径
+e	gov,hk,tw	御	御用 御史
+e	gov,hk,tw	復	恢复 复兴
+e	gov,hk,tw	徵	特征 象征
+e	gov,hk,tw	志	志愿 同志
+e	gov,hk,tw	念	纪念 观念
+e	gov,hk,tw	恤	体恤 抚恤
+e	gov,hk,tw	恶	恶意 邪恶 恶劣
+e	gov,hk,tw	悽	凄惨
+e	gov,hk,tw	惡	邪恶 恶劣
+e	gov,hk,tw	愈	愈加 每况愈下
+e	gov,hk,tw	愉	愉快 愉悦 不愉快
+e	gov,hk,tw	愿	@rare
+e	gov,hk,tw	慄	战栗 不寒而栗
+e	gov,hk,tw	慼	哀戚 忧戚
+e	gov,hk,tw	慽	哀戚
+e	gov,hk,tw	慾	食欲 欲望
+e	gov,hk,tw	懒	懒人 懒惰 偷懒
+e	gov,hk,tw	懞	@rare
+e	gov,hk,tw	戚	亲戚 外戚
+e	gov,hk,tw	戮	杀戮 屠戮 戮力
+e	gov,hk,tw	扇	电扇 风扇
+e	gov,hk,tw	才	人才 天才
+e	gov,hk,tw	扎	挣扎 扎针
+e	gov,hk,tw	托	衬托 托盘
+e	gov,hk,tw	扞	@rare
+e	gov,hk,tw	扣	扣除 折扣
+e	gov,hk,tw	扬	扬州 宣扬 飞扬
+e	gov,hk,tw	折	挫折 骨折
+e	gov,hk,tw	抵	抵达 抵抗
+e	gov,hk,tw	拐	拐弯 拐角 拐骗
+e	gov,hk,tw	拓	开拓 拓展 拓哉
+e	gov,hk,tw	拟	虚拟 模拟 拟定
+e	gov,hk,tw	拿	拿到 拿走
+e	gov,hk,tw	挂	@rare
+e	gov,hk,tw	挡	阻挡 挡住 抵挡
+e	gov,hk,tw	挨	挨近 挨打
+e	gov,hk,tw	挽	挽回 挽救
+e	gov,hk,tw	捄	@rare
+e	gov,hk,tw	捆	捆绑 捆住
+e	gov,hk,tw	捍	捍卫
+e	gov,hk,tw	捣	捣乱 捣毁 捣蛋
+e	gov,hk,tw	捨	舍弃 割舍
+e	gov,hk,tw	据	拮据
+e	gov,hk,tw	捱	@rare
+e	gov,hk,tw	捲	卷走 卷尺
+e	gov,hk,tw	捶	捶打 捶背 捶胸
+e	gov,hk,tw	掛	悬挂 挂钩 挂号
+e	gov,hk,tw	採	采用 采访
+e	gov,hk,tw	揚	扬州 宣扬 飞扬
+e	gov,hk,tw	揹	@rare
+e	gov,hk,tw	搉	@rare
+e	gov,hk,tw	搜	搜查 搜索
+e	gov,hk,tw	搧	@rare
+e	gov,hk,tw	搨	@rare
+e	gov,hk,tw	摺	折扇 存折
+e	gov,hk,tw	撰	撰写 新撰 撰文
+e	gov,hk,tw	據	根据 证据
+e	gov,hk,tw	擣	@rare
+e	gov,hk,tw	擺	摇摆 摆设
+e	gov,hk,tw	攩	@rare
+e	gov,hk,tw	救	救助 救急 救援
+e	gov,hk,tw	斃	击毙 枪毙 毙命
+e	gov,hk,tw	斗	北斗 漏斗
+e	gov,hk,tw	斤	公斤 一斤 斤量
+e	gov,hk,tw	斫	@rare
+e	gov,hk,tw	斮	@rare
+e	gov,hk,tw	斲	@rare
+e	gov,hk,tw	斵	@rare
+e	gov,hk,tw	於	关于 对于
+e	gov,hk,tw	旋	旋转 凯旋
+e	gov,hk,tw	昆	昆虫 昆明
+e	gov,hk,tw	昇	升华 旭日东升
+e	gov,hk,tw	晻	@rare
+e	gov,hk,tw	暗	黑暗 暗示
+e	gov,hk,tw	暠	@rare
+e	gov,hk,tw	曆	日历 农历
+e	gov,hk,tw	曏	@rare
+e	gov,hk,tw	曲	歌曲 作曲
+e	gov,hk,tw	朮	白术 苍术
+e	gov,hk,tw	术	白术 苍术
+e	gov,hk,tw	朱	朱元璋 @surname
+e	gov,hk,tw	朴	厚朴 @surname
+e	gov,hk,tw	杆	栏杆 旗杆
+e	gov,hk,tw	杠	@rare
+e	gov,hk,tw	杰	@name
+e	gov,hk,tw	松	松树 松柏
+e	gov,hk,tw	板	地板 木板
+e	gov,hk,tw	极	@rare
+e	gov,hk,tw	枒	@rare
+e	gov,hk,tw	枪	枪手 手枪 开枪
+e	gov,hk,tw	枱	台灯 台布
+e	gov,hk,tw	枴	拐杖
+e	gov,hk,tw	柜	@rare
+e	gov,hk,tw	柺	@rare
+e	gov,hk,tw	栗	栗子 板栗
+e	gov,hk,tw	桀	夏桀
+e	gov,hk,tw	桠	枝桠
+e	gov,hk,tw	桿	笔杆 枪杆
+e	gov,hk,tw	椏	枝桠
+e	gov,hk,tw	極	积极 极大 极限
+e	gov,hk,tw	榦	@rare
+e	gov,hk,tw	榷	商榷
+e	gov,hk,tw	槌	鼓槌
+e	gov,hk,tw	槍	手枪 步枪
+e	gov,hk,tw	槓	杠杆 抬杠
+e	gov,hk,tw	樸	朴素 纯朴
+e	gov,hk,tw	檗	黄檗
+e	gov,hk,tw	檯	台灯 台布
+e	gov,hk,tw	櫃	柜台 衣柜
+e	gov,hk,tw	欠	拖欠 欠债
+e	gov,hk,tw	欢	欢迎 喜欢 欢乐
+e	gov,hk,tw	欣	欣赏 欣慰
+e	gov,hk,tw	欲	欲言又止 随心所欲
+e	gov,hk,tw	歷	历史 经历
+e	gov,hk,tw	殭	僵尸
+e	gov,hk,tw	殴	殴打 群殴 围殴
+e	gov,hk,tw	毀	毁灭 摧毁
+e	gov,hk,tw	毁	毁灭 摧毁 销毁
+e	gov,hk,tw	毙	击毙 枪毙 毙命
+e	gov,hk,tw	氂	@rare
+e	gov,hk,tw	气	@rare
+e	gov,hk,tw	氣	天气 空气 电气
+e	gov,hk,tw	氾	泛滥
+e	gov,hk,tw	汎	@rare
+e	gov,hk,tw	沄	@rare
+e	gov,hk,tw	沈	沈括 沉没
+e	gov,hk,tw	沉	沉重 沉默
+e	gov,hk,tw	沖	冲洗 冲淡
+e	gov,hk,tw	泛	广泛 泛滥
+e	gov,hk,tw	注	注意 注射
+e	gov,hk,tw	泪	眼泪 泪水 流泪
+e	gov,hk,tw	洁	清洁 简洁 廉洁
+e	gov,hk,tw	涂	@surname
+e	gov,hk,tw	涙	眼泪 泪水 流泪
+e	gov,hk,tw	涯	生涯 天涯 境涯
+e	gov,hk,tw	淀	白洋淀 淀川
+e	gov,hk,tw	淆	混淆
+e	gov,hk,tw	淒	凄凉
+e	gov,hk,tw	淚	眼泪 泪水 流泪
+e	gov,hk,tw	淩	@rare
+e	gov,hk,tw	淼	@rare
+e	gov,hk,tw	游	游泳 上游
+e	gov,hk,tw	渺	渺茫 渺小 渺渺
+e	gov,hk,tw	準	标准 准确
+e	gov,hk,tw	滙	汇丰 百老汇
+e	gov,hk,tw	滷	卤味 卤肉
+e	gov,hk,tw	漓	淋漓
+e	gov,hk,tw	澐	@rare
+e	gov,hk,tw	澱	沉淀 淀粉
+e	gov,hk,tw	濛	迷蒙 蒙蒙细雨
+e	gov,hk,tw	瀋	沈阳
+e	gov,hk,tw	瀰	弥漫
+e	gov,hk,tw	灕	漓江
+e	gov,hk,tw	炉	出炉 锅炉 香炉
+e	gov,hk,tw	炮	炮制 大炮
+e	gov,hk,tw	炼	锻炼 修炼 冶炼
+e	gov,hk,tw	烟	烟火 香烟
+e	gov,hk,tw	焊	焊接 电焊 焊锡
+e	gov,hk,tw	焰	火焰 焰火 烈焰
+e	gov,hk,tw	煇	@rare
+e	gov,hk,tw	煉	提炼 炼钢
+e	gov,hk,tw	煙	烟火 烟雾
+e	gov,hk,tw	熏	熏陶
+e	gov,hk,tw	熖	@rare
+e	gov,hk,tw	燬	烧毁 焚毁
+e	gov,hk,tw	燻	烟熏
+e	gov,hk,tw	爐	出炉 锅炉 香炉
+e	gov,hk,tw	牠	@rare
+e	gov,hk,tw	牦	牦牛
+e	gov,hk,tw	牴	抵触
+e	gov,hk,tw	狭	狭窄
+e	gov,hk,tw	狷	狂狷 狷介
+e	gov,hk,tw	狸	狐狸 狸猫 狐狸精
+e	gov,hk,tw	獲	获得 获奖
+e	gov,hk,tw	玩	玩具 玩家 好玩
+e	gov,hk,tw	琼	琼瑶 琼脂 琼英
+e	gov,hk,tw	璇	璇玑 天璇
+e	gov,hk,tw	瓣	花瓣
+e	gov,hk,tw	甦	苏醒 复苏
+e	gov,hk,tw	甯	@surname
+e	gov,hk,tw	畫	图画 漫画
+e	gov,hk,tw	當	当然 应当
+e	gov,hk,tw	疋	布匹
+e	gov,hk,tw	症	症状 重症
+e	gov,hk,tw	瘉	@rare
+e	gov,hk,tw	癒	痊愈 治愈
+e	gov,hk,tw	癥	症结
+e	gov,hk,tw	發	发现 出发
+e	gov,hk,tw	皓	皓月
+e	gov,hk,tw	盐	盐城 海盐 盐酸
+e	gov,hk,tw	盡	尽头 尽心
+e	gov,hk,tw	盪	震荡 动荡
+e	gov,hk,tw	眺	眺望 远眺
+e	gov,hk,tw	着	看着 沿着
+e	gov,hk,tw	睏	困倦
+e	gov,hk,tw	睚	睚眦
+e	gov,hk,tw	瞭	瞭望 明了
+e	gov,hk,tw	矇	蒙骗 蒙混
+e	gov,hk,tw	矿	煤矿 矿长 矿产
+e	gov,hk,tw	砲	大炮 炮弹
+e	gov,hk,tw	硃	朱砂
+e	gov,hk,tw	确	确定 正确
+e	gov,hk,tw	硷	@rare
+e	gov,hk,tw	確	确定 正确
+e	gov,hk,tw	礆	@rare
+e	gov,hk,tw	祇	神祇
+e	gov,hk,tw	禦	防御 抵御
+e	gov,hk,tw	禧	慈禧 新禧 恭禧
+e	gov,hk,tw	私	私人 自私
+e	gov,hk,tw	秋	秋天 春秋
+e	gov,hk,tw	种	种师道 @surname
+e	gov,hk,tw	秫	@rare
+e	gov,hk,tw	種	种子 各种
+e	gov,hk,tw	穀	谷物 五谷
+e	gov,hk,tw	穗	稻穗 麦穗
+e	gov,hk,tw	穫	收获
+e	gov,hk,tw	笵	@rare
+e	gov,hk,tw	筋	筋骨 抽筋
+e	gov,hk,tw	筑	筑波 贵筑
+e	gov,hk,tw	範	范围 模范
+e	gov,hk,tw	築	建筑 修筑
+e	gov,hk,tw	簽	签名 签字
+e	gov,hk,tw	簾	窗帘 眼帘
+e	gov,hk,tw	籤	牙签 抽签
+e	gov,hk,tw	籲	呼吁
+e	gov,hk,tw	粳	粳米 粳稻
+e	gov,hk,tw	糊	糊涂 模糊
+e	gov,hk,tw	糠	米糠
+e	gov,hk,tw	糰	饭团
+e	gov,hk,tw	系	系统 派系
+e	gov,hk,tw	紥	包扎
+e	gov,hk,tw	紮	包扎 扎营
+e	gov,hk,tw	累	劳累 拖累
+e	hk,tw	絜	@rare
+e	gov,hk,tw	綑	捆绑
+e	gov,hk,tw	綵	张灯结彩
+e	gov,hk,tw	緑	绿色 绿化 绿茶
+e	gov,hk,tw	緔	@rare
+e	gov,hk,tw	緻	细致 精致
+e	gov,hk,tw	縴	纤夫 拉纤
+e	gov,hk,tw	績	成绩 业绩 绩效
+e	gov,hk,tw	繐	@rare
+e	gov,hk,tw	繙	@rare
+e	gov,hk,tw	繫	联系 维系
+e	gov,hk,tw	纂	编纂 纂修
+e	gov,hk,tw	纍	罪恶累累 果实累累
+e	gov,hk,tw	纔	刚才 方才
+e	gov,hk,tw	纖	纤维 纤细
+e	gov,hk,tw	线	无线 热线 线路
+e	gov,hk,tw	绩	成绩 业绩 绩效
+e	gov,hk,tw	绿	绿色 绿化 绿茶
+e	gov,hk,tw	缐	@rare
+e	gov,hk,tw	缺	缺乏 欠缺
+e	gov,hk,tw	罈	酒坛
+e	gov,hk,tw	罎	酒坛
+e	gov,hk,tw	罣	@rare
+e	gov,hk,tw	羴	@rare
+e	gov,hk,tw	翫	@rare
+e	gov,hk,tw	翻	翻译 翻唱 推翻
+e	hk,tw	耑	@rare
+e	gov,hk,tw	耡	@rare
+e	gov,hk,tw	聡	聪明 聪颖 刘聪
+e	gov,hk,tw	聪	聪明 聪颖 刘聪
+e	gov,hk,tw	聰	聪明 聪颖 刘聪
+e	gov,hk,tw	肴	菜肴 佳肴 酒肴
+e	gov,hk,tw	胄	贵胄
+e	gov,hk,tw	背	背景 后背
+e	gov,hk,tw	胜	@rare
+e	gov,hk,tw	胡	胡椒 胡乱
+e	gov,hk,tw	脩	束脩
+e	gov,hk,tw	腊	@rare
+e	gov,hk,tw	腼	腼腆
+e	gov,hk,tw	膻	@rare
+e	gov,hk,tw	臘	腊月 腊肉
+e	gov,hk,tw	臟	心脏 内脏
+e	gov,hk,tw	致	导致 一致
+e	gov,hk,tw	臺	舞台 台湾
+e	gov,hk,tw	舍	宿舍 校舍
+e	gov,hk,tw	艺	艺术 工艺 文艺
+e	gov,hk,tw	芸	芸芸众生
+e	gov,hk,tw	苏	江苏 苏州 苏联
+e	gov,hk,tw	苔	海苔 青苔 舌苔
+e	gov,hk,tw	苹	@rare
+e	gov,hk,tw	范	范仲淹 @surname
+e	gov,hk,tw	荍	@rare
+e	gov,hk,tw	荐	荐饥
+e	gov,hk,tw	荞	荞麦
+e	gov,hk,tw	菉	@rare
+e	gov,hk,tw	菸	香烟 烟草
+e	gov,hk,tw	菽	@rare
+e	gov,hk,tw	萬	万里 千万
+e	gov,hk,tw	葉	茶叶 红叶
+e	gov,hk,tw	著	著作 著名
+e	gov,hk,tw	蒐	搜集
+e	gov,hk,tw	蒙	蒙古 蒙受
+e	gov,hk,tw	蓆	草席
+e	gov,hk,tw	蓭	@rare
+e	gov,hk,tw	蔑	蔑视 轻蔑
+e	gov,hk,tw	蔔	萝卜
+e	gov,hk,tw	蔘	人参
+e	gov,hk,tw	蔭	树荫
+e	gov,hk,tw	蕓	@rare
+e	gov,hk,tw	蕩	放荡 坦荡
+e	gov,hk,tw	薑	生姜 姜片
+e	gov,hk,tw	薙	@rare
+e	gov,hk,tw	薦	推荐 举荐
+e	gov,hk,tw	薰	薰衣草
+e	gov,hk,tw	薹	菜薹 菜苔
+e	gov,hk,tw	藉	藉口 慰藉
+e	gov,hk,tw	藝	艺术 文艺
+e	gov,hk,tw	蘇	苏州 江苏
+e	gov,hk,tw	蘋	苹果
+e	gov,hk,tw	蘗	@rare
+e	gov,hk,tw	虫	@rare
+e	gov,hk,tw	蚝	@rare
+e	gov,hk,tw	蜡	蜡祭
+e	gov,hk,tw	蜺	@rare
+e	gov,hk,tw	蟲	昆虫 害虫
+e	gov,hk,tw	蠔	蚝油
+e	gov,hk,tw	蠟	蜡烛 蜡笔
+e	gov,hk,tw	衊	污蔑 诬蔑
+e	gov,hk,tw	術	技术 艺术
+e	gov,hk,tw	衕	胡同
+e	gov,hk,tw	衚	胡同
+e	gov,hk,tw	衝	冲突 冲动
+e	gov,hk,tw	表	表现 代表
+e	gov,hk,tw	衹	只有 只要
+e	gov,hk,tw	袅	袅娜
+e	gov,hk,tw	袴	内裤 裤子 短裤
+e	gov,hk,tw	袷	@rare
+e	gov,hk,tw	裊	@rare
+e	gov,hk,tw	裏	里面 心里
+e	gov,hk,tw	裡	里面 心里
+e	gov,hk,tw	裤	内裤 裤子 短裤
+e	gov,hk,tw	製	制造 制作
+e	gov,hk,tw	複	复杂 重复
+e	gov,hk,tw	褭	@rare
+e	gov,hk,tw	襬	下摆
+e	gov,hk,tw	覆	覆盖 颠覆
+e	gov,hk,tw	覜	@rare
+e	gov,hk,tw	觝	@rare
+e	gov,hk,tw	託	委托 拜托
+e	gov,hk,tw	訢	@rare
+e	gov,hk,tw	註	注册 备注 注释
+e	gov,hk,tw	誇	夸张 夸奖
+e	gov,hk,tw	誌	杂志 日志
+e	gov,hk,tw	諮	咨询
+e	gov,hk,tw	譔	@rare
+e	gov,hk,tw	譭	诋毁
+e	gov,hk,tw	讚	称赞 赞美
+e	gov,hk,tw	谘	谘询
+e	gov,hk,tw	谙	熟谙
+e	gov,hk,tw	谷	山谷 峡谷
+e	gov,hk,tw	豐	丰富 丰收
+e	gov,hk,tw	象	现象 大象
+e	gov,hk,tw	貲	@rare
+e	gov,hk,tw	資	投资 资料 资源
+e	gov,hk,tw	賉	@rare
+e	gov,hk,tw	賙	@rare
+e	gov,hk,tw	贊	赞成 赞助
+e	gov,hk,tw	赀	@rare
+e	gov,hk,tw	资	投资 资料 资源
+e	gov,hk,tw	跷	跷起 跷跷板
+e	gov,hk,tw	跼	@rare
+e	gov,hk,tw	輌	@rare
+e	gov,hk,tw	輓	挽联 挽歌
+e	gov,hk,tw	輛	车辆 那辆 一辆车
+e	gov,hk,tw	辆	车辆 那辆 一辆车
+e	gov,hk,tw	辉	辉煌 光辉 李登辉
+e	gov,hk,tw	辟	复辟
+e	gov,hk,tw	辦	办法 办公
+e	gov,hk,tw	辨	分辨 辨别
+e	gov,hk,tw	辩	辩论 答辩 辩护
+e	gov,hk,tw	辫	辫子 发辫 小辫儿
+e	gov,hk,tw	辮	辫子
+e	gov,hk,tw	辯	辩论 争辩
+e	gov,hk,tw	迳	迳自
+e	gov,hk,tw	迴	巡回 迂回
+e	gov,hk,tw	退	退步 后退
+e	gov,hk,tw	适	南宫适 @name
+e	gov,hk,tw	逕	@rare
+e	gov,hk,tw	逰	@rare
+e	gov,hk,tw	週	周末 下周
+e	gov,hk,tw	逼	逼近 逼真 逼迫
+e	gov,hk,tw	遊	旅游 游戏
+e	gov,hk,tw	適	适合 舒适
+e	gov,hk,tw	避	避免 回避 避孕
+e	gov,hk,tw	郁	馥郁 浓郁
+e	gov,hk,tw	酖	@rare
+e	gov,hk,tw	酦	@rare
+e	gov,hk,tw	醗	@rare
+e	gov,hk,tw	醜	丑陋 丑闻
+e	gov,hk,tw	醱	@rare
+e	gov,hk,tw	采	神采 风采
+e	gov,hk,tw	里	公里 故里
+e	gov,hk,tw	野	野外 田野
+e	gov,hk,tw	釐	厘清 七厘 厘定
+e	gov,hk,tw	釦	纽扣
+e	gov,hk,tw	釬	@rare
+e	gov,hk,tw	鈁	@rare
+e	gov,hk,tw	鈅	@rare
+e	gov,hk,tw	鉅	巨款 巨著
+e	gov,hk,tw	鉆	@rare
+e	gov,hk,tw	鉏	@rare
+e	gov,hk,tw	鉳	@rare
+e	gov,hk,tw	鋤	锄头 锄草 锄奸
+e	gov,hk,tw	錄	记录 录音
+e	gov,hk,tw	錇	@rare
+e	gov,hk,tw	錶	手表 怀表
+e	gov,hk,tw	錼	@rare
+e	gov,hk,tw	鍅	@rare
+e	gov,hk,tw	鍊	锻炼
+e	gov,hk,tw	鍼	针灸
+e	gov,hk,tw	鍾	钟情 钟爱
+e	gov,hk,tw	鎗	@rare
+e	gov,hk,tw	鎲	@rare
+e	gov,hk,tw	鎿	@rare
+e	gov,hk,tw	鏇	@rare
+e	gov,hk,tw	鏈	链条 锁链
+e	gov,hk,tw	鏚	@rare
+e	gov,hk,tw	鏟	铲子 铲土 铲出
+e	gov,hk,tw	鐘	时钟 分钟
+e	gov,hk,tw	鐝	@rare
+e	gov,hk,tw	鑪	@rare
+e	gov,hk,tw	鑰	钥匙 钥匙圈 钥匙孔
+e	gov,hk,tw	鑽	钻石 钻研
+e	gov,hk,tw	钁	@rare
+e	gov,hk,tw	钂	@rare
+e	gov,hk,tw	针	针对 方针 针织
+e	gov,hk,tw	钜	@rare
+e	gov,hk,tw	钟	分钟 时钟 钟表
+e	gov,hk,tw	链	项链 拉链 链子
+e	gov,hk,tw	锄	锄头 锄草 锄奸
+e	gov,hk,tw	锺	锺情
+e	gov,hk,tw	镢	@rare
+e	gov,hk,tw	閑	休闲 闲置
+e	gov,hk,tw	間	时间 之间 空间
+e	gov,hk,tw	閣	内阁 阁下 阁楼
+e	gov,hk,tw	閤	@rare
+e	gov,hk,tw	閧	@rare
+e	gov,hk,tw	闆	老板
+e	gov,hk,tw	闇	@rare
+e	gov,hk,tw	闢	开辟 精辟
+e	gov,hk,tw	闲	休闲 闲置 悠闲
+e	gov,hk,tw	间	时间 中间
+e	gov,hk,tw	阁	内阁 阁下 阁楼
+e	gov,hk,tw	阪	大阪 阪神 京阪
+e	gov,hk,tw	阯	@rare
+e	gov,hk,tw	隘	狭隘
+e	gov,hk,tw	隶	@rare
+e	gov,hk,tw	隸	隶书 奴隶 隶属
+e	gov,hk,tw	隻	船只 一只
+e	gov,hk,tw	雅	高雅 文雅
+e	gov,hk,tw	雕	雕刻 雕像
+e	gov,hk,tw	雠	寇雠
+e	gov,hk,tw	雲	白云 云南
+e	gov,hk,tw	霉	倒霉 霉运
+e	gov,hk,tw	霓	霓虹 云霓 霓虹灯
+e	gov,hk,tw	霾	阴霾
+e	gov,hk,tw	面	方面 见面
+e	gov,hk,tw	靦	@rare
+e	gov,hk,tw	鞝	@rare
+e	gov,hk,tw	鞦	秋千
+e	gov,hk,tw	韆	秋千
+e	gov,hk,tw	須	必须 须要
+e	gov,hk,tw	頫	赵孟頫
+e	gov,hk,tw	頽	颓废
+e	gov,hk,tw	願	愿意 志愿
+e	gov,hk,tw	颓	颓废 颓唐 颓败
+e	gov,hk,tw	颱	台风
+e	gov,hk,tw	颳	刮风
+e	gov,hk,tw	颺	@rare
+e	gov,hk,tw	飏	@rare
+e	gov,hk,tw	飢	饥饿 如饥似渴
+e	gov,hk,tw	餘	剩余 其余
+e	gov,hk,tw	餬	糊口
+e	gov,hk,tw	餵	喂养 喂奶
+e	gov,hk,tw	饑	饥荒
+e	gov,hk,tw	馁	气馁 冻馁
+e	gov,hk,tw	馔	肴馔
+e	gov,hk,tw	驩	@rare
+e	gov,hk,tw	驱	驱动 先驱 驱逐
+e	gov,hk,tw	髒	肮脏 脏话
+e	gov,hk,tw	髣	@rare
+e	gov,hk,tw	髮	头发 理发
+e	gov,hk,tw	髴	@rare
+e	gov,hk,tw	鬆	轻松 放松
+e	gov,hk,tw	鬍	胡须 胡子
+e	gov,hk,tw	鬚	胡须 触须
+e	gov,hk,tw	鬥	战斗 奋斗
+e	gov,hk,tw	鬨	起哄 哄堂大笑
+e	gov,hk,tw	鬱	忧郁 抑郁
+e	gov,hk,tw	鳝	@rare
+e	gov,hk,tw	鵰	射雕
+e	gov,hk,tw	鸩	@rare
+e	gov,hk,tw	鹵	卤素 卤莽
+e	gov,hk,tw	鹹	咸水 咸鱼
+e	gov,hk,tw	鹼	碱性
+e	gov,hk,tw	麪	面条 面粉
+e	gov,hk,tw	麯	酒曲
+e	hk,tw	麴	酒曲
+e	gov	麴	@surname
+e	gov,hk,tw	麵	面条 面粉
+e	gov,hk,tw	麹	@rare
+e	gov,hk,tw	麽	@rare
+e	gov,hk,tw	黨	政党 党员
+e	gov,hk,tw	黴	霉菌 青霉素
+e	gov,hk,tw	鼍	@rare
+e	gov,hk,tw	鼕	冬冬
+e	gov,hk,tw	齣	一出戏
+e	gov,hk,tw	𠒋	@rare
+e	gov,hk,tw	𠰸	@rare
+e	gov,hk,tw	𡐨	@rare
+e	gov,hk,tw	𥲻	@rare
+e	gov,hk,tw	𦊱	@rare
+e	gov,hk,tw	𪟝	@rare
+e	gov,hk,tw	𪨗	@rare
+e	gov,hk,tw	𪨷	@rare
+e	gov,hk,tw	𫏋	@rare
+e	gov,hk,tw	𫖯	@rare
+e	gov,hk,tw	𫫇	@rare
+e	gov,hk,tw	𬞟	@rare
+e	gov,hk,tw	𬬻	@rare
 e	jp	㐹	@rare
 e	jp	㑶	@rare
 e	jp	丑	@rare
@@ -5235,3 +5194,852 @@ e	jp	曆	@rare
 e	jp	歷	@rare
 e	jp	惡	@rare
 e	jp	倂	@rare
+# The Traditional of the mainland: names as the notes of its official list (appendix 1) have them.
+e	gov	乃	乃至 乃是
+e	gov	仝	@name
+e	gov	劄	目劄
+e	gov	升	上升 升高
+e	gov	同	相同 共同
+e	gov	和	和平 和谐
+e	gov	哲	哲学 哲理
+e	gov	喆	@name
+e	gov	坤	乾坤
+e	gov	堃	@name
+e	gov	奔	奔跑 奔波
+e	gov	專	专业 专题
+e	gov	弁	马弁 武弁
+e	gov	札	书札 札记
+e	gov	机	@rare
+e	gov	村	村庄 农村
+e	gov	椀	橡椀
+e	gov	機	机会 飞机
+e	gov	溪	小溪 溪水
+e	gov	潔	清洁 整洁
+e	gov	犇	@name
+e	gov	碗	饭碗 茶碗
+e	gov	祕	@name
+e	gov	秘	秘密 神秘
+e	gov	筦	@name
+e	gov	管	管理 保管
+e	gov	絜	@name
+e	gov	綫	路线 线索
+e	gov	線	@surname
+e	gov	耑	@name
+e	gov	谿	@name
+e	gov	迺	@name
+e	gov	邨	@name
+e	gov	陞	@name
+e	gov	龢	@name
+# Simplified Chinese, on rows of its own: said as its readers know the words, not as the Traditional forms are used.
+c	s	偪 逼	逼
+c	s	剩 賸	剩
+c	s	勑 敕	敕
+c	s	厓 崖	崖
+c	s	叡 睿	睿
+c	s	喧 諠	喧
+c	s	坿 附	附
+c	s	埜 野	野
+c	s	婪 惏	婪
+c	s	媿 愧	愧
+c	s	宴 讌	宴
+c	s	寘 置	置
+c	s	岳 嶽	岳
+c	s	并 竝	并
+c	s	庵 菴	庵
+c	s	德 惪	德
+c	s	慎 昚	慎
+c	s	拏 拿 挐	拿
+c	s	旂 旗	旗
+c	s	映 暎	映
+c	s	枏 楠	楠
+c	s	楥 楦	楦
+c	s	橤 蕊	蕊
+c	s	汎 泛	泛
+c	s	沾 霑	沾
+c	s	泪 淚	泪
+c	s	浚 濬	浚
+c	s	燿 耀	耀
+c	s	畊 耕	耕
+c	s	稚 稺	稚
+c	s	笋 筍	笋
+c	s	策 筴	策
+c	s	臝 裸	裸
+c	s	薯 藷	薯
+c	s	袒 襢	袒
+c	s	踰 逾	逾
+c	s	遁 遯	遁
+c	s	鞲 韝	鞲
+c	s	麐 麟	麟
+e	s	㐹	@rare
+e	s	㑶	@rare
+e	s	㑺	@rare
+e	s	㧱	@rare
+e	s	䀋	@rare
+e	s	䊀	@rare
+e	s	䘏	@rare
+e	s	䜣	@name
+e	s	䦆	䦆头
+e	s	䩄	@rare
+e	s	万	千万 万一
+e	s	丑	丑陋 小丑
+e	s	专	专业 专题 专家
+e	s	並	并且 并非
+e	s	丫	丫头 枝丫
+e	s	丰	丰富 丰收
+e	s	乃	乃至 乃是
+e	s	么	什么 怎么
+e	s	乾	乾坤 乾隆
+e	s	了	了解 明了
+e	s	于	关于 对于
+e	s	云	白云 乌云
+e	s	仆	仆人 公仆
+e	s	仇	仇恨 复仇 报仇
+e	s	仑	昆仑 加仑 拿破仑
+e	s	仝	@name
+e	s	价	价格 评价
+e	s	仿	仿佛 模仿
+e	s	伕	车夫
+e	s	伙	伙伴 合伙
+e	s	佈	布景 布置
+e	s	佔	占有 占领
+e	s	余	剩余 业余
+e	s	佛	仿佛 佛教
+e	s	你	你们
+e	s	佣	佣金
+e	s	併	合并 吞并
+e	s	侖	加仑 库仑 昆仑
+e	s	侥	侥幸
+e	s	侷	局促
+e	s	係	关系 系数
+e	s	俊	英俊
+e	s	俛	@rare
+e	s	俬	@rare
+e	s	修	修理 装修
+e	s	俯	俯视 俯瞰
+e	s	俱	俱全 面面俱到
+e	s	倏	倏地 倏然 倏忽
+e	s	倖	侥幸
+e	s	借	借口 凭借
+e	s	倦	困倦 厌倦 疲倦
+e	s	假	放假 虚假
+e	s	偪	@rare
+e	s	偷	小偷 偷偷
+e	s	傑	杰出 豪杰
+e	s	傢	家伙
+e	s	傭	雇佣
+e	s	像	好像 画像
+e	s	僕	仆人 公仆
+e	s	僵	僵硬 僵局
+e	s	價	价格 价值
+e	s	儇	@rare
+e	s	儌	@rare
+e	s	儗	@rare
+e	s	儘	尽管 尽量
+e	s	儵	@rare
+e	s	儿	儿童 女儿
+e	s	兇	@rare
+e	s	克	克服 克扣
+e	s	兒	儿童 儿子 女儿
+e	s	党	政党 党员
+e	s	具	工具 玩具
+e	s	冑	甲胄
+e	s	冢	荒冢
+e	s	冬	冬天 冬季
+e	s	冲	冲洗 冲突
+e	s	凄	凄凉 凄惨
+e	s	准	标准 批准
+e	s	凋	凋谢 凋零
+e	s	凌	凌晨 欺凌
+e	s	几	几个 几乎
+e	s	凶	凶杀 凶手 凶猛
+e	s	出	出现 出版
+e	s	划	计划 划船
+e	s	別	特别 别人
+e	s	别	特别 别人
+e	s	刮	刮风 搜刮
+e	s	制	制度 制造
+e	s	券	证券 债券 点券
+e	s	剃	剃刀 剃度 剃发
+e	s	剋	挨剋
+e	s	剷	铲除 铲平
+e	s	剹	@rare
+e	s	劃	规划 策划
+e	s	劄	目劄
+e	s	办	办公 办法 办理
+e	s	勉	勉强 勉励
+e	s	勝	胜利 战胜 名胜
+e	s	勣	@rare
+e	s	匯	外汇 汇款
+e	s	匹	一匹 马匹
+e	s	千	千年 千里
+e	s	升	上升 升高
+e	s	卜	占卜 卜卦
+e	s	占	占领 占用
+e	s	卷	试卷 卷入
+e	s	厂	工厂 厂房
+e	s	厄	厄运
+e	s	厓	@rare
+e	s	厘	厘米 厘清
+e	s	參	参加 参考
+e	s	叔	叔叔 大叔
+e	s	叚	@name
+e	s	只	只有 只要
+e	s	台	平台 舞台
+e	s	叶	树叶 茶叶
+e	s	吁	呼吁 长吁短叹
+e	s	合	合作 综合
+e	s	吊	吊桥 上吊
+e	s	同	相同 共同
+e	s	后	以后 皇后
+e	s	向	方向 走向
+e	s	吒	哪吒
+e	s	呆	发呆 痴呆
+e	s	周	周围 每周
+e	s	和	和平 和谐
+e	s	咤	叱咤
+e	s	咨	咨询 咨文
+e	s	咸	咸水 咸菜
+e	s	咽	咽喉 哽咽
+e	s	哄	哄抬 哄骗
+e	s	哗	喧哗 哗啦 哗哗
+e	s	哩	哩哩啦啦
+e	s	哲	哲学 哲理
+e	s	唸	念书
+e	s	啑	@rare
+e	s	喂	喂养 喂奶
+e	s	喆	@name
+e	s	喋	喋喋不休
+e	s	嘗	未尝 尝试
+e	s	噁	恶心
+e	s	噹	叮当 当啷
+e	s	嚐	品尝 先尝
+e	s	嚥	吞咽 咽气
+e	s	嚮	向导 向往
+e	s	囌	噜苏
+e	s	回	回家 回答
+e	s	困	困难 贫困
+e	s	團	团体 集团
+e	s	圹	@rare
+e	s	址	地址 网址 遗址
+e	s	坂	山坂
+e	s	坏	损坏 好坏
+e	s	坐	坐下 静坐
+e	s	坤	乾坤 坤包
+e	s	坯	毛坯 土坯
+e	s	埰	@rare
+e	s	堃	@name
+e	s	塗	涂料 涂抹
+e	s	塜	@rare
+e	s	壇	论坛 花坛
+e	s	壞	破坏 坏死 损坏
+e	s	复	答复 恢复
+e	s	夥	获益甚夥
+e	s	夫	丈夫 大夫
+e	s	夸	夸张 夸奖
+e	s	夹	夹子 夹袄
+e	s	夾	夹子 皮夹
+e	s	奔	奔跑 奔波
+e	s	奶	牛奶
+e	s	奸	奸商 汉奸
+e	s	姜	生姜 姜片
+e	s	姧	@rare
+e	s	姫	虞姬 姬妾 骊姬
+e	s	姬	虞姬 姬妾 骊姬
+e	s	娘	姑娘 新娘
+e	s	嫋	袅娜
+e	s	嬢	@rare
+e	s	嬾	@rare
+e	s	孃	@rare
+e	s	宁	安宁 宁静
+e	s	它	其它 它们
+e	s	实	实施 实现 其实
+e	s	家	家庭 国家
+e	s	寀	@rare
+e	s	寔	@rare
+e	s	寧	宁静 安宁
+e	s	尸	尸体 死尸
+e	s	局	局部 邮局
+e	s	屍	尸体 僵尸
+e	s	岩	岩石 岩洞
+e	s	峡	海峡 峡谷
+e	s	崐	@rare
+e	s	崑	昆仑 昆曲
+e	s	崖	悬崖 断崖 山崖
+e	s	崘	@rare
+e	s	崙	昆仑 拿破仑 美仑
+e	s	崤	崤山
+e	s	嵒	@rare
+e	s	巌	@rare
+e	s	巗	@rare
+e	s	巨	巨大 巨人
+e	s	巷	小巷 巷子
+e	s	布	布料 宣布
+e	s	帘	窗帘 门帘
+e	s	席	主席 出席
+e	s	干	晾干 树干 干燥 干涉
+e	s	并	并且 合并
+e	s	幸	幸福 荣幸
+e	s	幹	骨干 干活
+e	s	幺	老幺 幺妹
+e	s	幾	几个 几乎
+e	s	广	广告 宽广
+e	s	座	座位 讲座
+e	s	庵	尼姑庵
+e	s	廕	@rare
+e	s	廠	工厂 厂房
+e	s	廣	广告 广东 广州
+e	s	弄	弄堂 里弄
+e	s	弊	作弊 弊端
+e	s	弔	吊唁 吊丧
+e	s	彆	别扭
+e	s	彌	弥补 弥漫
+e	s	彔	@rare
+e	s	彙	词汇 字汇
+e	s	彩	彩色 精彩
+e	s	彫	雕刻 雕像
+e	s	彷	仿佛 彷徨
+e	s	彿	仿佛
+e	s	征	特征 征求
+e	s	径	路径 直径
+e	s	待	等待 待遇
+e	s	後	最后 以后
+e	s	徑	途径 直径
+e	s	御	防御 御用
+e	s	復	恢复 复兴
+e	s	徵	宫商角徵羽
+e	s	志	杂志 志愿
+e	s	念	纪念 观念
+e	s	恤	体恤 抚恤
+e	s	恶	恶心 厌恶
+e	s	悽	凄惨
+e	s	惡	邪恶 恶劣
+e	s	愈	痊愈 愈合
+e	s	愉	愉快 愉悦 不愉快
+e	s	愿	愿意 心愿
+e	s	慄	战栗 不寒而栗
+e	s	慼	哀戚 忧戚
+e	s	慽	哀戚
+e	s	慾	食欲 欲望
+e	s	懒	懒人 懒惰 偷懒
+e	s	懞	@rare
+e	s	戚	亲戚 外戚
+e	s	戮	杀戮 屠戮 戮力
+e	s	扇	电扇 风扇
+e	s	才	人才 天才
+e	s	扎	包扎 扎针
+e	s	托	委托 托盘
+e	s	扞	扞格
+e	s	扣	纽扣 扣除
+e	s	扬	飞扬 宣扬
+e	s	折	挫折 骨折
+e	s	抵	抵达 抵抗
+e	s	拐	拐弯 拐角 拐骗
+e	s	拓	拓片 开拓
+e	s	拟	虚拟 模拟 拟定
+e	s	拿	拿到 拿走
+e	s	挂	悬挂 挂号
+e	s	挡	阻挡 挡住 抵挡
+e	s	挨	挨近 挨打
+e	s	挽	挽回 挽救
+e	s	捄	@rare
+e	s	捆	捆绑 捆住
+e	s	捍	捍卫
+e	s	捣	捣乱 捣毁 捣蛋
+e	s	捨	舍弃 割舍
+e	s	据	根据 拮据
+e	s	捱	@rare
+e	s	捲	卷走 卷尺
+e	s	捶	捶打 捶背 捶胸
+e	s	掛	悬挂 挂钩 挂号
+e	s	採	采用 采访
+e	s	揚	扬州 宣扬 飞扬
+e	s	揹	@rare
+e	s	搉	@rare
+e	s	搜	搜集 搜查
+e	s	搧	@rare
+e	s	搨	@rare
+e	s	摺	折扇 存折
+e	s	撰	撰写 撰文
+e	s	據	根据 证据
+e	s	擣	@rare
+e	s	擺	摇摆 摆设
+e	s	攩	@rare
+e	s	救	救助 救急 救援
+e	s	斃	击毙 枪毙 毙命
+e	s	斗	战斗 北斗
+e	s	斤	公斤 一斤 斤量
+e	s	斫	@rare
+e	s	斮	@rare
+e	s	斲	@rare
+e	s	斵	@rare
+e	s	於	@surname
+e	s	旋	旋转 凯旋
+e	s	昆	昆仑 昆曲 昆虫
+e	s	昇	@name
+e	s	晻	@rare
+e	s	暗	黑暗 暗示
+e	s	暠	@rare
+e	s	曆	日历 农历
+e	s	曏	@rare
+e	s	曲	酒曲 歌曲
+e	s	札	书札 札记
+e	s	朮	白术 苍术
+e	s	术	技术 手术
+e	s	朱	朱红 朱砂
+e	s	朴	朴素 纯朴
+e	s	杆	栏杆 旗杆
+e	s	村	村庄 农村
+e	s	杠	杠杆 杠铃
+e	s	杰	杰出 豪杰
+e	s	松	轻松 松树
+e	s	板	地板 老板
+e	s	极	积极 极限
+e	s	枒	@rare
+e	s	枪	枪手 手枪 开枪
+e	s	枱	台灯 台布
+e	s	枴	拐杖
+e	s	柜	柜台 衣柜
+e	s	柺	@rare
+e	s	栗	栗子 战栗
+e	s	桀	夏桀
+e	s	桠	五桠果科
+e	s	桿	笔杆 枪杆
+e	s	椀	橡椀
+e	s	椏	枝桠
+e	s	極	积极 极大 极限
+e	s	榦	@rare
+e	s	榷	商榷
+e	s	槌	鼓槌 棒槌
+e	s	槍	手枪 步枪
+e	s	槓	杠杆 抬杠
+e	s	樸	朴素 纯朴
+e	s	檗	黄檗
+e	s	檯	台灯 台布
+e	s	櫃	柜台 衣柜
+e	s	欠	拖欠 欠债
+e	s	欢	欢迎 喜欢 欢乐
+e	s	欣	欣赏 欣慰
+e	s	欲	食欲 欲望
+e	s	歷	历史 经历
+e	s	殭	僵尸
+e	s	殴	殴打 群殴 围殴
+e	s	毀	毁灭 摧毁
+e	s	毁	毁灭 摧毁 销毁
+e	s	毙	击毙 枪毙 毙命
+e	s	氂	@rare
+e	s	气	天气 空气
+e	s	氣	天气 空气 电气
+e	s	氾	@surname
+e	s	汎	@rare
+e	s	沄	@rare
+e	s	沈	沈阳 沈括
+e	s	沉	沉重 沉没
+e	s	沖	冲洗 冲淡
+e	s	泛	广泛 泛滥
+e	s	注	注意 注射
+e	s	泪	眼泪 泪水 流泪
+e	s	洁	清洁 整洁
+e	s	涂	涂料 糊涂
+e	s	涙	眼泪 泪水 流泪
+e	s	涯	生涯 天涯
+e	s	淀	沉淀 淀粉
+e	s	淆	混淆
+e	s	淒	凄凉
+e	s	淚	眼泪 泪水 流泪
+e	s	淩	@rare
+e	s	淼	@name
+e	s	游	游泳 上游
+e	s	渺	渺茫 渺小 渺渺
+e	s	準	标准 准确
+e	s	溪	小溪 溪水
+e	s	滙	汇丰 百老汇
+e	s	滷	卤味 卤肉
+e	s	漓	淋漓
+e	s	澂	@name
+e	s	澄	澄清 澄澈
+e	s	澐	@rare
+e	s	澱	沉淀 淀粉
+e	s	濛	迷蒙 蒙蒙细雨
+e	s	瀋	沈阳
+e	s	瀰	弥漫
+e	s	灕	漓江
+e	s	炉	出炉 锅炉 香炉
+e	s	炮	炮制 大炮
+e	s	炼	锻炼 修炼 冶炼
+e	s	烟	香烟 烟雾
+e	s	焊	焊接 电焊 焊锡
+e	s	焰	火焰 焰火 烈焰
+e	s	煇	@rare
+e	s	煉	提炼 炼钢
+e	s	煙	烟火 烟雾
+e	s	熏	熏陶
+e	s	熖	@rare
+e	s	燬	烧毁 焚毁
+e	s	燻	烟熏
+e	s	爐	出炉 锅炉 香炉
+e	s	牠	@rare
+e	s	牦	牦牛
+e	s	牴	抵触
+e	s	犇	@name
+e	s	狭	狭窄
+e	s	狷	狂狷 狷介
+e	s	狸	狐狸 狸猫 狐狸精
+e	s	獲	获得 获奖
+e	s	玩	玩具 玩家 好玩
+e	s	琼	琼脂 琼浆
+e	s	璇	璇玑 天璇
+e	s	瓣	花瓣
+e	s	甦	@name
+e	s	甯	@surname
+e	s	畫	图画 漫画
+e	s	當	当然 应当
+e	s	疋	布匹
+e	s	症	症状 重症
+e	s	瘉	@rare
+e	s	癒	痊愈 治愈
+e	s	癥	症结
+e	s	發	发现 出发
+e	s	皓	皓月
+e	s	盐	食盐 盐水
+e	s	盡	尽头 尽心
+e	s	盪	震荡 动荡
+e	s	眺	眺望 远眺
+e	s	着	看着 沿着
+e	s	睏	困倦
+e	s	睚	睚眦
+e	s	瞭	瞭望 瞭望台
+e	s	矇	蒙骗 蒙混
+e	s	矿	煤矿 矿长 矿产
+e	s	砲	大炮 炮弹
+e	s	硃	朱砂
+e	s	确	确定 正确
+e	s	硷	@rare
+e	s	碗	饭碗 茶碗
+e	s	確	确定 正确
+e	s	礆	@rare
+e	s	祇	神祇 地祇
+e	s	祕	@name
+e	s	禦	防御 抵御
+e	s	禧	慈禧 新禧 恭禧
+e	s	私	私人 自私
+e	s	秋	秋天 春秋
+e	s	种	种子 各种
+e	s	秘	秘密 神秘
+e	s	秫	@rare
+e	s	種	种子 各种
+e	s	穀	谷物 五谷
+e	s	穗	稻穗 麦穗
+e	s	穫	收获
+e	s	笵	@rare
+e	s	筋	筋斗 抽筋
+e	s	筑	建筑 修筑
+e	s	筦	@name
+e	s	管	管理 保管
+e	s	範	范围 模范
+e	s	築	建筑 修筑
+e	s	簽	签名 签字
+e	s	簾	窗帘 眼帘
+e	s	籤	牙签 抽签
+e	s	籲	呼吁
+e	s	粳	粳米 粳稻
+e	s	糊	糊涂 模糊
+e	s	糠	米糠
+e	s	糰	饭团
+e	s	系	系统 关系
+e	s	紥	包扎
+e	s	紮	包扎 扎营
+e	s	累	积累 劳累
+e	s	絜	@name
+e	s	綑	捆绑
+e	s	綵	张灯结彩
+e	s	緑	绿色 绿化 绿茶
+e	s	緔	@rare
+e	s	緻	细致 精致
+e	s	縴	纤夫 拉纤
+e	s	績	成绩 业绩 绩效
+e	s	繐	@rare
+e	s	繙	@rare
+e	s	繫	联系 维系
+e	s	纂	编纂 纂修
+e	s	纍	罪恶累累 果实累累
+e	s	纔	刚才 方才
+e	s	纖	纤维 纤细
+e	s	线	无线 热线 线路
+e	s	绩	成绩 业绩 绩效
+e	s	绿	绿色 碧绿
+e	s	缐	@surname
+e	s	缺	缺乏 欠缺
+e	s	罈	酒坛
+e	s	罎	酒坛
+e	s	罣	@rare
+e	s	羴	@rare
+e	s	翫	@rare
+e	s	翻	翻译 翻唱 推翻
+e	s	耑	@name
+e	s	耡	@rare
+e	s	聡	聪明 聪颖 刘聪
+e	s	聪	聪明 聪颖 刘聪
+e	s	聰	聪明 聪颖 刘聪
+e	s	肴	菜肴 佳肴 酒肴
+e	s	胄	贵胄 甲胄
+e	s	背	背景 后背
+e	s	胜	胜利 名胜
+e	s	胡	胡子 胡乱
+e	s	脩	束脩
+e	s	腊	腊月 腊肉
+e	s	腼	腼腆
+e	s	膻	膻味 腥膻
+e	s	臘	腊月 腊肉
+e	s	臟	心脏 内脏
+e	s	致	导致 细致
+e	s	臺	舞台 台湾
+e	s	舍	宿舍 舍弃
+e	s	艺	艺术 工艺 文艺
+e	s	芸	芸芸众生
+e	s	苏	苏醒 复苏
+e	s	苔	海苔 青苔 舌苔
+e	s	苹	苹果 苹果树
+e	s	范	范围 模范
+e	s	荍	@rare
+e	s	荐	推荐 举荐
+e	s	荞	荞麦
+e	s	菉	@name
+e	s	菸	香烟 烟草
+e	s	菽	菽麦
+e	s	萬	万里 千万
+e	s	葉	茶叶 红叶
+e	s	著	著作 著名
+e	s	蒐	春蒐
+e	s	蒙	蒙古 蒙受
+e	s	蓆	草席
+e	s	蓭	@rare
+e	s	蔑	蔑视 轻蔑
+e	s	蔔	萝卜
+e	s	蔘	人参
+e	s	蔭	树荫
+e	s	蕓	@rare
+e	s	蕩	放荡 坦荡
+e	s	薑	生姜 姜片
+e	s	薙	@rare
+e	s	薦	推荐 举荐
+e	s	薰	薰衣草
+e	s	薹	菜薹 菜苔
+e	s	藉	狼藉 慰藉
+e	s	藝	艺术 文艺
+e	s	蘇	苏州 江苏
+e	s	蘋	苹果
+e	s	蘗	@rare
+e	s	虫	昆虫 害虫
+e	s	蚝	蚝油
+e	s	蜡	蜡烛 蜡笔
+e	s	蜺	@rare
+e	s	蟲	昆虫 害虫
+e	s	蠔	蚝油
+e	s	蠟	蜡烛 蜡笔
+e	s	衊	污蔑 诬蔑
+e	s	術	技术 艺术
+e	s	衕	胡同
+e	s	衚	胡同
+e	s	衝	冲突 冲动
+e	s	表	表现 手表
+e	s	衹	只有 只要
+e	s	袅	袅娜
+e	s	袴	内裤 裤子 短裤
+e	s	袷	袷袢
+e	s	裊	@rare
+e	s	裏	里面 心里
+e	s	裡	里面 心里
+e	s	裤	内裤 裤子 短裤
+e	s	製	制造 制作
+e	s	複	复杂 重复
+e	s	褭	@rare
+e	s	襬	下摆
+e	s	覆	覆盖 颠覆
+e	s	覜	@rare
+e	s	觝	@rare
+e	s	託	委托 拜托
+e	s	訢	@rare
+e	s	註	注册 备注 注释
+e	s	誇	夸张 夸奖
+e	s	誌	杂志 日志
+e	s	諮	咨询
+e	s	譔	@rare
+e	s	譭	诋毁
+e	s	讚	称赞 赞美
+e	s	谘	咨询
+e	s	谙	熟谙
+e	s	谷	山谷 谷物
+e	s	谿	@name
+e	s	豐	丰富 丰收
+e	s	象	现象 大象
+e	s	貲	@rare
+e	s	資	投资 资料 资源
+e	s	賉	@rare
+e	s	賙	@rare
+e	s	贊	赞成 赞助
+e	s	赀	所费不赀
+e	s	资	资金 投资
+e	s	跷	跷起 跷跷板
+e	s	跼	@rare
+e	s	輌	@rare
+e	s	輓	挽联 挽歌
+e	s	輛	车辆 那辆 一辆车
+e	s	辆	车辆 那辆 一辆车
+e	s	辉	辉煌 光辉 李登辉
+e	s	辟	开辟 复辟
+e	s	辦	办法 办公
+e	s	辨	分辨 辨别
+e	s	辩	辩论 答辩 辩护
+e	s	辫	辫子 发辫 小辫儿
+e	s	辮	辫子
+e	s	辯	辩论 争辩
+e	s	迳	@name
+e	s	迴	巡回 迂回
+e	s	迺	@name
+e	s	退	退步 后退
+e	s	适	适合 舒适
+e	s	逕	@rare
+e	s	逰	@rare
+e	s	週	周末 下周
+e	s	逼	逼近 逼真 逼迫
+e	s	遊	旅游 游戏
+e	s	適	适合 舒适
+e	s	避	避免 回避 避孕
+e	s	邨	@name
+e	s	郁	忧郁 浓郁
+e	s	酖	@rare
+e	s	酦	@rare
+e	s	醗	@rare
+e	s	醜	丑陋 丑闻
+e	s	醱	@rare
+e	s	采	采用 风采
+e	s	里	公里 里面
+e	s	野	野外 田野
+e	s	釐	@name
+e	s	釦	纽扣
+e	s	釬	@rare
+e	s	鈁	@rare
+e	s	鈅	@rare
+e	s	鉅	巨款 巨著
+e	s	鉆	@rare
+e	s	鉏	@rare
+e	s	鉳	@rare
+e	s	鋤	锄头 锄草 锄奸
+e	s	錄	记录 录音
+e	s	錇	@rare
+e	s	錶	手表 怀表
+e	s	錼	@rare
+e	s	鍅	@rare
+e	s	鍊	锻炼
+e	s	鍼	针灸
+e	s	鍾	钟情 钟爱
+e	s	鎗	@rare
+e	s	鎲	@rare
+e	s	鎿	@rare
+e	s	鏇	@rare
+e	s	鏈	链条 锁链
+e	s	鏚	@rare
+e	s	鏟	铲子 铲土 铲出
+e	s	鐘	时钟 分钟
+e	s	鐝	@rare
+e	s	鑪	@rare
+e	s	鑰	钥匙 钥匙圈 钥匙孔
+e	s	鑽	钻石 钻研
+e	s	钁	@rare
+e	s	钂	@rare
+e	s	针	针灸 针对
+e	s	钜	@name
+e	s	钟	钟爱 钟表
+e	s	链	项链 拉链 链子
+e	s	锄	锄头 锄草 锄奸
+e	s	锺	@name
+e	s	镢	镢头
+e	s	閑	休闲 闲置
+e	s	間	时间 之间 空间
+e	s	閣	内阁 阁下 阁楼
+e	s	閤	@rare
+e	s	閧	@rare
+e	s	闆	老板
+e	s	闇	@rare
+e	s	闢	开辟 精辟
+e	s	闲	休闲 闲置 悠闲
+e	s	间	时间 中间
+e	s	阁	内阁 阁下 阁楼
+e	s	阪	大阪
+e	s	阯	@rare
+e	s	陞	@name
+e	s	隘	狭隘
+e	s	隶	奴隶 隶书
+e	s	隸	隶书 奴隶 隶属
+e	s	隻	船只 一只
+e	s	雅	高雅 文雅
+e	s	雕	雕刻 雕像
+e	s	雠	校雠 仇雠
+e	s	雲	白云 云南
+e	s	霉	倒霉 霉运
+e	s	霓	霓虹 云霓 霓虹灯
+e	s	霾	阴霾
+e	s	面	方面 面条
+e	s	靦	@rare
+e	s	鞝	@rare
+e	s	鞦	秋千
+e	s	韆	秋千
+e	s	須	必须 须要
+e	s	頫	赵孟頫
+e	s	頽	颓废
+e	s	願	愿意 志愿
+e	s	颓	颓废 颓唐 颓败
+e	s	颱	台风
+e	s	颳	刮风
+e	s	颺	@rare
+e	s	飏	@name
+e	s	飢	饥饿 如饥似渴
+e	s	餘	剩余 其余
+e	s	餬	糊口
+e	s	餵	喂养 喂奶
+e	s	饑	饥荒
+e	s	馁	气馁 冻馁
+e	s	馔	肴馔
+e	s	驩	@rare
+e	s	驱	驱动 先驱 驱逐
+e	s	髒	肮脏 脏话
+e	s	髣	@rare
+e	s	髮	头发 理发
+e	s	髴	@rare
+e	s	鬆	轻松 放松
+e	s	鬍	胡须 胡子
+e	s	鬚	胡须 触须
+e	s	鬥	战斗 奋斗
+e	s	鬨	起哄 哄堂大笑
+e	s	鬱	忧郁 抑郁
+e	s	鳝	鳝鱼 黄鳝
+e	s	鵰	射雕
+e	s	鸩	饮鸩止渴
+e	s	鹵	卤素 卤莽
+e	s	鹹	咸水 咸鱼
+e	s	鹼	碱性
+e	s	麪	面条 面粉
+e	s	麯	酒曲
+e	s	麴	酒曲
+e	s	麵	面条 面粉
+e	s	麹	@surname
+e	s	麽	@rare
+e	s	黨	政党 党员
+e	s	黴	霉菌 青霉素
+e	s	鼍	鼍龙
+e	s	鼕	冬冬
+e	s	齣	一出戏
+e	s	龢	@name
+e	s	𠒋	@rare
+e	s	𠰸	@rare
+e	s	𡐨	@rare
+e	s	𥲻	@rare
+e	s	𦊱	@rare
+e	s	𪟝	@name
+e	s	𪨗	@rare
+e	s	𪨷	@rare
+e	s	𫏋	@rare
+e	s	𫖯	@name
+e	s	𫫇	二𫫇英
+e	s	𬞟	青𬞟 白𬞟
+e	s	𬬻	元素𬬻

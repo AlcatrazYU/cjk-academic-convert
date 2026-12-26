@@ -36,7 +36,7 @@ Gazette texts that were not used to decide the forms (240,000 characters) were c
 
 ## What Has No Figure
 
-There are no figures for the Traditional Chinese of `Mainland China` or for Japanese shinjitai, because no independent official text was found to compare with.
+There are no figures for the Traditional Chinese of `Mainland China` or for Japanese shinjitai, because no independent official text was found to compare with. Conversions into Simplified Chinese, from Japanese into Traditional Chinese, and of text that mixes scripts have not been measured yet either.
 
 ---
 
@@ -76,7 +76,7 @@ There are no figures for the Traditional Chinese of `Mainland China` or for Japa
 
 ## 没有数据的部分
 
-`中国大陆`繁体和日本新字体没有测试数据，因为没有找到可以用来对照的独立的官方文本。
+`中国大陆`繁体和日本新字体没有测试数据，因为没有找到可以用来对照的独立的官方文本。繁体或日文转成简体、日文转成繁体，以及几种字体混在一起的文章，也还没有测过。
 
 ---
 
@@ -116,7 +116,7 @@ There are no figures for the Traditional Chinese of `Mainland China` or for Japa
 
 ## 数値のないもの
 
-`中国大陸`の繁体字と日本の新字体については、数値がありません。比べられる独立した公的な文書が見つからなかったためです。
+`中国大陸`の繁体字と日本の新字体については、数値がありません。比べられる独立した公的な文書が見つからなかったためです。簡体字への変換、日本語から繁体字への変換、複数の字体が混ざった文章も、まだ測定していません。
 
 ---
 
@@ -156,4 +156,4 @@ There are no figures for the Traditional Chinese of `Mainland China` or for Japa
 
 ## 수치가 없는 것
 
-`중국 대륙` 번체자와 일본 신자체는 수치가 없습니다. 비교할 만한 독립된 공식 문서를 찾지 못했기 때문입니다.
+`중국 대륙` 번체자와 일본 신자체는 수치가 없습니다. 비교할 만한 독립된 공식 문서를 찾지 못했기 때문입니다. 간체자로 바꾸는 변환, 일본어를 번체자로 바꾸는 변환, 여러 자체가 섞인 글도 아직 측정하지 않았습니다.

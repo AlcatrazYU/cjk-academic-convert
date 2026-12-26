@@ -110,9 +110,9 @@ export function fromSimplified(written: Written): Range[] {
 
 // What a conversion leaves to look over, where it stands in the note as written: the places the converter could not
 // settle; the words that `looked` holds (core/review.ts), read from the stretches written from Simplified text; and
-// the places where the converter knew another form, which those words do not cover. A place in both has the forms of
-// both.
-export function toLookOver(looked: readonly Piece[], written: Written): Piece[] {
+// the places where the converter knew another form, which those words do not cover, but for what is `settled`
+// (core/convert.ts). A place in both has the forms of both.
+export function toLookOver(looked: readonly Piece[], written: Written, settled: (place: Place) => boolean): Piece[] {
 	const undecided: Range[] = [];
 	const others = new Map<string, readonly string[]>();
 	const spans = (piece: Piece): number[] => offsets([...piece.source]).map(n => piece.from + n);
@@ -134,7 +134,7 @@ export function toLookOver(looked: readonly Piece[], written: Written): Piece[] 
 		const { from, to, chars } = now(written, piece);
 		const at = offsets(chars);
 		// How often a single character of Simplified text is wrong is measured: those words are enough.
-		const listed = (p: Place): boolean => piece.converts && p.kind !== 'rare' && (piece.script !== 's' || p.end - p.start > 1);
+		const listed = (p: Place): boolean => piece.converts && p.kind !== 'rare' && (piece.script === 's' ? p.end - p.start > 1 : !settled(p));
 		const places = piece.places.filter(p => !p.folded || listed(p)).flatMap((p): Array<Omit<Listed, 'target'>> => {
 			const form = chars.slice(p.start, p.end).join('');
 			const start = from + at[p.start];

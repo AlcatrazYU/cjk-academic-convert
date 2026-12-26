@@ -36,6 +36,8 @@ export interface UiStrings {
 		dictionary: string;
 		common: string;
 		same: string;
+		before: string;
+		today: string;
 		surname: string;
 		name: string;
 		rare: string;
@@ -155,6 +157,8 @@ const en: UiStrings = {
 		dictionary: 'used in dictionaries',
 		common: 'common form',
 		same: 'same meaning',
+		before: 'written so before 1946',
+		today: 'written so today',
 		surname: 'surname',
 		name: 'given name',
 		rare: 'rare',
@@ -240,6 +244,8 @@ const zh: UiStrings = {
 		dictionary: '词典写法',
 		common: '通行写法',
 		same: '意思相同',
+		before: '战前的写法',
+		today: '现在的写法',
 		surname: '姓氏',
 		name: '人名',
 		rare: '罕用',
@@ -325,6 +331,8 @@ const ja: UiStrings = {
 		dictionary: '辞典の表記',
 		common: '一般的な表記',
 		same: '同義',
+		before: '戦前の表記',
+		today: '現在の表記',
 		surname: '姓',
 		name: '人名',
 		rare: 'まれ',
@@ -410,6 +418,8 @@ const ko: UiStrings = {
 		dictionary: '사전 표기',
 		common: '통용 표기',
 		same: '같은 뜻',
+		before: '1946년 이전 표기',
+		today: '현재 표기',
 		surname: '성씨',
 		name: '인명',
 		rare: '드물게 쓰임',

@@ -45,6 +45,7 @@ export class Forms {
 	private readonly words: Words = new Map();
 	// Words written with other characters at the time, always or often: shown, not written, for the word is the user's.
 	private readonly then: Words = new Map();
+	private readonly before = new Set<string>();
 	// Words of Simplified text, as this target writes them; those only text with hangul has; and, in such text,
 	// characters no word settles, by where they stand.
 	private readonly simplified: Words = new Map();
@@ -62,7 +63,10 @@ export class Forms {
 			else if (kind === 'k') for (const c of from) this.kept.add(c);
 			else if (kind === 'a') this.asked.set(from, Number(to));
 			else if (kind === 'w') addWord(this.words, from, to);
-			else if (kind === 'o') addWord(this.then, from, to);
+			else if (kind === 'o') {
+				addWord(this.then, from, to);
+				this.before.add(to);
+			}
 			else if (kind === 's') addWord(this.simplified, from, to);
 			else if (kind === 'h') addWord(this.beside, from, to);
 			else if (kind === 'q') this.unsure.set(from, [Number(to.split(' ')[0]), to.split(' ').slice(1)]);
@@ -72,6 +76,11 @@ export class Forms {
 				return stands.split(',').map(stand => [stand, form]);
 			})));
 		}
+	}
+
+	// Whether it is a word as it was written before the reforms, and with other characters since.
+	wasWritten(form: string): boolean {
+		return this.before.has(form);
 	}
 
 	// The usual forms of text of the target read by.

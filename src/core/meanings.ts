@@ -10,6 +10,8 @@ export type Meaning =
 	// The same in meaning as another form given; official or dictionary: the one official writing, or a dictionary, has;
 	// common: the usual one, where the dictionary has the other (decision 113).
 	| { kind: 'official' | 'dictionary' | 'common' | 'same' }
+	// The word as it was written before the reforms of Japanese writing, and since.
+	| { kind: 'before' | 'today' }
 	// Ordinary words with the character.
 	| { kind: 'words'; char: string; words: readonly string[] }
 	// The target writes such words with another character.

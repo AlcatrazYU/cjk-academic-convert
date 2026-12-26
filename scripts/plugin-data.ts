@@ -20,6 +20,7 @@ export function dataFiles(read: ReadData): string[] {
 	for (const target of Object.keys(REVIEW) as Array<keyof typeof REVIEW>) tables.review(target);
 	for (const target of Object.keys(DERIVED) as Array<keyof typeof DERIVED>) tables.forms(target);
 	tables.meanings();
+	tables.settled('s');
 	return [...used].sort();
 }
 

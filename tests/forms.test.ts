@@ -121,6 +121,10 @@ test('what is said of a form never calls it official here, and says nothing that
 	const [ben] = said('old', '辯', '辨') as Array<Array<{ kind: string; words: string[] }>>;
 	assert.equal(ben![0]!.kind, 'words');
 	assert.ok(ben![0]!.words.every(w => w.includes('辯')));
+	// A word the reforms gave other characters: which is of today, where no words tell the two apart.
+	assert.deepEqual(said('old', '障害', '障碍'), [[{ kind: 'today' }], [{ kind: 'before' }]]);
+	assert.deepEqual(said('old', '註文', '注文'), [[{ kind: 'before' }], [{ kind: 'today' }]]);
+	assert.deepEqual(said('old', '回る', '廻る').map(m => (m as Array<{ kind: string }>)[0]!.kind), ['words', 'words']);
 });
 
 test('the words of the user dictionary are written in these forms, and as given where the user gives the form', () => {

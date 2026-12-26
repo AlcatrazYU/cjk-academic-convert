@@ -37,6 +37,24 @@ test('forms that mean the same say which one is official; others show words of t
 	assert.deepEqual(shown('tw', '體製', '體制'), ['製：製造、製作', '制：制度、限制']);
 });
 
+test('Simplified text: words its readers know, and names as the official list has them', () => {
+	assert.deepEqual(shown('s', '于', '於'), ['关于、对于', '姓氏']);
+	assert.deepEqual(shown('s', '升', '昇'), ['上升、升高', '人名']);
+	assert.deepEqual(shown('s', '同', '仝'), ['相同、共同', '人名']);
+	assert.deepEqual(shown('s', '坏', '坯'), ['损坏、好坏', '毛坯、土坯']);
+	assert.deepEqual(shown('s', '干', '乾'), ['晾干、树干', '乾坤、乾隆']);
+	assert.deepEqual(shown('s', '苹', '𬞟'), ['苹果、苹果树', '青𬞟、白𬞟']);
+	assert.deepEqual(shown('s', '岳', '嶽'), ['官方写法', '意思相同']);
+	// 附件1: 麯 is the character of 酒麯, 麴 stays in surnames and names.
+	assert.deepEqual(shown('gov', '麯', '麴'), ['酒麯', '姓氏']);
+	assert.deepEqual(shown('gov', '喆', '哲'), ['人名', '哲學、哲理']);
+	// A character of everyday Simplified words is never called rare or a name only.
+	for (const c of '儿厂喂坏广愿挂杠极柜气胜腊苹虫价隶余涂朱范姜丰后几杰于') {
+		const line = readData(MEANINGS).split('\n').find(l => l.startsWith(`e\ts\t${c}\t`));
+		assert.ok(line && !line.includes('@'), c);
+	}
+});
+
 test('a phrase means the same where the word in it that differs does', () => {
 	assert.deepEqual(shown('tw', '藉此機會', '借此機會'), ['官方写法', '意思相同']);
 	assert.deepEqual(shown('tw', '這套家具', '這套傢俱'), ['官方写法', '意思相同']);

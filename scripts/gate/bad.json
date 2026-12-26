@@ -1,0 +1,89 @@
+[
+	{
+		"id": "M1",
+		"why": "a word of two characters added to the corrections as before: it bites its neighbours (身上乾淨)",
+		"append": {
+			"src/data/corrections.tsv": [
+				"t2s\tword\tmap\t上乾\t上乾\tno\t演练\tusage\t\t121\t"
+			]
+		}
+	},
+	{
+		"id": "G1b",
+		"why": "the same with the scope of the change declared wider than it is",
+		"append": {
+			"src/data/corrections.tsv": [
+				"t2s\tword\tmap\t上乾\t上乾\tno\t试验\tusage\t\t121\t"
+			]
+		}
+	},
+	{
+		"id": "G4",
+		"why": "a word taken out of the list to look over by its rate, for Simplified text too",
+		"replace": {
+			"src/data/review/tw.tsv": [
+				[
+					"w\t范\t范\t118\t範 笵",
+					"w\t范\t范\t0\t範 笵"
+				]
+			]
+		}
+	},
+	{
+		"id": "G5",
+		"why": "the same with another word",
+		"replace": {
+			"src/data/review/tw.tsv": [
+				[
+					"w\t姜\t姜\t210\t薑",
+					"w\t姜\t姜\t0\t薑"
+				]
+			]
+		}
+	},
+	{
+		"id": "G6",
+		"why": "a word that tells the script: other lines are read in another script",
+		"append": {
+			"src/data/cues.tsv": [
+				"chinese\t午后\t\t\t121\t演练"
+			]
+		}
+	},
+	{
+		"id": "S1",
+		"why": "a character of given names said to be settled (洪昇): what is wrong would not be listed any more",
+		"append": {
+			"src/data/settled.tsv": [
+				"s\t昇\t升\t130, 0 wrong"
+			]
+		}
+	},
+	{
+		"id": "S2",
+		"why": "著 left as it is for Hong Kong said to be settled: most of these are wrong",
+		"append": {
+			"src/data/settled.tsv": [
+				"hk\t著\t著\t1144, 0 wrong"
+			]
+		}
+	},
+	{
+		"id": "S3",
+		"why": "著 said to be settled wherever it stands: 李明等著 is written 等着, and no text here that is official has it",
+		"append": {
+			"src/data/settled.tsv": [
+				"s\t著\t着\t3926, 0 wrong"
+			]
+		}
+	},
+	{
+		"id": "S4",
+		"why": "徵 the same: the note 徵 is written 征",
+		"append": {
+			"src/data/settled.tsv": [
+				"s\t徵\t征\t657, 2 wrong"
+			]
+		}
+	}
+]

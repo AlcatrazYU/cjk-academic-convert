@@ -8,10 +8,11 @@ import type { Piece } from '../src/core/convert.ts';
 import { isHan } from '../src/core/han.ts';
 import type { OwnWord } from '../src/core/own.ts';
 import { Review } from '../src/core/review.ts';
-import { REVIEW, Tables } from '../src/core/tables.ts';
+import { REVIEW, SETTLED, Tables } from '../src/core/tables.ts';
 import type { Target } from '../src/core/tables.ts';
 import { fromSimplified, rowsOf, toLookOver } from '../src/plugin/logic.ts';
 import type { Question, Written } from '../src/plugin/logic.ts';
+import { answers } from '../scripts/gate/units.ts';
 import { readData } from './support/data.ts';
 import { apply, segmentOf } from './support/segments.ts';
 
@@ -35,7 +36,7 @@ function after(target: Target, note: string, { own = [], parts = [note] }: { own
 	const written: Written = { pieces, moved, ranges: ranges.map(r => ({ from: moved(r.from), to: moved(r.to) })) };
 	const text = apply(note, changes);
 	const looked = converter.review(target, text, segmentOf(text, fromSimplified(written)));
-	const list = toLookOver(looked, written);
+	const list = toLookOver(looked, written, converter.settled(target));
 	for (const p of list) assert.equal(text.slice(p.from, p.to), p.source, 'a piece stands where the note has it');
 	const spans = list.flatMap(p => p.places.map(q => [p.from + [...p.source].slice(0, q.start).join('').length, p.from + [...p.source].slice(0, q.end).join('').length] as const)).sort((x, y) => x[0] - y[0]);
 	spans.slice(1).forEach(([from], i) => assert.ok(from >= spans[i]![1], 'places do not overlap'));
@@ -122,6 +123,49 @@ test('text of another script has its author\'s characters: only what the convert
 	assert.equal(text, '他记着这件事，于是走了。');
 	assert.ok(listed.some(l => l.startsWith('着/著')), listed.join(' '));
 	assert.deepEqual(after('s', '他记着这件事。').listed, []);
+});
+
+test('what was measured to be right in text of another script is not listed, and all the rest is (decision 127)', () => {
+	assert.deepEqual(after('s', '他流著淚佔了位子，並沒有說話。').listed, ['着/著 1']);
+	assert.deepEqual(after('jp', '眾人在窗外看畫。').listed, []);
+	// Where it may be wrong it is listed: names, and other senses.
+	for (const [target, note, row] of [['s', '盧仝嗜茶。', '同/仝 1'], ['s', '度長絜大。', '洁/絜 1'], ['s', '於先生來了。', '于/於 1'], ['s', '宮、商、角、徵、羽。', '征/徵 1'], ['hk', '他著了一驚。', '著/着 1']] as const) {
+		assert.ok(after(target, note).listed.includes(row), `${note} ${after(target, note).listed.join(' ')}`);
+	}
+	// What the converter cannot settle is asked about as before, and Simplified text is not looked at by this list.
+	assert.ok(after('s', '其聲譽最著，天下皆知。').listed.includes('着/著 1 ?'));
+	assert.ok(after('tw', '他托人去问，体制如此。').listed.length);
+});
+
+test('what is written wrong is listed, where the official texts have nothing to measure it on', () => {
+	for (const { targets, text, right } of answers()) for (const target of targets) {
+		const now = after(target, text);
+		const [out, answer] = [[...now.text], [...right]];
+		assert.equal(out.length, answer.length, `${target} ${text}`);
+		const wrong = out.flatMap((c, at) => (c === answer[at] ? [] : [at]));
+		// An answer to what is written right by now tells nothing any more.
+		assert.ok(wrong.length, `${target} ${text} is written right: ${now.text}`);
+		const seen = new Set(now.pieces.flatMap(p => p.places.flatMap(q => Array.from({ length: q.end - q.start }, (_, k) => [...now.text.slice(0, p.from)].length + q.start + k))));
+		for (const at of wrong) assert.ok(seen.has(at), `${target} ${text}: ${out[at]} for ${answer[at]} is not listed`);
+	}
+});
+
+test('the list of what is settled: a character each time, once for a target, and measured', () => {
+	const seen = new Set<string>();
+	for (const line of readData(SETTLED).split('\n').filter(l => l && !l.startsWith('#')).slice(1)) {
+		const [targets, source, written, compared, ...rest] = line.split('\t') as [string, string, string, string, ...string[]];
+		for (const target of targets.split(',')) {
+			assert.ok(['s', 'gov', 'tw', 'hk', 'mo', 'jp', 'old', 'kr'].includes(target), line);
+			assert.ok(!seen.has(`${target} ${source} ${written}`), line);
+			seen.add(`${target} ${source} ${written}`);
+		}
+		assert.ok([source, written].every(c => [...c].length === 1 && isHan(c)), line);
+		const [, times, wrong] = /^(\d+), (\d+) wrong$/.exec(compared) ?? [];
+		assert.ok(compared === 'one character' || (Number(times) >= 100 && Number(wrong) * 100 < Number(times)), line);
+		// A character with a condition is one that may be wrong: it is to be listed.
+		assert.deepEqual(rest, [], line);
+	}
+	assert.ok(seen.size);
 });
 
 test('the user\'s own words are not listed, nor do their forms of a character bring in others', () => {

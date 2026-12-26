@@ -1,0 +1,56 @@
+# Characters of Traditional and Japanese text the window need not list (decision 127): written so for these targets, they are right. What is not
+# here is listed as it was, and so is every place the converter asks about. A row is measured, on official texts with an official Simplified
+# version: how often it could be compared (a hundred times at least), and how often it was wrong (less than once in a hundred). Or both forms are one
+# character for the target (meanings.tsv, or the official list), and it was never wrong.
+# Measuring is not enough: what the official texts never say was never measured. So a character is here only if a search
+# for a sentence where it is written wrong found none. These have one, or may have, and are listed: 於 著 線 像 麼 徵 徴 乾 夥 閒 祕 菸 莊 臺 欠 辨 褲 廚 覆
+# (scripts/gate/answers.tsv). Telling the good places from the bad by the character beside them was tried, and hid the wrong ones too: names end
+# in any character (李清照著), and so do words begin with any (近著重新).
+targets	source	written	compared
+s	並	并	1800, 0 wrong
+s	淚	泪	340, 0 wrong
+s	佔	占	one character
+s	秘	秘	one character
+s	俱	俱	262, 0 wrong
+s	鉱	矿	one character
+s	諮	咨	one character
+s	傑	杰	196, 0 wrong
+s	屍	尸	152, 0 wrong
+s	紮	扎	113, 0 wrong
+jp,old	眾	衆	2049, 0 wrong
+jp,old	窗	窓	366, 0 wrong
+jp,old	啟	啓	332, 0 wrong
+jp,old	偷	偸	366, 0 wrong
+jp,old	朵	朶	294, 0 wrong
+jp,old	豬	猪	193, 0 wrong
+jp,old	躲	躱	169, 0 wrong
+jp,old	拋	抛	144, 0 wrong
+jp	廚	厨	126, 0 wrong
+jp,old	晒	晒	118, 0 wrong
+jp,old	妒	妬	one character
+jp,old	鑒	鑑	one character
+jp,old	彞	彝	one character
+jp,old	篡	簒	one character
+jp,old	粵	粤	one character
+jp,old	綫	線	one character
+jp	畫	画	1900, 0 wrong
+jp	鹽	塩	375, 0 wrong
+jp	鋪	舗	345, 0 wrong
+jp	汙	汚	396, 0 wrong
+jp	驅	駆	268, 0 wrong
+jp	讚	讃	281, 0 wrong
+jp	隸	隷	140, 0 wrong
+jp	勛	勲	one character
+jp	瑤	瑶	one character
+jp	逕	径	one character
+old	畫	畫	1464, 0 wrong
+old	缺	缺	655, 0 wrong
+old	辯	辯	247, 0 wrong
+old	絲	絲	700, 0 wrong
+old	餘	餘	482, 0 wrong
+old	鹽	鹽	375, 0 wrong
+old	鋪	鋪	345, 0 wrong
+old	驅	驅	268, 0 wrong
+old	颱	颱	198, 0 wrong
+old	勛	勳	one character
+old	逕	徑	one character

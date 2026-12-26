@@ -80,7 +80,7 @@ There may also be mistakes in places that the plugin does not list, so please re
 You can add names, places and terms to the `User dictionary` in the plugin's settings, and the plugin will then always write them your way. You only need to fill in one form. The others are completed for you, and you can edit them. All forms of a word must have the same number of characters.
 
 - If the right form of a word depends on the sentence, you can set it to `Ask each time`. It will then appear in `Review characters` after every conversion.
-- Entries do not affect other words. For example, after you add the name 于国强 (Yu Guoqiang), 作者于国强 ("the author Yu Guoqiang") becomes 作者于國強, while 由于国强盛 ("because the country is strong") still becomes 由於國強盛.
+- Entries usually leave the words beside them alone. For example, after you add the name 于国强 (Yu Guoqiang), 作者于国强 ("the author Yu Guoqiang") becomes 作者于國強, while 由于国强盛 ("because the country is strong") still becomes 由於國強盛. A name that begins with 于 can now and then be found where none is meant: in 至于国强民富 ("as for the country being strong and its people rich"), 于 would be taken for the surname as well. If you add such a name, look over the text after converting it.
 - If you add a single character, it applies only where that character stands alone, not inside words. If it is only a different shape of the same character, however, it applies to every word. For example, Taiwan's standard writes 裡. If you add 裏, every word will be written with 裏.
 - Once you tick kyujitai or Korean hanja under `Menu items`, the user dictionary has a column for it as well.
 
@@ -142,7 +142,7 @@ No standard for character forms published by Macao has been found so far, so the
 
 Opinions differ on how some characters should be written, for example 克服 or 剋服, and 沖洗 or 衝洗, in Mainland China. Which form the plugin uses, and why, is explained in [Notes on usage](docs/standards.md). If your journal asks for something else, or you are used to another form, you can add it to the user dictionary.
 
-The word tables are based on [OpenCC](https://github.com/BYVoid/OpenCC), with about 18,000 words and characters revised. The evidence for each revision is recorded in [`corrections.tsv`](src/data/corrections.tsv). For all sources and licenses, see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+The word tables are based on [OpenCC](https://github.com/BYVoid/OpenCC), with about 18,000 words and characters revised. Every revision is listed in [`corrections.tsv`](src/data/corrections.tsv), most of them with the kind of source it rests on. For all sources and licenses, see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 ## Privacy
 
@@ -232,7 +232,7 @@ CJK Academic Convert 是一个 Obsidian 插件，可以把笔记里的汉字在�
 你可以把人名、地名和术语加到插件设置的`用户词表`里，插件以后都会按你的写法来转换。添加的时候只需要填一种写法，其他写法会自动补全，你也可以自己修改。同一个词的各种写法，字数要一样。
 
 - 如果一个词要看上下文才知道该怎么写，可以把它设为`每次确认`。这样每次转换以后，它都会出现在`核对用字`里。
-- 词表里的词不会影响到别的词。例如，加入人名“于国强”以后，“作者于国强”会转成“作者于國強”，而“由于国强盛”仍然会转成“由於國強盛”。
+- 词表里的词一般不会影响到旁边的词。例如，加入人名“于国强”以后，“作者于国强”会转成“作者于國強”，而“由于国强盛”仍然会转成“由於國強盛”。不过，姓“于”的人名有时会认错，例如“至于国强民富”里的“于”也会被当成姓。加了这样的人名以后，转换完请多看一眼。
 - 如果只加入一个字，它只对单独出现的这个字有效，不会影响词语里的字。不过，如果只是同一个字的字形不同，它就会对所有词语生效。例如台湾标准写“裡”，而你加入的是“裏”，那么所有词语都会改用“裏”。
 - 在`菜单项`里勾选日本旧字体或韩国汉字以后，用户词表里也会多出对应的一栏。
 
@@ -294,7 +294,7 @@ CJK Academic Convert 是一个 Obsidian 插件，可以把笔记里的汉字在�
 
 有些字应该怎么写，各方的看法并不一致，例如中国大陆的“克服”和“剋服”、“沖洗”和“衝洗”。插件选择了哪一种写法，理由是什么，都写在[用字说明](docs/standards.md#中文)里。如果期刊有不同的要求，或者你习惯用另一种写法，可以把它加进用户词表。
 
-插件的词表以 [OpenCC](https://github.com/BYVoid/OpenCC) 为基础，在上面修订了约 1.8 万个词和字，每一条修订的依据都记录在 [`corrections.tsv`](src/data/corrections.tsv) 里。全部的资料来源和许可证，请看 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。
+插件的词表以 [OpenCC](https://github.com/BYVoid/OpenCC) 为基础，在上面修订了约 1.8 万个词和字，每一条修订都列在 [`corrections.tsv`](src/data/corrections.tsv) 里，大多写明了依据哪类资料。全部的资料来源和许可证，请看 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。
 
 ## 隐私
 
@@ -388,7 +388,7 @@ CJK Academic Convert は、漢字を簡体字、繁体字、日本の新字体�
 人名、地名、専門用語をプラグインの設定の`ユーザー辞書`に登録すると、いつも登録したとおりに変換されます。一つの表記を入力すれば残りは自動で補完され、あとから直せます。文字数は、どの表記も同じにしてください。
 
 - 文によって書き方が変わる語は、`毎回確認`に設定できます。変換のたびに`用字を確認`に表示されます。
-- ほかの語を途中で切ることはありません。人名「于国强」を登録すると、「作者于国强」（著者の于国強）は「作者于國強」になりますが、「由于国强盛」（国が強く盛んなので）は「由於國強盛」のままです。
+- 登録した語は、ふつう隣の語には影響しません。人名「于国强」を登録すると、「作者于国强」（著者の于国強）は「作者于國強」になりますが、「由于国强盛」（国が強く盛んなので）は「由於國強盛」のままです。ただし、「于」で始まる人名は、人名でない箇所で認識されることがあります。たとえば「至于国强民富」（国が強く民が豊かなことについては）の「于」も、姓とみなされます。こうした人名を登録したときは、変換後に目を通してください。
 - 一字だけ登録した場合は、その字が単独で使われている箇所にだけ適用されます。ただし、同じ字の形違いは例外です。台湾の標準は「裡」ですが、「裏」と登録すると、すべての語で「裏」になります。
 - `メニューの項目`で旧字体や韓国の漢字を選ぶと、辞書にもその欄が加わります。
 
@@ -450,7 +450,7 @@ CJK Academic Convert は、漢字を簡体字、繁体字、日本の新字体�
 
 資料によって書き方が分かれる字もあります。中国大陸の「克服」と「剋服」、「沖洗」と「衝洗」などです。本プラグインがどちらを採るか、その理由は[用字についての説明](docs/standards.md#日本語)にまとめています。投稿規定などで別の書き方が必要なら、ユーザー辞書に登録してください。
 
-変換表は [OpenCC](https://github.com/BYVoid/OpenCC) を基に、約 18,000 の語と字を修正したものです。修正の根拠は [`corrections.tsv`](src/data/corrections.tsv) に記しています。出典とライセンスの一覧は [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) にあります。
+変換表は [OpenCC](https://github.com/BYVoid/OpenCC) を基に、約 18,000 の語と字を修正したものです。修正はすべて [`corrections.tsv`](src/data/corrections.tsv) に載せてあり、その多くに、どのような資料に基づくかも記しています。出典とライセンスの一覧は [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) にあります。
 
 ## プライバシー
 
@@ -544,7 +544,7 @@ CJK Academic Convert는 한자를 간체자, 번체자, 일본 한자, 한국 �
 인명, 지명, 전문 용어를 플러그인 설정의 `사용자 사전`에 등록하면 늘 등록한 대로 변환됩니다. 한 가지 표기를 입력하면 나머지는 자동으로 채워지며, 고칠 수도 있습니다. 모든 표기의 글자 수는 같아야 합니다.
 
 - 문장에 따라 표기가 달라지는 단어는 `매번 확인`으로 설정하세요. 변환할 때마다 `한자 표기 확인`에 나옵니다.
-- 등록한 단어 때문에 다른 단어가 잘리지는 않습니다. 인명 "于国强"(위궈창)을 등록하면 "作者于国强"(저자 위궈창)은 "作者于國強"이 되지만, "由于国强盛"(나라가 강성하기 때문에)은 그대로 "由於國強盛"이 됩니다.
+- 등록한 단어는 보통 옆에 있는 단어에 영향을 주지 않습니다. 인명 "于国强"(위궈창)을 등록하면 "作者于国强"(저자 위궈창)은 "作者于國強"이 되지만, "由于国强盛"(나라가 강성하기 때문에)은 그대로 "由於國強盛"이 됩니다. 다만 "于"로 시작하는 인명은 이름이 아닌 곳에서 인식될 때가 있습니다. 예를 들어 "至于国强民富"(나라가 강하고 백성이 부유한 것에 관해서는)의 "于"도 성으로 봅니다. 이런 이름을 등록했다면 변환한 뒤 한번 살펴보세요.
 - 한 글자만 등록하면 그 글자가 홀로 쓰인 곳에만 적용됩니다. 다만 같은 글자의 다른 모양이면 예외입니다. 대만 표준은 "裡"이지만 "裏"를 등록하면 모든 단어에 "裏"를 씁니다.
 - `메뉴 항목`에서 일본 구자체나 한국 한자를 선택하면 사전에도 해당 칸이 생깁니다.
 
@@ -607,7 +607,7 @@ CJK Academic Convert는 한자를 간체자, 번체자, 일본 한자, 한국 �
 
 자료마다 표기가 다른 글자도 있습니다. 중국 대륙의 "克服"과 "剋服", "沖洗"와 "衝洗"가 그런 예입니다. 이 플러그인이 무엇을 따르고 왜 그런지는 [표기 설명](docs/standards.md#한국어)에 있습니다. 투고 규정에서 다른 표기를 요구하거나 선호하는 표기가 있으면 사용자 사전에 등록하세요.
 
-변환 표는 [OpenCC](https://github.com/BYVoid/OpenCC)를 바탕으로 단어와 글자 약 18,000개를 고친 것입니다. 고친 근거는 [`corrections.tsv`](src/data/corrections.tsv)에 적혀 있습니다. 출처와 라이선스는 모두 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)에 있습니다.
+변환 표는 [OpenCC](https://github.com/BYVoid/OpenCC)를 바탕으로 단어와 글자 약 18,000개를 고친 것입니다. 고친 내용은 모두 [`corrections.tsv`](src/data/corrections.tsv)에 있으며, 대부분 어떤 자료를 근거로 했는지도 적혀 있습니다. 출처와 라이선스는 모두 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)에 있습니다.
 
 ## 개인정보 보호
 

@@ -255,7 +255,7 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 		const moved = (at: number): number => transaction.changes.mapPos(at, -1);
 		const written: Written = { pieces, moved, ranges: ranges.map(r => ({ from: moved(r.from), to: transaction.changes.mapPos(r.to, 1) })) };
 		const looked = this.look(view.state, fromSimplified(written), target) ?? [];
-		const sheet = sheetOf(target, view.state.doc.toString(), toLookOver(looked, written), written);
+		const sheet = sheetOf(target, view.state.doc.toString(), toLookOver(looked, written, this.loaded?.settled(target) ?? (() => false)), written);
 		if (sheet) this.keep(open.note, sheet);
 		const changed = changedCount(conversion.pieces);
 		const { kept, sent, unrouted } = conversion.report;

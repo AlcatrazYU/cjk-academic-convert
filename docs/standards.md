@@ -15,6 +15,7 @@ This page explains how the plugin writes each script, what it does where sources
 - **决, 减 and 群.** The official table does not say how such characters are written in a Traditional text. If Taiwan and Hong Kong agree, the plugin writes what they write (決, 減). If they differ, it keeps the character used in Mainland China today, such as 群 (群 in Taiwan, 羣 in Hong Kong). This is the plugin's own rule.
 - **冲.** The official table gives 衝 as its traditional form. The plugin writes one of two characters by meaning: 衝 for clashing, charging and thoroughfares (衝突, 衝鋒, 要衝), and 沖 for rinsing, for pouring water, and in the names of people and places (沖洗, 沖茶, 林沖). 沖 is not in the State Council's table of 2013, but it is in the national guidance standard of 2021 for printing in Traditional characters, 《古籍印刷通用字规范字形表》 (GB/Z 40637-2021). That standard does not say which words take it; for this the plugin follows the usage of Taiwan and Hong Kong.
 - **克服, 积累 and 制宪.** The dictionary 《规范字与繁体字、异体字辨析字典》 has 剋服, 積纍 and 製憲. The plugin writes the more common 克服, 積累 and 制憲, and offers the dictionary's forms in the `Review characters` window. In 剋制 (restrain) and 剋扣 (withhold) it follows the dictionary.
+- **只 and 才.** For "only" and "just now" the plugin writes 衹 and 纔 (我衹要一杯水, 剛纔), the traditional forms in the official table. 才 stays in words such as 人才.
 
 ## Hong Kong
 
@@ -64,6 +65,7 @@ Scholars and publishers disagree on some characters. The plugin follows the docu
 - **“决”“减”“群”**：国家字表没有说明这类字在繁体文章里怎么写。如果台湾和香港的写法相同，插件就跟着这样写，例如“決”和“減”；如果两地的写法不同，就保留中国大陆现在使用的字，例如“群”（台湾写“群”，香港写“羣”）。这个办法是插件自己定的，不是官方规定。
 - **“冲”**：字表里对应的繁体字是“衝”。插件按意思分成两个字：冲撞、冲锋、要道写“衝”（“衝突”“衝鋒”“要衝”）；用水冲，以及人名、地名，写“沖”（“沖洗”“沖茶”“林沖”）。“沖”不在国务院 2013 年公布的字表里，但是收在 2021 年的指导性国家标准《古籍印刷通用字规范字形表》（GB/Z 40637-2021）里。这份标准没有说明哪些词用“沖”，这一点参考了台湾和香港的写法。
 - **“克服”“积累”“制宪”**：《规范字与繁体字、异体字辨析字典》写作“剋服”“積纍”“製憲”。插件采用的是更通行的“克服”“積累”“制憲”，如果你想用字典的写法，可以在`核对用字`窗口里选择。“剋制”和“剋扣”仍然按照字典来写。
+- **“只”“才”**：表示“仅仅”的“只”写“衹”，“刚才”的“才”写“纔”，例如“我衹要一杯水”“剛纔”，这是字表里对应的繁体字。“人才”的“才”不变。
 
 ## 香港
 
@@ -113,6 +115,7 @@ Scholars and publishers disagree on some characters. The plugin follows the docu
 - **「决」「减」「群」**：こうした字を繁体字の文章でどう書くかは、公的な字表に示されていません。台湾と香港で同じ形なら、その形にします（「決」「減」）。違う場合は、いま中国大陸で使われている字のままにします（「群」は、台湾では「群」、香港では「羣」）。これは本プラグイン独自の扱いです。
 - **「冲」**：公的な字表では、繁体字は「衝」です。本プラグインは意味によって二つの字を使い分けます。ぶつかる、突き進む、要所という意味では「衝」（「衝突」「衝鋒」「要衝」）、水で流す、湯を注ぐという意味と、人名・地名では「沖」（「沖洗」「沖茶」「林沖」）です。「沖」は国務院が 2013 年に公布した字表にはありませんが、2021 年の指導的な国家標準『古籍印刷通用字规范字形表』（GB/Z 40637-2021）に収められています。どの語に「沖」を使うかはこの標準に示されていないため、台湾と香港の書き方を参考にしました。
 - **「克服」「积累」「制宪」**：『规范字与繁体字、异体字辨析字典』では「剋服」「積纍」「製憲」です。本プラグインはより広く使われている「克服」「積累」「制憲」を採り、辞典の表記は`用字を確認`画面で選べるようにしています。「剋制」「剋扣」は辞典に従います。
+- **「只」「才」**：「ただ」という意味の「只」は「衹」、「刚才」（さきほど）の「才」は「纔」と書きます（「我衹要一杯水」「剛纔」）。公的な字表に示された繁体字です。「人才」の「才」は変わりません。
 
 ## 香港
 
@@ -162,6 +165,7 @@ Scholars and publishers disagree on some characters. The plugin follows the docu
 - **"决", "减", "群":** 이런 글자를 번체자 글에서 어떻게 쓰는지는 공식 글자표에 나와 있지 않습니다. 대만과 홍콩이 똑같이 쓰면 그대로 따르고("決", "減"), 서로 다르면 지금 중국 대륙에서 쓰는 글자를 그대로 둡니다("群"은 대만에서 "群", 홍콩에서 "羣"). 이 플러그인이 정한 방식입니다.
 - **"冲":** 공식 글자표의 번체자는 "衝"입니다. 이 플러그인은 뜻에 따라 두 글자로 나누어 씁니다. 부딪치다, 돌격하다, 요충지라는 뜻이면 "衝"("衝突", "衝鋒", "要衝"), 물로 씻거나 물을 붓는다는 뜻이거나 인명, 지명이면 "沖"("沖洗", "沖茶", "林沖")입니다. "沖"은 국무원이 2013년에 공포한 글자표에는 없지만, 2021년의 지침 성격 국가 표준 《古籍印刷通用字规范字形表》(GB/Z 40637-2021)에 실려 있습니다. 어떤 단어에 "沖"을 쓰는지는 이 표준에 나와 있지 않아 대만과 홍콩의 표기를 참고했습니다.
 - **"克服", "积累", "制宪":** 《规范字与繁体字、异体字辨析字典》에는 "剋服", "積纍", "製憲"으로 되어 있습니다. 이 플러그인은 더 널리 쓰이는 "克服", "積累", "制憲"을 따르고, 자전의 표기는 `한자 표기 확인` 창에서 고를 수 있게 했습니다. "剋制"와 "剋扣"는 자전을 따릅니다.
+- **"只", "才":** "다만"이라는 뜻의 "只"는 "衹", "刚才"(방금)의 "才"는 "纔"로 씁니다("我衹要一杯水", "剛纔"). 공식 글자표에 나온 번체자입니다. "人才"의 "才"는 그대로입니다.
 
 ## 홍콩
 

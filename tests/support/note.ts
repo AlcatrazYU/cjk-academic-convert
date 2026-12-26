@@ -56,7 +56,7 @@ export class Note {
 		const written: Written = { pieces, moved, ranges: [{ from: moved(range.from), to: moved(range.to) }] };
 		this.write(apply(this.text, changes));
 		const looked = converter.review(target, this.text, segmentOf(this.text, fromSimplified(written)));
-		const sheet = sheetOf(target, this.text, toLookOver(looked, written), written);
+		const sheet = sheetOf(target, this.text, toLookOver(looked, written, converter.settled(target)), written);
 		if (sheet) this.sheets = withSheet(this.sheets, sheet);
 		return !!sheet && undecided(sheet);
 	}
