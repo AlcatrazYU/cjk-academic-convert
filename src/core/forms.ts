@@ -196,6 +196,6 @@ export class Forms {
 			if (forms && !settled.has(i) && !places.some(q => q.start <= i && q.end > i)) places.push({ start: i, end: i + 1, source: c, choices: unique([out[i], ...forms]), kind: 'multiple', folded: true, gloss: '' });
 		});
 		for (const { rate: _, ...p } of this.doubts(by.out, out)) if (!places.some(q => p.start < q.end && q.start < p.end)) places.push({ ...p, source: src[p.start] });
-		return { src, out, basis, places: places.sort((a, b) => a.start - b.start), words: by.words };
+		return { src, out, basis, places: places.sort((a, b) => a.start - b.start), words: by.words, yielded: [] };
 	}
 }

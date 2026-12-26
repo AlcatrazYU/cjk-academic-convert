@@ -1,7 +1,8 @@
 // The settings page, from the whole to the exceptions: the conversions the menus show (decision 101), the
 // standard "Convert to Traditional Chinese" follows (decisions 9 and 40), and the user dictionary (decision
-// 85), which grows; under it, where to say that something was converted wrongly (decision 108). In groups and a list, as Obsidian lists settings from 1.13 (as
-// onenote-ferry's page does).
+// 85), which grows; under it, where the data comes from (the licence of KANJIDIC2 asks to say so), and last, where to
+// say that something was converted wrongly (decision 108): the README and a notice call that row the last one. In groups
+// and a list, as Obsidian lists settings from 1.13 (as onenote-ferry's page does).
 
 import { PluginSettingTab, Scope } from 'obsidian';
 import type { App, Plugin, Setting, SettingDefinitionItem } from 'obsidian';
@@ -14,6 +15,8 @@ import { feedbackUrl } from './feedback.ts';
 import type { UiStrings } from './i18n.ts';
 import { CONVERSIONS, followed, isStandard, menuOf, ownWordsOf } from './logic.ts';
 import type { Command, Script } from './logic.ts';
+
+const SOURCES = 'https://github.com/AlcatrazYU/cjk-academic-convert/blob/main/THIRD_PARTY_LICENSES.md';
 
 export interface Settings {
 	standard: Standard;
@@ -104,6 +107,13 @@ export class ConvertSettingTab extends PluginSettingTab {
 			{
 				type: 'group',
 				items: [
+					{
+						name: ui.sources,
+						desc: ui.sourcesDesc,
+						render: setting => {
+							setting.addButton(button => button.setButtonText(ui.sourcesOpen).onClick(() => window.open(SOURCES)));
+						},
+					},
 					{
 						name: ui.feedback,
 						desc: ui.feedbackDesc,

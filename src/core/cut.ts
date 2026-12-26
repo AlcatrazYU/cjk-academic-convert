@@ -53,6 +53,35 @@ export class Vocabulary {
 		return (start, end) => !cut.across(start, end).length || cut.with(start, end, OWN_WORD) <= cut.with(0, 0, 0);
 	}
 
+	// Tells whether a word stands across the edge of a stretch of a text, beginning outside and ending inside or the other
+	// way round: an ordinary one, or one of a table that would write what they share otherwise than it is `written`.
+	crossed(chars: readonly string[], table: Table | null = null, written: readonly string[] = chars): (start: number, end: number) => boolean {
+		return (start, end) => {
+			const across = (from: number, to: number): boolean => (from < start ? to > start && to < end : from > start && to > end);
+			for (let from = Math.max(0, start - this.longest); from < end; from++) {
+				for (const m of table?.at(chars, from) ?? []) {
+					if (m.end - from > 1 && across(from, m.end) && m.row.out.some((c, k) => from + k >= start && from + k < end && c !== written[from + k])) return true;
+				}
+				let word = chars[from];
+				for (let to = from + 1; to < Math.min(chars.length, from + this.longest); to++) {
+					word += chars[to];
+					if (across(from, to + 1) && this.costs.has(word)) return true;
+				}
+			}
+			return false;
+		};
+	}
+
+	// Tells whether the cut has every character of a stretch in some word of two characters or more: 手 and 表 in 挥手|表示.
+	housed(chars: readonly string[]): (start: number, end: number) => boolean {
+		let made: Cut | null = null;
+		return (start, end) => {
+			const cut = (made ??= new Cut(chars, this.costs, this.longest));
+			for (let i = start; i < end; i++) if (!cut.housed(i)) return false;
+			return true;
+		};
+	}
+
 	// Tells which words of a table give way in a text.
 	yielding(chars: readonly string[], table: Table): (start: number, end: number, row: TableRow) => boolean {
 		return this.giving(table, chars, () => chars);

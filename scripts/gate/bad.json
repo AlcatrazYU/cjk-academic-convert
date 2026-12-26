@@ -85,5 +85,23 @@
 				"s\t徵\t征\t657, 2 wrong"
 			]
 		}
+	},
+	{
+		"id": "S5",
+		"why": "a word said to be settled that two others can be cut into: 此曲徵 and 用林鐘",
+		"append": {
+			"src/data/settled.tsv": [
+				"s\t徵用\t征用\t120, 0 wrong"
+			]
+		}
+	},
+	{
+		"id": "R1",
+		"why": "a word said to be never otherwise that the official texts have otherwise (而后)",
+		"append": {
+			"src/data/review/tw.tsv": [
+				"r\t而后\t而後\t\t"
+			]
+		}
 	}
 ]

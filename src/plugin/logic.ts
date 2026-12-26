@@ -2,7 +2,7 @@
 // row of the window shows, what the user's choices write and how many characters change. Kept apart from the
 // interface so that tests run them in Node.
 
-import { chosenText, writtenText } from '../core/convert.ts';
+import { aliasAt, aliasOf, chosenText, writtenText } from '../core/convert.ts';
 import type { Piece, Target } from '../core/convert.ts';
 import type { Script } from '../core/detect.ts';
 import type { Meaning } from '../core/meanings.ts';
@@ -77,10 +77,15 @@ export interface Written {
 	ranges: readonly Range[];
 }
 
-// Where a piece stands now, and its characters: of a wikilink given an alias, the alias.
-function now({ moved }: Written, piece: Piece): { from: number; to: number; chars: string[] } {
-	const from = moved(piece.from) + writtenText(piece).length - piece.output.length;
-	return { from, to: from + piece.output.length, chars: [...piece.output] };
+// What stands in the note for a piece: its characters, or the alias a wikilink was given.
+export const standing = (piece: Piece): string => (piece.wikilink && piece.output !== piece.source ? aliasOf(piece.output) : piece.output);
+
+// Where that stands now, its characters, and which of them a character of the piece is.
+function now({ moved }: Written, piece: Piece): { from: number; to: number; chars: string[]; index: (n: number) => number } {
+	const text = standing(piece);
+	const from = moved(piece.from) + writtenText(piece).length - text.length;
+	const at = offsets([...piece.output]);
+	return { from, to: from + text.length, chars: [...text], index: text === piece.output ? n => n : n => [...text.slice(0, aliasAt(piece.output, at[n]))].length };
 }
 
 // Where each character begins, and where the last one ends: a piece can be a whole long note, with a word a line.
@@ -112,7 +117,7 @@ export function fromSimplified(written: Written): Range[] {
 // settle; the words that `looked` holds (core/review.ts), read from the stretches written from Simplified text; and
 // the places where the converter knew another form, which those words do not cover, but for what is `settled`
 // (core/convert.ts). A place in both has the forms of both.
-export function toLookOver(looked: readonly Piece[], written: Written, settled: (place: Place) => boolean): Piece[] {
+export function toLookOver(looked: readonly Piece[], written: Written, settled: (place: Place, piece: Piece) => boolean): Piece[] {
 	const undecided: Range[] = [];
 	const others = new Map<string, readonly string[]>();
 	const spans = (piece: Piece): number[] => offsets([...piece.source]).map(n => piece.from + n);
@@ -131,23 +136,24 @@ export function toLookOver(looked: readonly Piece[], written: Written, settled: 
 		return !!words[low] && words[low].from < to;
 	};
 	const known = written.pieces.flatMap(piece => {
-		const { from, to, chars } = now(written, piece);
+		const { from, to, chars, index } = now(written, piece);
 		const at = offsets(chars);
 		// How often a single character of Simplified text is wrong is measured: those words are enough.
-		const listed = (p: Place): boolean => piece.converts && p.kind !== 'rare' && (piece.script === 's' ? p.end - p.start > 1 : !settled(p));
+		const listed = (p: Place): boolean => piece.converts && p.kind !== 'rare' && (piece.script === 's' ? p.end - p.start > 1 : !settled(p, piece));
 		const places = piece.places.filter(p => !p.folded || listed(p)).flatMap((p): Array<Omit<Listed, 'target'>> => {
-			const form = chars.slice(p.start, p.end).join('');
-			const start = from + at[p.start];
-			const end = from + at[p.end];
+			const [first, last] = [index(p.start), index(p.end)];
+			const form = chars.slice(first, last).join('');
+			const start = from + at[first];
+			const end = from + at[last];
 			const choices = [...new Set([form, ...p.choices])];
 			if (!p.folded) undecided.push({ from: start, to: end });
 			else if (covered(start, end)) {
 				others.set(`${start} ${end}`, choices);
 				return [];
 			}
-			return [{ ...p, source: form, choices, folded: false, rate: 0, undecided: !p.folded }];
+			return [{ ...p, start: first, end: last, source: form, choices, folded: false, rate: 0, undecided: !p.folded }];
 		});
-		return places.length ? [{ ...piece, from, to, source: piece.output, places, wikilink: piece.output === piece.source ? piece.wikilink : null }] : [];
+		return places.length ? [{ ...piece, from, to, source: chars.join(''), places, wikilink: piece.output === piece.source ? piece.wikilink : null }] : [];
 	});
 	const rest = looked.map(piece => {
 		const at = spans(piece);
@@ -158,8 +164,9 @@ export function toLookOver(looked: readonly Piece[], written: Written, settled: 
 
 // What to say of each choice of a row. A row can hold places written for two targets, by two conversions: what is
 // official for the one may not be for the other, and then they only mean the same.
-export function meaningsOf({ choices, targets }: Question, of: (target: Target, forms: readonly string[]) => Map<string, Meaning[]>): Map<string, Meaning[]> {
-	const [first, ...others] = targets.map(target => of(target, choices));
+export function meaningsOf({ places, choices, targets }: Question, of: (target: Target, forms: readonly string[], crossed: boolean) => Map<string, Meaning[]>): Map<string, Meaning[]> {
+	const crossed = places.some(p => (p as Partial<Doubt>).crossed);
+	const [first, ...others] = targets.map(target => of(target, choices, crossed));
 	return new Map([...first ?? []].map(([choice, list]) => {
 		const agree = others.every(o => o.get(choice)?.[0]?.kind === list[0]?.kind);
 		return [choice, agree || !list.some(m => ['official', 'dictionary', 'common'].includes(m.kind)) ? list : [{ kind: 'same' }]];

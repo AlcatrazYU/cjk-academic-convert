@@ -1,0 +1,6 @@
+# What is unlike the release on purpose, outside the window's lists. Every line must still be needed: one that is not is taken out.
+# table: the beginning of a line of a generated table. asked: a place the converter no longer asks about, as [it] stands in the text.
+kind	target	what	why
+table		src/data/tables/rules.tsv ± t>s	near	乾	沒乾, 等它乾: dried, not asked about (decision 131)
+table		src/data/tables/rules.tsv ± j>s	near	乾	the same for Japanese text
+asked	s	[沒没等它]\[乾\]	dried, not the 乾 of 乾坤 (decision 131)

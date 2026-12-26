@@ -14,6 +14,7 @@ import { ownFormOf, OwnWords, ownWordFrom } from './own.ts';
 import type { OwnWord } from './own.ts';
 import { groupPlaces, InvariantError, unique } from './place.ts';
 import type { DoubtRow, Place } from './place.ts';
+import { gaveWay } from './review.ts';
 import { read } from './read.ts';
 import type { Basis, Written } from './read.ts';
 import { mixed } from './rules/mixed.ts';
@@ -91,7 +92,7 @@ export class Converter {
 					written.set(key, places.some(p => !p.folded) ? null : out.join(''));
 				}
 				return written.get(key)!;
-			});
+			}, form => tables.vocabulary().crossed(this.written('s', 't', form).out));
 		});
 	}
 
@@ -160,7 +161,7 @@ export class Converter {
 		if (script !== 's') return this.written(target, script, source);
 		const [mark] = this.tables.cues().set('surname-mark');
 		const w = this.written(target, script, mark + source);
-		return { ...w, src: w.src.slice(1), out: w.out.slice(1), basis: w.basis.slice(1), places: [], words: [] };
+		return { ...w, src: w.src.slice(1), out: w.out.slice(1), basis: w.basis.slice(1), places: [], words: [], yielded: [] };
 	};
 
 	// Text of one script as a target writes it.
@@ -170,7 +171,7 @@ export class Converter {
 		if (derived) return tables.forms(target)!.write(script, this.written(derived.by, script, source), this.written(derived.sense, script, source));
 		const src = [...source];
 		const column = src.some(isHan) ? tables.column(target, script) : null;
-		const w: Written = column ? read(column, source) : { src, out: [...src], basis: src.map(() => 'source'), places: [], words: [] };
+		const w: Written = column ? read(column, source) : { src, out: [...src], basis: src.map(() => 'source'), places: [], words: [], yielded: [] };
 		if (column && script === 's') surnames(tables.target(target).surnames, column, w);
 		mixed(tables, target, script, source, w);
 		return w;
@@ -190,17 +191,32 @@ export class Converter {
 		});
 	}
 
-	// Whether a place the converter settled in Traditional or Japanese text need not be listed (decision 127): a
-	// character that is written right for the target wherever it stands.
-	settled(target: Target): (place: Place) => boolean {
+	// Whether a place the converter settled in Traditional or Japanese text need not be listed: a character that is
+	// written right for the target wherever it stands (decision 127), or one in a word that is (decision 131), where no
+	// other word may claim a part of it (名|著重 is not 著重) and no title follows (關於先生: a surname).
+	settled(target: Target): (place: Place, piece: Piece) => boolean {
 		const rows = this.tables.settled(target);
-		return ({ source, choices }) => rows.has(`${source} ${choices[0]}`);
+		const longest = Math.max(0, ...[...rows].map(row => [...row].indexOf(' ')));
+		const title = this.tables.cues().pattern('surname-title', '^.');
+		return ({ start, end, source, choices }, piece) => {
+			if (rows.has(`${source} ${choices[0]}`)) return true;
+			if (longest < 2) return false;
+			const [src, out] = [[...piece.source], [...piece.output]];
+			let crossed: ((from: number, to: number) => boolean) | null = null;
+			for (let from = Math.max(0, end - longest); from <= start; from++) for (let to = Math.max(end, from + 2); to <= Math.min(src.length, from + longest); to++) {
+				if (!rows.has(`${src.slice(from, to).join('')} ${out.slice(from, to).join('')}`)) continue;
+				crossed ??= this.tables.vocabulary().crossed(out);
+				if (!crossed(from, to) && !title.test(out.slice(to - 1, to + 3).join(''))) return true;
+			}
+			return false;
+		};
 	}
 
-	// What tells the forms of a place apart, in text written for a target (decision 90).
-	meaningsOf(target: Target, forms: readonly string[]): Map<string, Meaning[]> {
-		if (!DERIVED[target]) return this.meanings().of(target, forms);
-		const said = this.derivedMeanings(target, forms);
+	// What tells the forms of a place apart, in text written for a target (decision 90). Where another word stands across
+	// the edge of the place (`crossed`), that is told by its characters.
+	meaningsOf(target: Target, forms: readonly string[], crossed = false): Map<string, Meaning[]> {
+		if (!DERIVED[target]) return this.meanings().of(target, forms, crossed);
+		const said = this.derivedMeanings(target, forms, crossed);
 		// A word written with other characters since the reforms (decision 105): where nothing else tells the two apart.
 		const before = this.tables.forms(target)!;
 		const each = forms.map(form => JSON.stringify(said.get(form)));
@@ -208,24 +224,34 @@ export class Converter {
 		return new Map(forms.map(form => [form, [{ kind: before.wasWritten(form) ? 'before' : 'today' }]]));
 	}
 
-	private derivedMeanings(target: Target, forms: readonly string[]): Map<string, Meaning[]> {
-		const derived = DERIVED[target]!;
-		// Told by the target that keeps the senses apart; the words are written in the forms of this one.
-		const told = forms.map(form => this.written(derived.sense, 't', form).out.join(''));
-		if (new Set(told).size < told.length) {
-			// It has one form for both: they mean the same, but for the one it tells apart by the words around it.
-			const zhu = this.tables.cues().one('zhu');
-			const same = !forms.some(form => form.includes(zhu));
-			return new Map(forms.map(form => [form, same ? [{ kind: 'same' }] : []]));
-		}
-		const here = (text: string): string => this.written(target, 't', text).out.join('');
-		const list = this.meanings().of(derived.sense, told);
-		return new Map(forms.map((form, i) => [form, (list.get(told[i]) ?? []).map((m): Meaning => {
-			if (m.kind === 'words') return { ...m, char: here(m.char), words: m.words.map(here) };
-			if (m.kind === 'usual') return { ...m, char: here(m.char), usual: here(m.usual) };
+	// A target of forms alone has no lists of its own: what tells two forms apart is told by the target that keeps the
+	// senses apart, else by the one it is read by.
+	private derivedMeanings(target: Target, forms: readonly string[], crossed: boolean): Map<string, Meaning[]> {
+		const { sense, by } = DERIVED[target]!;
+		const written = (other: Target): string[] => forms.map(form => this.written(other, 't', form).out.join(''));
+		const told = (other: Target, asked: readonly string[]) => {
 			// What is official there is not said to be official here.
-			return 'char' in m ? { ...m, char: here(m.char) } : { kind: 'same' };
-		})]));
+			const said = new Map([...this.meanings().of(other, asked, crossed, target, forms)].map(([form, list]) => [form, list.map((m): Meaning => ('char' in m ? m : { kind: 'same' }))]));
+			const each = [...said.values()].map(list => JSON.stringify(list));
+			// A character seldom used there may be the usual one here.
+			return { said, whole: !each.includes('[]'), rare: [...said.values()].some(list => list.some(m => m.kind === 'rare')), apart: new Set(each).size };
+		};
+		const asked = written(sense);
+		const first = told(sense, asked);
+		// As they stand, where it has them; in its own forms (麪 for 麵); and by the other.
+		const tries = [told(sense, forms), ...(new Set(asked).size === forms.length ? [first] : []), told(by, written(by)), told(by, forms)].filter(t => t.whole);
+		// A form of which the same words are said as of one before it (周庄 beside 周莊) is said to mean the same.
+		const once = (said: Map<string, Meaning[]>): Map<string, Meaning[]> => {
+			const before = new Set<string>();
+			return new Map([...said].map(([form, list]) => {
+				const text = JSON.stringify(list);
+				const again = before.has(text) && list.every(m => m.kind === 'words');
+				before.add(text);
+				return [form, again ? [{ kind: 'same' }] : list];
+			}));
+		};
+		for (const some of [tries.filter(t => !t.rare), tries]) for (const n of [forms.length, 2, 1]) for (const t of some) if (t.apart >= n) return once(t.said);
+		return new Set(asked).size === 1 ? new Map(forms.map(form => [form, [{ kind: 'same' }]])) : once(first.said);
 	}
 
 	// What to look over in text written for a target, as it stands: nothing is converted, the pieces hold the
@@ -244,16 +270,20 @@ export class Converter {
 		const look = (source: string): Piece => {
 			const chars = [...source];
 			const simplified = this.written('s', script, source).out;
-			const { words } = read(column, simplified.join(''));
+			const { words, yielded } = read(column, simplified.join(''));
 			const form = forms ? this.written(by, script, source).out : this.own?.standard(target, chars) ?? chars;
 			const own = this.own?.at(script, source, words) ?? new Set<number>();
-			const places = list.places(form, simplified, words).filter(p => !own.has(p.start)).map(p => {
+			const crossed = this.tables.vocabulary().crossed(simplified, column.tables[0], form);
+			const housed = this.tables.vocabulary().housed(simplified);
+			const ends = this.tables.cues().pattern('one-character', '', '$');
+			const places = gaveWay(form, yielded.filter(y => !housed(y.start, y.end)), list.places(form, simplified, words, crossed, ends)).filter(p => !own.has(p.start)).map(p => {
 				const asWritten = (choice: string): string => [...choice].map((c, k) => (c === form[p.start + k] ? chars[p.start + k] : forms?.usual(c) ?? c)).join('');
 				return { ...p, source: asWritten(p.source), choices: unique(p.choices.map(asWritten)) };
 			}).filter(p => p.choices.length > 1);
-			for (const p of first?.places(chars, simplified, words) ?? []) if (!own.has(p.start)) places.splice(0, places.length, ...places.filter(q => q.end <= p.start || q.start >= p.end), p);
+			for (const p of first?.places(chars, simplified, words, crossed, ends) ?? []) if (!own.has(p.start)) places.splice(0, places.length, ...places.filter(q => q.end <= p.start || q.start >= p.end), p);
 			for (const p of forms?.doubts(form, chars) ?? []) if (!own.has(p.start) && !places.some(q => p.start < q.end && q.start < p.end)) places.push({ ...p, folded: false });
 			places.sort((a, b) => a.start - b.start);
+			for (const p of places) if (crossed(p.start, p.end)) p.crossed = true;
 			return { from: 0, to: source.length, source, output: source, script, converts: false, places, basis: chars.map(() => 'source' as const), wikilink: null };
 		};
 		const links = segmentation.ranges.flatMap(range => range.segments).flatMap(s => (s.kind === 'wikilink' ? [{ ...look(text.slice(s.from, s.to)), from: s.from, to: s.to, wikilink: { inTable: s.inTable } }] : []));
@@ -395,11 +425,28 @@ export function chosenText(piece: Piece, choices: ReadonlyMap<number, string> = 
 	return out.join('');
 }
 
+// What a link to a heading shows without an alias, in reading view: the note and the headings with “ > ” between them,
+// and no “#” (Obsidian's own rule, seen in 1.x). An alias we give says the same.
+export const aliasOf = (link: string): string => link.split('#').filter(Boolean).join(' > ');
+
+// Where a position of the link is in that alias; both count UTF-16 units.
+export function aliasAt(link: string, position: number): number {
+	let from = 0;
+	let at = 0;
+	for (const part of link.split('#')) {
+		if (part && at) at += 3;
+		if (position <= from + part.length) return at + position - from;
+		from += part.length + 1;
+		at += part.length;
+	}
+	return at;
+}
+
 // The text to write for a piece: chosenText, and a wikilink target given its alias (decision 23).
 export function writtenText(piece: Piece, choices: ReadonlyMap<number, string> = new Map()): string {
 	const written = chosenText(piece, choices);
 	if (!piece.wikilink || written === piece.source) return written;
-	return `${piece.wikilink.target ?? piece.source}${piece.wikilink.inTable ? '\\|' : '|'}${written}`;
+	return `${piece.wikilink.target ?? piece.source}${piece.wikilink.inTable ? '\\|' : '|'}${aliasOf(written)}`;
 }
 
 /** A replacement in the note. */

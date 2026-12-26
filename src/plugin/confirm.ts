@@ -25,7 +25,7 @@ export interface ConfirmRequest {
 	/** The rows, what could not be settled first. */
 	questions: Question[];
 	/** What tells the forms of a place apart, in text written for a target. */
-	meanings: (target: Target, forms: readonly string[]) => Map<string, Meaning[]>;
+	meanings: (target: Target, forms: readonly string[], crossed: boolean) => Map<string, Meaning[]>;
 	/**
 	 * Called when the window has closed, with the user's choices by piece and place index, and how many of the
 	 * places that could not be settled they left alone; none if they said it was done.

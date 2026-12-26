@@ -55,11 +55,18 @@ test('the counted lists: forms as long as their word, each once, and another for
 	for (const [target, path] of Object.entries(REVIEW)) {
 		const seen = new Set<string>();
 		for (const line of readData(path).split('\n').filter(l => l && !l.startsWith('#')).slice(1)) {
-			const [kind, source, form, rate, others] = line.split('\t') as [string, string, string, string, string];
+			const [kind, source, form, rate, others, by = ''] = line.split('\t') as [string, string, string, string, string, string?];
 			const where = `${target}: ${line}`;
-			assert.ok(kind === 'w' || kind === 'c', where);
-			assert.ok(!seen.has(`${kind}${source}\t${form}`), where);
-			seen.add(`${kind}${source}\t${form}`);
+			assert.ok(kind === 'w' || kind === 'c' || kind === 'r', where);
+			assert.ok(by === '' || (by === 'tw' && target === 'hk'), where);
+			// A word is measured (w) or never written otherwise (r), not both.
+			const one = `${kind === 'c' ? 'c' : 'w'}${source}\t${form}`;
+			assert.ok(!seen.has(one), where);
+			seen.add(one);
+			if (kind === 'r') {
+				assert.ok([...source].length > 1 && [...form].length === [...source].length && !rate && !others, where);
+				continue;
+			}
 			const forms = [form, ...others.split(' ').filter(Boolean)];
 			assert.ok(forms.every(f => [...f].length === [...source].length), where);
 			assert.equal(new Set(forms).size, forms.length, where);
@@ -67,6 +74,60 @@ test('the counted lists: forms as long as their word, each once, and another for
 			if (kind === 'w' && Number(rate)) assert.ok(forms.length > 1 && Number(rate) >= 10, where);
 			assert.ok([...source].some(isHan), where);
 		}
+	}
+});
+
+test('every word of the counted lists has a row for the form written now', () => {
+	for (const [target, path] of Object.entries(REVIEW)) {
+		const rows = readData(path).split('\n').map(l => l.split('\t')).filter(([kind]) => kind === 'w' || kind === 'r');
+		const forms = new Map<string, Set<string>>();
+		for (const [, source, form] of rows) forms.set(source!, (forms.get(source!) ?? new Set()).add(form!));
+		const stale = [...forms].filter(([source, has]) => {
+			return !has.has(converter.convertText(target as Target, source, 0, 's', 's').map(p => p.output).join(''));
+		}).map(([source, has]) => `${target} ${source}: ${[...has].join(' ')}`);
+		assert.deepEqual(stale, []);
+	}
+});
+
+test('a word never written otherwise is not listed, but where another word may claim a part of it', () => {
+	for (const target of ['tw', 'hk', 'gov', 'jp'] as const) {
+		assert.deepEqual(after(target, '昨天发生了一件事。').listed, [], target);
+		assert.ok(after(target, '可怜白发生。').listed.some(l => /[髮髪]/.test(l) && /[發発]/.test(l)), target);
+	}
+	assert.ok(after('tw', '小心脏东西。').listed.some(l => l.startsWith('心臟/心髒')));
+	assert.ok(after('tw', '数只从山上下来。').listed.some(l => l.includes('隻')));
+});
+
+// Words the texts never have otherwise, and everyday sentences that write them wrong: they have two meanings, or come
+// apart after one character. No count shows it, so each word of that kind was read (decision 131).
+test('a word that is always right in official texts is listed all the same if everyday sentences may have it wrong', () => {
+	const wrong: Array<[target: Target, note: string, form: string]> = [
+		['tw', '你想吃拉面还是冷面？', '冷麵'], ['tw', '食堂今天有面。', '有麵'], ['gov', '来一盘面。', '盤麵'], ['jp', '小面六块，大面十五。', '大麺'],
+		['tw', '他进了家长群后一直潜水。', '群後'], ['hk', '浇水后土不要压实。', '後土'], ['tw', '把奶粉冲进奶瓶。', '沖進'], ['tw', '先干后付钱。', '幹後'], ['hk', '你干果农能挣多少？', '幹果'],
+		['tw', '被蚊子扎成大花脸。', '扎成'], ['tw', '他摔了一跤，手折了。', '手折'], ['tw', '我在海里畅游了半天。', '暢游'], ['hk', '蒸了两屉卷子和馒头。', '捲子'], ['tw', '合同时长须满一年。', '長須'],
+		['tw', '导演余波的新片上映了。', '余波'], ['tw', '王松开了一家餐馆。', '松開'], ['tw', '我家那头猪只长膘。', '豬只'], ['hk', '他被制得服服帖帖。', '制得'], ['hk', '表里的电池没电了。', '錶裏'], ['jp', '每个周天都去教堂。', '週天'],
+		['tw', '她的发生得又黑又密。', '髮生'], ['tw', '洗完发电吹风坏了。', '髮電'],
+	];
+	for (const [target, note, form] of wrong) assert.ok(after(target, note).rows.some(r => r.choices.some(c => c.includes(form))), `${target} ${note} ${after(target, note).listed.join(' ')}`);
+	for (const note of ['他的发现很重要。', '社会发展很快。', '他说得很轻松。']) for (const target of ['tw', 'gov', 'jp'] as const) assert.deepEqual(after(target, note).listed.filter(l => !/^他的|發現|発現/.test(l)), [], `${target} ${note}`);
+});
+
+test('a word that gave way is not listed where each of its characters has another word', () => {
+	for (const [note, word] of [['他挥手表示感谢。', '手表'], ['经学校准许才能外出。', '校准'], ['老人家伙食费。', '家伙'], ['晚饭团聚。', '飯團'], ['使用设备注意事项。', '備注'], ['作家具有想象力。', '傢俱'], ['白天干活。', '天幹']] as const) {
+		for (const target of ['tw', 'hk', 'gov'] as const) if (word !== '傢俱' || target === 'gov') assert.ok(!after(target, note).listed.some(l => l.includes(word)), `${target} ${note} ${after(target, note).listed.join(' ')}`);
+	}
+});
+
+test('a word that gave way to another across its edge is listed as it would be written', () => {
+	for (const [note, row] of [['国王和王后来了。', '王後/王后 1'], ['母后来了。', '母後/母后 1'], ['歌后来了。', '歌後/歌后 1'], ['飞鸟三只能飞。', '三只/三隻 1']] as const) {
+		for (const target of ['tw', 'hk', 'mo', 'kr', 'old'] as const) assert.ok(after(target, note).listed.includes(row), `${target} ${note} ${after(target, note).listed.join(' ')}`);
+	}
+	assert.equal(picked(after('tw', '国王和王后来了。'), '王後', '王后'), '國王和王后來了。');
+});
+
+test('what the laws of Hong Kong have too few of goes by how often it is wrong for Taiwan', () => {
+	for (const [note, row] of [['布料干得快。', '幹得/乾得'], ['涂料干掉了。', '幹掉/乾掉'], ['他舍下妻儿。', '舍下/捨下'], ['张松开会去了。', '鬆開/松開'], ['余集。', '餘集/余集'], ['胡子贝。', '鬍子/胡子']] as const) {
+		for (const target of ['hk', 'mo'] as const) assert.ok(after(target, note).listed.some(l => l.startsWith(row)), `${target} ${note} ${after(target, note).listed.join(' ')}`);
 	}
 });
 
@@ -150,7 +211,19 @@ test('what is written wrong is listed, where the official texts have nothing to 
 	}
 });
 
-test('the list of what is settled: a character each time, once for a target, and measured', () => {
+test('a whole word of Traditional text that is always right is not listed; the same character in a name, or in another word, is', () => {
+	for (const note of ['他買了一顆蘋果。', '效率提昇了。', '兩人一見鍾情。', '酒麴放太久了。', '為什麼電線斷了？', '他沿著河走，終於到了。', '房間乾淨。']) assert.deepEqual(after('s', note).listed, [], note);
+	for (const [note, row] of [['洪昇的戲。', '升/昇'], ['鍾先生來了。', '钟/锺'], ['食野之蘋。', '苹/'], ['麴先生來了。', '曲/'], ['他的近著重新檢討了。', '着/著'], ['關於先生的傳聞。', '于/於'], ['這封信由於先生代寫。', '于/於']] as const) {
+		assert.ok(after('s', note).listed.some(l => l.startsWith(row)), `${note} ${after('s', note).listed.join(' ')}`);
+	}
+});
+
+test('乾 is asked about only where it may be 乾 of 乾坤', () => {
+	for (const note of ['衣服還沒乾。', '頭髮沒乾就睡了。', '等它乾了再說。', '等乾了再收。']) assert.ok(!after('s', note).rows.some(r => r.undecided), note);
+	for (const note of ['乾為天。', '乾的卦辭。', '有乾有坤。']) assert.ok(after('s', note).rows.some(r => r.undecided), note);
+});
+
+test('the list of what is settled: characters measured, and words, once for a target', () => {
 	const seen = new Set<string>();
 	for (const line of readData(SETTLED).split('\n').filter(l => l && !l.startsWith('#')).slice(1)) {
 		const [targets, source, written, compared, ...rest] = line.split('\t') as [string, string, string, string, ...string[]];
@@ -159,8 +232,12 @@ test('the list of what is settled: a character each time, once for a target, and
 			assert.ok(!seen.has(`${target} ${source} ${written}`), line);
 			seen.add(`${target} ${source} ${written}`);
 		}
-		assert.ok([source, written].every(c => [...c].length === 1 && isHan(c)), line);
+		assert.ok([source, written].every(c => [...c].length === [...source].length && [...c].every(isHan)), line);
 		const [, times, wrong] = /^(\d+), (\d+) wrong$/.exec(compared) ?? [];
+		if ([...source].length > 1) {
+			assert.ok(times && Number(wrong) <= 1 && converter.convertText(targets as Target, source, 0, 't', 't')[0]!.output === written, line);
+			continue;
+		}
 		assert.ok(compared === 'one character' || (Number(times) >= 100 && Number(wrong) * 100 < Number(times)), line);
 		// A character with a condition is one that may be wrong: it is to be listed.
 		assert.deepEqual(rest, [], line);

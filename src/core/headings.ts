@@ -5,6 +5,7 @@
 // Which heading a link finds is Obsidian's rule (resolveSubpath and stripHeading in its API): the parts between # are
 // looked for in order, each at a deeper level than the one before, without case and ASCII punctuation.
 
+import { aliasOf } from './convert.ts';
 import type { Change, Piece } from './convert.ts';
 import { isHan } from './han.ts';
 import { classesOf } from './markdown-nodes.ts';
@@ -193,7 +194,7 @@ export function withLinks(pieces: readonly Piece[], links: readonly Change[]): {
 
 /** The changes made in the window with those of the links: a link that now says what its alias would needs no alias. */
 export function joinLinks(changes: readonly Change[], links: readonly Change[]): Change[] {
-	const said = new Map(links.map(l => [l.to, l.insert]));
+	const said = new Map(links.map(l => [l.to, aliasOf(l.insert)]));
 	return [...changes.filter(c => c.from !== c.to || c.insert.replace(/^\\?\|/, '') !== said.get(c.from)), ...links].sort((x, y) => x.from - y.from || x.to - y.to);
 }
 

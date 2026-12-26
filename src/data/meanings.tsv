@@ -1,7 +1,7 @@
 # What the window says of a form (decision 90): made by a tool from the lists it was judged by, not by hand. Nothing here changes a conversion.
 # w: forms of one word that mean the same, for these targets, and the one official writing has, where that is known (dictionary: one a dictionary has; common: the usual one, where the dictionary has the other).
 # c: the same for characters that are one character. e: a form, and ordinary words with it as Simplified text has them: the
-# window shows them as the target writes them, only those that come out with the form. @surname, @name: used as one; @rare: seldom used.
+# window shows them as the target writes them, only those that come out with the form. @surname, @name: used as one; @me: a surname, or “I” in literary Chinese; @rare: seldom used.
 kind	targets	forms	official or words	by
 c	jp	㐫 凶	凶
 c	jp	㐴 攀	
@@ -129,7 +129,6 @@ c	jp	了 了	了
 c	jp	予 豫	予
 c	jp	争 爭	争
 c	jp	亘 亙	
-c	gov	亘 亙	亘
 c	jp	亜 亞	亜
 c	jp	亡 亾 兦	亡
 c	jp	京 亰	京
@@ -156,7 +155,7 @@ c	jp	侀 侀
 c	jp	侄 姪	姪
 c	jp	來 来 來	来
 c	jp	例 例	例
-c	tw,hk	侖 崙	
+c	tw	侖 崙	
 c	gov	侖 崙	侖
 c	jp	侖 崙 崙	
 c	jp	価 價	価
@@ -167,7 +166,7 @@ c	jp	俁 俣	俣
 c	tw,hk,gov,jp	俊 儁	俊
 c	jp	俞 兪	
 c	jp	俻 備 備	備
-c	tw,jp	個 箇	
+c	jp	個 箇	
 c	hk	個 箇	個
 c	jp	値 值	値
 c	jp	倫 倫	倫
@@ -181,8 +180,8 @@ c	jp	傌 罵	罵
 c	jp	像 像	像
 c	jp	僚 僚	僚
 c	jp	僧 僧 僧	僧
-c	tw,hk	僱 雇	
-c	gov,jp	僱 雇	雇
+c	tw	僱 雇	
+c	jp	僱 雇	雇
 c	jp	儞 尓 爾	爾
 c	jp	兀 兀	
 c	jp	充 充	充
@@ -253,7 +252,7 @@ c	jp	勇 勇 勇	勇
 c	jp	勉 勉 勉	勉
 c	jp	勒 勒	勒
 c	jp	勛 勲 勳	勲
-c	tw,hk	勛 勳	勛
+c	tw	勛 勳	勛
 c	jp	勤 勤 勤	勤
 c	jp	勧 勸	勧
 c	jp	勺 勺 勺	勺
@@ -276,10 +275,10 @@ c	jp	卧 臥	臥
 c	jp	卯 夘 戼	卯
 c	jp	危 𡴲 𡵁	危
 c	jp	即 卽 即 卽	即
-c	gov,jp	却 卻	却
+c	jp	却 卻	却
 c	jp	卵 卵	卵
 c	jp	卷 巻	巻
-c	tw,hk,jp	卹 恤	
+c	tw,jp	卹 恤	
 c	gov	卹 恤	恤
 c	jp	卿 卿 卿 卿	卿
 c	gov	厓 崖	崖
@@ -299,7 +298,7 @@ c	gov	叡 睿	睿
 c	jp	叢 樷	叢
 c	jp	句 句	句
 c	jp	叫 呌 叫	叫
-c	tw,gov	台 臺	
+c	gov	台 臺	
 c	hk,jp	台 臺	台
 c	jp	叱 叱	
 c	jp	号 號	号
@@ -325,7 +324,7 @@ c	jp	咽 咽	咽
 c	jp	哬 訶	
 c	jp	哲 喆	哲
 c	jp	哶 哶	
-c	gov,jp	唇 脣	唇
+c	jp	唇 脣	唇
 c	hk	唇 脣	脣
 c	jp	唐 唐	唐
 c	jp	啓 啟 啓	啓
@@ -491,7 +490,6 @@ c	jp	幟 旘
 c	jp	幣 幤	幣
 c	jp	幩 幩	
 c	jp	年 秊 年 秊	年
-c	tw,hk	幹 榦	
 c	jp	幹 榦	幹
 c	jp	广 広 廣	広
 c	jp	庁 廰 廳	庁
@@ -604,7 +602,6 @@ c	jp	択 擇	択
 c	jp	抱 抱	抱
 c	jp	担 擔	担
 c	jp	拉 拉	拉
-c	tw	拏 拿	
 c	hk	拏 拿	拿
 c	gov	拏 拿 挐	拿
 c	jp	拏 拿 拏	
@@ -616,7 +613,6 @@ c	jp	拭 𢂑	拭
 c	jp	拼 拼	
 c	jp	拾 拾	拾
 c	tw	挂 掛	
-c	gov	挂 掛	挂
 c	hk,jp	挂 掛	掛
 c	jp	挟 挾	挟
 c	jp	挽 挽	挽
@@ -671,7 +667,6 @@ c	jp	星 皨	星
 c	jp	是 昰	是
 c	jp	昼 晝	昼
 c	jp	晃 晄	
-c	gov	晉 晋	晋
 c	jp	晉 晋 晉	晋
 c	jp	晒 曬	晒
 c	jp	晚 晩	晩
@@ -701,14 +696,13 @@ c	jp	杖 杖	杖
 c	jp	杞 杞	
 c	jp	条 條	条
 c	gov	杯 桮 盃	杯
-c	tw,hk	杯 盃	
+c	tw	杯 盃	
 c	jp	杯 盃	杯
 c	jp	杻 杻	
 c	jp	松 枩 梥	松
 c	jp	枅 枅	
 c	jp	枏 楠	楠
 c	jp	林 林	林
-c	jp	果 菓	
 c	tw,hk,gov	果 菓	果
 c	jp	枢 樞	枢
 c	jp	枾 柿	柿
@@ -732,7 +726,6 @@ c	jp	梅 楳 槑 梅 梅	梅
 c	jp	梎 梎	
 c	jp	梨 棃 梨	梨
 c	jp	棊 棋	棋
-c	gov	棱 稜	棱
 c	jp	棱 稜 稜	稜
 c	jp	椔 椔	
 c	jp	検 檢	検
@@ -773,7 +766,6 @@ c	gov	毀 毁	毁
 c	jp	毎 每	毎
 c	jp	毗 毘	毘
 c	jp	気 氣	気
-c	tw	汎 泛	
 c	hk,gov	汎 泛	泛
 c	jp	汎 泛 汎	汎
 c	jp	汙 汚 污	汚
@@ -781,13 +773,12 @@ c	jp	汧 汧
 c	jp	沈 沈	沈
 c	jp	沒 没 𣇶	没
 c	jp	沢 澤	沢
-c	tw,hk,jp	沾 霑	
+c	tw,jp	沾 霑	
 c	gov	沾 霑	沾
 c	jp	沿 沿	沿
 c	jp	泌 泌	泌
 c	jp	泍 泍	
 c	jp	泥 泥	泥
-c	gov	泪 淚	泪
 c	jp	洖 洖	
 c	jp	洛 洛	洛
 c	jp	洞 洞	洞
@@ -806,7 +797,6 @@ c	jp	浸 浸	浸
 c	jp	涅 湼 涅	
 c	jp	涉 渉	渉
 c	tw,hk	涌 湧	
-c	gov	涌 湧	涌
 c	jp	涌 湧	湧
 c	jp	涙 淚 淚	涙
 c	jp	淋 淋	淋
@@ -830,7 +820,7 @@ c	jp	満 滿	満
 c	jp	溈 潙	
 c	jp	溉 漑	
 c	jp	溜 澑 溜	溜
-c	tw,hk	溪 谿	
+c	tw	溪 谿	
 c	jp	溺 溺	溺
 c	tw	溼 濕	
 c	jp	滇 滇	
@@ -846,7 +836,6 @@ c	jp	漫 澷	漫
 c	jp	漿 𤕯	
 c	jp	潛 潜 濳	潜
 c	jp	潮 潮	潮
-c	tw	澂 澄	
 c	hk,jp	澂 澄	澄
 c	jp	濆 濆	
 c	jp	濫 濫	濫
@@ -869,15 +858,13 @@ c	jp	点 點	点
 c	jp	為 爲	為
 c	jp	烈 烈	烈
 c	jp	烙 烙	
-c	gov	烟 煙	烟
-c	tw,hk	焰 燄	
+c	tw	焰 燄	
 c	gov,jp	焰 燄	焰
 c	jp	焼 燒	焼
 c	jp	煅 煅	
 c	jp	煉 煉	煉
 c	jp	煕 熈 熙	熙
 c	tw,jp	熏 燻	
-c	gov	熏 燻	熏
 c	hk	熏 燻	燻
 c	jp	熜 熜	
 c	jp	燎 燎	燎
@@ -901,7 +888,7 @@ c	jp	狼 狼	狼
 c	jp	猟 獵 獵	猟
 c	jp	猨 猿	猿
 c	jp	猪 豬 猪 猪	
-c	gov,jp	猫 貓	猫
+c	jp	猫 貓	猫
 c	jp	献 獻	献
 c	jp	獣 獸	獣
 c	jp	獲 𫉬	獲
@@ -942,14 +929,13 @@ c	jp	畆 畒 畝	畝
 c	jp	略 畧 略	略
 c	jp	異 異 異	異
 c	jp	疎 踈	疎
-c	tw	痠 酸	
 c	hk,jp	痠 酸	酸
 c	jp	痢 痢	痢
 c	jp	痩 瘦	痩
 c	jp	痮 脹	脹
 c	jp	痴 癡	痴
 c	jp	痹 痺	
-c	tw,gov	瘉 癒	
+c	gov	瘉 癒	
 c	jp	瘉 癒	癒
 c	jp	瘐 瘐	
 c	jp	瘝 瘝	
@@ -1103,7 +1089,6 @@ c	hk	羣 群	羣
 c	jp	羣 群	群
 c	tw,jp	羶 膻	
 c	hk	羶 膻	羶
-c	gov	羶 膻	膻
 c	jp	羽 羽	羽
 c	jp	翄 翅	
 c	jp	翆 翠	翠
@@ -1136,7 +1121,6 @@ c	jp	脫 脱	脱
 c	jp	脳 腦	脳
 c	jp	脾 脾	
 c	tw,jp	腌 醃	
-c	gov	腌 醃	腌
 c	hk	腌 醃	醃
 c	jp	腕 𦙵	腕
 c	jp	腸 膓	腸
@@ -1175,7 +1159,6 @@ c	jp	茶 茶	茶
 c	jp	荒 荒	荒
 c	jp	荓 荓	
 c	jp	荣 荣	
-c	tw	荳 豆	
 c	hk,gov,jp	荳 豆	豆
 c	jp	莭 莭	
 c	jp	莽 莽	
@@ -1193,7 +1176,6 @@ c	jp	葉 葉	葉
 c	jp	著 著 著	著
 c	jp	葢 蓋	蓋
 c	jp	葯 薬 藥	薬
-c	tw	葯 藥	
 c	hk	葯 藥	藥
 c	jp	葱 蔥	
 c	jp	蓮 蓮	蓮
@@ -1230,7 +1212,6 @@ c	jp	蜂 蠭	蜂
 c	jp	蜎 蜎	
 c	jp	蜨 蜨	
 c	tw,jp	蝎 蠍	
-c	gov	蝎 蠍	蝎
 c	hk	蝎 蠍	蠍
 c	jp	蝫 蝫	
 c	jp	蝹 蝹 蝹	
@@ -1317,10 +1298,8 @@ c	jp	起 起	起
 c	jp	趼 趼	
 c	jp	跋 跋	
 c	tw,hk,jp	跖 蹠	
-c	gov	跖 蹠	跖
 c	tw	跡 蹟	
 c	hk	跡 蹟	跡
-c	gov	跡 蹟 迹	迹
 c	jp	路 路	路
 c	jp	跰 跰	
 c	jp	践 踐	践
@@ -1401,7 +1380,7 @@ c	jp	鎖 鏁	鎖
 c	jp	鎭 鎮	鎮
 c	jp	鏹 鏹	
 c	jp	鐕 鐕	
-c	tw,hk	鑑 鑒	
+c	tw	鑑 鑒	
 c	jp	閇 閉	閉
 c	jp	開 開	開
 c	tw,hk	閑 閒	
@@ -1735,8 +1714,6 @@ w	jp	乾貝 干貝
 w	gov	乾貝 干貝	乾貝	dictionary
 w	tw	乾貝 干貝	干貝
 w	tw,hk,gov	亂哄哄 亂鬨鬨	
-w	tw,gov	二周 二週	
-w	jp	二周 二週	二週
 w	hk	二弦 二絃	
 w	jp	五周年 五週年	
 w	gov	五周年 五週年	五周年
@@ -1914,7 +1891,6 @@ w	tw,gov,jp	備注 備註
 w	tw,gov,jp	備注欄 備註欄	
 w	tw,jp	傢什 家什	
 w	gov	傢什 家什	傢什	dictionary
-w	gov	傢伙 傢夥 家伙 家夥	傢夥	dictionary
 w	jp	傢伙 家伙	
 w	tw	傢伙 家伙 家夥	傢伙
 w	jp	傢伙座児 家伙座児	
@@ -2011,14 +1987,10 @@ w	tw	內向 內嚮	內向
 w	gov	全愈 全癒	全愈
 w	jp	全愈 全癒	全癒
 w	tw,gov,jp	全托 全託	
-w	jp	全盤托出 全盤託出	
-w	tw,gov	全盤托出 全盤託出	全盤托出
 w	tw,hk,gov	兩周 兩週	
 w	gov	兩周年 兩週年	兩周年
 w	tw,hk	兩杆 兩桿	
 w	tw,gov	兩頭白面 兩頭白麵	
-w	tw,gov	八周 八週	
-w	jp	八周 八週	八週
 w	jp	八字胡 八字鬍	八字胡
 w	jp	八字胡鬚 八字鬍鬚	
 w	tw,hk,gov,jp	公佈 公布	公布
@@ -2173,7 +2145,6 @@ w	gov	卷袖 捲袖	捲袖	dictionary
 w	gov	卷起 捲起	
 w	tw	卷起 捲起	捲起
 w	hk,gov	卷軸 捲軸	
-w	tw	卷軸 捲軸	卷軸
 w	tw	卷鋪蓋 捲鋪蓋	捲鋪蓋
 w	gov	卷鋪蓋 捲鋪蓋	捲鋪蓋	dictionary
 w	gov	卷雲 捲雲	捲雲	dictionary
@@ -2217,7 +2188,7 @@ w	jp	叮噹響 叮当響
 w	hk	台球 枱球	
 w	hk	台球桌 枱球桌	
 w	hk	台面 枱面	
-w	tw,jp	叶韻 葉韻	
+w	jp	叶韻 葉韻	
 w	jp	号寒啼飢 号寒啼饑	
 w	jp	吁求 籲求	
 w	tw	吁求 籲求	籲求
@@ -2578,7 +2549,6 @@ w	gov	復命 覆命	復命	dictionary
 w	tw	復命 覆命	覆命
 w	jp	復塩 複塩	
 w	gov,jp	復審 複審 覆審	
-w	tw	復審 複審 覆審	複審
 w	gov,jp	復按 覆按	
 w	tw	復按 覆按	覆按
 w	jp	復数 複数	複数
@@ -2588,7 +2558,6 @@ w	jp	復本 複本
 w	tw	復本 複本	複本
 w	gov	復本 複本	複本	dictionary
 w	gov	復查 複查	
-w	tw	復查 複查	複查
 w	jp	復査 複査	
 w	gov,jp	復校 覆校	
 w	tw	復校 覆校	覆校
@@ -2729,7 +2698,6 @@ w	tw,gov,jp	托生 託生
 w	gov,jp	托疾 託疾	
 w	tw	托疾 託疾	託疾
 w	hk	托病 託病	
-w	tw,gov,jp	托福 託福	
 w	hk,gov	托管 託管	
 w	tw,jp	托管 託管	託管
 w	gov,jp	托言 託言	
@@ -2896,7 +2864,6 @@ w	tw,hk,gov	推弦 推絃
 w	gov,jp	推托 推託	
 w	tw	推托 推託	推託
 w	tw,jp	推托之詞 推託之詞	
-w	gov	推托之詞 推託之詞	推托之詞
 w	tw,gov	推挽 推輓	
 w	jp	推挽 推輓	推挽
 w	hk	推杆 推桿	
@@ -3352,7 +3319,6 @@ w	gov	無業游民 無業遊民
 w	tw,jp	無業游民 無業遊民	無業遊民
 w	gov	無法克制 無法剋制	
 w	hk	煎蛋卷 煎蛋捲	
-w	jp	照准 照準	
 w	hk,jp	熱鬧哄哄 熱鬧鬨鬨	
 w	hk	燈台 燈檯	燈台
 w	tw	燈檯 燈臺	燈臺
@@ -3393,7 +3359,6 @@ w	tw,gov	當周 當週
 w	gov	疲困 疲睏	
 w	tw,jp	疲困 疲睏	疲困
 w	tw,hk,jp	病後初愈 病後初癒	
-w	gov	病後初愈 病後初癒	病後初愈
 w	gov	病愈 病癒	
 w	tw,jp	病愈 病癒	病癒
 w	hk	病症 病癥	
@@ -4010,6 +3975,448 @@ w	tw	龍游淺水 龍遊淺水
 w	gov	龍游淺水 龍遊淺水	龍游淺水
 w	gov	龍須 龍鬚	
 w	tw	龍須 龍鬚	龍鬚
+w	gov	傢伙 傢夥 家伙 家夥	傢伙
+w	gov	推托之詞 推託之詞	推託之詞
+w	gov	病後初愈 病後初癒	病後初癒
+w	hk	一哄而散 一鬨而散	
+w	hk	一箭雙雕 一箭雙鵰	
+w	hk	上簽注 上簽註	
+w	hk	下咽 下嚥	
+w	hk	下注解 下註解	
+w	hk	不可向邇 不可嚮邇	
+w	hk	不寒而慄 不寒而栗	
+w	hk	不捨晝夜 不舍晝夜	
+w	hk	並發佈 並發布	
+w	hk	丰采 豐采	
+w	hk	乾咽 乾嚥	
+w	hk	交併 交并	
+w	hk	人傑 人杰	
+w	hk	付托 付託	
+w	hk	伏尸 伏屍	
+w	hk	佈告欄 布告欄	
+w	hk	佈告牌 布告牌	
+w	hk	佈擺 布擺	
+w	hk	佈散 布散	
+w	hk	佈施 布施	
+w	hk	佈景 布景	
+w	hk	佈線 布線	
+w	hk	佈菜 布菜	
+w	hk	佈道大會 布道大會	
+w	hk	佈防 布防	
+w	hk	佈陣 布陣	
+w	hk	併力 并力	
+w	hk	併吞 并吞	
+w	hk	併為一談 并為一談	
+w	hk	併疊 并疊	
+w	hk	併發 并發	
+w	hk	係累 係纍	
+w	hk	倚托 倚託	
+w	hk	借托 借託	
+w	hk	假托 假託	
+w	hk	停尸 停屍	
+w	hk	偽托 偽託	
+w	hk	備嘗辛苦 備嚐辛苦	
+w	hk	備御 備禦	
+w	hk	備注欄 備註欄	
+w	hk	傢什 家什	
+w	hk	傢伙 家伙 家夥	
+w	hk	傷痕累累 傷痕纍纍	
+w	hk	僵尸 僵屍 殭尸 殭屍	
+w	hk	儉朴 儉樸	
+w	hk	儘可 盡可	
+w	hk	儘教 盡教	
+w	hk	儘數 盡數	
+w	hk	充飢 充饑	
+w	hk	充飢畫餅 充饑畫餅	
+w	hk	克復 剋復	
+w	hk	克扣 剋扣	
+w	hk	克日 剋日	
+w	hk	全托 全託	
+w	hk	兼併 兼并	
+w	hk	冥濛 冥蒙	
+w	hk	分尸 分屍	
+w	hk	刑克 刑剋	
+w	hk	別嘴 彆嘴	
+w	hk	別強 彆強	
+w	hk	別扭 彆扭	
+w	hk	別緻 別致	
+w	hk	別緻有趣 別致有趣	
+w	hk	功緻 功致	
+w	hk	動盪 動蕩	
+w	hk	動盪不安 動蕩不安	
+w	hk	動盪不定 動蕩不定	
+w	hk	匯刊 彙刊	
+w	hk	匯刻 彙刻	
+w	hk	匯整 彙整	
+w	hk	匯注 彙注	
+w	hk	匯編 彙編	
+w	hk	匯聚 彙聚	
+w	hk	匯輯 彙輯	
+w	hk	十三經注疏 十三經註疏	
+w	hk	博採 博采	
+w	hk	印累綬若 印纍綬若	
+w	hk	危於累卵 危於纍卵	
+w	hk	取捨 取舍	
+w	hk	古今注 古今註	
+w	hk	吁求 籲求	
+w	hk	吃飯傢伙 吃飯家伙	
+w	hk	吊杆 吊桿	
+w	hk	向往 嚮往	
+w	hk	向慕 嚮慕	
+w	hk	吞併 吞并	
+w	hk	吞咽 吞嚥	
+w	hk	命中注定 命中註定	
+w	hk	咽唾 嚥唾	
+w	hk	品匯 品彙	
+w	hk	品嘗 品嚐	
+w	hk	哄動 鬨動	
+w	hk	哄然 鬨然	
+w	hk	哄鬧 鬨鬧	
+w	hk	喜捨 喜舍	
+w	hk	喪尸 喪屍	
+w	hk	嘗到 嚐到	
+w	hk	嘗盡 嚐盡	
+w	hk	嘗藥 嚐藥	
+w	hk	噹啷 當啷	
+w	hk	囑托 囑託	
+w	hk	困倦 睏倦	
+w	hk	困覺 睏覺	
+w	hk	地志 地誌	
+w	hk	基本詞匯 基本詞彙	
+w	hk	堅緻 堅致	
+w	hk	塗佈 塗布	
+w	hk	墓志 墓誌	
+w	hk	墓志銘 墓誌銘	
+w	hk	大飢 大饑	
+w	hk	夸人 誇人	
+w	hk	夸夸其談 誇誇其談	
+w	hk	夸毗 誇毗	
+w	hk	夸詡 誇詡	
+w	hk	夸誕 誇誕	
+w	hk	夸飾 誇飾	
+w	hk	女生外向 女生外嚮	
+w	hk	好困 好睏	
+w	hk	好自矜夸 好自矜誇	
+w	hk	如飢似渴 如饑似渴	
+w	hk	字匯 字彙	
+w	hk	守御 守禦	
+w	hk	家庭計劃 家庭計畫	
+w	hk	寄托 寄託	
+w	hk	密緻 密致	
+w	hk	射雕 射鵰	
+w	hk	小注 小註	
+w	hk	尸格 屍格	
+w	hk	尸橫遍野 屍橫遍野	
+w	hk	尸祝 屍祝	
+w	hk	尸解 屍解	
+w	hk	尸諫 屍諫	
+w	hk	尸變 屍變	
+w	hk	尸身 屍身	
+w	hk	尸首 屍首	
+w	hk	尸骸 屍骸	
+w	hk	工緻 工致	
+w	hk	布帘 布簾	
+w	hk	帘子 簾子	
+w	hk	帘子布 簾子布	
+w	hk	帘布 簾布	
+w	hk	帘幕 簾幕	
+w	hk	常態分佈 常態分布	
+w	hk	干名採譽 干名采譽	
+w	hk	廣佈 廣布	
+w	hk	御侮 禦侮	
+w	hk	御敵 禦敵	
+w	hk	志喜 誌喜	
+w	hk	志怪 誌怪	
+w	hk	愿朴 愿樸	
+w	hk	慄慄 栗慄 栗栗	
+w	hk	慄慄不安 栗栗不安	
+w	hk	慘慼 慘戚	
+w	hk	慼容 戚容	
+w	hk	憂慼 憂戚	
+w	hk	懍慄 懍栗	
+w	hk	懞懂 蒙懂	
+w	hk	戰慄 戰栗	
+w	hk	戰戰慄慄 戰戰栗栗	
+w	hk	打哄 打鬨	
+w	hk	打飢荒 打饑荒	
+w	hk	托事 託事	
+w	hk	托人情 託人情	
+w	hk	托兒所 託兒所	
+w	hk	托名 託名	
+w	hk	托夢 託夢	
+w	hk	托大 託大	
+w	hk	托實 託實	
+w	hk	托故 託故	
+w	hk	托熟 託熟	
+w	hk	托生 託生	
+w	hk	托疾 託疾	
+w	hk	托言 託言	
+w	hk	托詞 託詞	
+w	hk	托賴 託賴	
+w	hk	托足 託足	
+w	hk	托身 託身	
+w	hk	托辭 託辭	
+w	hk	投托 投託	
+w	hk	抱朴 抱樸	
+w	hk	抱朴而長吟兮 抱樸而長吟兮	
+w	hk	拙朴 拙樸	
+w	hk	挽曲 輓曲	
+w	hk	挽歌 輓歌	
+w	hk	挽聯 輓聯	
+w	hk	挽詞 輓詞	
+w	hk	挽辭 輓辭	
+w	hk	捨去 舍去	
+w	hk	捨命 舍命	
+w	hk	捨己從人 舍己從人	
+w	hk	捨得 舍得	
+w	hk	捨我其誰 舍我其誰	
+w	hk	捨本 舍本	
+w	hk	捨此 舍此	
+w	hk	捨短取長 舍短取長	
+w	hk	捨身 舍身	
+w	hk	掊克 掊剋	
+w	hk	排兵佈陣 排兵布陣	
+w	hk	採擇 采擇	
+w	hk	採桑 采桑	
+w	hk	採珠 采珠	
+w	hk	採石 采石	
+w	hk	採芹 采芹	
+w	hk	採蓮 采蓮	
+w	hk	採蓮曲 采蓮曲	
+w	hk	採蓮船 采蓮船	
+w	hk	採薇 采薇	
+w	hk	採藥 采葯 采藥	
+w	hk	採蘭贈藥 采蘭贈藥	
+w	hk	採詩 采詩	
+w	hk	採辦 采辦	
+w	hk	採鐵 采鐵	
+w	hk	推托 推託	
+w	hk	推托之詞 推託之詞	
+w	hk	推挽 推輓	
+w	hk	揮杆 揮桿	
+w	hk	搖盪 搖蕩	
+w	hk	播盪 播蕩	
+w	hk	擺佈 擺布	
+w	hk	擺盪 擺蕩	
+w	hk	收尸 收屍	
+w	hk	敦朴 敦樸	
+w	hk	施捨 施舍	
+w	hk	旁注 旁註	
+w	hk	晃盪 晃蕩	
+w	hk	曠若發矇 曠若發蒙	
+w	hk	會儘可能 會盡可能	
+w	hk	會儘快 會盡快	
+w	hk	木杆 木桿	
+w	hk	未愈 未癒	
+w	hk	朴實 樸實	
+w	hk	朴父 樸父	
+w	hk	朴直 樸直	
+w	hk	朴素 樸素	
+w	hk	朴茂 樸茂	
+w	hk	朴鄙 樸鄙	
+w	hk	朴野 樸野	
+w	hk	朴陋 樸陋	
+w	hk	朴魯 樸魯	
+w	hk	杆子 桿子	
+w	hk	杆秤 桿秤	
+w	hk	標緻 標致	
+w	hk	樵採 樵采	
+w	hk	橫尸 橫屍	
+w	hk	欺矇 欺蒙	
+w	hk	歸向 歸嚮	
+w	hk	死尸 死屍	
+w	hk	民心所向 民心所嚮	
+w	hk	民風淳朴 民風淳樸	
+w	hk	永志 永誌	
+w	hk	永志不忘 永誌不忘	
+w	hk	污蔑 污衊	
+w	hk	治愈 治癒	
+w	hk	沿門托缽 沿門託缽	
+w	hk	泄了氣 洩了氣	
+w	hk	注定 註定	
+w	hk	注文 註文	
+w	hk	注疏 註疏	
+w	hk	注腳 註腳	
+w	hk	注解 註解	
+w	hk	注記 註記	
+w	hk	浮夸 浮誇	
+w	hk	浮尸 浮屍	
+w	hk	淋漓 淋灕	
+w	hk	淺嘗 淺嚐	
+w	hk	渾朴 渾樸	
+w	hk	湘累 湘纍	
+w	hk	滅尸 滅屍	
+w	hk	漂盪 漂蕩	
+w	hk	潟滷 潟鹵	
+w	hk	激盪 激蕩	
+w	hk	濛昧 矇昧 蒙昧	
+w	hk	濛濛亮 矇矇亮	
+w	hk	濛濛黑 矇矇黑	
+w	hk	狼吞虎咽 狼吞虎嚥	
+w	hk	珠帘 珠簾	
+w	hk	球杆 球桿	
+w	hk	甦息 蘇息	
+w	hk	甦醒 蘇醒	
+w	hk	用捨行藏 用舍行藏	
+w	hk	畫餅充飢 畫餅充饑	
+w	hk	疲困 疲睏	
+w	hk	病愈 病癒	
+w	hk	痊愈 痊癒	
+w	hk	療飢 療饑	
+w	hk	發矇 發蒙	
+w	hk	盪心 蕩心	
+w	hk	盪滌 蕩滌	
+w	hk	盪盪 蕩蕩	
+w	hk	盪舟 蕩舟	
+w	hk	盪覆 蕩覆	
+w	hk	相向 相嚮	
+w	hk	相托 相託	
+w	hk	矇昧無知 蒙昧無知	
+w	hk	矇混 蒙混	
+w	hk	矇蔽 蒙蔽	
+w	hk	矇騙 蒙騙	
+w	hk	矜夸 矜誇	
+w	hk	碑志 碑誌	
+w	hk	秋千 鞦韆	
+w	hk	秤杆 秤桿	
+w	hk	空盪盪 空蕩蕩	
+w	hk	窗帘 窗簾	
+w	hk	窗帘布 窗簾布	
+w	hk	竹帘 竹簾	
+w	hk	筆緻 筆致	
+w	hk	簸盪 簸蕩	
+w	hk	精緻 精致	
+w	hk	素朴 素樸	
+w	hk	累囚 纍囚	
+w	hk	累堆 纍堆	
+w	hk	累瓦結繩 纍瓦結繩	
+w	hk	累紲 纍紲	
+w	hk	累臣 纍臣	
+w	hk	終身有托 終身有託	
+w	hk	結托 結託	
+w	hk	緻密 致密	
+w	hk	繡帘 繡簾	
+w	hk	老板 老闆	
+w	hk	老雕 老鵰	
+w	hk	肚飢 肚饑	
+w	hk	股慄 股栗	
+w	hk	胡同 衚衕	
+w	hk	能克制 能剋制	
+w	hk	腳注 腳註	
+w	hk	自愈 自癒	
+w	hk	艱苦備嘗 艱苦備嚐	
+w	hk	花哄 花鬨	
+w	hk	英哩 英里	
+w	hk	號寒啼飢 號寒啼饑	
+w	hk	蝗虫 蝗蟲	
+w	hk	行動計劃 行動計畫	
+w	hk	行尸 行屍	
+w	hk	行尸走肉 行屍走肉	
+w	hk	行尸走骨 行屍走骨	
+w	hk	補注 補註	
+w	hk	計劃性 計畫性	
+w	hk	計劃生育 計畫生育	
+w	hk	計劃經濟 計畫經濟	
+w	hk	設言托意 設言託意	
+w	hk	詞匯學 詞彙學	
+w	hk	詳注 詳註	
+w	hk	請托 請託	
+w	hk	賑飢 賑饑	
+w	hk	質朴 質樸	
+w	hk	起哄 起鬨	
+w	hk	趨向 趨嚮	
+w	hk	趨捨 趨舍	
+w	hk	轉托 轉託	
+w	hk	返朴 返樸	
+w	hk	迴盪 迴蕩	
+w	hk	迴腸盪氣 迴腸蕩氣	
+w	hk	通盤計劃 通盤計畫	
+w	hk	逸緻 逸致	
+w	hk	都市計劃 都市計畫	
+w	hk	醇朴 醇樸	
+w	hk	錦胡同 錦衚衕	
+w	hk	錨杆 錨桿	
+w	hk	鍥而不捨 鍥而不舍	
+w	hk	門帘 門簾	
+w	hk	閒盪 閒蕩	
+w	hk	閥杆 閥桿	
+w	hk	闖盪 闖蕩	
+w	hk	關注 關註	
+w	hk	陳尸 陳屍	
+w	hk	隕獲 隕穫	
+w	hk	雅緻 雅致	
+w	hk	集注 集註	
+w	hk	雕心雁爪 鵰心雁爪	
+w	hk	雕悍 鵰悍	
+w	hk	雕翎 鵰翎	
+w	hk	雙雕 雙鵰	
+w	hk	難捨 難舍	
+w	hk	震盪 震蕩	
+w	hk	露尸 露屍	
+w	hk	鞭尸 鞭屍	
+w	hk	風向 風嚮	
+w	hk	飄盪 飄蕩	
+w	hk	食不下咽 食不下嚥	
+w	hk	飢不擇食 饑不擇食	
+w	hk	飢寒 饑寒	
+w	hk	飢寒交切 饑寒交切	
+w	hk	飢民 饑民	
+w	hk	飢渴 饑渴	
+w	hk	飢腸轆轆 饑腸轆轆	
+w	hk	飢荒 饑荒	
+w	hk	飢餒 饑餒	
+w	hk	飢饉 饑饉	
+w	hk	飽嘗 飽嚐	
+w	hk	馬革裹尸 馬革裹屍	
+w	hk	駘盪 駘蕩	
+w	hk	驗尸 驗屍	
+w	hk	鬧飢荒 鬧饑荒	
+w	hk	鴻濛 鴻蒙	
+w	hk	鹹滷 鹹鹵	
+w	hk	鹽滷 鹽鹵	
+w	hk	齋慄 齋栗	
+w	hk	一並 一併 一并	一併
+w	hk	並列 併列	並列
+w	hk	信托 信託	信託
+w	hk	借助 藉助	借助
+w	hk	借此 藉此	藉此
+w	hk	借由 藉由	藉由
+w	hk	備注 備註	備註
+w	hk	儘可能 盡可能	盡可能
+w	hk	儘快 盡快	盡快
+w	hk	儘早 盡早	盡早
+w	hk	儘管 盡管	儘管
+w	hk	儘量 盡量	盡量
+w	hk	內向 內嚮	內向
+w	hk	划一 劃一	劃一
+w	hk	匯報 彙報	匯報
+w	hk	征收 徵收	徵收
+w	hk	復本 複本	複本
+w	hk	憑借 憑藉	憑藉
+w	hk	托人 託人	託人
+w	hk	托付 託付	託付
+w	hk	批注 批註	批註
+w	hk	折斷 摺斷	折斷
+w	hk	有計劃 有計畫	有計劃
+w	hk	水准 水準	水準
+w	hk	水表 水錶	水錶
+w	hk	注冊 註冊	註冊
+w	hk	注明 註明	註明
+w	hk	注釋 註釋	註釋
+w	hk	注銷 註銷	註銷
+w	hk	游樂 遊樂	遊樂
+w	hk	游蕩 遊盪 遊蕩	遊蕩
+w	hk	游行 遊行	遊行
+w	hk	為准 為準	為準
+w	hk	答復 答覆	答覆
+w	hk	簡朴 簡樸	簡樸
+w	hk	簽注 簽註	簽註
+w	hk	簽發 籤發	簽發
+w	hk	複核 覆核	覆核
+w	hk	計劃 計畫	計劃
+w	hk	評注 評註	評註
+w	hk	雜志 雜誌	雜誌
+w	hk	霉菌 黴菌	霉菌
 e	gov,hk,tw	㐹	@rare
 e	gov,hk,tw	㑶	@rare
 e	gov,hk,tw	㑺	@rare
@@ -4026,7 +4433,6 @@ e	gov,hk,tw	专	专业 专题 专家
 e	gov,hk,tw	並	并且 并非
 e	gov,hk,tw	丫	丫头 丫丫 丫鬟
 e	gov,hk,tw	丰	丰姿 丰采
-e	gov,hk,tw	么	什么 怎么
 e	gov,hk,tw	乾	乾坤 干燥
 e	gov,hk,tw	了	除了 为了
 e	gov,hk,tw	于	单于 @surname
@@ -4038,9 +4444,8 @@ e	gov,hk,tw	价	@rare
 e	gov,hk,tw	仿	模仿 仿造
 e	gov,hk,tw	伕	车夫
 e	gov,hk,tw	伙	伙食 伙房
-e	gov,hk,tw	佈	布景 布置
+e	hk	佈	布景 布置
 e	gov,hk,tw	佔	占有 占领
-e	gov,hk,tw	余	@surname
 e	gov,hk,tw	佛	佛教 佛像
 e	gov,hk,tw	你	你们
 e	gov,hk,tw	佣	佣金
@@ -4143,11 +4548,11 @@ e	gov,hk,tw	啑	@rare
 e	gov,hk,tw	喂	@rare
 e	gov,hk,tw	喋	喋喋不休
 e	gov,hk,tw	嘗	未尝 尝试
-e	gov,hk,tw	噁	恶心
+e	hk,tw	噁	恶心
 e	gov,hk,tw	噹	叮当 当啷
 e	gov,hk,tw	嚐	品尝 先尝
 e	gov,hk,tw	嚥	吞咽 咽气
-e	gov,hk,tw	嚮	向导 向往
+e	hk,tw	嚮	向导 向往
 e	gov,hk,tw	囌	噜苏
 e	gov,hk,tw	回	回家 回答
 e	gov,hk,tw	困	困难 贫困
@@ -4246,7 +4651,6 @@ e	gov,hk,tw	愈	愈加 每况愈下
 e	gov,hk,tw	愉	愉快 愉悦 不愉快
 e	gov,hk,tw	愿	@rare
 e	gov,hk,tw	慄	战栗 不寒而栗
-e	gov,hk,tw	慼	哀戚 忧戚
 e	gov,hk,tw	慽	哀戚
 e	gov,hk,tw	慾	食欲 欲望
 e	gov,hk,tw	懒	懒人 懒惰 偷懒
@@ -4287,7 +4691,7 @@ e	gov,hk,tw	搉	@rare
 e	gov,hk,tw	搜	搜查 搜索
 e	gov,hk,tw	搧	@rare
 e	gov,hk,tw	搨	@rare
-e	gov,hk,tw	摺	折扇 存折
+e	hk,tw	摺	折扇 存折
 e	gov,hk,tw	撰	撰写 新撰 撰文
 e	gov,hk,tw	據	根据 证据
 e	gov,hk,tw	擣	@rare
@@ -4378,7 +4782,7 @@ e	gov,hk,tw	游	游泳 上游
 e	gov,hk,tw	渺	渺茫 渺小 渺渺
 e	gov,hk,tw	準	标准 准确
 e	gov,hk,tw	滙	汇丰 百老汇
-e	gov,hk,tw	滷	卤味 卤肉
+e	gov,tw	滷	卤味 卤肉
 e	gov,hk,tw	漓	淋漓
 e	gov,hk,tw	澐	@rare
 e	gov,hk,tw	澱	沉淀 淀粉
@@ -4427,7 +4831,6 @@ e	gov,hk,tw	盡	尽头 尽心
 e	gov,hk,tw	盪	震荡 动荡
 e	gov,hk,tw	眺	眺望 远眺
 e	gov,hk,tw	着	看着 沿着
-e	gov,hk,tw	睏	困倦
 e	gov,hk,tw	睚	睚眦
 e	gov,hk,tw	瞭	瞭望 明了
 e	gov,hk,tw	矇	蒙骗 蒙混
@@ -4467,7 +4870,6 @@ e	gov,hk,tw	紥	包扎
 e	gov,hk,tw	紮	包扎 扎营
 e	gov,hk,tw	累	劳累 拖累
 e	hk,tw	絜	@rare
-e	gov,hk,tw	綑	捆绑
 e	gov,hk,tw	綵	张灯结彩
 e	gov,hk,tw	緑	绿色 绿化 绿茶
 e	gov,hk,tw	緔	@rare
@@ -4576,7 +4978,7 @@ e	gov,hk,tw	覜	@rare
 e	gov,hk,tw	觝	@rare
 e	gov,hk,tw	託	委托 拜托
 e	gov,hk,tw	訢	@rare
-e	gov,hk,tw	註	注册 备注 注释
+e	hk,tw	註	注册 备注 注释
 e	gov,hk,tw	誇	夸张 夸奖
 e	gov,hk,tw	誌	杂志 日志
 e	gov,hk,tw	諮	咨询
@@ -4646,7 +5048,7 @@ e	gov,hk,tw	錼	@rare
 e	gov,hk,tw	鍅	@rare
 e	gov,hk,tw	鍊	锻炼
 e	gov,hk,tw	鍼	针灸
-e	gov,hk,tw	鍾	钟情 钟爱
+e	gov,hk,tw	鍾	姓钟 钟情 钟爱
 e	gov,hk,tw	鎗	@rare
 e	gov,hk,tw	鎲	@rare
 e	gov,hk,tw	鎿	@rare
@@ -4758,38 +5160,38 @@ e	gov,hk,tw	𬞟	@rare
 e	gov,hk,tw	𬬻	@rare
 e	jp	㐹	@rare
 e	jp	㑶	@rare
-e	jp	丑	@rare
+e	jp	丑	小丑 丑角
 e	jp	並	并行 并列
-e	jp	丰	@rare
+e	jp	丰	丰姿 丰采
 e	jp	乾	乾燥 乾杯
 e	jp	了	终了 了解
 e	jp	予	预期 预算
 e	jp	于	@surname
 e	jp	云	@name
-e	jp	仆	@rare
+e	jp	仆	前仆后继 仆倒
 e	jp	仏	成佛 佛事
 e	jp	价	@rare
 e	jp	伕	车夫
-e	jp	伙	@rare
+e	jp	伙	伙食 伙房
 e	jp	佈	布景
 e	jp	佔	占有
-e	jp	佣	@rare
+e	jp	佣	佣金
 e	jp	併	合并 并合
 e	jp	価	安价 价值
 e	jp	侷	局促
 e	jp	係	关系 系累
 e	jp	俬	@rare
 e	jp	修	研修 修行
-e	jp	俱	@rare
-e	jp	倖	@rare
+e	jp	俱	俱全 面面俱到
+e	jp	倖	侥幸
 e	jp	借	借家 借款
 e	jp	倣	模仿
 e	jp	傑	杰物 杰作
 e	jp	傢	家伙
-e	jp	傭	@rare
+e	jp	傭	雇佣
 e	jp	像	肖像 塑像
 e	jp	僕	公仆
-e	jp	僵	@rare
+e	jp	僵	僵硬 僵局
 e	jp	儘	尽管
 e	jp	克	克服 克己
 e	jp	具	雨具 玩具
@@ -4798,71 +5200,69 @@ e	jp	冬	冬至 冬季
 e	jp	凄	凄惨 凄绝
 e	jp	准	准将 批准
 e	jp	凌	凌驾
-e	jp	几	@rare
+e	jp	几	茶几 几案
 e	jp	出	远出 出荷
-e	jp	划	@rare
+e	jp	划	划船 划算
 e	jp	別	区别 差别
-e	jp	刮	@rare
+e	jp	刮	刮胡子 搜刮
 e	jp	制	管制 制御
-e	jp	剋	相克
-e	jp	剷	@rare
-e	jp	劃	@rare
+e	jp	剷	铲除 铲平
+e	jp	劃	规划 策划
 e	jp	勝	殊胜 胜败
 e	jp	匈	匈奴
-e	jp	匯	@rare
+e	jp	匯	外汇 汇款
 e	jp	千	千寻 千圆
 e	jp	升	升目
-e	jp	卜	@rare
+e	jp	卜	占卜 卜卦
 e	jp	占	占据 独占
 e	jp	厂	@rare
 e	jp	参	参诣 参考
-e	jp	只	@rare
+e	jp	只	只有 只要
 e	jp	台	镜台 高台
 e	jp	叶	@name
-e	jp	吁	@rare
+e	jp	吁	长吁短叹 吁吁
 e	jp	合	割合 迎合
-e	jp	吊	@rare
+e	jp	吊	吊桥 上吊
 e	jp	同	异同 同一
 e	jp	后	皇后 皇太后
 e	jp	向	回向 倾向
 e	jp	呆	痴呆
 e	jp	周	周知 周围
 e	jp	咨	咨文
-e	jp	咸	@rare
+e	jp	咸	咸阳 咸丰
 e	jp	咽	咽喉
-e	jp	哄	@rare
-e	jp	哩	@rare
+e	jp	哄	哄抬 哄骗
+e	jp	哩	咖哩
 e	jp	唸	念书
 e	jp	喂	@rare
-e	jp	噁	恶心
 e	jp	噹	叮当
 e	jp	嚥	咽下
 e	jp	嚮	向导
-e	jp	囌	@rare
+e	jp	囌	噜苏
 e	jp	回	回答 转回
 e	jp	団	团结 团地
 e	jp	困	困穷 困难
 e	jp	坏	@rare
 e	jp	坐	静坐 坐禅
-e	jp	坯	@rare
+e	jp	坯	毛坯 土坯
 e	jp	埼	埼玉县
 e	jp	塗	涂布 涂装
 e	jp	壇	花坛 坛上
-e	jp	夥	@rare
+e	jp	夥	合伙 伙伴
 e	jp	夫	夫妻 匹夫
-e	jp	夸	@rare
-e	jp	夾	@rare
+e	jp	夸	夸克
+e	jp	夾	夹子 皮夹
 e	jp	姜	@surname
 e	jp	姫	姬松
 e	jp	姬	@rare
 e	jp	娘	娘心 小娘
-e	jp	嫋	@rare
+e	jp	嫋	袅娜
 e	jp	嬢	令娘 爱娘
-e	jp	它	@rare
+e	jp	它	其它 它们
 e	jp	家	家屋 家庭
 e	jp	寀	@rare
 e	jp	寧	安宁 丁宁
-e	jp	尸	@rare
+e	jp	尸	尸位素餐
 e	jp	尽	尽力 无尽藏
 e	jp	局	局部 时局
 e	jp	屍	尸体
@@ -4872,7 +5272,7 @@ e	jp	嵜	@rare
 e	jp	巨	巨大 巨匠
 e	jp	巻	卷头 压卷
 e	jp	布	绢布 昆布
-e	jp	帘	@rare
+e	jp	帘	酒帘
 e	jp	席	宴席 欠席
 e	jp	干	干潟 干涉
 e	jp	幷	@rare
@@ -4882,16 +5282,16 @@ e	jp	幺	@rare
 e	jp	幾	几日 几何学
 e	jp	座	一座 座右
 e	jp	廕	@rare
-e	jp	廠	@rare
+e	jp	廠	工厂 厂房
 e	jp	弔	庆吊 吊问
 e	jp	弥	弥生
-e	jp	彆	@rare
+e	jp	彆	别扭
 e	jp	当	稳当 该当
 e	jp	彙	语汇
 e	jp	彩	彩色 色彩
 e	jp	彫	雕刻 雕塑
 e	jp	彷	彷徨
-e	jp	彿	@rare
+e	jp	彿	仿佛
 e	jp	征	征服 远征
 e	jp	待	期待 虐待
 e	jp	後	以后 后悔
@@ -4902,7 +5302,7 @@ e	jp	志	志愿 志望
 e	jp	念	怨念 概念
 e	jp	悪	恶事 恶意
 e	jp	悽	凄惨
-e	jp	愈	@rare
+e	jp	愈	愈加 每况愈下
 e	jp	愿	@rare
 e	jp	慄	栗然 战栗
 e	jp	慼	哀戚
@@ -4911,32 +5311,30 @@ e	jp	懞	@rare
 e	jp	戚	亲戚
 e	jp	扇	扇子 舞扇
 e	jp	才	才媛 鬼才
-e	jp	扎	@rare
+e	jp	扎	挣扎 扎针
 e	jp	托	托钵
 e	jp	扞	@rare
-e	jp	扣	@rare
+e	jp	扣	扣除 折扣
 e	jp	折	右折 挫折
 e	jp	抵	抵抗 抵触
 e	jp	拐	拐带 诱拐
 e	jp	拠	依据 割据
 e	jp	挨	挨拶
 e	jp	挽	挽回
-e	jp	捆	@rare
-e	jp	捍	@rare
+e	jp	捆	捆绑 捆住
+e	jp	捍	捍卫
 e	jp	捜	搜索 搜查
 e	jp	捨	舍象 取舍
 e	jp	据	据付
 e	jp	捱	@rare
-e	jp	捲	卷尺
 e	jp	採	采掘 采集
 e	jp	揹	@rare
 e	jp	搧	@rare
-e	jp	摺	折扇
-e	jp	擺	@rare
+e	jp	擺	摇摆 摆设
 e	jp	斗	泰斗 斗酒
 e	jp	斫	@rare
 e	jp	斲	@rare
-e	jp	於	@rare
+e	jp	於	关于 对于
 e	jp	旋	旋回 旋律
 e	jp	昆	昆虫 昆布
 e	jp	昇	昇降 升进
@@ -4944,10 +5342,10 @@ e	jp	暗	暗示 暗愚
 e	jp	暦	西历 还历
 e	jp	曏	@rare
 e	jp	曲	歌曲 戏曲
-e	jp	朮	@rare
+e	jp	朮	白术 苍术
 e	jp	朱	朱肉 朱笔
 e	jp	朴	纯朴 素朴
-e	jp	杆	@rare
+e	jp	杆	栏杆 旗杆
 e	jp	杠	@rare
 e	jp	杰	@name
 e	jp	松	松原 门松
@@ -4955,57 +5353,55 @@ e	jp	板	看板 胸板
 e	jp	极	@rare
 e	jp	柜	@rare
 e	jp	柺	@rare
-e	jp	栗	@rare
+e	jp	栗	栗子 板栗
 e	jp	桿	操纵杆
 e	jp	極	穷极 极限
 e	jp	榦	@rare
 e	jp	槍	枪术
-e	jp	槓	@rare
+e	jp	槓	杠杆 抬杠
 e	jp	樸	朴素
-e	jp	檗	@rare
+e	jp	檗	黄檗
 e	jp	檯	台灯
-e	jp	櫃	@rare
+e	jp	櫃	柜台 衣柜
 e	jp	欲	色欲 贪欲
 e	jp	歴	阅历 历史
-e	jp	殭	@rare
+e	jp	殭	僵尸
 e	jp	殿	宫殿 御殿
 e	jp	毀	毁损 毁誉
 e	jp	氾	泛滥
 e	jp	汎	泛用
 e	jp	沈	沈潜 沈滞
 e	jp	沖	冲天 冲绳
-e	jp	泛	广泛
 e	jp	注	注视 注入
 e	jp	涂	@surname
 e	jp	淀	淀川
 e	jp	淩	@rare
-e	jp	游	游泳
 e	jp	準	基准 准备
-e	jp	滙	@rare
-e	jp	滷	@rare
+e	jp	滙	汇丰
+e	jp	滷	卤味 卤肉
 e	jp	漓	淋漓
 e	jp	澱	沉淀
 e	jp	濛	迷蒙
 e	jp	瀋	沈阳
 e	jp	瀰	弥漫
-e	jp	灕	@rare
+e	jp	灕	漓江
 e	jp	煉	炼狱 炼瓦
 e	jp	煙	烟突 烟雾
 e	jp	熏	熏陶
-e	jp	燬	@rare
+e	jp	燬	烧毁 焚毁
 e	jp	燻	熏蒸
 e	jp	牠	@rare
 e	jp	牴	抵触
 e	jp	獲	获得 捕获
 e	jp	玩	玩具 爱玩
-e	jp	甦	@rare
+e	jp	甦	苏醒 复苏
 e	jp	甯	@surname
 e	jp	画	映画 画家
 e	jp	症	症状 炎症
 e	jp	癒	治愈 平愈
 e	jp	癥	症结
 e	jp	発	发育 发音
-e	jp	盪	@rare
+e	jp	盪	震荡 动荡
 e	jp	着	产着 上着
 e	jp	睏	困倦
 e	jp	瞭	明瞭
@@ -5017,7 +5413,6 @@ e	jp	碕	@rare
 e	jp	確	确定 确认
 e	jp	礆	@rare
 e	jp	祇	神祇
-e	jp	禦	防御
 e	jp	私	公私 私财
 e	jp	秋	锦秋 秋季
 e	jp	种	@surname
@@ -5028,34 +5423,34 @@ e	jp	笵	@rare
 e	jp	筑	筑波
 e	jp	範	范围 师范
 e	jp	築	建筑 筑港
-e	jp	簽	@rare
+e	jp	簽	签名 签字
 e	jp	簾	暖帘
 e	jp	籤	抽签
-e	jp	籲	@rare
+e	jp	籲	呼吁
 e	jp	糊	模糊
-e	jp	糰	@rare
+e	jp	糰	饭团
 e	jp	系	系统 系列
-e	jp	紮	@rare
+e	jp	紮	包扎 扎营
 e	jp	累	系累 累计
 e	jp	綑	捆绑
 e	jp	綵	张灯结彩
 e	jp	緔	@rare
 e	jp	緻	致密 精致
-e	jp	縴	@rare
+e	jp	縴	纤夫 拉纤
 e	jp	繊	纤维 纤细
-e	jp	繫	@rare
+e	jp	繫	联系 维系
 e	jp	纍	罪恶累累
 e	jp	纎	@rare
 e	jp	纔	刚才
-e	jp	罈	@rare
+e	jp	罈	酒坛
 e	jp	翫	@rare
 e	jp	耡	@rare
-e	jp	聡	@rare
+e	jp	聡	聪明 聪颖 刘聪
 e	jp	聰	@rare
-e	jp	胄	@rare
+e	jp	胄	贵胄
 e	jp	背	背泳 背丈
 e	jp	胜	@rare
-e	jp	胡	@rare
+e	jp	胡	胡椒 胡乱
 e	jp	胷	@rare
 e	jp	胸	胸围 胸中
 e	jp	脩	@name
@@ -5069,7 +5464,7 @@ e	jp	芸	园芸 芸术
 e	jp	苔	海苔
 e	jp	苹	@rare
 e	jp	范	@surname
-e	jp	荐	@rare
+e	jp	荐	荐饥
 e	jp	菸	香烟
 e	jp	葉	叶樱 言叶
 e	jp	著	显著 著作
@@ -5082,18 +5477,18 @@ e	jp	蔘	人参
 e	jp	蔭	绿荫
 e	jp	蕓	@rare
 e	jp	蕩	放荡
-e	jp	薑	@rare
+e	jp	薑	生姜 姜片
 e	jp	薦	推荐 自荐
 e	jp	薫	薰风 薰陶
-e	jp	薹	@rare
+e	jp	薹	菜薹
 e	jp	藉	慰藉
 e	jp	蘇	苏生
-e	jp	蘋	@rare
+e	jp	蘋	苹果
 e	jp	蘗	@rare
 e	jp	蚝	@rare
-e	jp	蜡	@rare
-e	jp	蠔	@rare
-e	jp	蠟	@rare
+e	jp	蜡	蜡祭
+e	jp	蠔	蚝油
+e	jp	蠟	蜡烛 蜡笔
 e	jp	衊	污蔑
 e	jp	術	技术 芸术
 e	jp	衕	胡同
@@ -5105,10 +5500,9 @@ e	jp	裊	@rare
 e	jp	裏	库里 里侧
 e	jp	製	制果 制靴
 e	jp	複	复数 复杂
-e	jp	襬	@rare
+e	jp	襬	下摆
 e	jp	覆	覆面 转覆
 e	jp	託	嘱托 托宣
-e	jp	註	注册
 e	jp	誇	夸示 夸大
 e	jp	誌	杂志 志面
 e	jp	諮	咨问
@@ -5134,23 +5528,22 @@ e	jp	鈅	@rare
 e	jp	鉅	巨款
 e	jp	鉆	@rare
 e	jp	鉳	@rare
-e	jp	鋤	@rare
+e	jp	鋤	锄头 锄草 锄奸
 e	jp	錇	@rare
 e	jp	錬	锻炼 精炼
-e	jp	錶	手表
 e	jp	錼	@rare
 e	jp	鍅	@rare
-e	jp	鍾	@rare
+e	jp	鍾	姓钟 钟情
 e	jp	鎗	@rare
 e	jp	鎲	@rare
 e	jp	鎿	@rare
 e	jp	鏇	@rare
-e	jp	鏈	@rare
+e	jp	鏈	链条 锁链
 e	jp	鏚	@rare
-e	jp	鏟	@rare
+e	jp	鏟	铲子 铲土 铲出
 e	jp	鐘	半钟 警钟
 e	jp	鐝	@rare
-e	jp	鑰	@rare
+e	jp	鑰	钥匙 钥匙圈 钥匙孔
 e	jp	鑽	研钻
 e	jp	钁	@rare
 e	jp	钂	@rare
@@ -5169,23 +5562,23 @@ e	jp	韆	秋千
 e	jp	須	必须
 e	jp	預	预金 预托
 e	jp	願	哀愿 愿望
-e	jp	颳	@rare
+e	jp	颳	刮风
 e	jp	飢	饥饿
 e	jp	餬	糊口
-e	jp	餵	@rare
+e	jp	餵	喂养 喂奶
 e	jp	饑	饥荒
-e	jp	髒	@rare
+e	jp	髒	肮脏 脏话
 e	jp	髪	白发 头发
-e	jp	鬆	@rare
+e	jp	鬆	轻松 放松
 e	jp	鬍	胡须
-e	jp	鬚	@rare
-e	jp	鬨	@rare
+e	jp	鬚	胡须 触须
+e	jp	鬨	起哄
 e	jp	鬱	忧郁
-e	jp	鵰	@rare
-e	jp	鹵	@rare
+e	jp	鵰	射雕
+e	jp	鹵	卤素 卤莽
 e	jp	鹹	咸水
-e	jp	鹼	@rare
-e	jp	麴	@rare
+e	jp	鹼	碱性
+e	jp	麴	酒曲
 e	jp	麺	面类
 e	jp	麼	@rare
 e	jp	鼕	冬冬
@@ -5270,6 +5663,51 @@ c	s	踰 逾	逾
 c	s	遁 遯	遁
 c	s	鞲 韝	鞲
 c	s	麐 麟	麟
+c	gov	亘 亙	亙
+c	gov	僱 雇	僱
+c	gov	却 卻	卻
+c	gov	唇 脣	脣
+c	gov	挂 掛	掛
+c	gov	晉 晋	晉
+c	gov	棱 稜	稜
+c	gov	泪 淚	淚
+c	gov	涌 湧	湧
+c	gov	烟 煙	煙
+c	gov	熏 燻	燻
+c	gov	猫 貓	貓
+c	gov	羶 膻	羶
+c	gov	腌 醃	醃
+c	gov	蝎 蠍	蠍
+c	gov	跖 蹠	蹠
+c	gov	跡 蹟 迹	跡
+c	hk	勛 勳	勳
+c	hk	柏 栢	柏
+c	hk	泄 洩	泄
+c	gov	憐 怜	憐
+c	gov	癢 痒	癢
+c	gov	達 达	達
+c	gov	靈 灵	靈
+c	gov	顯 显	顯
+c	tw	個 箇	個
+c	tw	台 臺	臺
+c	tw	幹 榦	幹
+c	tw	拏 拿	拿
+c	tw	汎 泛	泛
+c	tw	澂 澄	澄
+c	tw	痠 酸	酸
+c	tw	瘉 癒	癒
+c	tw	荳 豆	豆
+c	tw	葯 藥	藥
+c	hk	侖 崙	侖
+c	hk	僱 雇	僱
+c	hk	卹 恤	恤
+c	hk	幹 榦	幹
+c	hk	杯 盃	杯
+c	hk	沾 霑	沾
+c	hk	溪 谿	溪
+c	hk	焰 燄	焰
+c	hk	鑑 鑒	鑑
+c	jp	果 菓	果
 e	s	㐹	@rare
 e	s	㑶	@rare
 e	s	㑺	@rare
@@ -5932,7 +6370,7 @@ e	s	錼	@rare
 e	s	鍅	@rare
 e	s	鍊	锻炼
 e	s	鍼	针灸
-e	s	鍾	钟情 钟爱
+e	s	鍾	姓钟 钟情 钟爱
 e	s	鎗	@rare
 e	s	鎲	@rare
 e	s	鎿	@rare
@@ -6043,3 +6481,56 @@ e	s	𫖯	@name
 e	s	𫫇	二𫫇英
 e	s	𬞟	青𬞟 白𬞟
 e	s	𬬻	元素𬬻
+e	gov	睏	困倦 发困 困觉
+e	hk	睏	困倦 发困 困觉
+e	tw	睏	困倦 发困 困觉
+e	gov	么	什么 怎么 么儿 老么
+e	hk	么	什么 怎么 么儿 老么
+e	tw	么	什么 怎么 么儿 老么
+e	hk	麼	什么 怎么
+e	gov	佈	布景 布置 布菜
+e	tw	佈	布景 布置 布菜
+e	hk	慼	哀戚 忧戚 惨戚
+e	gov	慼	哀戚 忧戚 惨戚
+e	tw	慼	哀戚 忧戚 惨戚
+e	hk	滷	卤味 卤肉 卤豆干
+e	gov	綑	捆绑 捆扎
+e	hk	綑	捆绑 捆扎
+e	tw	綑	捆绑 捆扎
+e	gov	棲	栖息 两栖
+e	tw	棲	栖息 两栖
+e	gov	栖	栖栖
+e	tw	栖	栖栖
+e	gov	灑	洒水 喷洒
+e	hk	灑	洒水 喷洒
+e	tw	灑	洒水 喷洒
+e	gov	洒	洒家
+e	hk	洒	洒家
+e	tw	洒	洒家
+e	tw	疱	水疱 疱疹
+e	tw	皰	面疱
+e	hk	村	农村 村民
+e	hk	邨	屋邨
+e	hk	帳	帐户 帐篷
+e	hk	賬	转账
+e	hk	佩	佩服 敬佩
+e	hk	珮	@name
+e	jp	錶	手表
+e	jp	游	游泳 上游 下游
+e	jp	捲	卷尺 卷起 卷入
+e	jp	噁	恶心
+e	jp	禦	防御 强御
+e	jp	剋	相克
+e	jp	摺	折扇 奏折
+e	jp	泛	广泛 泛指 空泛
+e	jp	廻	轮回
+e	gov	噁	恶心 恶唑 二恶英
+e	gov	嚮	向导 向往 所向往
+e	gov	摺	折扇 存折 奏折
+e	gov	幷	并州
+e	gov	廻	巡回 迂回 轮回
+e	gov	註	注册 备注 注释
+e	jp	註	注册
+e	gov	余	@me
+e	hk	余	@me
+e	tw	余	@me

@@ -191,7 +191,7 @@ export class Tables {
 		return this.read(MEANINGS);
 	}
 
-	// The characters the window need not list, as a target writes them (於 于).
+	// The characters and words the window need not list, as a target writes them (泪 for 淚, 苹果 for 蘋果).
 	settled(target: Target): ReadonlySet<string> {
 		return this.once(`settled ${target}`, () => new Set(lines(this.read(SETTLED)).slice(1).map(line => line.split('\t')).filter(([targets]) => targets.split(',').includes(target)).map(([, source, written]) => `${source} ${written}`)));
 	}

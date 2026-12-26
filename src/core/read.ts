@@ -50,6 +50,8 @@ export interface Written {
 	places: Place[];
 	// The words the tables took.
 	words: ReadonlyArray<{ start: number; end: number }>;
+	// The words that gave way to an ordinary one across their edge, as they would have been written: 王后 in 王后来了.
+	yielded: ReadonlyArray<{ start: number; end: number; form: string }>;
 }
 
 export function read(column: Column, source: string): Written {
@@ -61,7 +63,13 @@ export function read(column: Column, source: string): Written {
 	const written = (taken: readonly Taken[], from: readonly string[]): string[] => taken.flatMap(t => t.row?.out ?? from.slice(t.start, t.end));
 
 	const givesWay = vocabulary?.yielding(text, first);
-	const taken = first.take(text, givesWay ?? strays?.(text));
+	const gave: Array<{ start: number; end: number; form: string }> = [];
+	const taken = first.take(text, givesWay ? (start, end, row) => {
+		const gives = givesWay(start, end, row);
+		if (gives) gave.push({ start, end, form: finish(row.out.join('')) });
+		return gives;
+	} : strays?.(text));
+	const yielded = gave.filter(g => !taken.some(t => t.start <= g.start && g.end <= t.end));
 	const one = written(taken, text);
 	const second = then?.take(one);
 	const out = second ? written(second, one) : [...one];
@@ -166,5 +174,5 @@ export function read(column: Column, source: string): Written {
 		else if (astral(out[i]) && !astral(c)) add(i, i + 1, [c], 'rare', true, '');
 	});
 	const covered = (p: Place): boolean => agreed.has(p.source) && places.some(q => q.start <= p.start && p.end <= q.end && q.end - q.start > 1);
-	return { src, out, basis, places: mergePlaces(agreed.size ? places.filter(p => !covered(p)) : places), words: taken.filter(t => t.end - t.start > 1) };
+	return { src, out, basis, places: mergePlaces(agreed.size ? places.filter(p => !covered(p)) : places), words: taken.filter(t => t.end - t.start > 1), yielded };
 }

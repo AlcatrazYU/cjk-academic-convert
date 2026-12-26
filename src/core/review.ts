@@ -15,22 +15,31 @@ interface Entry {
 // A place to look over: the form it has now first, then the others.
 export interface Doubt extends Place {
 	rate: number;
+	// Another word stands across its edge, so what is said of it as a word may not hold: 藉口 in 向同事藉口罩.
+	crossed?: boolean;
 }
 
 // From one wrong in a hundred.
 const LISTED = 10;
 // The forms shown for a word the texts do not have.
 const MOST = 5;
+// How often a word that gave way was the right one after all: once in 29 on texts of Taiwan, Hong Kong and Japan.
+const GAVE_WAY = 30;
+// How far before a word to look for what makes its first character one by itself.
+const BEFORE = 3;
 
 export class Review {
 	private readonly words = new Map<string, Entry>();
+	// Words the texts have often and never otherwise: listed only where another word may claim a part of them.
+	private readonly right = new Set<string>();
 	private readonly chars = new Map<string, Entry>();
 
 	constructor(text: string) {
 		for (const line of text.split('\n')) {
 			if (!line || line.startsWith('#')) continue;
 			const [kind, source, form, rate, others = ''] = line.split('\t');
-			(kind === 'w' ? this.words : this.chars).set(`${source}\t${form}`, { rate: Number(rate), others: others.split(' ').filter(Boolean) });
+			if (kind === 'r') this.right.add(`${source}\t${form}`);
+			else (kind === 'w' ? this.words : this.chars).set(`${source}\t${form}`, { rate: Number(rate), others: others.split(' ').filter(Boolean) });
 		}
 	}
 
@@ -56,14 +65,17 @@ export class Review {
 		return rate < LISTED || !others.length ? null : { rate, others: others.slice(0, MOST - 1) };
 	}
 
-	// The places of a stretch: its characters as they are, as Simplified text has them, and its words.
-	places(form: readonly string[], source: readonly string[], words: ReadonlyArray<{ start: number; end: number }>): Doubt[] {
+	// The places of a stretch: its characters as they are, as Simplified text has them, and its words. `crossed` tells
+	// whether an ordinary word stands across the edge of one: 白发 across that of 发生 in 可怜白发生. `ends` finds what
+	// makes the first character of a word one by itself: 她的发 before 生 in 她的发生得密.
+	places(form: readonly string[], source: readonly string[], words: ReadonlyArray<{ start: number; end: number }>, crossed: (start: number, end: number) => boolean, ends: RegExp): Doubt[] {
 		const places: Doubt[] = [];
 		const look = (start: number, end: number): void => {
 			const now = form.slice(start, end);
 			if (!now.some(isHan)) return;
 			const found = this.of(source.slice(start, end), now);
 			if (!found) return;
+			if (this.right.has(`${source.slice(start, end).join('')}\t${now.join('')}`) && !crossed(start, end) && !ends.test(source.slice(Math.max(0, start - BEFORE), start + 1).join(''))) return;
 			const text = now.join('');
 			places.push({
 				start,
@@ -87,4 +99,30 @@ export class Review {
 		for (; at < form.length; at++) look(at, at + 1);
 		return places;
 	}
+}
+
+// With the words that gave way to another across their edge and left a character over (王 of 王后 in 王后来了): the cut of
+// the text may be the wrong one, so the word is offered as it would be written. Where it meets a place already listed,
+// the two are one place.
+export function gaveWay(form: readonly string[], yielded: ReadonlyArray<{ start: number; end: number; form: string }>, places: readonly Doubt[]): Doubt[] {
+	const all = [...places];
+	for (const y of yielded) {
+		if (form.slice(y.start, y.end).join('') === y.form) continue;
+		const met = all.filter(p => p.start < y.end && y.start < p.end);
+		const start = Math.min(y.start, ...met.map(p => p.start));
+		const end = Math.max(y.end, ...met.map(p => p.end));
+		const whole = (from: number, to: number, piece: string): string => [...form.slice(start, from), piece, ...form.slice(to, end)].join('');
+		const now = form.slice(start, end).join('');
+		all.splice(0, all.length, ...all.filter(p => !met.includes(p)), {
+			start,
+			end,
+			source: now,
+			choices: unique([now, whole(y.start, y.end, y.form), ...met.flatMap(p => p.choices.map(c => whole(p.start, p.end, c)))]),
+			kind: 'overlap',
+			folded: false,
+			gloss: '',
+			rate: Math.max(GAVE_WAY, ...met.map(p => p.rate)),
+		});
+	}
+	return all;
 }

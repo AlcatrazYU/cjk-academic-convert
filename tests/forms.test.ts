@@ -117,7 +117,9 @@ test('selected text is looked over in the writing it is in', () => {
 test('what is said of a form never calls it official here, and says nothing that is not so', () => {
 	const said = (target: Target, ...forms: string[]): unknown[] => [...converter.meaningsOf(target, forms).values()];
 	assert.deepEqual(said('old', '嶽', '岳'), [[{ kind: 'same' }], [{ kind: 'same' }]]);
-	assert.deepEqual(said('kr', '著', '着'), [[], []]);
+	// 著 and 着 are told apart by the target that has both, and three forms are not called the same for two of them.
+	for (const target of ['mo', 'old', 'kr'] as const) assert.deepEqual(said(target, '著', '着').map(m => (m as Array<{ kind: string }>)[0]!.kind), ['words', 'words'], target);
+	assert.equal(new Set(said('kr', '向', '嚮', '曏').map(m => JSON.stringify(m))).size, 3);
 	const [ben] = said('old', '辯', '辨') as Array<Array<{ kind: string; words: string[] }>>;
 	assert.equal(ben![0]!.kind, 'words');
 	assert.ok(ben![0]!.words.every(w => w.includes('辯')));

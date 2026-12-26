@@ -3,7 +3,7 @@
 // are still there, in the form they have now. So edits, an undo, or a list half done need no case of their own.
 // Kept in memory only.
 
-import { changesOf, writtenText } from '../core/convert.ts';
+import { aliasAt, changesOf, writtenText } from '../core/convert.ts';
 import type { Change, Converter, Piece, Target } from '../core/convert.ts';
 import { countHan } from '../core/han.ts';
 import { convertJoined } from '../core/joined.ts';
@@ -11,7 +11,7 @@ import { unique } from '../core/place.ts';
 import type { Place, PlaceKind } from '../core/place.ts';
 import type { Range, Segmentation } from '../core/segment.ts';
 import { STANDARDS } from '../core/tables.ts';
-import { offsets } from './logic.ts';
+import { offsets, standing } from './logic.ts';
 import type { Listed, Written } from './logic.ts';
 
 const meet = (x: Range, y: Range): boolean => x.from < y.to && y.from < x.to;
@@ -430,7 +430,7 @@ export function sheetOf(target: Target, text: string, pieces: readonly Piece[], 
 	for (const piece of converted) {
 		const start = moved(piece.from);
 		const end = start + writtenText(piece).length;
-		let at = end - piece.output.length;
+		let at = end - standing(piece).length;
 		if (piece.converts) ranges.push({ from: at, to: end });
 		// Text in the target's script already, but with a word the user wants to be asked about.
 		else if (piece.places.some(p => !p.folded)) ranges.push(...words.filter(w => w.undecided && at <= w.from && w.to <= end).map(({ from, to }) => ({ from, to })));
@@ -483,7 +483,7 @@ function find({ from, to, forms, link }: Word, sheet: Sheet, follow: Follow, now
 	const target = follow.word(link.from, link.to, [sheet.text.slice(link.from, link.to)]);
 	if (!target) return follow.word(from, to, forms);
 	const alias = /^\\?\|/.exec(now.slice(target.to, target.to + 2));
-	const at = (alias ? target.to + alias[0].length : target.from) + from - link.from;
+	const at = alias ? target.to + alias[0].length + aliasAt(sheet.text.slice(link.from, link.to), from - link.from) : target.from + from - link.from;
 	const form = forms.find(f => now.startsWith(f, at));
 	return form === undefined ? null : { from: at, to: at + form.length };
 }

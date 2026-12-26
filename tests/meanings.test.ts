@@ -5,12 +5,14 @@ import assert from 'node:assert/strict';
 import { Converter } from '../src/core/convert.ts';
 import type { Target } from '../src/core/convert.ts';
 import type { Script } from '../src/core/detect.ts';
+import { DERIVED } from '../src/core/forms.ts';
 import { isHan } from '../src/core/han.ts';
 import { Meanings } from '../src/core/meanings.ts';
 import { MEANINGS, REVIEW, Tables, TARGETS } from '../src/core/tables.ts';
 import { LANGUAGES, uiStrings } from '../src/plugin/i18n.ts';
 import { labelOf } from '../src/plugin/logic.ts';
 import { readData } from './support/data.ts';
+import { segmentOf } from './support/segments.ts';
 
 const converter = new Converter(new Tables(readData));
 const zh = uiStrings('zh').meaning;
@@ -33,7 +35,14 @@ test('forms that mean the same say which one is official; others show words of t
 	assert.deepEqual(shown('tw', '製', '制'), ['製造、製作', '制度、限制']);
 	assert.deepEqual(shown('jp', '製', '制')[0], '製菓、製靴');
 	assert.deepEqual(shown('hk', '粉面', '粉麵')[1], '麵：通常作“麪”');
-	assert.deepEqual(shown('tw', '佈', '布'), ['通常作“布”', '布料、桌布']);
+	assert.deepEqual(shown('tw', '佈', '布'), ['佈菜', '布料、桌布']);
+	assert.deepEqual(shown('gov', '佈', '布'), ['通常作“布”', '布料、桌布']);
+	assert.deepEqual(shown('gov', '貓', '猫'), ['官方写法', '意思相同']);
+	assert.deepEqual(shown('jp', '猫', '貓'), ['官方写法', '意思相同']);
+	assert.deepEqual(shown('hk', '註冊', '注冊'), ['官方写法', '意思相同']);
+	assert.deepEqual(shown('hk', '英里', '英哩'), ['意思相同', '意思相同']);
+	assert.deepEqual(shown('tw', '叶韻', '葉韻'), ['叶：叶韻', '葉：茶葉、紅葉']);
+	for (const target of ['tw', 'hk', 'mo', 'gov'] as const) assert.deepEqual(shown(target, '餘', '余')[1], '姓氏，或文言的“我”');
 	assert.deepEqual(shown('tw', '體製', '體制'), ['製：製造、製作', '制：制度、限制']);
 });
 
@@ -58,8 +67,34 @@ test('Simplified text: words its readers know, and names as the official list ha
 test('a phrase means the same where the word in it that differs does', () => {
 	assert.deepEqual(shown('tw', '藉此機會', '借此機會'), ['官方写法', '意思相同']);
 	assert.deepEqual(shown('tw', '這套家具', '這套傢俱'), ['官方写法', '意思相同']);
+	assert.deepEqual(shown('hk', '劃一收費', '划一收費'), ['官方写法', '意思相同']);
+	// Told once: the same words beside two forms tell nothing.
+	assert.deepEqual(shown('old', '周莊', '週莊', '周庄').at(-1), '意思相同');
+	// But 一條船 is not 劃一, and 往上游行 is not 遊行.
+	for (const target of ['hk', 'tw', 'mo'] as const) assert.ok(shown(target, '划一條船', '劃一條船').every(l => !/写法|相同/.test(l)), target);
+	assert.ok(shown('hk', '往上游行', '往上遊行').every(l => !/写法|相同/.test(l)));
 	// 圍 belongs to 周圍 here: it is not 上周 with a character after it.
 	assert.deepEqual(shown('tw', '上周圍', '上週圍'), ['周：周朝、周圍', '週：週末、下週']);
+});
+
+test('where another word stands across the edge of a place, its characters are told apart, not the words', () => {
+	const beside = (target: Target, ...forms: string[]): string[] => forms.map(f => labelOf(zh, f, converter.meaningsOf(target, forms, true).get(f)!));
+	assert.deepEqual(shown('tw', '藉口', '借口'), ['官方写法', '意思相同']);
+	assert.deepEqual(beside('tw', '藉口', '借口'), ['藉：藉口、慰藉', '借：借款、借用']);
+	// The window knows it of the place: 口罩 in 向同事借口罩, 表面 in 一只手表面.
+	const [piece] = converter.review('tw', '向同事藉口罩', segmentOf('向同事藉口罩', [{ from: 0, to: 6 }]));
+	assert.deepEqual(piece.places.filter(p => p.source === '藉口').map(p => (p as { crossed?: boolean }).crossed), [true]);
+});
+
+test('two forms with uses of their own are not said to mean the same', () => {
+	for (const target of ['hk', 'mo'] as const) for (const forms of [['下游', '下遊'], ['複習', '復習'], ['二週', '二周'], ['託福', '托福'], ['台子', '枱子'], ['冬冬', '鼕鼕']]) assert.ok(shown(target, ...forms).every(l => !/写法|相同/.test(l)), `${target} ${forms}: ${shown(target, ...forms)}`);
+	for (const forms of [['複查', '復查'], ['卷軸', '捲軸'], ['託福', '托福']]) assert.ok(shown('tw', ...forms).every(l => !/写法|相同/.test(l)), `${forms}: ${shown('tw', ...forms)}`);
+	for (const forms of [['二週', '二周'], ['照準', '照准']]) assert.ok(shown('jp', ...forms).every(l => !/写法|相同/.test(l)), `${forms}: ${shown('jp', ...forms)}`);
+});
+
+test('the right form is not called seldom used, and 鍾 is told to be a surname', () => {
+	for (const [target, forms] of [['jp', ['只花', '隻花']], ['jp', ['小丑', '小醜']], ['jp', ['茶几', '茶幾']], ['old', ['鬚髮', '須髮']], ['old', ['簽發', '籤發']], ['jp', ['二胡', '二鬍']]] as const) assert.ok(!shown(target, ...forms)[0].includes('罕用'), `${target} ${forms}: ${shown(target, ...forms)}`);
+	for (const target of ['tw', 'hk', 'kr'] as const) assert.match(shown(target, '鍾', '鐘')[0], /姓鍾/);
 });
 
 test('a form no list has, such as one the user typed, has nothing said of it', () => {
@@ -104,6 +139,30 @@ test('every form the window can list has something said of it, for every target'
 	}
 	assert.ok(forms > 20000, `${forms} forms`);
 	assert.deepEqual([...silent].slice(0, 40), []);
+});
+
+test('of what is written for Simplified text, nothing is left unsaid, and it is not said to be usually written otherwise', () => {
+	const wrong = new Set<string>();
+	let places = 0;
+	for (const target of TARGETS) {
+		const path = REVIEW[DERIVED[target]?.by ?? target];
+		if (!path) continue;
+		const words = readData(path).split('\n').map(l => l.split('\t')).filter(([kind, , , rate]) => (kind === 'w' || kind === 'c') && Number(rate) >= 10).map(([, source]) => source!);
+		for (let i = 0; i < words.length; i += 40) {
+			const text = words.slice(i, i + 40).join('。');
+			const pieces = converter.convertText(target, text, 0, 's', 's');
+			const out = pieces.map(p => p.output).join('');
+			for (const p of [...pieces, ...converter.review(target, out, segmentOf(out, [{ from: 0, to: out.length }]))]) for (const { choices } of p.places) {
+				places++;
+				const [first, ...others] = choices.map(form => labelOf(zh, form, converter.meaningsOf(target, choices).get(form)!));
+				// 佈道大會 is the one word the mainland's Traditional has with 佈: a question of the conversion, not of what is said.
+				if (/通常作/.test(first!) && !(target === 'gov' && choices[0] === '佈')) wrong.add(`${target} ${choices.join('/')}: ${first}`);
+				if ([first, ...others].includes('')) wrong.add(`${target} ${choices.join('/')}: nothing`);
+			}
+		}
+	}
+	assert.ok(places > 8000, `${places} places`);
+	assert.deepEqual([...wrong], []);
 });
 
 test('a word shown has the form it is shown for, as the target writes it, and is not one that is asked about', () => {

@@ -19,4 +19,15 @@ The code of CJK Academic Convert is released under the MIT License (see `LICENSE
 
 ## Consulted, not included
 
-The official character standards and the dictionaries, laws and other official texts named in the README were consulted to decide how characters and words are written. No definitions or passages of these works are in this repository or in the plugin. `src/data/corrections.tsv` cites them as evidence by headword, page or a few characters of an example. The two dictionaries of Taiwan's Ministry of Education are published under [CC BY-ND 3.0 TW](https://creativecommons.org/licenses/by-nd/3.0/tw/).
+The official character standards named in the README, and the texts below, were consulted to decide how characters and words are written. What was taken from the texts is how words are written in them, and how often. No definitions or passages of these works are in this repository or in the plugin. `src/data/corrections.tsv` cites them as evidence by headword, page or a few characters of an example.
+
+| Text | Published by | Used for |
+| --- | --- | --- |
+| [《重編國語辭典修訂本》](https://dict.revised.moe.edu.tw/) and [《國語辭典簡編本》](https://dict.concised.moe.edu.tw/), download versions of 2026-09-29, [CC BY-ND 3.0 TW](https://creativecommons.org/licenses/by-nd/3.0/tw/) | Ministry of Education, Taiwan | Taiwan |
+| [Laws of Hong Kong](https://www.elegislation.gov.hk/), Chinese text, obtained through [DATA.GOV.HK](https://data.gov.hk/) in December 2026 | Department of Justice, Government of the Hong Kong Special Administrative Region | Hong Kong |
+| [《澳門特別行政區公報》](https://bo.io.gov.mo/) and [press releases](https://www.gcs.gov.mo/) | Printing Bureau and Government Information Bureau, Macau | Macau |
+| [e-Gov 法令検索](https://laws.e-gov.go.jp/), all laws, obtained in December 2026, 公共データ利用規約 (第1.0版) | Digital Agency, Japan | Japanese shinjitai |
+| [青空文庫](https://www.aozora.gr.jp/), works in old forms whose copyright has expired | Aozora Bunko | Japanese kyūjitai |
+| [帝国議会会議録](https://teikokugikai-i.ndl.go.jp/), sessions 90 to 92 | National Diet Library, Japan | Japanese kyūjitai |
+| [Korean Wikisource](https://ko.wikisource.org/), and magazines of the early 20th century from the [Open Korean Historical Corpus](https://huggingface.co/datasets/seyoungsong/Open-Korean-Historical-Corpus) | Wikisource; Seyoung Song and others, from the National Institute of Korean History | Korean hanja |
+| [Common Voice](https://github.com/common-voice/common-voice), sentences from Taiwan, public domain (CC0) | Mozilla | Testing |

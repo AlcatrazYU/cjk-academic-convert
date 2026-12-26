@@ -39,6 +39,7 @@ export interface UiStrings {
 		before: string;
 		today: string;
 		surname: string;
+		me: string;
 		name: string;
 		rare: string;
 		usual: (char: string) => string;
@@ -118,6 +119,9 @@ export interface UiStrings {
 	feedbackDesc: string;
 	feedbackOpen: string;
 	feedbackForm: string;
+	sources: string;
+	sourcesDesc: string;
+	sourcesOpen: string;
 }
 
 const chars = (n: number): string => `${n} ${n === 1 ? 'character' : 'characters'}`;
@@ -160,6 +164,7 @@ const en: UiStrings = {
 		before: 'written so before 1946',
 		today: 'written so today',
 		surname: 'surname',
+		me: 'surname, or “I” in literary Chinese',
 		name: 'given name',
 		rare: 'rare',
 		usual: char => `usually written ${char}`,
@@ -222,6 +227,9 @@ const en: UiStrings = {
 	feedbackDesc: 'Tell us which word went wrong. The form opens in your browser and needs no account. Only the plugin version and the selected standard are attached, nothing from your notes.',
 	feedbackOpen: 'Open form',
 	feedbackForm: 'https://tally.so/r/dbPVQA',
+	sources: 'Data sources and licenses',
+	sourcesDesc: 'The built-in tables use data from OpenCC, ICU, Unihan, KANJIDIC2 and other projects. The button opens a list on GitHub in your browser, with all sources and licenses.',
+	sourcesOpen: 'Open list',
 };
 
 const zh: UiStrings = {
@@ -247,6 +255,7 @@ const zh: UiStrings = {
 		before: '战前的写法',
 		today: '现在的写法',
 		surname: '姓氏',
+		me: '姓氏，或文言的“我”',
 		name: '人名',
 		rare: '罕用',
 		usual: char => `通常作“${char}”`,
@@ -309,6 +318,9 @@ const zh: UiStrings = {
 	feedbackDesc: '发现转错的字，欢迎反馈。点按钮会在浏览器里打开一张表单，不用登录。表单只附带插件版本和所选的繁体标准，不含笔记内容。',
 	feedbackOpen: '打开表单',
 	feedbackForm: 'https://tally.so/r/M15yOA',
+	sources: '数据来源与许可',
+	sourcesDesc: '内置词表用到了 OpenCC、ICU、Unihan、KANJIDIC2 等项目的数据。点按钮会在浏览器里打开 GitHub 上的清单（英文），可以查看全部来源和许可证。',
+	sourcesOpen: '打开清单',
 };
 
 const ja: UiStrings = {
@@ -334,6 +346,7 @@ const ja: UiStrings = {
 		before: '戦前の表記',
 		today: '現在の表記',
 		surname: '姓',
+		me: '姓、または漢文の「われ」',
 		name: '人名',
 		rare: 'まれ',
 		usual: char => `通常は「${char}」`,
@@ -396,6 +409,9 @@ const ja: UiStrings = {
 	feedbackDesc: '誤って変換された語をお知らせください。フォームはブラウザで開き、ログインは不要です。添えられるのはプラグインのバージョンと選択中の標準だけで、ノートの内容は送られません。',
 	feedbackOpen: 'フォームを開く',
 	feedbackForm: 'https://tally.so/r/YjdyVd',
+	sources: 'データの出どころとライセンス',
+	sourcesDesc: '変換表には、OpenCC、ICU、Unihan、KANJIDIC2 などのデータを使っています。ボタンを押すと、すべての出どころとライセンスをまとめた GitHub の一覧（英語）がブラウザで開きます。',
+	sourcesOpen: '一覧を開く',
 };
 
 const ko: UiStrings = {
@@ -421,6 +437,7 @@ const ko: UiStrings = {
 		before: '1946년 이전 표기',
 		today: '현재 표기',
 		surname: '성씨',
+		me: '성씨, 또는 한문의 “나”',
 		name: '인명',
 		rare: '드물게 쓰임',
 		usual: char => `보통 ‘${char}’`,
@@ -483,6 +500,9 @@ const ko: UiStrings = {
 	feedbackDesc: '잘못 변환된 단어를 알려 주세요. 양식은 브라우저에서 열리며 로그인이 필요 없습니다. 플러그인 버전과 선택한 표준만 첨부되고 노트 내용은 전달되지 않습니다.',
 	feedbackOpen: '양식 열기',
 	feedbackForm: 'https://tally.so/r/laRZVW',
+	sources: '데이터 출처와 라이선스',
+	sourcesDesc: '변환 표에는 OpenCC, ICU, Unihan, KANJIDIC2 등의 데이터를 사용합니다. 버튼을 누르면 모든 출처와 라이선스를 정리한 GitHub 목록(영어)이 브라우저에서 열립니다.',
+	sourcesOpen: '목록 열기',
 };
 
 export function uiStrings(language: string): UiStrings {

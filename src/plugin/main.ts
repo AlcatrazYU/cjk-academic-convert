@@ -353,7 +353,7 @@ export default class CjkAcademicConvertPlugin extends Plugin implements Settings
 				new Notice(simplified ? ui.checkSimplified : ui.checkNone);
 				return;
 			}
-			new ConfirmModal(this.app, ui, { note: text, pieces, questions: rowsOf(pieces), meanings: (target, forms) => this.loaded?.meaningsOf(target, forms) ?? new Map<string, never>(), closed: (choices, left) => {
+			new ConfirmModal(this.app, ui, { note: text, pieces, questions: rowsOf(pieces), meanings: (target, forms, crossed) => this.loaded?.meaningsOf(target, forms, crossed) ?? new Map<string, never>(), closed: (choices, left) => {
 				editor.focus();
 				const lines: string[] = [];
 				if (choices.size) {

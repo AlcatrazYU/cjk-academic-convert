@@ -166,6 +166,28 @@ test('a link without an alias gets one, and its word is found there after', () =
 	assert.equal(note.text, '見[[子云|子云]]和[[周末|周末]]，這個人。');
 });
 
+test('a link to a heading of another note: the word is found in its alias, which has no “#”', () => {
+	const note = new Note('见[[子云#周末]]和[[子云#周末#周末]]，这个人。');
+	note.convert('tw');
+	assert.equal(note.text, '見[[子云#周末|子云 > 週末]]和[[子云#周末#周末|子云 > 週末 > 週末]]，這個人。');
+	assert.ok(note.list().includes('週末/周末 3'), note.list().join(' '));
+	note.pick('週末', '周末', 2);
+	assert.equal(note.text, '見[[子云#周末|子云 > 週末]]和[[子云#周末#周末|子云 > 週末 > 周末]]，這個人。');
+	note.pick('子云', '子雲', 0);
+	assert.equal(note.text, '見[[子云#周末|子雲 > 週末]]和[[子云#周末#周末|子云 > 週末 > 周末]]，這個人。');
+	note.undo();
+	note.undo();
+	note.undo();
+	assert.equal(note.text, '见[[子云#周末]]和[[子云#周末#周末]]，这个人。');
+	assert.deepEqual(note.list(), [], 'the conversion was undone');
+	const plain = new Note('見[[子雲#週末]]。');
+	assert.ok(plain.list(plain.text).some(l => l.startsWith('週末/周末')), plain.list(plain.text).join(' '));
+	plain.pick('週末', '周末');
+	assert.equal(plain.text, '見[[子雲#週末|子雲 > 周末]]。');
+	plain.pick('周末', '週末');
+	assert.equal(plain.text, '見[[子雲#週末|子雲 > 週末]]。');
+});
+
 test('words over marks and characters of two units keep their place', () => {
 	const note = new Note('𠮷說：这个**周**末再看，𠮷𠮷周末。');
 	note.convert('tw');

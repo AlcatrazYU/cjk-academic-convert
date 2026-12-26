@@ -11,6 +11,8 @@ import type { Script } from '../../src/core/detect.ts';
 export const TARGETS: readonly Target[] = ['s', 'gov', 'tw', 'hk', 'mo', 'jp', 'old', 'kr'];
 export const WORDS: Record<Script, string> = { s: 'src/data/tables/simplified.tsv', t: 'src/data/tables/traditional.tsv', j: 'src/data/tables/japanese.tsv' };
 const SETTLED = 'src/data/settled.tsv';
+// The targets whose text is looked over by the list of another (src/core/forms.ts).
+const BY: Partial<Record<Target, Target>> = { mo: 'tw', old: 'jp', kr: 'tw' };
 
 /** Lines added to data files, and lines put in the place of others. */
 export interface Sheet {
@@ -29,6 +31,8 @@ export interface Seen {
 	undecided: boolean;
 	kind: string;
 	rate: number;
+	// Another word stands across its edge: its characters are told apart, not the words.
+	crossed: boolean;
 }
 
 export interface Looked {
@@ -74,6 +78,13 @@ export async function open(root: string, sheet: Sheet = {}) {
 	const converter = new Converter(new Tables(path => made.get(path) ?? read(path)));
 	const ui = uiStrings('zh');
 	const settled = existsSync(join(root, SETTLED)) ? read(SETTLED).split('\n').filter(l => l && !l.startsWith('#')).slice(1).map(l => l.split('\t')) : [];
+	// The words the texts never have otherwise, by the form written: how Simplified text has them.
+	const right = new Map(TARGETS.map(target => {
+		const words = new Map<string, Set<string>>();
+		const path = `src/data/review/${BY[target] ?? target}.tsv`;
+		for (const [kind, source, form] of existsSync(join(root, path)) ? read(path).split('\n').map(l => l.split('\t')) : []) if (kind === 'r') words.set(form, (words.get(form) ?? new Set()).add(source));
+		return [target, words];
+	}));
 	const whole = (text: string) => segment(text, [], [{ from: 0, to: text.length }]);
 
 	const seen = (pieces: readonly Piece[], out: string, scriptAt: (position: number) => Script): Seen[] => {
@@ -87,8 +98,8 @@ export async function open(root: string, sheet: Sheet = {}) {
 		}
 		return pieces.flatMap(piece => piece.places.map((p): Seen => {
 			const start = before.get(piece.from)! + p.start;
-			const { undecided = false, rate = 0 } = p as Partial<import('../../src/plugin/logic.ts').Listed>;
-			return { start, end: start + p.end - p.start, forms: p.choices, from: scriptAt(start), undecided, kind: p.kind, rate };
+			const { undecided = false, rate = 0, crossed = false } = p as Partial<import('../../src/plugin/logic.ts').Listed>;
+			return { start, end: start + p.end - p.start, forms: p.choices, from: scriptAt(start), undecided, kind: p.kind, rate, crossed };
 		})).sort((a, b) => a.start - b.start || a.end - b.end);
 	};
 
@@ -121,14 +132,30 @@ export async function open(root: string, sheet: Sheet = {}) {
 				alone: seen(converter.review(target, out, whole(out)), out, scriptAt),
 			};
 		},
-		/** Whether a place of the release's window is one that need not be listed, by the data alone: not by the program that is looked at. */
-		dropped(target: Target, text: string, p: Seen): boolean {
-			const chars = [...text];
-			return p.from !== 's' && !p.undecided && settled.some(([targets, source, written]) => targets.split(',').includes(target) && source === chars.slice(p.start, p.end).join('') && written === p.forms[0]);
+		/** Whether a place of the release's window is one that need not be listed, by the data alone: not by the program that is looked at. `text` is what was converted, or null where text is looked over as it is. */
+		dropped(target: Target, text: readonly string[] | null, out: readonly string[], p: Seen): boolean {
+			if (p.undecided) return false;
+			// A word the texts never have otherwise. In the forms of a target without a list, the word is that of the other.
+			if (!text || p.from === 's') {
+				const by = BY[target];
+				const script = by === 'jp' ? 'j' : 't';
+				const sources = right.get(target)!.get(by ? converter.convertText(by, p.forms[0], 0, script, script).map(q => q.output).join('') : p.forms[0]);
+				// The text may have it in other forms than Simplified text does: 乾脆, 茶馀.
+				const plain = [text?.slice(p.start, p.end).join('') ?? '', converter.convertText('s', p.forms[0], 0, 't', 't').map(q => q.output).join('')];
+				if (sources && (!text || plain.some(s => sources.has(s)))) return true;
+				if (!text) return false;
+			}
+			if (p.from === 's') return false;
+			return settled.some(([targets, source, written]) => {
+				if (!targets.split(',').includes(target)) return false;
+				const size = [...source].length;
+				for (let from = Math.max(0, p.end - size); from <= p.start; from++) if (text!.slice(from, from + size).join('') === source && out.slice(from, from + size).join('') === written) return true;
+				return false;
+			});
 		},
 		/** What the window says beside each form. */
-		labels(target: Target, forms: readonly string[]): string[] {
-			const meanings = converter.meaningsOf(target, forms);
+		labels(target: Target, forms: readonly string[], crossed = false): string[] {
+			const meanings = converter.meaningsOf(target, forms, crossed);
 			return forms.map(form => logic.labelOf(ui.meaning, form, meanings.get(form) ?? []));
 		},
 		/** The forms of every place the tables have, by target. */

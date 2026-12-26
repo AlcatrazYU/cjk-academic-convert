@@ -2,7 +2,7 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Converter, edits } from '../src/core/convert.ts';
+import { aliasAt, aliasOf, Converter, edits } from '../src/core/convert.ts';
 import { canvasLinks, followHeadings, joinLinks, withLinks } from '../src/core/headings.ts';
 import { segment } from '../src/core/segment.ts';
 import type { Range, SyntaxNode } from '../src/core/segment.ts';
@@ -73,7 +73,7 @@ test('every kind of link to a heading of the note goes with it; the path of the 
 	const cases: Array<[string, string]> = [
 		['[[#历史|这里]]', '[[#歷史|這裡]]'],
 		['![[#历史]]', '![[#歷史]]'],
-		['[[笔记#历史]]', '[[笔记#歷史|筆記#歷史]]'],
+		['[[笔记#历史]]', '[[笔记#歷史|筆記 > 歷史]]'],
 		['[[笔记#历史|这里]]', '[[笔记#歷史|這裡]]'],
 		['[[#历史#发展]]', '[[#歷史#發展]]'],
 		['[[#发展]]', '[[#發展]]'],
@@ -92,11 +92,11 @@ test('every kind of link to a heading of the note goes with it; the path of the 
 });
 
 test('links to another note, to a heading that stays, and code are as before', () => {
-	assert.equal(convert('# 历史\n\n[[别处#历史]]').text, '# 歷史\n\n[[别处#历史|別處#歷史]]');
+	assert.equal(convert('# 历史\n\n[[别处#历史]]').text, '# 歷史\n\n[[别处#历史|別處 > 歷史]]');
 	assert.equal(convert('# 历史\n\n[站点](https://example.com/#历史)').text, '# 歷史\n\n[站點](https://example.com/#历史)');
 	assert.equal(convert('# 历史\n\n`[[#历史]]`').text, '# 歷史\n\n`[[#历史]]`');
-	assert.equal(convert('# 历史\n\n[[#发展]]').text, '# 歷史\n\n[[#发展|#發展]]');
-	assert.equal(convert('# 历史\n\n见[[#历史]]。', 'tw', '见[[#历史]]。').text, '# 历史\n\n見[[#历史|#歷史]]。');
+	assert.equal(convert('# 历史\n\n[[#发展]]').text, '# 歷史\n\n[[#发展|發展]]');
+	assert.equal(convert('# 历史\n\n见[[#历史]]。', 'tw', '见[[#历史]]。').text, '# 历史\n\n見[[#历史|歷史]]。');
 });
 
 test('a link outside the selection is not written: it is counted', () => {
@@ -117,8 +117,15 @@ test('two headings that come to be written alike: the link that now finds the ot
 
 test('a heading that holds a link: its link is written as Obsidian writes it', () => {
 	const { text, lost } = convert('## 见[[历史]]\n\n[[#见历史]] [[#见 历史]]');
-	assert.equal(text, '## 見[[历史|歷史]]\n\n[[#见历史|#見歷史]] [[#見 历史 歷史]]');
+	assert.equal(text, '## 見[[历史|歷史]]\n\n[[#见历史|見歷史]] [[#見 历史 歷史]]');
 	assert.equal(lost, 0);
+});
+
+test('the alias of a link to a heading is what Obsidian shows for one without: no “#”', () => {
+	for (const [link, shown] of [['笔记', '笔记'], ['笔记#历史', '笔记 > 历史'], ['笔记#历史#发展', '笔记 > 历史 > 发展'], ['#历史', '历史'], ['##历史', '历史'], ['笔记#历史#', '笔记 > 历史'], ['笔记#^abc', '笔记 > ^abc']] as const) {
+		assert.equal(aliasOf(link), shown);
+		[...link].forEach((c, i) => c === '#' || assert.equal(shown.slice(aliasAt(link, i), aliasAt(link, i + 1)), c, `${link} ${i}`));
+	}
 });
 
 test('another form chosen for the heading: its links follow, without the alias that would say the same', () => {
@@ -127,7 +134,7 @@ test('another form chosen for the heading: its links follow, without the alias t
 	const heading = { from: 2, to: 3, insert: '週' };
 	const { links } = followHeadings(text, nodes, [heading], () => false, () => true);
 	assert.equal(apply(text, joinLinks([heading], links)), '# 週末\n\n[[#週末]] [[#週末|看]]');
-	const alias = { from: 11, to: 11, insert: '|#週末' };
+	const alias = { from: 11, to: 11, insert: '|週末' };
 	assert.equal(text.slice(8, 11), '#周末');
 	assert.equal(apply(text, joinLinks([heading, alias], links)), '# 週末\n\n[[#週末]] [[#週末|看]]');
 });

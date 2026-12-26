@@ -6,6 +6,7 @@ list	words	not-before	not-after	decision	note
 zhu	著			35	the character the authorship rule is about, as Traditional text writes it
 zhe	着			35	the particle
 zhe-before	不 得			34	before 著 these show the particle too (睡不著), when the script is guessed
+one-character	我的发 你的发 您的发 他的发 她的发 它的发 洗完发 剪完发 染完发 理完发 烫完发 吹完发 湿发 把湿发			131	the first character of the word that begins there stands alone: 她的发|生, 洗完发|电吹风 (hair)
 surname-title	先生 女士 小姐 太太 夫人 老师 老師 教授 博士 同学 同學 师傅 師傅 师父 師父 医生 醫生 医师 醫師 大夫 律师 律師 经理 經理 总经理 總經理 老板 老闆 董事长 董事長 总裁 總裁 主任 局长 局長 处长 處長 科长 科長 厅长 廳長 院长 院長 校长 校長 所长 所長 社长 社長 会长 會長 市长 市長 县长 縣長 省长 省長 镇长 鎮長 村长 村長 队长 隊長 班长 班長 将军 將軍 教练 教練 编辑 編輯 记者 記者 导演 導演 护士 護士 工程师 工程師 秘书 秘書 祕書 助理 同志 阿姨 叔叔 伯伯 爷爷 爺爺 奶奶 大哥 大姐 大爷 大爺 大妈 大媽 大叔 大娘 氏			44	after a character, shows it is a surname; 主席 委员 书记 often follow 党, so they are left out
 surname-title	部长 部長		期大时時久年远遠达達得住驻駐会會于於	74	干部|长期, not 干|部长
 surname-title	姓	种	名氏	44	涂姓, not 姓名 or 姓氏; nor 种姓 (caste)
