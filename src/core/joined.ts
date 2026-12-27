@@ -9,22 +9,30 @@ import type { Segment } from './segment.ts';
 // What may stand between two text segments of one word (bold, italic, highlight, strike).
 const FORMATTING_MARKS = /^[*_=~]+$/;
 
+// Marks that begin a line (a quotation, a callout, a list, a task, a heading) or a cell of a table, and spaces that are kept:
+// what follows them begins a text, which it does not after a link or code.
+const LINE_MARKS = /^[ \t]*(?:(?:>|[-*+]|\d+[.)]|#{1,6}|\[[^\]\n]?\]|\[![^\]\n]*\][-+]?)(?:[ \t]+|$))+$|^>+[ \t]*$/;
+const CELL_MARK = /^[ \t]*\|?[ \t]*$/;
+
 // Decision 51: the text segments of one range are converted as one text, so that a word or a clause
 // cut by Markdown (これは**芸術**の話です) is read whole. Formatting marks between two segments are left
 // out, so the word goes on across them; any other kept text (code, a link's address, a wikilink)
 // stands as one character that ends a word (a line break where it has one). The output goes back to
 // the segments it came from: one piece per segment and script, or, where a place crosses formatting
 // marks, one piece over both segments with the marks in it, unchanged, in every choice too.
-export function convertJoined(text: string, segments: readonly Segment[], convertText: (joined: string) => Piece[]): Piece[] {
+export function convertJoined(text: string, segments: readonly Segment[], convertText: (joined: string, begins: ReadonlySet<number>) => Piece[]): Piece[] {
 	// Per code point of the joined text: its UTF-16 offset in the note, or -1 for a stand-in.
 	const at: number[] = [];
 	const seg: number[] = [];
 	let joined = '';
+	// Where in it a stand-in is a mark that begins a line or a cell.
+	const begins = new Set<number>();
 	let end: number | null = null;
 	segments.forEach((sg, n) => {
 		if (sg.kind !== 'text') return;
 		const gap = end === null ? '' : text.slice(end, sg.from);
 		if (gap && !FORMATTING_MARKS.test(gap)) {
+			if (CELL_MARK.test(gap) || (LINE_MARKS.test(gap) && /(?:^|\n)$/.test(joined))) begins.add(joined.length);
 			joined += gap.includes('\n') ? '\n' : KEPT;
 			at.push(-1);
 			seg.push(-1);
@@ -41,7 +49,7 @@ export function convertJoined(text: string, segments: readonly Segment[], conver
 	if (!joined) return [];
 	const pieces: Piece[] = [];
 	let base = 0;
-	for (const p of convertText(joined)) {
+	for (const p of convertText(joined, begins)) {
 		const src = [...p.source];
 		const out = [...p.output];
 		const span = (k: number): number => seg[base + k];

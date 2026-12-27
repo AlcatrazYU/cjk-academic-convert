@@ -17,6 +17,8 @@ export interface Place {
 	kind: PlaceKind;
 	// Not asked about: the written choice is almost always right (decisions 26, 59).
 	folded: boolean;
+	// Listed after the conversion whatever is known of the character: what stands around it told the form, or that it may be either.
+	shown?: boolean;
 	gloss: string;
 }
 
@@ -25,9 +27,10 @@ export class InvariantError extends Error {}
 
 export const unique = <T>(xs: readonly T[]): T[] => [...new Set(xs)];
 
-const join = <T extends { choices: string[]; folded: boolean; gloss: string }>(into: T, p: { choices: string[]; folded: boolean; gloss: string }): void => {
+const join = <T extends { choices: string[]; folded: boolean; shown?: boolean; gloss: string }>(into: T, p: { choices: string[]; folded: boolean; shown?: boolean; gloss: string }): void => {
 	into.choices = unique([...into.choices, ...p.choices]);
 	into.folded &&= p.folded;
+	if (p.shown) into.shown = true;
 	into.gloss ||= p.gloss;
 };
 
@@ -49,6 +52,7 @@ export interface DoubtRow {
 	choices: string[];
 	places: Place[];
 	folded: boolean;
+	shown?: boolean;
 	gloss: string;
 }
 

@@ -18,6 +18,8 @@ export interface Unit {
 	right?: Partial<Record<Target, string>>;
 	// The text with the answer in the place of each 著 of Traditional text: 著, 着, or ? where both are good (zhu.tsv); ! where there is none.
 	marks?: string;
+	// What a character is written as, by target and place (`tw 3`), for the characters that what stands around them tells (around.tsv).
+	forms?: ReadonlyMap<string, string>;
 	// Its Simplified text as an earlier version of this converter made it, with what 著 is put right. It is no answer: it only
 	// tells of a place that used to be written otherwise.
 	older?: string;
@@ -25,6 +27,8 @@ export interface Unit {
 
 /** The character of Traditional text the answers are about. */
 export const ZHU = '著';
+/** The other characters that what stands around them tells, by the script of the text: those of src/data/around.tsv. */
+export const AROUND: ReadonlySet<string> = new Set(readFileSync(join(import.meta.dirname, '../../src/data/around.tsv'), 'utf8').split('\n').map(l => l.split('\t')).filter(([script, , char]) => /^[stj]$/.test(script) && char !== ZHU).map(([script, , char]) => `${script} ${char}`));
 
 const ANSWERS = join(import.meta.dirname, 'zhu.tsv');
 const answered = (text: string, answers: string | undefined): string | undefined => {
@@ -47,6 +51,30 @@ function answersOf(): { by: Map<string, string>; own: Unit[] } {
 	return { by, own: own.map(([text, answers]) => ({ key: `zhu ${text.replaceAll('\n', '\\n')}`, text, marks: answered(text, answers) })) };
 }
 
+// The answers for the characters that what stands around them tells: of a place in a text the gate has already, by the
+// text's key and where in it, or in a sentence that is only here, by the character (帳2: its second 帳).
+const formsOf = (): { by: Map<string, Map<string, string>>; own: Unit[] } => {
+	const by = new Map<string, Map<string, string>>();
+	const own = new Map<string, Unit & { forms: Map<string, string> }>();
+	for (const line of readFileSync(join(import.meta.dirname, 'around.tsv'), 'utf8').split('\n').filter(l => l && !l.startsWith('#')).slice(1)) {
+		const [kind, text, where, targets, form] = line.split('\t');
+		let at = Number(where);
+		let forms: Map<string, string>;
+		if (kind === 'own') {
+			const key = `around ${text}`;
+			const unit = own.get(text) ?? { key, text, forms: new Map<string, string>() };
+			own.set(text, unit);
+			({ forms } = unit);
+			const [char, n = '1'] = where;
+			at = [...text].flatMap((c, i) => (c === char ? [i] : []))[Number(n) - 1] ?? -1;
+			if (at < 0) throw new Error(`around.tsv: no ${where} in ${text}`);
+		}
+		else by.set(text, (forms = by.get(text) ?? new Map<string, string>()));
+		for (const target of targets.split(',')) forms.set(`${target} ${at}`, form);
+	}
+	return { by, own: [...own.values()] };
+};
+
 // The official texts, one line in so many of each, and the target each is written for.
 const EXAMS: ReadonlyArray<[file: string, every: number, target: Target]> = [['tw-modern', 8, 'tw'], ['tw-classic', 8, 'tw'], ['hk-law', 160, 'hk'], ['jp-law', 8, 'jp']];
 export const examFile = (exams: string, name: string): string => join(exams, `${name}.jsonl`);
@@ -56,11 +84,12 @@ const marksFile = (exams: string): string => join(exams, 'zhu.tsv');
 
 export function* words(release: string): Generator<Unit> {
 	const { by } = answersOf();
+	const forms = formsOf().by;
 	for (const [script, path] of Object.entries(WORDS) as Array<[Script, string]>) {
 		const lines = readFileSync(join(release, path), 'utf8').split('\n').filter(l => l && !l.startsWith('#')).slice(1);
 		for (const line of lines) {
 			const [text] = line.split('\t');
-			yield { key: `${script} ${text}`, text, script, marks: answered(text, by.get(text)) };
+			yield { key: `${script} ${text}`, text, script, marks: answered(text, by.get(text)), forms: forms.get(`${script} ${text}`) };
 		}
 	}
 }
@@ -104,6 +133,8 @@ export async function texts(exams: string): Promise<Unit[]> {
 	}
 	for (const { targets, text, right } of answers()) out.push({ key: `answer ${targets.join(',')} ${text}`, text, right: Object.fromEntries(targets.map(target => [target, right])), marks: placed(text) });
 	out.push(...made);
+	const around = formsOf();
+	out.push(...around.own);
 	// The three scripts in one text: a line each, in one line, and one quoting the others.
 	const size = Math.min(lines.s.length, lines.t.length, lines.j.length);
 	const put = (key: string, parts: ReadonlyArray<string | Pick<Unit, 'text' | 'marks'>>): void => {
@@ -118,5 +149,5 @@ export async function texts(exams: string): Promise<Unit[]> {
 		put(`mixed ${i} joined`, [s, t, j]);
 		put(`mixed ${i} quoted`, [cut(s, 0, 40), '「', cut(t, 0, 40), '」', cut(s, 40, 80), '（', cut(j, 0, 30), '）']);
 	}
-	return out;
+	return out.map(unit => (unit.forms ? unit : { ...unit, forms: around.by.get(unit.key) }));
 }

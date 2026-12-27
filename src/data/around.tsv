@@ -1,0 +1,107 @@
+# What stands around a character tells how it is written, where neither the tables nor the characters beside it do (src/core/rules/around.ts).
+# A row is about one character and is looked at only where that character stands: it is no word of the tables, takes nothing from a word beside it,
+# and changes nothing in how another character is written. For one character and target, the first row that fits decides.
+# how: write (the form is written, and the place listed with the other: only where what stands there can mean nothing else), list (written as before, and
+# listed with this form too), keep (as before, and the rows below are not looked at). before, after: what must stand there, one of them; not-before, not-after: what must not.
+# In them {name} is any word of a list (let), ^ a mark or the edge of the text, . any Chinese character, ~ anything within the sentence, - something within the clause,
+# 0 a letter or figure, % two characters of given names that are no word (after a surname), & one.
+from	to	char	form	how	before	not-before	after	not-after	decision	note
+t	s	帳	帐	write	進		篷 幕 蓬		136	走進|帳篷
+t	s	帳	帐	write	進		子 棚	子公司 子女 子項 子目 子帳 子系 子計 棚架 棚戶	136	走進|帳子
+t	s	帳	账	write	糊塗 明細 分類 陳年老 呆 假 人情 良心 風流 秋後算 這筆 那筆 一筆 幾筆 每筆 款入 款先入 款已入 款未入 款即入 款項入 會計入 薪水入 薪資入 貨款入 現金入 自動入 不買 不肯買 沒人買 討 漂			篷 棚 幕 蓬 子 幔 帷 簾 鉤 架 頂 帳	136	money: 貨款先入帳, 這筆帳
+t	s	帳	帐	list	進	款進 款先進 款已進 款未進			136	將軍進帳, or money coming in
+t	s	帳	账	list	經營 臨床 陸軍 海軍 空軍 國軍 進			篷 棚 幕 蓬 幔 帷 簾 鉤	136	經營|帳 is no 營帳
+t	s	帳	账	keep	蚊 營 帷 幃 幔 紗 氈 錦 絳 羅 繐 芙蓉 流蘇 魚 圓 斗 簾 撒 升 絲 繡 床 軍				136	a tent or a curtain
+t	s	帳	账	list				篷 棚 幕 蓬 幔 帷 簾 鉤 架	136	which of the two nothing tells
+let	one	兩 二 三 四 五 六 七 八 九 十 百 千 萬 餘 幾 這 那 每 半 數 多 各 某 整
+let	stand	講 銀 星 插 燈 底 基 鋼 茶 支 客 雅 寶 滿 專 叫 賣 讓 包 臺 台
+t	gov	座	座	write	{one} 安全		標靶 標誌 標示牌 標牌 標竿 標桿 標配		136	兩座|標靶
+t	s	座	坐	write		{stand} {one} 安全	標軸 標系 標值 標點 標圖 標平面 標空間 標原點 標變換 標轉換 標資料 標資訊 標數據 標向量 標參數 標^ 標的 標是 標都 標後 標和 標與 標及 標或 標不同 標相同 標相加 標相減 標制 標定位 標最	標的物 標的價 標的金 標是否 標和氣 標不同意 標點符 標圖案	136	坐标 is the only form in the dictionaries of the mainland
+t	s	座	坐	write	兩個 這個 那個 一個 三個 個 直角 平面 空間 相對 絕對 極 斜 球面 經緯度 縱 橫 地理 參考		標	標題 標誌 標語 標榜 標籤 標緻 標致	136	
+t	gov	座	坐	keep		{stand} {one} 安全 駛 皮 寶 童 承 塔 愛 桶 機 餐 侶 人 的 獎 賓 位	標軸 標系 標值 標點 標圖 標平面 標空間 標原點 標變換 標轉換 標資料 標資訊 標數據 標向量 標參數 標^ 標是 標都 標後 標和 標與 標及 標或 標不同 標相同 標相加 標相減 標制 標定位 標最	標是否 標和氣 標不同意 標點符 標圖案	136	
+t	gov	座	坐	keep	兩個 這個 那個 一個 三個 個 直角 平面 空間 相對 絕對 極 斜 球面 經緯度 縱 橫 地理 參考		標	標題 標誌 標語 標榜 標籤 標緻 標致	136	
+t	gov	座	座	list			標		136	a seat with a mark, or 坐標
+t	s	座	坐	list		講 銀 星	標	標題 標誌 標志 標準 標准 標語 標靶 標籤 標榜 標緻 標致 標牌 標竿 標桿 標示牌 標兵 標配 標售 標價	136	
+t	s,gov	座	坐	list		{stand} {one}	落於 落于 落在 落的		136	座落, or 坐落
+let	lamp	光筆 光燈 光幕 光屏 光粉 光劑 光板 光棒 光漆^ 光塗料 光材料 光物質 光染 光顯微 光蛋白 光標記 光標示 光黃色 光綠色 光橙色 光色素 光色^ 光色的 光背心 光手環 光圖案 光貼紙
+t	gov	螢	熒	write		青 流 飛	幕 屏幕 {lamp}		136	熒幕, 熒光燈: a screen, a pigment
+t	gov	螢	熒	list		流 飛	光	光蟲	136	
+t	s	螢	荧	write		青 流 飛	幕 屏幕 {lamp}		136	荧幕, 荧光笔: a screen, a pigment; 萤 is the firefly
+t	s	螢	荧	list		流 飛	光	光蟲	136	萤光 of a firefly, 荧光 of a lamp
+let	lamps	光笔 光灯 光幕 光屏 光粉 光剂 光板 光棒 光漆^ 光涂料 光材料 光物质 光染 光显微 光蛋白 光标记 光标示 光黄色 光绿色 光橙色 光色素 光色^ 光色的 光背心 光手环 光图案 光贴纸 光星星
+s	tw	荧	螢	write		青 荧	幕 屏幕 {lamps}		136	螢光, 螢幕 in the dictionaries of Taiwan
+s	tw	荧	螢	list		青 荧	光 屏		136	
+let	place	草原 派出所 廁所 研究所 事務所 診所 寓所 住所 托兒所 看守所 招待所 收容所 變電所 發電所 警所 哨所 公所 廚房 倉庫
+let	start	火^ 火了 火後 火時 火前 火燒 手^ 手調 手進 手處 手準 手研 手修 手興 手改 手規 手推 手辦 手整 手建 手清 手展 手解 手於 手對 急^ 急起 急了 急地 急得 急的 涼^ 涼了
+let	handbook	手冊 手稿 手抄 手記 手札 手寫 手跡 手書 手本 手編 手繪 手工 火星 火的 火爆 火紅 急就 手感 手法
+t	s,gov,hk,jp	著	着	write	{place} 莫名	中{place} 書中{place}	{start}		136	草原著火, 派出所著手, 莫名著急
+t	s,gov,hk,jp	著	着	list	原 所		火的		136	草原著火的那天
+t	s,gov,hk,jp	著	着	list	原 名 所 合 編 譯 撰		火 手 急 涼 迷	{handbook}	136	
+t	s,gov,hk,jp	著	着	list	顯		涼 急 火了		136	聲音明顯著涼了, or 顯著
+t	s,gov,hk,jp	著	着	list	土		了		136	泥土著了水
+let	for	(?<![可所難难得予加足何藉借])以(?![为為后後前及便來来上下內内外至免致])
+t	s,gov,hk,jp	著	著	write	{for}-	看 拿 捧 提 抱 抓 扶 跟 接 笑 聽 對	稱^ 稱於 稱于 稱的		136	以防守著稱
+t	s,gov,hk,jp	著	著	list	{for}~ 因~ 向來 素 一向 歷來	看 拿 捧 提 抱 抓 扶 跟	稱	稱謝 稱號 稱讚 稱贊 稱呼 稱職 稱霸 稱心 稱為 稱量 稱重 稱兄 稱王 稱快 稱奇 稱是 稱臣 稱病	136	
+t	s,gov,hk,jp	著	著	list	因		書		136	因著書而得罪, or 因著|書中
+t	s,gov,hk,jp	著	着	write	合	整 綜 聯 配 結 組 混 符 適 集 融 契 吻 迎 場 巧 回 會	眼^ 眼睛^ 眼睛休 眼睛睡 眼睛躺 眼睛坐 眼睛聽 眼休息 眼睡 眼養 眼想 眼躺 眼坐 眼聽 眼靠 眼假寐 眼小睡 眼打 雙眼^ 兩眼^ 嘴^ 嘴不 雙手^ 兩手^ 雙掌^ 手掌^		136	合著眼休息
+t	s,gov,hk,jp	著	着	list	合	整 綜 聯 配 結 組 混 符 適 集 融 契 吻 迎 場 巧 回 會	眼 嘴 雙手 兩手 雙掌 手掌 雙眼 兩眼		136	
+t	s,gov,hk,jp	著	着	write	編		辮子^ 花環^ 花籃^ 竹籃^ 竹筐^ 竹席^ 草鞋^ 草席^ 草蓆^ 草帽^ 毛衣^ 籃子^ 手鍊^ 手環^ 謊^		136	編著辮子
+t	s,gov,hk,jp	著	着	list	編		辮 花環 花籃 竹 草 毛 麻花 籃 繩 手鍊 手環 謊 瞎話 中國結 故事 手工		136	
+t	s,gov,hk,jp	著	着	write	翻譯		這 那 一 他 她 每 手 剛		136	翻譯著這部小說
+t	s,gov,hk,jp	著	着	write	用 使用 專用 沿用		0 他 她 它 這 那 手 筷 很 一 不 兩 老 舊 新 電		136	用著iPhone
+t	s,gov,hk,jp	著	着	write	搬 扛 撕 燒 曬 寄 疊 丟 扔 拆 墊 遞 堆 摞 摟 翻閱 閱讀 搬運 堆放 擺放 販賣 推銷 朗讀 默讀 翻看		書	書立 書人 書家 書者 書作 書述 書為 書而 書成	136	搬著書
+t	s,gov,hk,jp	著	着	write	整理 收拾 擺 賣 買 裝訂 校對 抄寫		書稿 書桌 書房 書櫃 書架 書包 書堆		136	整理著書稿
+t	s,gov,hk,jp	著	著	list	.	看 拿 捧 抱 抓 夾 翻 帶 背 提 讀 念 指 對 盯 望 握 揣 攤 蓋 拎 放 擺 枕 頂 端 摸 聞 愛 撕 扛 追	書^ 書維 書為 書度 書多 書時 書而 書謀 書立		136	靠著書維生
+t	s,gov,hk,jp	著	着	list	有		名	名的 名於 名^	136	有著名校學歷, 有著名景點
+t	s,gov,hk,jp	著	着	list	本		作業 作風		136	本著作業規範辦理
+t	s,gov,hk,jp	著	着	list	.	的 為 为 最 是 以 和 與 及 等 之 其 了 而 乃 且 或 在 於 有 所 部 位 名 個 種 篇 學 年 代 世 本 論 撰 編 譯 合 原 專 遺 新 舊 他 她 我 你 們 人 家 者 士 氏 生 國 地 區 市 省 縣 內 外 中 上 下 大 小 該 此 各 諸 曾 已 又 後 自 皆 並 均 甚 極 很 更 頗 較 尤 不 未 無 始 即 則 著 近 早 晚 共 同 獨 多 少	名 作 書	名的 名^ 作^ 作權 作人 作的 作之 名於	136	搬著書, 逛著名店街: a verb that nothing here knows
+let	given	国 强 建 华 明 伟 军 平 志 勇 海 涛 波 洋 东 红 芳 英 丽 敏 静 燕 玲 娟 艳 霞 梅 兰 秀 桂 玉 珍 凤 洁 琳 雪 琴 云 莲 荣 莺 媛 瑞 佳 嘉 琼 勤 珠 贞 莉 娣 璐 娅 琦 晶 妍 茜 珊 莎 锦 倩 婷 婉 娴 瑾 颖 瑶 怡 婵 蓓 蓉 薇 菁 梦 岚 婕 馨 韵 融 咏 聪 澜 毓 悦 昭 羽 宁 欣 滢 筠 晓 枫 芸 菲 舒 斌 宾 鹏 飞 鑫 磊 杰 俊 峰 刚 毅 辉 健 宏 浩 亮 政 谦 翰 朗 伯 鸣 栋 维 启 伦 翔 旭 泽 晨 辰 泰 盛 雄 琛 钧 策 腾 楠 弘 承 文 博 涵 轩 梓 皓 睿 思 雅 诗 雨 庆 福 贵 宝 昌 林 森 祥 春 山 仁 义 礼 智 信 德 清 永 世 新 振 光 天 小 大 子 立 克 正 学 成 兴 良 元 龙 虎 生 全 长 金 银 田 江 河 嵘 绍 继 廷 炳 培 根 洪 亭 欢 蕾 露 青 彤 丹 虹 彬 恒 超 凯 帆 楚 慧 惠 淑 美 娜
+let	town	清华 青海 海宁 宁波 丽江 兰州 瑞士 瑞安 华东 国华 泰安 海东 静安 永安 建德 桂林 玉林 丹东 华沙 长春 长江 长沙 天津 大庆 大同 福清 福建 福安 宝山 宝安 德清 德国 泰国 英国 美国 法国 金华 金山 昌平 江西 江宁 河北 河源 海山 山海 清明 春天 元旦 小学 大学 中学 生成 文学 天山 泰山 山林 森林 林海 海洋 天文 学生 长大 成年 新春 新年 大雪 大雨 小雪 小雨 雨水 金银 银河 信仰 全世 世 天下 清代 明代 元代 林中 山中 海中 江中 河中
+let	does	说^ 说， 说他 说她 说我 说不 说价 说过 没说 没来 没去 没有来 来了^ 走了^ 回来了^ 也来了^ 也没来 不肯 不同意 笑着说 点点头 摇摇头 把门 把书 把他 把她 把作业 把车 把手机 把电脑 把文件
+let	day	昨天 今天 明天 前天 昨晚 今晚 今早 刚才 后来
+let	to	认识 遇见 见到 看到 叫 问 找 请 跟 和 与 让 喜欢 感谢 采访 邀请 联系 陪 记者 作者 作家 教授 老师 导演 演员 同学 了 给 是 被 把 对 向 由
+s	tw,hk,gov,jp	于	于	write	^ ^{day}		%{does}	{town}	136	于国强来了
+s	tw,hk,gov,jp	于	於	list	^ ^{day}		-来说 -而言 -来讲 -来看		136	于网课老师来说
+s	tw,hk,gov,jp	于	于	list	^ ^{day} {to}		% 小{given}	{town}	136	a name, or not
+s	tw,hk,gov,jp	于	于	list	^ ^{day} {to}		&{does} &是 &也 &的 &和 &在 &有 &就 &还 &又 &跟 &给 &从 &对 &问 &喝 &考		136	
+s	tw,hk,gov,jp	余	余	write	^ ^{day}		%{does}	{town}	136	余小芳说
+s	tw,hk,gov,jp	余	余	list	^ ^{day} {to}		% 小{given}	{town}	136	a name, or not
+s	tw,hk,gov,jp	余	余	list	^ ^{day} {to}		&{does} &是 &也 &的 &和 &在 &有 &就 &还 &又 &跟 &给 &从 &对 &问 &喝 &考		136	
+s	tw,hk,gov,jp	郁	郁	write	^ ^{day}		%{does}	{town}	136	郁小芳来了
+s	tw,hk,gov,jp	郁	郁	list	^ ^{day} {to}		% 小{given}	{town}	136	a name, or not
+s	tw,hk,gov,jp	郁	郁	list	^ ^{day} {to}		&{does} &是 &也 &的 &和 &在 &有 &就 &还 &又 &跟 &给 &从 &对 &问 &喝 &考		136	
+s	tw,hk,gov,jp	涂	涂	write	^ ^{day}		%{does}	{town}	136	
+s	tw,hk,gov,jp	涂	涂	list	^ ^{day} {to}		% 小{given}	{town}	136	a name, or not
+s	tw,hk,gov,jp	涂	涂	list	^ ^{day} {to}		&{does} &是 &也 &的 &和 &在 &有 &就 &还 &又 &跟 &给 &从 &对 &问 &喝 &考		136	
+s	tw,hk,gov,jp	游	游	write	^ ^{day}		%{does}	{town}	136	
+s	tw,hk,gov,jp	游	游	list	^ ^{day} {to}		% 小{given}	{town}	136	a name, or not
+s	tw,hk,gov,jp	游	游	list	^ ^{day} {to}		&{does} &是 &也 &的 &和 &在 &有 &就 &还 &又 &跟 &给 &从 &对 &问 &喝 &考		136	
+let	title	阿姨 老师 师傅 同学 姐 哥 叔 伯 总^ 总说 总来 医生 教授 先生 女士 小姐 奶奶 爷爷 大爷 大妈 大娘 经理 主任 校长 局长 警官 记者 律师 导演 太太 夫人 老板 同志
+let	verb于	次 胜 布 由 对 至 关 属 在 等 归 高 低 小 大 位 处 基 鉴 终 过 敢 善 利 易 难 便 勇 乐 限 忙 急 甘 富 苦 源 出 生 死 毁 用 有 不 敬 忠 献 始 早 晚 优 劣 强 弱 多 少 先 后 较 异 同 合 适 倾 趋 濒 疏 精 擅 长 热 安 甚 见 求 屈 服 从 受 授 赠 寄 托 嫁 借 取 藉 施 交 来 止 附 陷 沉 迷 溺 碍 困 拘 流 落 立 居 住 坐 存 藏 隐 现 介 近 远 比 拙 耽 写 作 成 建 毕 发 临 免 勤 惯 羞 耻 尽 致 习
+s	tw,hk,gov,jp	于	于	list		{verb于}	{title}		136	隔壁于阿姨
+s	tw,hk,gov,jp	于	于	list			%	{town}	136	班长于佳怡
+s	tw,hk,gov,jp	于	于	list		{verb于}	&了 &同学 &老师 &的 &说		136	交给于晨了
+s	tw,hk,gov,jp	于	于	list	^		^		136	
+s	tw,hk,gov,jp	郁	郁	list		忧 抑 浓 馥 沉 阴 葱 悒 苍 勃 郁	{title}		136	郁老师
+s	tw,hk,gov,jp	郁	郁	list	小 老				136	
+s	tw,hk,gov,jp	涂	涂	list			{title}		136	
+s	tw,hk,gov,jp	涂	涂	list	小 老			抹 料 层 鸦 脂 口红 药 防晒 黑 白 红 满	136	小涂改了三版
+s	tw,hk,gov,jp	涂	涂	list			%		136	
+s	tw,hk,gov	姜	姜	list	小	大		片 块 末 茶 汤 丝^ 丝切 丝炒	136	小姜丝毫没有
+s	gov	冲	衝	list	太 很 真 有点		^ 了^ 鼻		136	药味太冲
+let	surname	李 张 刘 陈 杨 赵 周 吴 徐 孙 胡 朱 林 郭 罗 梁 宋 郑 谢 韩 唐 冯 董 萧 程 曹 袁 邓 傅 沈 彭 吕 苏 卢 蒋 蔡 贾 丁 魏 薛 叶 阎 潘 杜 戴 汪 姚 谭 廖 邹 郝 崔 邱 秦 顾 邵 孟 钱 汤 尹 黎 乔 贺 赖 龚 黄 王 何 高 许 曾 任
+let	self	李 张 刘 杨 周 徐 孙 胡 朱 林 郭 罗 谢 冯 董 萧 程 袁 邓 傅 彭 吕 苏 蒋 贾 丁 薛 叶 阎 潘 杜 戴 汪 姚 谭 廖 邹 郝 崔 邱 顾 孟 钱 汤 尹 黎 乔 贺 赖 龚 黄 小 阿
+let	acts	说 没来 没说 没去 来了^ 走了^ 回来了^ 把书 把门 把作业 把他 把她 也来了 也没来 不肯 不在 是个 和我 跟我 笑着 点点头 摇摇头 写的 的妈 的爸 的家
+s	tw,hk,gov,jp	冲	沖	write	^{self} ^{day}{self} ^和{self} ^与{self} ^跟{self}		{acts}	说法 说明	136	张冲来了
+s	tw,hk,gov,jp	冲	沖	list	{surname} ^小 ^阿 ^老			锋 击 突 动 刺 浪 撞 力 压 量 破 茶 水 凉 洗 澡 咖 奶 泡 上 下 出 进 向 过 入 开 着 天 刷 淡 销 印 程 杀 口 垮 散 毁 走^ 掉 断 倒 在 前 了 回去 回来 回家 得	136	a name, or a rush
+let	wet	墨水 墨汁 墨迹 字迹 油墨 泪水 眼泪 泪痕 汗水 血迹 伤口 嘴唇 喉咙 嗓子 头发 涂料 油漆 胶水
+s	tw,hk,gov,jp	干	乾	write	^{wet}还没 ^{wet}还没有 ^{wet}没 ^{wet}尚未 ^{wet}还未 ^{wet}已经 ^{wet}早就 ^的{wet}还没 ^{wet}都还没 ^{wet}快		^ 透 就 的时候 了^ 以后 之后		136	墨水还没干
+s	tw,hk,gov,jp	干	乾	write	^墨水 ^墨汁 ^墨迹 ^字迹 ^油墨 ^涂料 ^油漆 ^胶水 ^血迹 ^泪痕 ^眼泪 ^伤口 ^头发		透 掉以后 掉之后 掉后 掉^ 掉了^ 了以后 了^		136	涂料干掉以后
+s	tw,hk,gov	姜	薑	write	^ 把 将 葱 蒜 些 点 片 块		切碎^ 切碎了^ 切碎后 切碎备 切碎放 切片^ 切片后 切片备 切片放 切丝^ 切丝后 切丝备 切末^ 切末备 切块^ 切段^ 去皮^ 去皮后 去皮切 要切碎^ 要切片^ 要切丝^ 要切末^ 要先切碎 要先切片 要去皮^ 要剁碎^ 要拍碎^ 剁碎^ 拍碎^ 拍扁^		136	姜要切碎
+s	tw,hk,gov	姜	姜	list			拍 剁 切 洗 捣 削		136	
+s	tw,hk,gov,jp	干	幹	list			时		136	
+let	clock	墙上的 桌上的 这个 那个 这座 那座 这口 那口 这台 那台 这种 那种 新买的 挂着的 家里的 客厅的
+s	tw,hk,gov,jp	钟	鐘	write	{clock}		很贵 太贵 真贵 不贵 多少钱 很准^ 很旧^ 不准^ 不准了 走得准 走得慢 走得快 走得不准 慢了^ 慢了五 慢了十 慢了几 慢了两 慢了三 慢了半 快了^ 快了五 快了十 快了几 快了两 快了三 快了半 坏了^ 停了^ 响了^ 不走了^ 走慢了 走快了 是坏的		136	这个钟很贵
+s	tw,gov	面	麵	write	^和了 ^他和了 ^她和了 ^我和了 ^他和好 ^她和好 ^我和好 ^先和好 正和着 在和着		^ 再放 再加 再擀 再揉 以后 就 后^ 醒 擀 揉 包饺 包包 做饼 做面	就约	136	和了面
+s	hk	面	麪	write	^和了 ^他和了 ^她和了 ^我和了 ^他和好 ^她和好 ^我和好 ^先和好 正和着 在和着		^ 再放 再加 再擀 再揉 以后 就 后^ 醒 擀 揉 包饺 包包 做饼 做面	就约	136	和了面
+s	jp	面	麺	write	^和了 ^他和了 ^她和了 ^我和了 ^他和好 ^她和好 ^我和好 ^先和好 正和着 在和着		^ 再放 再加 再擀 再揉 以后 就 后^ 醒 擀 揉 包饺 包包 做饼 做面	就约	136	和了面

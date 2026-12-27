@@ -27,7 +27,7 @@ Two rules decide what can be added:
 - a word is read the same way for every target, so a correction must cover every target it affects;
 - a correction must not break text that is converted correctly now. The tests check this with sentences written for the purpose, but they cannot see everything. Please open an issue with the sentence first, rather than a pull request that only adds rows.
 
-Before a release, `scripts/gate/gate.ts` compares the new version with the last one on about two million characters of official text, which are not in this repository. After a change to the programs or the tables, `tests/gate.test.ts` fails until the maintainer has run it.
+Before a release, `scripts/gate/gate.ts` compares the new version with the last one on about 2.5 million characters, most of them official text, which are not in this repository. After a change to the programs or the tables, `tests/gate.test.ts` fails until the maintainer has run it.
 
 Do not add dictionary entries, definitions or other copyrighted text.
 

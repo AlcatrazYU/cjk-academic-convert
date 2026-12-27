@@ -24,10 +24,15 @@ The official character standards named in the README, and the texts below, were 
 | Text | Published by | Used for |
 | --- | --- | --- |
 | [《重編國語辭典修訂本》](https://dict.revised.moe.edu.tw/) and [《國語辭典簡編本》](https://dict.concised.moe.edu.tw/), download versions of 2026-09-29, [CC BY-ND 3.0 TW](https://creativecommons.org/licenses/by-nd/3.0/tw/) | Ministry of Education, Taiwan | Taiwan |
+| 《第一批异形词整理表》 (GF 1001-2001) | Ministry of Education and State Language Commission, China | Simplified Chinese |
+| 《现代汉语规范词典》, the copy that comes with macOS | its publisher in Mainland China | Simplified Chinese |
+| 《现代汉语词典》, 7th edition, from a transcription on the web, not checked against the printed book | The Commercial Press, Beijing | Mainland China (Traditional): 沖 and a few words |
 | [Laws of Hong Kong](https://www.elegislation.gov.hk/), Chinese text, obtained through [DATA.GOV.HK](https://data.gov.hk/) in December 2026 | Department of Justice, Government of the Hong Kong Special Administrative Region | Hong Kong |
-| [《澳門特別行政區公報》](https://bo.io.gov.mo/) and [press releases](https://www.gcs.gov.mo/) | Printing Bureau and Government Information Bureau, Macau | Macau |
+| [《澳門特別行政區公報》](https://bo.dsaj.gov.mo/) and [press releases](https://www.gcs.gov.mo/) | Legal Affairs Bureau and Government Information Bureau, Macau | Macau |
 | [e-Gov 法令検索](https://laws.e-gov.go.jp/), all laws, obtained in December 2026, 公共データ利用規約 (第1.0版) | Digital Agency, Japan | Japanese shinjitai |
+| 「同音の漢字による書きかえ」 (1956) | National Language Council, Japan | Japanese words once written with another kanji |
 | [青空文庫](https://www.aozora.gr.jp/), works in old forms whose copyright has expired | Aozora Bunko | Japanese kyūjitai |
 | [帝国議会会議録](https://teikokugikai-i.ndl.go.jp/), sessions 90 to 92 | National Diet Library, Japan | Japanese kyūjitai |
 | [Korean Wikisource](https://ko.wikisource.org/), and magazines of the early 20th century from the [Open Korean Historical Corpus](https://huggingface.co/datasets/seyoungsong/Open-Korean-Historical-Corpus) | Wikisource; Seyoung Song and others, from the National Institute of Korean History | Korean hanja |
-| [Common Voice](https://github.com/common-voice/common-voice), sentences from Taiwan, public domain (CC0) | Mozilla | Testing |
+| [Common Voice](https://github.com/common-voice/common-voice), sentences from Taiwan and Hong Kong, public domain (CC0) | Mozilla | One part for the lists in `src/data/evidence/`, the other for testing |
+| Interface text of macOS and of apps installed on the developer's computer, in the Traditional Chinese of Taiwan and Hong Kong, read in December 2026 | Apple and the makers of the apps | The lists in `src/data/evidence/` and testing |

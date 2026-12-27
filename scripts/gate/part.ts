@@ -7,7 +7,7 @@ import { createInterface } from 'node:readline';
 import { parentPort, workerData } from 'node:worker_threads';
 import { open, TARGETS } from './copy.ts';
 import type { Copy, Looked, Seen, Sheet } from './copy.ts';
-import { texts, words, ZHU } from './units.ts';
+import { AROUND, texts, words, ZHU } from './units.ts';
 import type { Unit } from './units.ts';
 import type { Target } from '../../src/core/convert.ts';
 
@@ -27,9 +27,9 @@ export interface Job {
 	only?: string;
 }
 
-// A character written otherwise than the release writes it is a fault of the conversion, but for 著 of Traditional text, for
-// any target but Taiwan: that is better or worse by the answer, either where both are good, unanswered where nobody has read
-// the place. Better is no fault.
+// A character written otherwise than the release writes it is a fault of the conversion, but for two kinds, which are better or
+// worse by the answer, and unanswered where nobody has read the place: 著 of Traditional text, for any target but Taiwan
+// (either, where both are good), and the characters that what stands around them tells (src/data/around.tsv). Better is no fault.
 export const BETTER = 'better';
 export type Fault = typeof BETTER | 'conversion' | 'worse' | 'either' | 'unanswered' | 'uneven' | 'scripts' | 'asked' | 'window' | 'window as it stands' | 'forms' | 'silent';
 
@@ -108,6 +108,9 @@ const scriptOf = (scripts: string, i: number): string => scripts.split(' ').filt
 
 // What it means that a character is written otherwise than the release writes it.
 function judged(unit: Unit, target: Target, chars: readonly string[], i: number, script: string, form: string): Fault {
+	const told = unit.forms?.get(`${target} ${i}`);
+	if (told) return form === told ? BETTER : 'worse';
+	if (AROUND.has(`${script} ${chars[i]}`)) return 'unanswered';
 	if (chars[i] !== ZHU || script !== 't' || target === 'tw') return 'conversion';
 	const answer = unit.marks ? [...unit.marks][i] : '!';
 	if (clothing(target, chars, i)) return 'worse';
@@ -134,6 +137,8 @@ function uneven(unit: Unit, was: readonly Looked[], now: readonly Looked[]): Dif
 function wrongs(unit: Unit, target: Target, looked: Looked, older = false): Array<{ at: number; form: string; right: string; listed: boolean }> {
 	const [chars, out, right, marks] = [unit.text, looked.out, unit.right?.[target] ?? (older && target === 's' ? unit.older : undefined), unit.marks].map(t => [...t ?? '']);
 	return out.flatMap((form, at) => {
+		const told = unit.forms?.get(`${target} ${at}`);
+		if (told) return form === told ? [] : [{ at, form, right: told, listed: looked.after.some(p => offers(p, at, told)) }];
 		const answer = target !== 'tw' && chars[at] === ZHU && (marks[at] === ZHU || marks[at] === ZHE) && !clothing(target, chars, at) ? marks[at] : null;
 		if (answer ? plain(form) === answer : out.length !== right.length || form === right[at]) return [];
 		return [{ at, form, right: answer ?? right[at], listed: looked.after.some(p => (answer ? p.start <= at && at < p.end && p.forms.some(f => plain([...f][at - p.start]) === answer) : offers(p, at, right[at]))) }];
@@ -153,6 +158,7 @@ function compare(copy: Copy, unit: Unit, target: Target, was: Looked, now: Looke
 	const chars = [...unit.text];
 	const found: Difference[] = [];
 	const anew = new Set<number>();
+	const better = new Set<number>();
 	if (now.out !== was.out) {
 		const [a, b] = [[...was.out], [...now.out]];
 		a.forEach((c, i) => {
@@ -161,6 +167,7 @@ function compare(copy: Copy, unit: Unit, target: Target, was: Looked, now: Looke
 			const place = { unit: unit.key, target, text: around(chars, i, i + 1), at: i };
 			found.push({ ...place, fault, was: c, now: b[i] });
 			anew.add(i);
+			if (fault === BETTER) better.add(i);
 			// Whoever reads the text has to be able to find it.
 			if (!now.after.some(p => offers(p, i, c))) found.push({ ...place, fault: 'silent', was: c, now: `${b[i]}, not listed` });
 		});
@@ -168,13 +175,24 @@ function compare(copy: Copy, unit: Unit, target: Target, was: Looked, now: Looke
 	if (now.scripts !== was.scripts) found.push({ fault: 'scripts', unit: unit.key, target, text: unit.text.slice(0, 60).replaceAll('\n', '⏎'), was: was.scripts, now: now.scripts });
 	const [asked, asks] = [was, now].map(looked => new Set(looked.asked.split(' ').filter(Boolean)));
 	const at = (place: string): string => around(chars, Number(place.split(':')[0]), Number(place.split(':')[0]) + [...place.split(':')[1].split('/')[0]].length);
-	const other = (place: string): boolean => anew.has(Number(place.split(':')[0]));
-	for (const place of asked) if (!asks.has(place) && !other(place) && !settledOnPurpose(target, at(place))) found.push({ fault: 'asked', unit: unit.key, target, text: at(place), was: place, now: '' });
-	for (const place of asks) if (!asked.has(place) && !other(place)) found.push({ fault: 'asked', unit: unit.key, target, text: at(place), was: '', now: place });
+	// The rule for 著 settles places that were asked about. No other change may.
+	const other = (place: string): boolean => anew.has(Number(place.split(':')[0])) && chars[Number(place.split(':')[0])] === ZHU;
+	// A place may be asked about with a form more than it had, and with another one written, where that is right by the answer.
+	const wider = (place: string, list: ReadonlySet<string>, more: boolean): boolean => {
+		const [start, forms] = place.split(':');
+		return [...list].some(p => {
+			const [other, others] = p.split(':');
+			const [few, many] = (more ? [forms, others] : [others, forms]).map(f => f.split('/'));
+			const written = few[0] === many[0] || [...few[0]].some((_, k) => better.has(Number(start) + k));
+			return other === start && written && few.every(f => many.includes(f));
+		});
+	};
+	for (const place of asked) if (!asks.has(place) && !wider(place, asks, true) && !other(place) && !settledOnPurpose(target, at(place))) found.push({ fault: 'asked', unit: unit.key, target, text: at(place), was: place, now: '' });
+	for (const place of asks) if (!asked.has(place) && !wider(place, asked, false) && !other(place)) found.push({ fault: 'asked', unit: unit.key, target, text: at(place), was: '', now: place });
 	const out = [...now.out];
-	// 著 or 着 that is right by the answer need not be listed: what tells an author tells whoever looks the text over, too.
+	// What is right by the answer need not be listed: what tells an author tells whoever looks the text over, too.
 	const marks = [...unit.marks ?? ''];
-	const known = (p: Seen): boolean => p.end === p.start + 1 && target !== 'tw' && chars[p.start] === ZHU && plain(out[p.start]) === marks[p.start];
+	const known = (p: Seen): boolean => p.end === p.start + 1 && ((target !== 'tw' && chars[p.start] === ZHU && plain(out[p.start]) === marks[p.start]) || out[p.start] === unit.forms?.get(`${target} ${p.start}`));
 	const { hidden, more, ...after } = placesUnlike('window', unit, target, was.after, now.after, p => known(p) || copy.dropped(target, chars, out, p));
 	const alone = placesUnlike('window as it stands', unit, target, was.alone, now.alone, p => known(p) || copy.dropped(target, null, out, p));
 	found.push(...after.found, ...alone.found);
@@ -183,6 +201,8 @@ function compare(copy: Copy, unit: Unit, target: Target, was: Looked, now: Looke
 		const before = new Set(wrongs(unit, target, was, true).filter(w => !w.listed).map(w => w.at));
 		for (const w of wrongs(unit, target, now, true)) if (!w.listed && !before.has(w.at)) found.push({ fault: 'silent', unit: unit.key, target, text: around(chars, w.at, w.at + 1), was: `${w.right} is right, listed`, now: `${w.form}, not listed` });
 	}
+	// In the sentences written for it, what is wrong is listed, whether the release listed it or not.
+	if (unit.key.startsWith('around ')) for (const w of wrongs(unit, target, now)) if (!w.listed && !found.some(d => d.fault === 'silent' && d.text === around(chars, w.at, w.at + 1))) found.push({ fault: 'silent', unit: unit.key, target, text: around(chars, w.at, w.at + 1), was: `${w.right} is right`, now: `${w.form}, not listed` });
 	return { found, dropped: hidden.length, more };
 }
 
@@ -222,7 +242,7 @@ async function run(job: Job): Promise<Done> {
 			done.dropped += dropped;
 			done.more += more;
 			// The sentences made to mislead say nothing about how long the window is.
-			if (!unit.script && !unit.key.startsWith('zhu ')) {
+			if (!unit.script && !/^(?:zhu|around) /.test(unit.key)) {
 				const n = (done.windows[target] ??= [0, 0]);
 				n[0] += was[k].after.length;
 				n[1] += now.after.length;

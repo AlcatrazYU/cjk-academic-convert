@@ -329,5 +329,117 @@
 				"zhe-verb\t勒\t\t\t135\ta verb"
 			]
 		}
+	},
+	{
+		"id": "A1",
+		"why": "帳 is an account wherever nothing beside it says a tent: 將軍進帳坐下",
+		"by": "worse",
+		"only": "帳",
+		"replace": {
+			"src/data/around.tsv": [
+				[
+					"t\ts\t帳\t账\tlist\t\t\t\t篷 棚 幕 蓬 幔 帷 簾 鉤 架\t136\twhich of the two nothing tells",
+					"t\ts\t帳\t账\twrite\t\t\t\t篷 棚 幕 蓬 幔 帷 簾 鉤 架\t136\twhich of the two nothing tells"
+				]
+			]
+		}
+	},
+	{
+		"id": "A2",
+		"why": "座標 is a coordinate whatever follows: 每座標高, 車座標配",
+		"by": "worse",
+		"only": "座",
+		"replace": {
+			"src/data/around.tsv": [
+				[
+					"t\ts\t座\t坐\twrite\t\t{stand} {one} 安全\t標軸 標系 標值 標點 標圖 標平面 標空間 標原點 標變換 標轉換 標資料 標資訊 標數據 標向量 標參數 標^ 標的 標是 標都 標後 標和 標與 標及 標或 標不同 標相同 標相加 標相減 標制 標定位 標最\t標的物 標的價 標的金 標是否 標和氣 標不同意 標點符 標圖案\t136\t坐标 is the only form in the dictionaries of the mainland",
+					"t\ts\t座\t坐\twrite\t\t{stand} {one} 安全\t標\t\t136\t坐标 is the only form in the dictionaries of the mainland"
+				]
+			]
+		}
+	},
+	{
+		"id": "A3",
+		"why": "荧屏 is a screen even where 荧 ends a word: 青荧|屏风",
+		"by": "worse",
+		"only": "荧",
+		"replace": {
+			"src/data/around.tsv": [
+				[
+					"s\ttw\t荧\t螢\twrite\t\t青 荧\t幕 屏幕 {lamps}\t\t136\t螢光, 螢幕 in the dictionaries of Taiwan",
+					"s\ttw\t荧\t螢\twrite\t\t\t幕 屏 {lamps}\t\t136\t螢光, 螢幕 in the dictionaries of Taiwan"
+				]
+			]
+		}
+	},
+	{
+		"id": "A4",
+		"why": "a verb and its 着 told by the beginning of the word that follows: 編著毛衣編織教材",
+		"by": "worse",
+		"only": "編著",
+		"replace": {
+			"src/data/around.tsv": [
+				[
+					"t\ts,gov,hk,jp\t著\t着\twrite\t編\t\t辮子^ 花環^ 花籃^ 竹籃^ 竹筐^ 竹席^ 草鞋^ 草席^ 草蓆^ 草帽^ 毛衣^ 籃子^ 手鍊^ 手環^ 謊^\t\t136\t編著辮子",
+					"t\ts,gov,hk,jp\t著\t着\twrite\t編\t\t辮子^ 花環^ 花籃^ 竹籃^ 竹筐^ 竹席^ 草鞋^ 草席^ 草蓆^ 草帽^ 毛衣 籃子^ 手鍊^ 手環^ 謊^\t\t136\t編著辮子"
+				]
+			]
+		}
+	},
+	{
+		"id": "A5",
+		"why": "a surname that is the beginning of a word with 冲: 陆冲是个新兴运动",
+		"by": "worse",
+		"only": "冲",
+		"replace": {
+			"src/data/around.tsv": [
+				[
+					"let\tself\t李 张 刘 杨 周 徐 孙 胡 朱 林 郭 罗 谢 冯 董 萧 程 袁 邓 傅 彭 吕 苏 蒋 贾 丁 薛 叶 阎 潘 杜 戴 汪 姚 谭 廖 邹 郝 崔 邱 顾 孟 钱 汤 尹 黎 乔 贺 赖 龚 黄 小 阿",
+					"let\tself\t李 陆 张 刘 杨 周 徐 孙 胡 朱 林 郭 罗 谢 冯 董 萧 程 袁 邓 傅 彭 吕 苏 蒋 贾 丁 薛 叶 阎 潘 杜 戴 汪 姚 谭 廖 邹 郝 崔 邱 顾 孟 钱 汤 尹 黎 乔 贺 赖 龚 黄 小 阿"
+				]
+			]
+		}
+	},
+	{
+		"id": "A6",
+		"why": "what is written by what stands around it is not listed",
+		"by": "silent",
+		"only": "座",
+		"edit": {
+			"src/core/rules/around.ts": [
+				[
+					"if (!covered.has(i)) places.push(",
+					"if (!covered.has(i) && !w.src[i]) places.push("
+				]
+			]
+		}
+	},
+	{
+		"id": "A7",
+		"why": "a place that was asked about is only listed any more",
+		"by": "asked",
+		"only": "干",
+		"edit": {
+			"src/core/rules/around.ts": [
+				[
+					"...other]), shown: true };",
+					"...other]), shown: true, folded: true };"
+				]
+			]
+		}
+	},
+	{
+		"id": "A8",
+		"why": "a place of one character that was asked about is only listed any more, and written otherwise",
+		"by": "asked",
+		"only": "钟",
+		"edit": {
+			"src/core/rules/around.ts": [
+				[
+					"...other]), shown: true };",
+					"...other]), shown: true, folded: true };"
+				]
+			]
+		}
 	}
 ]

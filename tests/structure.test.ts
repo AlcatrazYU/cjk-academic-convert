@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { Converter } from '../src/core/convert.ts';
-import { AFTER_JAPANESE, CUES, EVIDENCE, MEANINGS, ORDINARY, REVIEW, RULES, SCRIPTS, SETTLED, Tables, TARGETS, WORDS } from '../src/core/tables.ts';
+import { AFTER_JAPANESE, AROUND, CUES, EVIDENCE, MEANINGS, ORDINARY, REVIEW, RULES, SCRIPTS, SETTLED, Tables, TARGETS, WORDS } from '../src/core/tables.ts';
 import { dataFiles } from '../scripts/plugin-data.ts';
 import { make } from '../scripts/tables/make.ts';
 import { ACTIONS } from '../scripts/tables/rows.ts';
@@ -35,7 +35,7 @@ test('the kinds of correction row are closed: new knowledge is a row, not a new 
 });
 
 test('the plugin reads the tables and the cues, no dictionary and no correction', () => {
-	assert.deepEqual(dataFiles(readData), [...Object.values(WORDS), ...Object.values(EVIDENCE), ...Object.values(REVIEW), ...Object.values(DERIVED).map(({ path }) => path), ORDINARY, RULES, SCRIPTS, CUES, MEANINGS, SETTLED].sort());
+	assert.deepEqual(dataFiles(readData), [...Object.values(WORDS), ...Object.values(EVIDENCE), ...Object.values(REVIEW), ...Object.values(DERIVED).map(({ path }) => path), ORDINARY, RULES, SCRIPTS, CUES, AROUND, MEANINGS, SETTLED].sort());
 	assert.deepEqual([...code].filter(([path, text]) => path.startsWith('src/') && /third_party|corrections|scripts\/tables/.test(text)).map(([path]) => path), []);
 	// The paths are named where the tables are, and with the targets that have forms of their own; all are read in one place.
 	assert.deepEqual(core.filter(([, text]) => /src\/data/.test(text)).map(([path]) => path).sort(), ['src/core/forms.ts', 'src/core/tables.ts']);
@@ -70,7 +70,7 @@ test('converting to one target takes nothing from another', () => {
 	const lines = under('tests/corpus', /\.(corpus|txt|md)$/).flatMap(path => readFileSync(join(ROOT, path), 'utf8').split('\n')).filter(line => line && !line.startsWith('#')).map(line => line.split('\t')[0]!.replace(/[〔〕]/g, ''));
 	assert.ok(lines.length > 2000);
 	const whole = new Converter(new Tables(readData));
-	const data = new Map([...Object.values(WORDS), ...Object.values(EVIDENCE), ORDINARY, RULES, SCRIPTS, CUES].map(path => [path, readData(path)]));
+	const data = new Map([...Object.values(WORDS), ...Object.values(EVIDENCE), ORDINARY, RULES, SCRIPTS, CUES, AROUND].map(path => [path, readData(path)]));
 	for (const target of TARGETS) {
 		// Every other target's column writes nonsense, and its rules and evidence are gone.
 		const alone = new Map(data);
@@ -82,6 +82,7 @@ test('converting to one target takes nothing from another', () => {
 		}
 		for (const [of, path] of Object.entries(EVIDENCE)) if (of !== target) alone.set(path, '');
 		alone.set(RULES, data.get(RULES)!.split('\n').filter(line => line.startsWith('#') || line.startsWith('whose\t') || !TARGETS.some(t => t !== target && new RegExp(`^(?:.>)?${t}\t`).test(line))).join('\n'));
+		alone.set(AROUND, data.get(AROUND)!.split('\n').filter(line => !/^[stj]\t/.test(line) || line.split('\t')[1].split(',').includes(target)).join('\n'));
 		const converter = new Converter(new Tables(path => alone.get(path)!));
 		const differ = lines.filter(line => JSON.stringify(converter.convertText(target, line)) !== JSON.stringify(whole.convertText(target, line)));
 		assert.deepEqual(differ.slice(0, 5), [], `${target}: ${differ.length} lines`);

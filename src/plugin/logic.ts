@@ -139,7 +139,7 @@ export function toLookOver(looked: readonly Piece[], written: Written, settled: 
 		const { from, to, chars, index } = now(written, piece);
 		const at = offsets(chars);
 		// How often a single character of Simplified text is wrong is measured: those words are enough.
-		const listed = (p: Place): boolean => piece.converts && p.kind !== 'rare' && (piece.script === 's' ? p.end - p.start > 1 : !settled(p, piece));
+		const listed = (p: Place): boolean => piece.converts && p.kind !== 'rare' && (p.shown || (piece.script === 's' ? p.end - p.start > 1 : !settled(p, piece)));
 		const places = piece.places.filter(p => !p.folded || listed(p)).flatMap((p): Array<Omit<Listed, 'target'>> => {
 			const [first, last] = [index(p.start), index(p.end)];
 			const form = chars.slice(first, last).join('');

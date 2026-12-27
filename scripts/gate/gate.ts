@@ -16,7 +16,8 @@
 // says need not be (settled.tsv, the r rows of review/), if it is not wrong by the official text; places more, as long as
 // the window of no target gets longer by more than LONGER; and what the window says beside the forms, once it was read.
 //
-// One thing may be written otherwise, and only for the better: 著 of Traditional text, for any target but Taiwan. Each place is
+// Two things may be written otherwise, and only for the better: the characters that what stands around them tells
+// (src/data/around.tsv), each place by the answer in around.tsv, and 著 of Traditional text, for any target but Taiwan. Each place is
 // compared with an answer somebody read (zhu.tsv, and <exams>/zhu.tsv for the official texts): worse is refused, so is a place
 // where both are good, one without an answer, and one that only some of the targets that go by the same rule are given. A place written
 // right by the answer need not be listed. What got better is written down place by place (improved.tsv) when the gate
@@ -57,6 +58,8 @@ for (const file of examFiles(exams)) if (!existsSync(file)) stop(`no ${file}`);
 // What the release makes of the units is kept, for as long as the units and the way of looking are the same.
 const looking = createHash('sha256').update(RELEASE.fingerprint);
 for (const file of ['copy.ts', 'part.ts', 'units.ts', 'sentences.txt', 'answers.tsv', 'zhu.tsv']) looking.update(readFileSync(join(import.meta.dirname, file)));
+// Of around.tsv only the sentences: an answer for a text that is here already changes nothing the release makes.
+for (const text of new Set(readFileSync(join(import.meta.dirname, 'around.tsv'), 'utf8').split('\n').filter(l => l.startsWith('own\t')).map(l => l.split('\t')[1]))) looking.update(`${text}\n`);
 for (const file of examFiles(exams)) looking.update(`${statSync(file).size}`);
 const cache = join(dirname(exams), 'gate');
 const base = join(cache, `${RELEASE.version}-${looking.digest('hex').slice(0, 12)}`);
@@ -250,7 +253,7 @@ writeFileSync(join(report, 'sayings.tsv'), toRead.join('\n') + '\n');
 
 // What got better, by place, and for which targets. Texts put together of others change with those: they are not written down.
 const IMPROVED = join(import.meta.dirname, 'improved.tsv');
-const HEAD = `# Places where 著 of Traditional text is written better than ${RELEASE.version} writes it: the text, the character in it (from 0), the targets.\n# Written by the gate when it passes. A line that is not so any more is refused: what was put right does not go wrong again.\nunit\tat\ttargets\n`;
+const HEAD = `# Places that are written better than ${RELEASE.version} writes them: the text, the character in it (from 0), the targets.\n# Written by the gate when it passes. A line that is not so any more is refused: what was put right does not go wrong again.\nunit\tat\ttargets\n`;
 const places = new Map<string, Set<string>>();
 for (const d of better) if (!d.unit.startsWith('mixed ')) {
 	const place = `${d.unit}\t${d.at}`;

@@ -11,6 +11,7 @@ import { DERIVED, Forms } from './forms.ts';
 import { read } from './read.ts';
 import type { Column } from './read.ts';
 import { Review } from './review.ts';
+import { Around } from './rules/around.ts';
 import { ZhuRule } from './rules/zhu.ts';
 import { Table } from './table.ts';
 import type { TableRow } from './table.ts';
@@ -32,6 +33,8 @@ export const ORDINARY = 'src/data/tables/words.tsv';
 export const RULES = 'src/data/tables/rules.tsv';
 export const SCRIPTS = 'src/data/tables/scripts.tsv';
 export const CUES = 'src/data/cues.tsv';
+// Characters that what stands around them tells.
+export const AROUND = 'src/data/around.tsv';
 // What settles the characters of Simplified text no word settles, a file per target.
 export const EVIDENCE: Partial<Record<Target, string>> = { gov: 'src/data/evidence/gov.tsv', tw: 'src/data/evidence/tw.tsv', hk: 'src/data/evidence/hk.tsv', jp: 'src/data/evidence/jp.tsv' };
 // How often the words of a target are written wrong, a file per target.
@@ -81,6 +84,7 @@ const lines = (text: string): string[] => text.split('\n').filter(line => line &
 export class Tables {
 	private readonly read: ReadData;
 	readonly cues: () => Cues;
+	readonly around: () => Around;
 	readonly scripts: () => ScriptTable;
 	readonly vocabulary: () => Vocabulary;
 	private readonly rules: () => ReadonlyMap<string, readonly Rule[]>;
@@ -89,6 +93,7 @@ export class Tables {
 	constructor(read: ReadData) {
 		this.read = read;
 		this.cues = lazy(() => new Cues(read(CUES)));
+		this.around = lazy(() => new Around(read(AROUND), word => [...word].length > 1 && this.vocabulary().has(word)));
 		this.scripts = lazy(() => parseScriptTable(read(SCRIPTS)));
 		this.vocabulary = lazy(() => new Vocabulary(read(ORDINARY), this.cues().set('alone'), this.cues().set('not-a-word')));
 		this.rules = lazy(() => {

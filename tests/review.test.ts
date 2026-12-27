@@ -126,7 +126,7 @@ test('a word that gave way to another across its edge is listed as it would be w
 });
 
 test('what the laws of Hong Kong have too few of goes by how often it is wrong for Taiwan', () => {
-	for (const [note, row] of [['布料干得快。', '幹得/乾得'], ['涂料干掉了。', '幹掉/乾掉'], ['他舍下妻儿。', '舍下/捨下'], ['张松开会去了。', '鬆開/松開'], ['余集。', '餘集/余集'], ['胡子贝。', '鬍子/胡子']] as const) {
+	for (const [note, row] of [['布料干得快。', '幹得/乾得'], ['涂料干掉了。', '乾掉/幹掉'], ['他舍下妻儿。', '舍下/捨下'], ['张松开会去了。', '鬆開/松開'], ['余集。', '餘集/余集'], ['胡子贝。', '鬍子/胡子']] as const) {
 		for (const target of ['hk', 'mo'] as const) assert.ok(after(target, note).listed.some(l => l.startsWith(row)), `${target} ${note} ${after(target, note).listed.join(' ')}`);
 	}
 });

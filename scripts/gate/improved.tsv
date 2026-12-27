@@ -1,4 +1,4 @@
-# Places where 著 of Traditional text is written better than 1.0.0 writes it: the text, the character in it (from 0), the targets.
+# Places that are written better than 1.0.0 writes them: the text, the character in it (from 0), the targets.
 # Written by the gate when it passes. A line that is not so any more is refused: what was put right does not go wrong again.
 unit	at	targets
 tw-modern 1442 t	15	hk,mo,jp,old
@@ -10,6 +10,7 @@ tw-modern 11918 t	103	hk,mo,jp,old
 tw-modern 12012 t	52	hk,mo,jp,old
 tw-modern 14869 t	17	hk,mo,jp,old
 tw-modern 16381 t	35	hk,mo,jp,old
+tw-modern 18128 t	0	s,gov
 tw-modern 18926 t	42	hk,mo,jp,old
 tw-modern 18966 t	21	hk,mo,jp,old
 tw-modern 19227 t	10	hk,mo,jp,old
@@ -30,6 +31,7 @@ tw-modern 40360 t	32	hk,mo,jp,old
 tw-modern 40827 t	18	hk,mo,jp,old
 tw-modern 40977 t	43	hk,mo,jp,old
 tw-modern 43858 t	11	gov,kr
+tw-modern 44112 t	76	s,gov
 tw-classic 882 t	487	hk,mo,jp,old
 tw-classic 1811 t	53	hk,mo,jp,old
 tw-classic 2736 t	15	hk,mo,jp,old
@@ -73,6 +75,7 @@ tw-classic 14634 t	6	hk,mo,jp,old
 tw-classic 15110 t	43	hk,mo,jp,old
 tw-classic 15794 t	27	hk,mo,jp,old
 tw-classic 17090 t	109	hk,mo,jp,old
+tw-classic 17304 t	4	s
 tw-classic 17611 t	62	hk,mo,jp,old
 tw-classic 18239 t	101	hk,mo,jp,old
 tw-classic 18264 t	43	hk,mo,jp,old
@@ -90,10 +93,15 @@ tw-classic 24261 t	31	hk,mo,jp,old
 tw-classic 25185 t	37	hk,mo,jp,old
 tw-classic 25582 t	115	hk,mo,jp,old
 tw-classic 25926 t	349	hk,mo,jp,old
+own 我們需要進帳篷躲雨。	5	s
+own 請標出這一點的座標。	7	s
 own 傷口上覆蓋著紗布。	5	hk,mo,jp,old
 own 這張床具覆著灰塵。	5	hk,mo,jp,old
 own 牆外覆著青苔。	3	hk,mo,jp,old
 own 國王的寶座標誌著至高的權力。	7	hk,mo,jp,old
+own 兩座標靶立在場邊。	1	gov
+own 兩個座標相加。	2	s
+own 他們走進帳篷布料市場。	4	s
 zhu 魯彥著、王平校，1936年初版。	2	s,gov,kr
 zhu 冰心著, 寄小讀者續編, 北平, 1926.	2	s,gov,kr
 zhu 她心裡高興著，嘴上卻不肯承認。	5	hk,mo,jp,old
@@ -143,6 +151,7 @@ zhu 搭著纜車上山，望著名勝古蹟，心裡卻想著家裡的貓。	1	h
 zhu 思想史著作與社會史著作之間，存在著方法上的落差。	16	hk,mo,jp,old
 zhu 錢穆著，《中國近三百年學術史》，臺北：臺灣商務印書館，1957年。	2	s,gov,kr
 zhu 王國維著（1908），〈人間詞話〉。	3	s,gov,kr
+zhu 譯者翻譯著這部小說時，正懷著第二個孩子。	4	s,gov,hk,mo,jp,old,kr
 zhu 這種酵素在體內起著作用。	8	s,gov,hk,mo,jp,old,kr
 zhu 他看著文件，簽著名字。	7	s,gov,hk,mo,jp,old,kr
 zhu 日本著名的賞楓景點，擠著各國遊客。	11	hk,mo,jp,old
@@ -301,17 +310,59 @@ zhu 以繪畫、開著稱於世	5	s,gov,hk,mo,jp,old,kr
 zhu 以繪畫、躺著稱於世	5	s,gov,hk,mo,jp,old,kr
 zhu 以繪畫、餓著稱於世	5	s,gov,hk,mo,jp,old,kr
 zhu 以繪畫、溫暖著稱於世	6	s,gov,hk,mo,jp,old,kr
+around 走進帳篷休息。	2	s
+around 這是一筆糊塗帳，誰也說不清。	6	s
+around 于国强来了。	0	gov,tw,hk,mo,jp,old,kr
+around 我家廁所著火	4	s,gov,hk,mo,jp,old,kr
+around 郁小芳来了。	0	gov,tw,hk,mo,jp,old,kr
+around 小冲把作业写完了。	1	gov,tw,hk,mo,jp,old,kr
+around 墨水还没干，别碰。	4	gov,tw,hk,mo,jp,old,kr
+around 姜要切碎。	0	gov,tw,hk,mo
+around 请用荧光笔画线。	2	tw,mo,kr
+around 學生搬著書上樓。	3	s,gov,hk,mo,jp,old,kr
+around 兩座標靶立在遠處。	1	gov
+around 阿冲来了，大家快坐好。	1	gov,tw,hk,mo,jp,old,kr
+around 他以嚴格著稱。	4	s,gov,hk,mo,jp,old,kr
+around 他寫著作業，媽媽在旁邊看。	2	s,gov,hk,mo,jp,old,kr
+around 薪水入帳前，他只能省著花。	3	s
+around 請輸入座標後按確定。	3	s
+around 照片裡沒有座標資料。	5	s
+around 把前座標改成後座標。	7	s
+around 座標軸要畫直。	0	s
+around 螢光蛋白可以標記細胞。	0	s,gov
+around 于国强说：“我不去。”	0	gov,tw,hk,mo,jp,old,kr
+around 衣服有荧光剂吗？	3	tw,mo,kr
+around 媽媽在診所著急得哭了。	5	s,gov,hk,mo,jp,old,kr
+around 日本的動畫著稱於世界。	5	s,gov,hk,mo,jp,old,kr
+around 他寫著作業聽音樂。	2	s,gov,hk,mo,jp,old,kr
+around 他用著舊手機。	2	hk,mo,jp,old
+around 老師使用著新教材。	4	hk,mo,jp,old
+around 老師說下週要教極座標，叫我們先複習三角函數。	8	s
+around 他在地圖上標了一個座標，說寶藏就埋在那裡。	9	s
+around 四維時空裡的每一個事件，都可以用一組座標 (t, x, y, z) 來描述。	18	s
+around 老師規定螢光筆只能畫重點，不要整頁都塗滿。	4	s,gov
+around 夜跑的時候最好穿螢光背心，讓駕駛遠遠就看得見你。	8	s,gov
+around 洗衣精裡的螢光劑到底對皮膚有沒有影響，網路上眾說紛紜。	5	s,gov
+around 這支廣告在各大螢幕同步播出，主角是一隻會說話的青蛙。	7	s,gov
+around 兩個螢幕，一個看資料，一個打報告，效率真的差很多。	2	s,gov
+around 張美惠著，《廚房裡的化學》，第三版，二〇一九年。	3	s,gov,kr
+around 办公室的荧光灯坏了一根，一闪一闪的，看得头晕。	4	tw,mo,kr
+around 样品经染色后，在荧光显微镜下观察并拍照。	8	tw,mo,kr
+t 笛卡兒座標制	3	s
+t 著志	0	gov,kr
 tw-modern 198 t	35	hk,mo,jp,old
 tw-modern 3159 t	50	s,gov,hk,mo,jp,old,kr
 tw-modern 3480 t	6	hk,mo,jp,old
 tw-modern 4851 t	41	hk,mo,jp,old
 tw-modern 5918 t	20	s,gov,hk,mo,jp,old,kr
+tw-modern 8686 t	35	s,gov
 tw-modern 8888 t	29	hk,mo,jp,old
 tw-modern 11214 t	42	hk,mo,jp,old
 tw-modern 12362 t	108	hk,mo,jp,old
 tw-modern 14644 t	19	hk,mo,jp,old
 tw-modern 16667 t	59	hk,mo,jp,old
 tw-modern 18460 t	50	hk,mo,jp,old
+tw-modern 19424 t	6	s,gov
 tw-modern 20468 t	36	hk,mo,jp,old
 tw-modern 22071 t	61	hk,mo,jp,old
 tw-modern 22940 t	27	hk,mo,jp,old
@@ -373,6 +424,8 @@ tw-classic 23623 t	38	hk,mo,jp,old
 tw-classic 24437 t	26	hk,mo,jp,old
 tw-classic 25272 t	29	s,gov,hk,mo,jp,old,kr
 tw-classic 26273 t	62	hk,mo,jp,old
+own 每座標配兩個音箱。	1	gov
+own 請寫下這一點的座標。	7	s
 zhu 茅盾著（1933）。《江南蠶事》。	2	s,gov,kr
 zhu （英）羅素著，何成譯，《西方哲學簡史》。	5	s,gov,kr
 zhu 黃節著，《漢魏樂府箋》，1924年。	2	s,gov,kr
@@ -412,6 +465,7 @@ zhu 這幅畫暗示著什麼？	5	hk,mo,jp,old
 zhu 貨架上擺列著商品。	5	hk,mo,jp,old
 zhu 他們看待著這件事。	4	gov,kr
 zhu 他忙著書立說，無暇他顧。	2	s,gov,hk,mo,jp,old,kr
+zhu 螢幕上顯示著時間。	0	s,gov
 zhu 螢幕上顯示著時間。	5	hk,mo,jp,old
 zhu 他一邊思考著，一邊往前走。	5	hk,mo,jp,old
 zhu 她經營著書店。	3	s,gov,hk,mo,jp,old,kr
@@ -425,10 +479,14 @@ zhu 他們跟著名單逐一點名。	3	s,gov,hk,mo,jp,old,kr
 zhu 他盯著名單上最後一個名字，手裡的筆懸著，遲遲沒有落下。	2	s,gov,hk,mo,jp,old,kr
 zhu 他盯著名單上最後一個名字，手裡的筆懸著，遲遲沒有落下。	18	hk,mo,jp,old
 zhu 隔著水加熱，一邊攪著一邊加入奶油。	9	hk,mo,jp,old
+zhu 他以防守著稱，進攻端卻始終沒什麼著墨之處。	4	s,gov,hk,mo,jp,old,kr
 zhu 作者試圖還原著當時的歷史現場，然而史料的缺漏始終困擾著他。	26	hk,mo,jp,old
 zhu 明清小說裡充斥著才子佳人的套語。	7	hk,mo,jp,old
 zhu 制度發揮著作用，人心卻還浮動著。	4	s,gov,hk,mo,jp,old,kr
+zhu 她莫名著急起來。	3	s,gov,hk,mo,jp,old,kr
 zhu 程響著，《鐘聲》，初版。	2	s,gov,kr
+zhu 他以善畫著稱，畫著畫著天就黑了。	4	s,gov,hk,mo,jp,old,kr
+zhu 此人以能忍著稱。	5	s,gov,hk,mo,jp,old,kr
 zhu 他翻閱著書報，沒有抬頭。	3	s,gov,hk,mo,jp,old,kr
 zhu 他摸索著走下樓。	3	hk,mo,jp,old
 zhu 錢鍾書著（2001）	3	s,gov,kr
@@ -550,15 +608,59 @@ zhu 以繪畫、急著稱於世	5	s,gov,hk,mo,jp,old,kr
 zhu 以繪畫、活著稱於世	5	s,gov,hk,mo,jp,old,kr
 zhu 以繪畫、哭著稱於世	5	s,gov,hk,mo,jp,old,kr
 zhu 以繪畫、醉著稱於世	5	s,gov,hk,mo,jp,old,kr
-t 著志	0	gov,kr
+around 他走進帳子裡，發現沒有人。	3	s
+around 請把明細帳交給會計。	4	s
+around 請標出座標的位置。	3	s
+around 于国强来了	0	gov,tw,hk,mo,jp,old,kr
+around 昨天于国强没来上班。	2	gov,tw,hk,mo,jp,old,kr
+around 涂料干掉以后再刷一遍。	2	gov,tw,hk,mo,jp,old,kr
+around 手机荧幕碎了。	2	tw,mo,kr
+around 這支球隊以防守著稱。	7	s,gov,hk,mo,jp,old,kr
+around 她整理著書稿。	3	s,gov,hk,mo,jp,old,kr
+around 和了面以后醒半个小时。	2	gov,tw,hk,mo,jp,old,kr
+around 荧光显微镜坏了。	0	tw,mo,kr
+around 安全座標配在每一輛車上。	2	gov
+around 螢光色的跑鞋很搶眼。	0	s,gov
+around 她是這本書的翻譯著一身白衣。	8	s,gov,hk,mo,jp,old,kr
+around 他想著名單上的人。	2	s,gov,hk,mo,jp,old,kr
+around 款項入帳中，請稍候。	3	s
+around 他在螢幕前坐了一整天。	2	s,gov
+around 觸控螢幕反應很慢。	2	s,gov
+around 爸爸，于国强来了。	3	gov,tw,hk,mo,jp,old,kr
+around 黄冲来了。	1	gov,tw,hk,mo,jp,old,kr
+around 荧光屏上出现一条线。	0	tw,mo,kr
+around 荧光笔没水了。	0	tw,mo,kr
+around 小孩趴在桌上抄著作業。	7	s,gov,hk,mo,jp,old,kr
+around 我們用著電腦上課。	3	hk,mo,jp,old
+around 她趕著作業，沒空吃飯。	2	s,gov,hk,mo,jp,old,kr
+around 兩座標靶都射中了。	1	gov
+around 他常引用著一本老書。	4	hk,mo,jp,old
+around 為了著書，他翻閱著書庫裡的資料。	8	s,gov,hk,mo,jp,old,kr
+around 被蚊子叮的這筆帳，我記在你頭上了，誰叫你昨天不關紗窗。	7	s
+around 圖三的橫座標為時間，單位是秒。	4	s
+around 「座標：台北。年資：三年。薪水：還不夠付房租。」	1	s
+around 廚房的螢光燈一直閃，可能是啟動器壞了。我明天去五金行買一個回來換換看。	3	s,gov
+around 他盯著電腦螢幕發呆，游標閃了十分鐘，一個字也沒打出來。	5	s,gov
+around 開會時請把投影畫面分享出來，我這邊的螢幕是黑的。	18	s,gov
+around 為了不嚇到蟲子，攝影師把相機螢幕的亮度調到最低。	14	s,gov
+around 「螢幕保護貼一張九十九，兩張一百五，現場免費幫你貼！」	1	s,gov
+around 那位老演员告别荧幕已经十年了，街坊还是喊他戏里的名字。	7	tw,mo,kr
+around 他在烛光旁边看书，书上全是荧光笔的痕迹。	13	tw,mo,kr
+s 著志	0	kr
+t 座標	0	s
+t 斜座標系	1	s
+t 極座標	1	s
+t 螢光板	0	s,gov
 tw-modern 583 t	2	hk,mo,jp,old
 tw-modern 1579 t	13	hk,mo,jp,old
 tw-modern 4021 t	11	hk,mo,jp,old
+tw-modern 8772 t	19	s,gov
 tw-modern 12329 t	40	gov,kr
 tw-modern 13983 t	20	hk,mo,jp,old
 tw-modern 14311 t	9	hk,mo,jp,old
 tw-modern 17960 t	23	hk,mo,jp,old
 tw-modern 19959 t	11	hk,mo,jp,old
+tw-modern 21232 t	11	s,gov
 tw-modern 23520 t	52	hk,mo,jp,old
 tw-modern 26412 t	16	hk,mo,jp,old
 tw-modern 28477 t	9	hk,mo,jp,old
@@ -566,7 +668,9 @@ tw-modern 29340 t	28	hk,mo,jp,old
 tw-modern 29636 t	22	hk,mo,jp,old
 tw-modern 29691 t	22	s,gov,hk,mo,jp,old,kr
 tw-modern 31723 t	28	hk,mo,jp,old
+tw-modern 33712 t	8	s,gov
 tw-modern 34874 t	13	hk,mo,jp,old
+tw-modern 36208 t	35	s
 tw-modern 37056 t	22	hk,mo,jp,old
 tw-modern 38884 t	18	hk,mo,jp,old
 tw-modern 39300 t	49	hk,mo,jp,old
@@ -612,6 +716,7 @@ tw-classic 17207 t	10	hk,mo,jp,old
 tw-classic 17469 t	69	hk,mo,jp,old
 tw-classic 17626 t	44	hk,mo,jp,old
 tw-classic 17996 t	14	hk,mo,jp,old
+tw-classic 20256 t	29	s,gov
 tw-classic 20972 t	105	hk,mo,jp,old
 tw-classic 21783 t	47	hk,mo,jp,old
 tw-classic 21941 t	70	hk,mo,jp,old
@@ -628,6 +733,11 @@ tw-classic 24683 t	30	hk,mo,jp,old
 tw-classic 24793 t	39	hk,mo,jp,old
 tw-classic 25021 t	9	hk,mo,jp,old
 tw-classic 25461 t	104	hk,mo,jp,old
+own 這座標誌性建築位於市中心。	1	gov
+own 風吹得大家躲進帳幕。	7	s
+own 兩座標靶都倒了。	1	gov
+own 兩個座標相加減以後得到新的點。	2	s
+own 請進帳篷裡坐。	2	s
 zhu 馬克斯·韋伯著，王容譯，《學術與政治》。	6	s,gov,kr
 zhu 雲層聚合著，天色越來越暗。	4	s,gov,hk,mo,jp,old,kr
 zhu 牆上陳列著的舊照片，都沒有說明。	4	hk,mo,jp,old
@@ -677,9 +787,11 @@ zhu 目前仍存在著有待解決的問題。	5	s,gov,hk,mo,jp,old,kr
 zhu 史游著急就篇一卷。	2	s,gov,hk,mo,jp,old,kr
 zhu 它一直起著作用。	4	s,kr
 zhu 他對著述一事極謹慎。	2	s,gov,hk,mo,jp,old,kr
+zhu 以性格著稱的演員。	3	s,gov,hk,mo,jp,old,kr
 zhu 這裡仍存在著有待解決的問題。	5	s,gov,hk,mo,jp,old,kr
 zhu 路旁蹲著一個男人，懷裡揣著酒瓶，嘴裡嘟囔著名字。	20	s,gov,hk,mo,jp,old,kr
 zhu 夜裡睡不著，索性起來整理著書架。	12	s,gov,hk,mo,jp,old,kr
+zhu 研究所著火，所幸無人受傷。	3	s,gov,hk,mo,jp,old,kr
 zhu 颱風挾著豪雨，沿著東部海岸北上。	3	hk,mo,jp,old
 zhu 博物館裡陳列著名畫，也陳列著土著的獨木舟。	13	hk,mo,jp,old
 zhu 連橫著《臺灣通史》，自序中流露著遺民的悲憤。	15	hk,mo,jp,old
@@ -688,14 +800,18 @@ zhu [^1]: 錢穆著，《國史大綱》，頁12。	8	s,gov,kr
 zhu 《城南舊事》（林海音著）	10	s,gov,kr
 zhu 她喊著名字，一間一間地找。	2	s,gov,hk,mo,jp,old,kr
 zhu 沿著書架一排排找，總算找著了。	12	hk,mo,jp,old
+zhu 她的作品以思想著稱，不以辭藻著稱。	7	s,gov,hk,mo,jp,old,kr
 zhu 她衣著名牌，全身散發著香水味。	10	hk,mo,jp,old
 zhu 手裡攥著名條，他挨家挨戶找著人。	13	hk,mo,jp,old
 zhu 這項政策影響著作息，也影響著健康。	13	hk,mo,jp,old
 zhu 這種藥仍然起著作用，請不要擅自停藥。	6	s,gov,hk,mo,jp,old,kr
 zhu 家長陪著作業寫不完的孩子熬夜。	3	s,gov,hk,mo,jp,old,kr
+zhu 他整理著書稿，窗外下著雨。	3	s,gov,hk,mo,jp,old,kr
 zhu 康德著、藍公武譯：《純粹理性批判》。	2	s,gov,kr
 zhu 林語堂著，《京華煙雲》，中譯本。	3	s,gov,kr
 zhu 燭火搖曳著，《心經》翻到最後一頁。	4	hk,mo,jp,old
+zhu 時間是2003年，螢幕上閃著「錯誤404」。	9	s,gov
+zhu 該隊以跑動著稱，從頭到尾跑著。	5	s,gov,hk,mo,jp,old,kr
 zhu 那人握著名冊，念著名次，喊著名字。	3	s,gov,hk,mo,jp,old,kr
 zhu 那人握著名冊，念著名次，喊著名字。	13	s,gov,hk,mo,jp,old,kr
 zhu 學校訓練著作業人員。	4	s,gov,hk,mo,jp,old,kr
@@ -806,22 +922,65 @@ zhu 以繪畫、迴盪著稱於世	6	s,gov,hk,mo,jp,old,kr
 zhu 以繪畫、蘊含著稱於世	6	s,gov,hk,mo,jp,old,kr
 zhu 以繪畫、病著稱於世	5	s,gov,hk,mo,jp,old,kr
 zhu 以繪畫、睡著稱於世	5	s,gov,hk,mo,jp,old,kr
-s 著志	0	kr
+around 電腦螢幕壞了。	2	s,gov
+around 张冲来了	1	gov,tw,hk,mo,jp,old,kr
+around 伤口已经干了。	4	gov,tw,hk,mo,jp,old,kr
+around 这个钟很贵。	2	gov,tw,hk,mo,jp,old,kr
+around 派出所著手調查。	3	s,hk,mo,jp,old
+around 他以思想著稱。	4	s,gov,hk,mo,jp,old,kr
+around 她編著辮子。	2	s,gov,hk,mo,jp,old,kr
+around 請標出座標軸。	3	s
+around 对，小冲把门关了。	3	gov,tw,hk,mo,jp,old,kr
+around 荧光灯管要换了。	0	tw,mo,kr
+around 荧幕上的他很年轻。	0	tw,mo,kr
+around 薪水入帳後，他先還了貸款。	3	s
+around 孩子們爬進帳棚裡。	5	s
+around 手機可以查到目前座標。	8	s
+around 本座標系以公尺為單位。	1	s
+around 點的座標是三和五。	2	s
+around 請用螢光筆畫重點。	2	s,gov
+around 雙螢幕工作比較有效率。	1	s,gov
+around 戶政事務所著火了。	5	s,gov,hk,mo,jp,old,kr
+around 老師批改著作業。	4	s,gov,hk,mo,jp,old,kr
+around 老闆念著名單。	3	s,gov,hk,mo,jp,old,kr
+around 第三座標靶歪了。	2	gov
+around 他用著一本舊字典。	2	hk,mo,jp,old
+around 他翻譯著一本小說。	3	s,gov,hk,mo,jp,old,kr
+around 請在平面上畫出直角座標系，並標出 A、B 兩點的位置。	9	s
+around 求這條拋物線頂點的座標，並說明它與 x 軸有幾個交點。	9	s
+around 點 P 的座標是 (3, -4)，它到原點的距離是多少？	5	s
+around 手機螢幕摔裂了，換一片要四千多，我乾脆撐到明年再換。	2	s,gov
+around 演唱會現場全是螢光棒，像一片會動的海。	7	s,gov
+around 本研究利用螢光顯微鏡觀察細胞內蛋白質的分布情形。	5	s,gov
+around 她染了一頭螢光粉紅的頭髮，走在路上回頭率百分之百。	5	s,gov
+around 弟弟趴在草地上，用螢光筆把剛才看到的昆蟲一隻一隻畫下來。	9	s,gov
+around 學生們拿著作業本在走廊上排隊，等老師批改。	4	s,gov,hk,mo,jp,old,kr
+around 她坐在門口替女兒編著辮子，鍋裡的湯滾了都沒聽見。	9	s,gov,hk,mo,jp,old,kr
+around 跟著作權有關的問題，請直接洽詢法務室。	1	s,gov,hk,mo,jp,old,kr
+around 晚会现场人手一根荧光棒，远远看去像一片星海。	8	tw,mo,kr
+around 孩子的房间天花板上贴了荧光星星，关灯后会亮半小时。	11	tw,mo,kr
+t 座標系	0	s
+t 待著	1	gov,kr
+t 極座標系	1	s
+t 糊塗帳	2	s
 tw-modern 1251 t	73	hk,mo,jp,old
 tw-modern 1325 t	38	hk,mo,jp,old
 tw-modern 1484 t	21	hk,mo,jp,old
 tw-modern 2707 t	17	hk,mo,jp,old
 tw-modern 11781 t	2	hk,mo,jp,old
+tw-modern 14072 t	19	s,gov
 tw-modern 18611 t	8	hk,mo,jp,old
 tw-modern 19371 t	23	hk,mo,jp,old
 tw-modern 21774 t	65	hk,mo,jp,old
 tw-modern 24551 t	25	hk,mo,jp,old
+tw-modern 27552 t	88	s,gov
 tw-modern 27999 t	3	hk,mo,jp,old
 tw-modern 28152 t	47	hk,mo,jp,old
 tw-modern 28152 t	52	hk,mo,jp,old
 tw-modern 28152 t	59	hk,mo,jp,old
 tw-modern 31899 t	12	hk,mo,jp,old
 tw-modern 32136 t	112	hk,mo,jp,old
+tw-modern 33024 t	60	s
 tw-modern 35926 t	23	hk,mo,jp,old
 tw-modern 38522 t	4	hk,mo,jp,old
 tw-modern 40390 t	6	hk,mo,jp,old
@@ -831,6 +990,7 @@ tw-modern 44326 t	18	hk,mo,jp,old
 tw-classic 139 t	77	hk,mo,jp,old
 tw-classic 1745 t	25	hk,mo,jp,old
 tw-classic 2409 t	39	hk,mo,jp,old
+tw-classic 2478 t	33	s,gov
 tw-classic 4090 t	118	hk,mo,jp,old
 tw-classic 4347 t	35	hk,mo,jp,old
 tw-classic 4444 t	6	hk,mo,jp,old
@@ -858,6 +1018,7 @@ tw-classic 12351 t	20	hk,mo,jp,old
 tw-classic 12512 t	19	hk,mo,jp,old
 tw-classic 12552 t	20	hk,mo,jp,old
 tw-classic 13120 t	19	hk,mo,jp,old
+tw-classic 13808 t	57	s
 tw-classic 15366 t	26	hk,mo,jp,old
 tw-classic 15688 t	64	gov,kr
 tw-classic 15862 t	42	gov,kr
@@ -891,6 +1052,11 @@ tw-classic 24636 t	71	hk,mo,jp,old
 tw-classic 24642 t	1	hk,mo,jp,old
 tw-classic 25734 t	31	hk,mo,jp,old
 tw-classic 26059 t	43	hk,mo,jp,old
+own 他走進帳篷休息。	3	s
+own 直角座標系的原點。	2	s
+own 兩座標靶立在遠處。	1	gov
+own 士兵把傷員搬進帳幕。	7	s
+own 三座標示牌都倒了。	1	gov
 zhu 高明著，《琵琶記校本》，1958年。	2	s,gov,kr
 zhu 胡適著／唐德剛譯註	2	s,gov,kr
 zhu 劉半農著，《四聲實驗錄》，群益書社。	3	s,gov,kr
@@ -934,6 +1100,10 @@ zhu 烏雲聚合著，天要下雨。	4	s,gov,hk,mo,jp,old,kr
 zhu 她每天吃著有機蔬菜。	4	s,gov,hk,mo,jp,old,kr
 zhu 她趿著拖鞋，踱著步，嘴裡喃喃唸著作廢的咒語。	2	hk,mo,jp,old
 zhu 「慢著！」他攔住我，「這本名著你從哪裡找著的？」	20	hk,mo,jp,old
+zhu 她合著眼，合著雙手，合著節拍輕輕搖晃。	2	s,gov,hk,mo,jp,old,kr
+zhu 她合著眼，合著雙手，合著節拍輕輕搖晃。	6	s,gov,hk,mo,jp,old,kr
+zhu 她編著辮子，嘴裡哼著〈月夜愁〉。	2	s,gov,hk,mo,jp,old,kr
+zhu 派出所著手調查，並調閱路口監視器。	3	s,hk,mo,jp,old
 zhu 會議主席詢問有無異議，與會者沉默著。	16	hk,mo,jp,old
 zhu 這座小鎮以溫泉著稱，冬天總擠著遊客。	14	hk,mo,jp,old
 zhu 該藥物對降低血壓有顯著效果，惟須密切觀察著副作用。	20	hk,mo,jp,old
@@ -941,11 +1111,13 @@ zhu 這類宗教著作在民間流傳著，至今仍有人抄寫著。	11	hk,mo,
 zhu 桌上放著[[名著清單]]，旁邊壓著一張紙條。	16	hk,mo,jp,old
 zhu 墓碑上刻著名字，石縫裡長著草。	4	s,gov,hk,mo,jp,old,kr
 zhu 孩子盯著作業，咬著鉛筆。	3	s,gov,hk,mo,jp,old,kr
+zhu 草原著火，濃煙瀰漫著。	2	s,gov,hk,mo,jp,old,kr
 zhu 他用心經營著，店名卻始終不著名。	5	hk,mo,jp,old
 zhu 保全核對著名字，一個一個放行。	4	s,gov,hk,mo,jp,old,kr
 zhu 小孩抄著作業，媽媽盯著。	3	s,gov,hk,mo,jp,old,kr
 zhu 新法開始發揮著作用，亂象慢慢減少著。	6	s,gov,hk,mo,jp,old,kr
 zhu 老闆收拾著書攤，嘴裡抱怨著天氣。	4	s,gov,hk,mo,jp,old,kr
+zhu 學生搬著書，老師擦著書架。	3	s,gov,hk,mo,jp,old,kr
 zhu 傅斯年著（1928），〈歷史語言研究所工作之旨趣〉。	3	s,gov,kr
 zhu 他倚著的欄杆斷了。	2	hk,mo,jp,old
 zhu 錢穆著（2001）	2	s,gov,kr
@@ -1053,4 +1225,47 @@ zhu 以繪畫、向著稱於世	5	s,gov,hk,mo,jp,old,kr
 zhu 以繪畫、亮著稱於世	5	s,gov,hk,mo,jp,old,kr
 zhu 以繪畫、醒著稱於世	5	s,gov,hk,mo,jp,old,kr
 zhu 以繪畫、連接著稱於世	6	s,gov,hk,mo,jp,old,kr
-t 待著	1	gov,kr
+around 貨款先入帳，再發貨。	4	s
+around 這筆帳還沒有還。	2	s
+around 他盯著螢幕發呆。	3	s,gov
+around 他在診所著急	4	s,gov,hk,mo,jp,old,kr
+around 余小芳说价格不变。	0	gov,tw,hk,mo,old,kr
+around 张冲来了。	1	gov,tw,hk,mo,jp,old,kr
+around 头发还没干就睡了。	4	gov,tw,hk,mo,jp,old,kr
+around 她莫名著急起來。	3	s,gov,hk,mo,jp,old,kr
+around 她以善畫著稱。	4	s,gov,hk,mo,jp,old,kr
+around 他翻譯著這部小說。	3	s,gov,hk,mo,jp,old,kr
+around 于国强来了，于国富没来。	0	gov,tw,hk,mo,jp,old,kr
+around 她和好面就去切菜。	3	gov,tw,hk,mo,jp,old,kr
+around 她合著眼睛聽音樂。	2	s,gov,hk,mo,jp,old,kr
+around 這位著名作家搬著書上樓。	7	s,gov,hk,mo,jp,old,kr
+around 此地以風景優美著稱。	7	s,gov,hk,mo,jp,old,kr
+around 他在診所著急地等著。	4	s,gov,hk,mo,jp,old,kr
+around 她記著名字，卻忘了長相。	2	s,gov,hk,mo,jp,old,kr
+around 記一筆帳要花多少時間？	3	s
+around 遊戲裡會顯示玩家當前座標。	10	s
+around 所有座標都存在這張表裡。	2	s
+around 銀河座標系和赤道座標系不同。	2	s
+around 銀河座標系和赤道座標系不同。	8	s
+around 螢光燈一直閃。	0	s,gov
+around 雙座標軸的圖比較難讀。	1	s
+around 晚会上大家挥着荧光棒。	7	tw,mo,kr
+around 市公所著手規劃停車場。	3	s,gov,hk,mo,jp,old,kr
+around 我家廁所著火了！	4	s,gov,hk,mo,jp,old,kr
+around 專用著一雙筷子吃飯。	2	hk,mo,jp,old
+around 兩人翻譯著手冊。	4	s,gov,hk,mo,jp,old,kr
+around 他整理著書桌。	3	s,gov,hk,mo,jp,old,kr
+around 他講得頭頭是道，可是底下的人根本不買帳。	18	s
+around 那年冬天特別冷，牧民的帳裡擠著一家六口和三隻剛出生的小羊。	14	hk,mo,jp,old
+around 這是一筆糊塗帳，誰也說不清楚當初是誰先借的錢。	6	s
+around 這台筆電的螢幕太反光，在咖啡廳根本看不清楚。	5	s,gov
+around 請將螢幕亮度調低，可以延長電池的使用時間。	2	s,gov
+around 這部小說去年被搬上大螢幕，票房不錯，可是書迷罵得很兇。	10	s,gov
+around 新買的曲面螢幕有三十四吋，寫程式的時候可以同時開三個視窗。	5	s,gov
+around 小蟲停在我的螢幕上，怎麼趕都趕不走。	6	s,gov
+around 護照內頁在紫外線下會出現螢光圖案，這是防偽設計的一部分。	12	s,gov
+around 她看著名單，一個一個打勾。	2	s,gov,hk,mo,jp,old,kr
+around 复习的时候我用黄色荧光笔画重点，用红笔记错题。	9	tw,mo,kr
+around 夜跑请穿荧光色的衣服，安全第一。	4	tw,mo,kr
+around 观星那晚，有人戴了荧光手环，被大家请到了后排。	9	tw,mo,kr
+t 參考座標	2	s

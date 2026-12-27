@@ -26,6 +26,8 @@ import type { Tables, Target } from './tables.ts';
 
 export type { Target } from './tables.ts';
 
+const NOWHERE: ReadonlySet<number> = new Set();
+
 // How far around a selection to look for what tells its script.
 const AROUND = 2000;
 
@@ -164,26 +166,36 @@ export class Converter {
 		return { ...w, src: w.src.slice(1), out: w.out.slice(1), basis: w.basis.slice(1), places: [], words: [], yielded: [] };
 	};
 
-	// Text of one script as a target writes it.
-	private readonly written = (target: Target, script: Script, source: string): Written => {
+	// Text of one script as a target writes it. `begins`: where in it kept text is a mark that begins a line. Where it is only
+	// read for its words (null), what stands around a character is left aside: 座標 is written 坐标, but it is the word 座标.
+	private readonly written = (target: Target, script: Script, source: string, begins: ReadonlySet<number> | null = NOWHERE): Written => {
 		const { tables } = this;
 		const derived = DERIVED[target];
-		if (derived) return tables.forms(target)!.write(script, this.written(derived.by, script, source), this.written(derived.sense, script, source));
+		if (derived) return tables.forms(target)!.write(script, this.written(derived.by, script, source, begins), this.written(derived.sense, script, source, begins));
 		const src = [...source];
 		const column = src.some(isHan) ? tables.column(target, script) : null;
 		const w: Written = column ? read(column, source) : { src, out: [...src], basis: src.map(() => 'source'), places: [], words: [], yielded: [] };
 		if (column && script === 's') surnames(tables.target(target).surnames, column, w);
 		mixed(tables, target, script, source, w);
+		if (begins) tables.around().write(script, target, w, begins);
 		return w;
 	};
 
 	// Convert one stretch of plain text: pieces by script. `fallback` is the script assumed where
 	// nothing in the stretch decides it; `known` the script, where that is settled.
-	convertText(target: Target, text: string, offset = 0, fallback: Script = this.fallbackFor(target, text), known?: Script): Piece[] {
+	convertText(target: Target, text: string, offset = 0, fallback: Script = this.fallbackFor(target, text), known?: Script, begins: ReadonlySet<number> = NOWHERE): Piece[] {
 		const spans = known ? [{ from: 0, to: text.length, script: known }] : detectScripts(this.evidenceSets(), text, fallback, this.unit, this.fallbackFor(target, text));
+		const marks = [...begins];
+		let next = 0;
 		return spans.map(({ from, to, script }) => {
 			const source = text.slice(from, to);
-			const w = this.written(target, script, source);
+			const here = new Set<number>();
+			for (let last = from, points = 0; marks[next] < to; next++) {
+				points += [...text.slice(last, marks[next])].length;
+				last = marks[next];
+				here.add(points);
+			}
+			const w = this.written(target, script, source, here);
 			if (target !== 's' || script !== 's') this.own?.write(target, script, source, w);
 			const output = w.out.join('');
 			checkInvariant(source, output);
@@ -280,7 +292,7 @@ export class Converter {
 		if (!list || !column) return [];
 		const look = (source: string): Piece => {
 			const chars = [...source];
-			const simplified = this.written('s', script, source).out;
+			const simplified = this.written('s', script, source, null).out;
 			const { words, yielded } = read(column, simplified.join(''));
 			const form = forms ? this.written(by, script, source).out : this.own?.standard(target, chars) ?? chars;
 			const own = this.own?.at(script, source, words) ?? new Set<number>();
@@ -333,7 +345,7 @@ export class Converter {
 		const known = this.inJapanese(text, segments) ? 'j' : undefined;
 		const pieces: Piece[] = [];
 		for (const range of segmentation.ranges) {
-			pieces.push(...convertJoined(text, range.segments, joined => this.convertText(target, joined, 0, fallback, known)));
+			pieces.push(...convertJoined(text, range.segments, (joined, begins) => this.convertText(target, joined, 0, fallback, known, begins)));
 			for (const seg of range.segments) {
 				if (seg.kind !== 'wikilink') continue;
 				const converted = this.convertText(target, text.slice(seg.from, seg.to), seg.from, fallback, known);

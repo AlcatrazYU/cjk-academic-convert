@@ -129,7 +129,7 @@ For each script, the plugin follows these standards and sources:
 
 | Target | Standard for character forms | Reference for usage |
 | --- | --- | --- |
-| Simplified Chinese | 《通用规范汉字表》, Table of General Standard Chinese Characters, State Council of China, 2013 (8,105 characters) | |
+| Simplified Chinese | 《通用规范汉字表》, Table of General Standard Chinese Characters, State Council of China, 2013 (8,105 characters) | 《第一批异形词整理表》 (GF 1001-2001), a national list of words written in more than one way; 《现代汉语规范词典》 |
 | Traditional Chinese (Mainland China) | Annex 1 of the same table, which lists traditional and variant forms | 《规范字与繁体字、异体字辨析字典》, ed. Lin Zhongxiang, The Commercial Press, 2021 |
 | Traditional Chinese (Taiwan) | 《常用國字標準字體表》, Chart of Standard Forms of Common National Characters, Ministry of Education of Taiwan, 1982 (4,808 characters) | The Ministry's dictionaries 《重編國語辭典修訂本》 and 《國語辭典簡編本》 |
 | Traditional Chinese (Hong Kong) | 《常用字字形表》, List of Graphemes of Commonly-Used Chinese Characters, Education Bureau of Hong Kong, 2007 edition (4,762 characters) | The Chinese text of Hong Kong's laws |
@@ -281,7 +281,7 @@ CJK Academic Convert 是一个 Obsidian 插件，可以把笔记里的汉字在�
 
 | 转换目标 | 字形标准 | 用字参考 |
 | --- | --- | --- |
-| 简体 | 《通用规范汉字表》，国务院 2013 年公布，8,105 字 | |
+| 简体 | 《通用规范汉字表》，国务院 2013 年公布，8,105 字 | 《第一批异形词整理表》（GF 1001-2001）、《现代汉语规范词典》 |
 | 繁体（中国大陆） | 上表附件 1《规范字与繁体字、异体字对照表》 | 《规范字与繁体字、异体字辨析字典》，林仲湘主编，商务印书馆，2021 年 |
 | 繁体（台湾） | 《常用國字標準字體表》，台湾教育部 1982 年公布，4,808 字 | 台湾教育部《重編國語辭典修訂本》《國語辭典簡編本》 |
 | 繁体（香港） | 《常用字字形表》，香港教育局 2007 年重排本，4,762 字 | 香港法例中文文本 |
@@ -437,7 +437,7 @@ CJK Academic Convert は、漢字を簡体字、繁体字、日本の新字体�
 
 | 変換先 | 字体の標準 | 用字の参考資料 |
 | --- | --- | --- |
-| 簡体字 | 「通用规范汉字表」（中国国務院、2013 年、8,105 字） | |
+| 簡体字 | 「通用规范汉字表」（中国国務院、2013 年、8,105 字） | 『第一批异形词整理表』（GF 1001-2001、表記が複数ある語の国の一覧）、『现代汉语规范词典』 |
 | 繁体字（中国大陸） | 同表の付属資料 1「规范字与繁体字、异体字对照表」 | 『规范字与繁体字、异体字辨析字典』（林仲湘主編、商務印書館、2021 年） |
 | 繁体字（台湾） | 「常用國字標準字體表」（台湾教育部、1982 年、4,808 字） | 台湾教育部『重編國語辭典修訂本』『國語辭典簡編本』 |
 | 繁体字（香港） | 「常用字字形表」（香港教育局、2007 年重排本、4,762 字） | 香港の法令の中国語版 |
@@ -594,7 +594,7 @@ CJK Academic Convert는 한자를 간체자, 번체자, 일본 한자, 한국 �
 
 | 변환 대상 | 자형 표준 | 용례 참고 자료 |
 | --- | --- | --- |
-| 간체자 | 《通用规范汉字表》(통용규범한자표), 중국 국무원, 2013년, 8,105자 | |
+| 간체자 | 《通用规范汉字表》(통용규범한자표), 중국 국무원, 2013년, 8,105자 | 《第一批异形词整理表》(GF 1001-2001, 표기가 둘 이상인 단어를 정리한 국가 목록), 《现代汉语规范词典》 |
 | 번체자(중국 대륙) | 같은 표의 부록 1 《规范字与繁体字、异体字对照表》 | 《规范字与繁体字、异体字辨析字典》, 린중샹 주편, 상무인서관, 2021년 |
 | 번체자(대만) | 《常用國字標準字體表》(상용국자표준자체표), 대만 교육부, 1982년, 4,808자 | 대만 교육부 《重編國語辭典修訂本》, 《國語辭典簡編本》 |
 | 번체자(홍콩) | 《常用字字形表》(상용자자형표), 홍콩 교육국, 2007년판, 4,762자 | 홍콩 법령의 중국어판 |

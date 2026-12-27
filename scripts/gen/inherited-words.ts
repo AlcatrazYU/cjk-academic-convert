@@ -77,7 +77,7 @@ for (const [word, values] of parseDictionary(readData(`${TERRYTIAN}TGPhrases.txt
 			if (v.slice(at, at + n).join('') === w) continue;
 			[...w].forEach((c, j) => fixed.set(at + j, c));
 			cls = cls === 'char' ? 'char' : 'only';
-			why.add(`「${w}」：只用于这个词的异体字照原文写（《现代汉语规范字辨析字典》特例），台湾、香港都这样写`);
+			why.add(`「${w}」：只用于这个词的异体字照原文写（《规范字与繁体字、异体字辨析字典》特例），台湾、香港都这样写`);
 		}
 	}
 	if (!cls) continue;

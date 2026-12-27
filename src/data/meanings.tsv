@@ -4435,7 +4435,7 @@ e	gov,hk,tw	丫	丫头 丫丫 丫鬟
 e	gov,hk,tw	丰	丰姿 丰采
 e	gov,hk,tw	乾	乾坤 干燥
 e	gov,hk,tw	了	除了 为了
-e	gov,hk,tw	于	单于 @surname
+e	gov,hk,tw	于	@surname
 e	gov,hk,tw	云	人云亦云 不知所云
 e	gov,hk,tw	仆	前仆后继 仆倒
 e	gov,hk,tw	仇	仇恨 复仇 报仇
@@ -5136,6 +5136,8 @@ e	gov,hk,tw	鹼	碱性
 e	gov,hk,tw	麪	面条 面粉
 e	gov,hk,tw	麯	酒曲
 e	hk,tw	麴	酒曲
+e	gov	熒	荧光灯 荧幕
+e	gov	螢	萤火虫 流萤
 e	gov	麴	@surname
 e	gov,hk,tw	麵	面条 面粉
 e	gov,hk,tw	麹	@rare
@@ -5912,6 +5914,7 @@ e	s	巗	@rare
 e	s	巨	巨大 巨人
 e	s	巷	小巷 巷子
 e	s	布	布料 宣布
+e	s	帐	帐篷 蚊帐
 e	s	帘	窗帘 门帘
 e	s	席	主席 出席
 e	s	干	晾干 树干 干燥 干涉
@@ -6241,9 +6244,11 @@ e	s	范	范围 模范
 e	s	荍	@rare
 e	s	荐	推荐 举荐
 e	s	荞	荞麦
+e	s	荧	荧光灯 荧幕
 e	s	菉	@name
 e	s	菸	香烟 烟草
 e	s	菽	菽麦
+e	s	萤	萤火虫 流萤
 e	s	萬	万里 千万
 e	s	葉	茶叶 红叶
 e	s	著	著作 著名
@@ -6315,6 +6320,7 @@ e	s	資	投资 资料 资源
 e	s	賉	@rare
 e	s	賙	@rare
 e	s	贊	赞成 赞助
+e	s	账	账户 账单
 e	s	赀	所费不赀
 e	s	资	资金 投资
 e	s	跷	跷起 跷跷板
@@ -6482,11 +6488,14 @@ e	s	𫫇	二𫫇英
 e	s	𬞟	青𬞟 白𬞟
 e	s	𬬻	元素𬬻
 e	gov	睏	困倦 发困 困觉
+e	hk	熒	荧光灯 荧幕
 e	hk	睏	困倦 发困 困觉
+e	tw	熒	荧惑 荧烛
 e	tw	睏	困倦 发困 困觉
 e	gov	么	什么 怎么 么儿 老么
 e	hk	么	什么 怎么 么儿 老么
 e	tw	么	什么 怎么 么儿 老么
+e	hk	螢	萤火虫 流萤
 e	hk	麼	什么 怎么
 e	gov	佈	布景 布置 布菜
 e	tw	佈	布景 布置 布菜
@@ -6534,3 +6543,4 @@ e	jp	註	注册
 e	gov	余	@me
 e	hk	余	@me
 e	tw	余	@me
+e	tw	螢	荧幕 萤火虫
